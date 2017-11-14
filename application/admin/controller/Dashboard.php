@@ -3,6 +3,7 @@
 namespace app\admin\controller;
 
 use app\common\controller\Backend;
+use think\App;
 
 /**
  * 控制台
@@ -41,7 +42,8 @@ class Dashboard extends Backend
             'sevendau'         => '32%',
             'paylist'          => $paylist,
             'createlist'       => $createlist,
-            'uploadmode'       => $uploadmode
+            'uploadmode'       => $uploadmode,
+            'appdebug'        => App::$debug
         ]);
 
         return $this->view->fetch();

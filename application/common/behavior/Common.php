@@ -3,6 +3,7 @@
 namespace app\common\behavior;
 
 use think\Config;
+use think\App;
 
 class Common
 {
@@ -39,7 +40,7 @@ class Common
         {
             Config::set('upload.cdnurl', $url);
         }
-        if (Config::get('app_debug'))
+        if (App::$debug)
         {
             // 如果是调试模式将version置为当前的时间戳可避免缓存
             Config::set('site.version', time());
