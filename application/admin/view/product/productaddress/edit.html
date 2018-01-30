@@ -1,0 +1,58 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label for="c-city" class="control-label col-xs-12 col-sm-2">{:__('City')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class='control-relative'><input id="c-city" class="form-control" data-toggle="city-picker" name="row[city]" type="text" value="{$row.city}"></div>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-airport" class="control-label col-xs-12 col-sm-2">{:__('Airport')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-airport" class="form-control" name="row[airport]" type="text" value="{$row.airport}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-terminal" class="control-label col-xs-12 col-sm-2">{:__('Terminal')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-terminal" class="form-control" name="row[terminal]" type="text" value="{$row.terminal}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-place" class="control-label col-xs-12 col-sm-2">{:__('Place')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-place" class="form-control" name="row[place]" type="text" value="{$row.place}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-username" class="control-label col-xs-12 col-sm-2">{:__('Username')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-username" class="form-control" name="row[username]" type="text" value="{$row.username}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-tel" class="control-label col-xs-12 col-sm-2">{:__('Tel')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-tel" class="form-control" name="row[tel]" type="text" value="{$row.tel}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-opentime" class="control-label col-xs-12 col-sm-2">{:__('Opentime')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-opentime" class="form-control datetimepicker" data-date-format="HH:mm:ss" data-use-current="true" name="row[opentime]" type="text" value="{$row.opentime}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-closetime" class="control-label col-xs-12 col-sm-2">{:__('Closetime')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-closetime" class="form-control datetimepicker" data-date-format="HH:mm:ss" data-use-current="true" name="row[closetime]" type="text" value="{$row.closetime}">
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
