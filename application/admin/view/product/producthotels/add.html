@@ -1,0 +1,238 @@
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label for="c-name" class="control-label col-xs-12 col-sm-2">{:__('Name')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-name" class="form-control" name="row[name]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-lightwords" class="control-label col-xs-12 col-sm-2">{:__('Lightwords')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-lightwords" class="form-control" name="row[lightwords]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-destination" class="control-label col-xs-12 col-sm-2">{:__('Destination')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-destination" class="form-control" name="row[destination]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-homeimages" class="control-label col-xs-12 col-sm-2">{:__('Homeimages')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-homeimages" class="form-control" size="50" name="row[homeimages]" type="text">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-homeimages" class="btn btn-danger plupload" data-input-id="c-homeimages" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="true" data-preview-id="p-homeimages"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-homeimages" class="btn btn-primary fachoose" data-input-id="c-homeimages" data-mimetype="image/*" data-multiple="true"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-homeimages"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-homeimages"></ul>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-cost_production" class="control-label col-xs-12 col-sm-2">{:__('Cost_production')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-cost_production" class="form-control" name="row[cost_production]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-advancedata" class="control-label col-xs-12 col-sm-2">{:__('Advancedata')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="advancedataList" item="vo"}
+            <label for="row[advancedata]-{$key}"><input id="row[advancedata]-{$key}" name="row[advancedata]" type="radio" value="{$key}" {in name="key" value="advancedata 0"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-explanation" class="control-label col-xs-12 col-sm-2">{:__('Explanation')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-explanation" class="form-control" name="row[explanation]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-travel_template_information" class="control-label col-xs-12 col-sm-2">{:__('Travel_template_information')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-travel_template_information" class="form-control" name="row[travel_template_information]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-out_data" class="control-label col-xs-12 col-sm-2">{:__('Out_data')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="outDataList" item="vo"}
+            <label for="row[out_data]-{$key}"><input id="row[out_data]-{$key}" name="row[out_data]" type="radio" value="{$key}" {in name="key" value="out_data 0"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-supplier" class="control-label col-xs-12 col-sm-2">{:__('Supplier')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-supplier" class="form-control" name="row[supplier]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-supplier_price" class="control-label col-xs-12 col-sm-2">{:__('Supplier_price')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-supplier_price" class="form-control" name="row[supplier_price]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-supplier_start" class="control-label col-xs-12 col-sm-2">{:__('Supplier_start')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-supplier_start" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-use-current="true" name="row[supplier_start]" type="text" value="{:date('Y-m-d')}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-supplier_end" class="control-label col-xs-12 col-sm-2">{:__('Supplier_end')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-supplier_end" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-use-current="true" name="row[supplier_end]" type="text" value="{:date('Y-m-d')}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-introductioncontent" class="control-label col-xs-12 col-sm-2">{:__('Introductioncontent')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-introductioncontent" class="form-control editor" rows="5" name="row[introductioncontent]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_id" class="control-label col-xs-12 col-sm-2">{:__('Hotel_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-hotel_id" data-rule="required" data-source="hotel/index" class="form-control selectpage" name="row[hotel_id]" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_name" class="control-label col-xs-12 col-sm-2">{:__('Hotel_name')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-hotel_name" class="form-control" name="row[hotel_name]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_en_name" class="control-label col-xs-12 col-sm-2">{:__('Hotel_en_name')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-hotel_en_name" class="form-control" name="row[hotel_en_name]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_list" class="control-label col-xs-12 col-sm-2">{:__('Hotel_list')}:</label>
+        <div class="col-xs-12 col-sm-8">
+                        
+            <select  id="c-hotel_list" class="form-control selectpicker" name="row[hotel_list]">
+                {foreach name="hotelListList" item="vo"}
+                    <option value="{$key}" {in name="key" value="0"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_address" class="control-label col-xs-12 col-sm-2">{:__('Hotel_address')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-hotel_address" class="form-control" name="row[hotel_address]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_info" class="control-label col-xs-12 col-sm-2">{:__('Hotel_info')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-hotel_info" class="form-control " rows="5" name="row[hotel_info]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-hotel_images" class="control-label col-xs-12 col-sm-2">{:__('Hotel_images')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-hotel_images" class="form-control" size="50" name="row[hotel_images]" type="text">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-hotel_images" class="btn btn-danger plupload" data-input-id="c-hotel_images" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="true" data-preview-id="p-hotel_images"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-hotel_images" class="btn btn-primary fachoose" data-input-id="c-hotel_images" data-mimetype="image/*" data-multiple="true"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-hotel_images"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-hotel_images"></ul>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-trip_length" class="control-label col-xs-12 col-sm-2">{:__('Trip_length')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-trip_length" class="form-control" name="row[trip_length]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-trip_theme" class="control-label col-xs-12 col-sm-2">{:__('Trip_theme')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-trip_theme" class="form-control" name="row[trip_theme]" type="text">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-images" class="control-label col-xs-12 col-sm-2">{:__('Images')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <div class="input-group">
+                <input id="c-images" class="form-control" size="50" name="row[images]" type="text">
+                <div class="input-group-addon no-border no-padding">
+                    <span><button type="button" id="plupload-images" class="btn btn-danger plupload" data-input-id="c-images" data-mimetype="image/gif,image/jpeg,image/png,image/jpg,image/bmp" data-multiple="true" data-preview-id="p-images"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+                    <span><button type="button" id="fachoose-images" class="btn btn-primary fachoose" data-input-id="c-images" data-mimetype="image/*" data-multiple="true"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+                </div>
+                <span class="msg-box n-right" for="c-images"></span>
+            </div>
+            <ul class="row list-inline plupload-preview" id="p-images"></ul>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-infomation" class="control-label col-xs-12 col-sm-2">{:__('Infomation')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-infomation" class="form-control " rows="5" name="row[infomation]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-descriptioncontent" class="control-label col-xs-12 col-sm-2">{:__('Descriptioncontent')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-descriptioncontent" class="form-control editor" rows="5" name="row[descriptioncontent]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-useinfocontent" class="control-label col-xs-12 col-sm-2">{:__('Useinfocontent')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-useinfocontent" class="form-control editor" rows="5" name="row[useinfocontent]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-informationcontent" class="control-label col-xs-12 col-sm-2">{:__('Informationcontent')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-informationcontent" class="form-control editor" rows="5" name="row[informationcontent]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-in_stock" class="control-label col-xs-12 col-sm-2">{:__('In_stock')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-in_stock" class="form-control" name="row[in_stock]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-list" class="control-label col-xs-12 col-sm-2">{:__('List')}:</label>
+        <div class="col-xs-12 col-sm-8">
+                        
+            <select  id="c-list" class="form-control selectpicker" name="row[list]">
+                {foreach name="listList" item="vo"}
+                    <option value="{$key}" {in name="key" value="0"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
+
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
