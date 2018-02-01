@@ -20,9 +20,9 @@ return [
     // 数据库名
     'database'        => Env::get('database.database', 'qulvxing'),
     // 用户名
-    'username'        => Env::get('database.username', 'root'),
+    'username'        => Env::get('database.username', 'jtl'),
     // 密码
-    'password'        => Env::get('database.password', 'root'),
+    'password'        => Env::get('database.password', '!jtl123361@GLOD.com'),
     // 端口
     'hostport'        => Env::get('database.hostport', ''),
     // 连接dsn
