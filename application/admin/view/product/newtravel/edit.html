@@ -1,0 +1,88 @@
+<form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label for="c-traveltext" class="control-label col-xs-12 col-sm-2">{:__('Traveltext')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-traveltext" class="form-control" name="row[traveltext]" type="text" value="{$row.traveltext}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-typeslist" class="control-label col-xs-12 col-sm-2">{:__('Typeslist')}:</label>
+        <div class="col-xs-12 col-sm-8">
+                        
+            <select  id="c-typeslist" class="form-control selectpicker" name="row[typeslist]">
+                {foreach name="typeslistList" item="vo"}
+                    <option value="{$key}" {in name="key" value="$row.typeslist"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-travelersnumberdata" class="control-label col-xs-12 col-sm-2">{:__('Travelersnumberdata')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="radio">
+            {foreach name="travelersnumberdataList" item="vo"}
+            <label for="row[travelersnumberdata]-{$key}"><input id="row[travelersnumberdata]-{$key}" name="row[travelersnumberdata]" type="radio" value="{$key}" {in name="key" value="$row.travelersnumberdata"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-travelerinformationdata" class="control-label col-xs-12 col-sm-2">{:__('Travelerinformationdata')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="checkbox">
+            {foreach name="travelerinformationdataList" item="vo"}
+            <label for="row[travelerinformationdata][]-{$key}"><input id="row[travelerinformationdata][]-{$key}" name="row[travelerinformationdata][]" type="checkbox" value="{$key}" {in name="key" value="$row.travelerinformationdata"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-tripinformationdata" class="control-label col-xs-12 col-sm-2">{:__('Tripinformationdata')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="checkbox">
+            {foreach name="tripinformationdataList" item="vo"}
+            <label for="row[tripinformationdata][]-{$key}"><input id="row[tripinformationdata][]-{$key}" name="row[tripinformationdata][]" type="checkbox" value="{$key}" {in name="key" value="$row.tripinformationdata"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-backaddressdata" class="control-label col-xs-12 col-sm-2">{:__('Backaddressdata')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="checkbox">
+            {foreach name="backaddressdataList" item="vo"}
+            <label for="row[backaddressdata][]-{$key}"><input id="row[backaddressdata][]-{$key}" name="row[backaddressdata][]" type="checkbox" value="{$key}" {in name="key" value="$row.backaddressdata"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-receivingaddressdata" class="control-label col-xs-12 col-sm-2">{:__('Receivingaddressdata')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            
+            <div class="checkbox">
+            {foreach name="receivingaddressdataList" item="vo"}
+            <label for="row[receivingaddressdata][]-{$key}"><input id="row[receivingaddressdata][]-{$key}" name="row[receivingaddressdata][]" type="checkbox" value="{$key}" {in name="key" value="$row.receivingaddressdata"}checked{/in} /> {$vo}</label> 
+            {/foreach}
+            </div>
+
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

@@ -1,7 +1,7 @@
 <?php
 
 return array (
-  'name' => 'FastAdmin',
+  'name' => '趣侣行',
   'beian' => '',
   'cdnurl' => '',
   'version' => '1.0.1',
@@ -18,6 +18,7 @@ return array (
     'default' => 'Default',
     'page' => 'Page',
     'article' => 'Article',
+    'product_airport' => 'Product_airport',
     'test' => 'Test',
   ),
   'configgroup' => 
