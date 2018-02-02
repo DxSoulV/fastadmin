@@ -57,9 +57,8 @@ return array (
     'value' => 
     array (
       'register' => 'SMS_114000000',
-      'resetpwd' => 'SMS_114000000',
+      'resetpwd' => '',
       'changepwd' => 'SMS_114000000',
-      '短信验证码' => 'SMS_119078242',
     ),
     'rule' => 'required',
     'msg' => '',
