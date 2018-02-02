@@ -1,15 +1,15 @@
 <?php
 /**
  * Created by PhpStorm.
- * User: Windows 10
+ * User: kaiend
  * Date: 2018-02-01
  * Time: 13:26
  */
 
 namespace app\api\model;
 
-
-class Cart
+use think\Model;
+class Cart extends Model
 {
 
 }

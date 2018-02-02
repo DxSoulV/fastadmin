@@ -7902,7 +7902,7 @@
             .attr('src', url)
             .attr('width', '640').attr('height', '360');
       } else {
-        // this is not a known video link. Now what, Cat? Now what?
+        // this is not a known video link. Now what, Cart? Now what?
         return false;
       }
 

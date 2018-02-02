@@ -37,8 +37,6 @@ return [
     'Supplier_start'  =>  '减价开始时间',
     'Supplier_end'  =>  '减价结束时间',
     'Introductioncontent'  =>  '产品介绍',
-    'Hotel_id'  =>  '关联hotel信息表',
-    'Trip_id'  =>  '关联行程信息表',
     'Descriptioncontent'  =>  '费用说明',
     'Useinfocontent'  =>  '使用说明',
     'Informationcontent'  =>  '购买须知',

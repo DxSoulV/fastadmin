@@ -41,8 +41,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'supplier_price', title: __('Supplier_price')},
                         {field: 'supplier_start', title: __('Supplier_start'), operate:'RANGE', addclass:'datetimerange'},
                         {field: 'supplier_end', title: __('Supplier_end'), operate:'RANGE', addclass:'datetimerange'},
-                        {field: 'hotel_id', title: __('Hotel_id')},
-                        {field: 'trip_id', title: __('Trip_id')},
                         {field: 'in_stock', title: __('In_stock')},
                         {field: 'list', title: __('List'), visible:false, searchList: {"list 0":__('List 0'),"list 1":__('List 1'),"list 2":__('List 2'),"list 3":__('List 3'),"list 4":__('List 4')}},
                         {field: 'list_text', title: __('List'), operate:false},
