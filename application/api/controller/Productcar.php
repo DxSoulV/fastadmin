@@ -18,7 +18,7 @@ class Productcar extends Api
     public function _initialize()
     {
         parent::_initialize();
-        $this->model = model('product_airport');
+        $this->model = model('product_car');
     }
     /**
      * 读取产品信息

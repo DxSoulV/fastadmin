@@ -18,7 +18,7 @@ class Producttickets extends Api
     public function _initialize()
     {
         parent::_initialize();
-        $this->model = model('product_day');
+        $this->model = model('product_tickets');
     }
     /**
      * 读取产品信息

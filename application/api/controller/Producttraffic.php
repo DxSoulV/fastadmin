@@ -18,7 +18,7 @@ class Producttraffic extends Api
     public function _initialize()
     {
         parent::_initialize();
-        $this->model = model('product_day');
+        $this->model = model('product_traffic');
     }
     /**
      * 读取产品信息
