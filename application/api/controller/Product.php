@@ -13,6 +13,12 @@ use app\common\controller\Api;
 
 class Product extends Api
 {
+
+    public function _initialize()
+    {
+        parent::_initialize();
+        $this->model = model('Order');
+    }
     /**
      * 读取产品信息
      */
@@ -43,7 +49,7 @@ class Product extends Api
 
             return json($result);
         }
-        //return $this->view->fetch();
+        return $this->view->fetch();
     }
 
 }

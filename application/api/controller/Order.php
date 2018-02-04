@@ -25,7 +25,7 @@ class Order extends Api
         if (request()->isPost())
         {
             //$params = $this->request->post("row/a");
-            $params = input('post');
+            $params = input('post.');
             if ($params)
             {
                 if ($this->dataLimit && $this->dataLimitFieldAutoFill)
