@@ -16,7 +16,7 @@ class Productday extends Backend
 {
     
     /**
-     * ProductDay模型对象
+     * Productday模型对象
      */
     protected $model = null;
 

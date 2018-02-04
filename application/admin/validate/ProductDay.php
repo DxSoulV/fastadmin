@@ -4,7 +4,7 @@ namespace app\admin\validate;
 
 use think\Validate;
 
-class ProductDay extends Validate
+class Productday extends Validate
 {
     /**
      * 验证规则
