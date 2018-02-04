@@ -50,7 +50,7 @@ class Productairport extends Api
             $result = array("total" => $total, "rows" => $list);
 
             return json($result);
-         // $this->success('','',json(),$result);
+
      //  }
 //        return $this->view->fetch();
     }
