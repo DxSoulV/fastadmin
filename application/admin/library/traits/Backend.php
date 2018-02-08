@@ -343,7 +343,7 @@ trait Backend
         {
             for ($currentColumn = 0; $currentColumn < $maxColumnNumber; $currentColumn++)
             {
-                $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getValue();
+                $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getCalculatedValue();
                 $fields[] = $val;
             }
         }
@@ -353,7 +353,7 @@ trait Backend
             $values = [];
             for ($currentColumn = 0; $currentColumn < $maxColumnNumber; $currentColumn++)
             {
-                $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getValue();
+                $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getCalculatedValue();
                 $values[] = is_null($val) ? '' : $val;
             }
             $row = [];
