@@ -38,19 +38,24 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                     [
                         {checkbox: true},
                         {field: 'id', title: __('id'), operate: false},
-                        {field: 'channel_id', title: __('Channel_id'),formatter: function (value, row, index) {
+                        {field: 'site_id', title: __('Site_id'), visible:Config.show_sitename,
+                            formatter: function (value, row, index) {
+                                return row.sites==null?'':'<a href="javascript:;" class="searchit" data-field="site_id" data-value="' + row.site_id + '">' + row.sites.name + '</a>';
+                            }
+                        },
+                        {field: 'channel_id', title: __('Channel_id'),searchList: $.getJSON('posts/channel/getlist'),
+                            formatter: function (value, row, index) {
                                 return row.channel==null?'':'<a href="javascript:;" class="searchit" data-field="channel_id" data-value="' + value + '">' + row.channel.name + '</a>';
-                          },
-                            searchList: $.getJSON('posts/channel/getlist')
+                            }
                         },
                         {field: 'type', title: __('type'), formatter: function (value,row,index){
                             return '<span class="label label-info">'+value+'</span>';
                         }, operate:false },
-                        {field: 'title', align:'left', title: __('title'), operate: 'LIKE %...%',
+                        {field: 'title', align:'left', title: __('title'), operate: 'LIKE %...%',placeholder: '关键字，模糊搜索',
                             formatter: function(value,row, index){
                                 return value + (row.cover==''?'' : ' <span><i class="fa fa-file-image-o text-danger"></i></span>');
                             }},
-                        {field: 'status', title: __('status'), searchList: {new: __('New'), normal: __('Normal'), hidden: __('Hidden')}, formatter: Table.api.formatter.status},
+                        {field: 'status', title: __('status'), searchList: {normal: __('Normal'), hidden: __('Hidden')}, formatter: Table.api.formatter.status},
                         {field: 'updatetime', title: __('updatetime'),operate: 'RANGE', addclass: 'datetimerange', formatter: Table.api.formatter.datetime},
                         {field: 'views', title: __('Views'), operate:false},
                         {field: 'weigh', title: __('Weigh'), operate:false},

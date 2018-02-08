@@ -59,6 +59,7 @@ class Page extends Backend
 
             return json($result);
         }
+        $this->assignconfig('show_sitename', $this->auth->isSuperAdmin());
         return $this->view->fetch();
     }
 
@@ -68,13 +69,12 @@ class Page extends Backend
      */
     private function initForm()
     {
-        //从总后台进入
+        $first_siteid=null;
         if ($this->auth->isSuperAdmin()){
             $sitelist = Sites::all();
             $this->view->assign('siteList', $sitelist);
-            $first_siteid = $sitelist?$sitelist[0]['id']:null;
+            $first_siteid=$sitelist?$sitelist[0]['id']:$first_siteid;
         }
-        //从站点后台进入
         else {
             $this->view->assign('siteList', null);
             $first_siteid = \think\Session::get('user_site_id');
@@ -149,7 +149,7 @@ class Page extends Backend
         }
         $this->view->assign("row", $row);
         $this->initForm();
-        $this->view->assign('multilanguage', Seven::build_langs('row[lang]',$row['lang']));
+        $this->view->assign('multilanguage', Seven::build_langs('row[lang]',$row['lang'],['siteid'=>$row->site_id]));
         return $this->view->fetch();
     }
 

@@ -24,15 +24,21 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     [
                         {field: 'state', checkbox: true},
                         {field: 'id', title: __('Id'), operate: false},
-                        {field: 'site_id', title: __('Site_id'), operate: false, formatter:function(value,row,index){
-                        	return value==0? '-': row.sites.name;
-                        }},
+                        {field: 'site_id', title: __('Site_id'),
+                            formatter: function (value, row, index) {
+                                return row.sites==null?'':'<a href="javascript:;" class="searchit" data-field="site_id" data-value="' + row.site_id + '">' + row.sites.name + '</a>';
+                            },visible:Config.show_sitename},
                         {field: 'title', title: __('Title'), align:'left', operate: 'LIKE %...%', placeholder: '关键字，模糊搜索',
-                         formatter: function(value,row,index){
-                         	return value + (row.image==''?'' : '<img src="'+Fast.api.cdnurl('/assets/img/img.gif')+'">');
-                         }},
+                             formatter: function(value,row,index){
+                                return value + (row.image==''?'' : ' <span><i class="fa fa-file-image-o text-danger"></i></span>');
+                             }
+                        },
                         {field: 'flag', title: __('Flag'), formatter: Table.api.formatter.flag, operate: false},
-                        {field: 'lang', title: __('lang'), formatter: Table.api.formatter.langs, operate: false},
+                        {field: 'lang', title: __('lang'), operate: false,
+                            formatter: function(value,row,index){
+                                return __(value);
+                            }
+                        },
                         {field: 'views', title: __('Views'), operate: false},
                         //{field: 'comments', title: __('Comments'), operate: false},
                         {field: 'weigh', title: __('Weigh'), operate: false},
@@ -59,7 +65,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             bindevent: function () {
 		        $(document).on("change", "#c-site_id", function () {
 		            that=this;
-                    Fast.api.ajax({url: 'posts/sites/get_site_langs', data: {"lang": $(that).val()}}, function (data) {
+                    Fast.api.ajax({url: 'posts/sites/get_site_langs', data: {"lang": $(that).val()}}, function (r,data) {
                         $("#language_choose").html(data.html);
                         Form.api.bindevent($("#language_choose"));
                         return false;

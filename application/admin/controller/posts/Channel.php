@@ -19,7 +19,6 @@ class Channel extends Backend
 {
 
     protected $model = null;
-    protected $channellist = [];
     protected $noNeedRight = ['check_element_available','getlist'];
 
 
@@ -29,29 +28,33 @@ class Channel extends Backend
         $this->request->filter(['strip_tags']);
         $this->model = model('Channel');
 
-        $tree = Tree::instance();
-        $tree->init($this->model->order('weigh desc,id desc')->with('Sites')->with('archives')->select(), 'pid');
-
-        $this->channellist = $tree->getTreeList($tree->getTreeArray(0), 'name');
     }
 
-    private function initForm(){
-        //从总后台进入
+    private function initForm($siteId=null)
+    {
+        $first_siteid=null;
         if ($this->auth->isSuperAdmin()){
             $sitelist = Sites::all();
             $this->view->assign('siteList', $sitelist);
-            $first_siteid = $sitelist?$sitelist[0]['id']:null;
+            if ($sitelist && $this->request->action()=='add') {
+                $first_siteid = $sitelist[0]['id'] ;
+            }
         }
-        //从站点后台进入
         else {
             $this->view->assign('siteList', null);
+            $first_siteid = Session::get('user_site_id');
         }
+        if (!is_null($siteId)) $first_siteid=$siteId;
+        $where = ['site_id'=>$first_siteid];
 
-
+        $tree = Tree::instance();
+        $tree->init($this->model->order('weigh desc,id desc')->where($where)->with('Sites,archives')->select(), 'pid');
+        $channellist = $tree->getTreeList($tree->getTreeArray(0), 'name');
         $channeldata = [0 => ['site_id'=>0, 'name' => __('None')]];
-        foreach ($this->channellist as $k => $v)
+        foreach ($channellist as $k => $v)
         {
-            if(isset($first_siteid) && !is_null($first_siteid) && $v['site_id']!=$first_siteid) {
+            //添加&编辑页面， 排除非首选网站的栏目
+            if(!is_null($first_siteid) && $v['site_id']!=$first_siteid) {
                 //do nothing
             }else {
                 $channeldata[$v['id']] = $v;
@@ -76,7 +79,7 @@ class Channel extends Backend
         $this->view->assign("typeList", $this->model->getTypeList());
         $this->view->assign("modelList", model('PostsModelx')->all());
 
-        $ml = Seven::build_langs('row[lang]',null,['siteid'=>Session::get("admin.siteid")]);
+        $ml = Seven::build_langs('row[lang]',null,['siteid'=>$first_siteid]);
         $this->view->assign('multilanguage',$ml);
 
     }
@@ -90,10 +93,18 @@ class Channel extends Backend
         {
             $search = $this->request->request("search");
             //构造父类select列表选项数据
+
+            list($where, $sort, $order, $offset, $limit) = $this->buildparams(false, true);
+
+            $tree = Tree::instance();
+            $tree->init($this->model->order('weigh desc,id desc')->where($where)->with('Sites,archives')->select(), 'pid');
+
+            $channellist = $tree->getTreeList($tree->getTreeArray(0), 'name');
+
             $list = [];
             if ($search)
             {
-                foreach ($this->channellist as $k => $v)
+                foreach ($channellist as $k => $v)
                 {
                     if (stripos($v['name'], $search) !== false || stripos($v['nickname'], $search) !== false)
                     {
@@ -103,13 +114,18 @@ class Channel extends Backend
             }
             else
             {
-                $list = $this->channellist;
+                $list = $channellist;
             }
             $total = count($list);
             $result = array("total" => $total, "rows" => $list);
 
             return json($result);
         }
+        if ($this->auth->isSuperAdmin()){
+            $sitelist = Sites::all();
+            $this->view->assign('siteList', $sitelist);
+        }
+        $this->assignconfig('show_sitename', $this->auth->isSuperAdmin());
         return $this->view->fetch();
     }
 
@@ -177,7 +193,7 @@ class Channel extends Backend
             }
             $this->error(__('Parameter %s can not be empty', ''));
         }
-        $this->initForm();
+        $this->initForm($row->site_id);
         $this->view->assign('multilanguage', Seven::build_langs('row[lang]',$row['lang'],['siteid'=>$row->site_id]));
         $this->view->assign("row", $row);
         return $this->view->fetch();
@@ -186,12 +202,15 @@ class Channel extends Backend
 
 
     /**
-     * 返回栏目列表,供Ajax调用
+     * 返回栏目列表,供文章列表搜索框Ajax调用
      */
     public function getlist()
     {
         if($this->request->isAjax()){
-            foreach ($this->channellist as $k => $v){
+            $tree = Tree::instance();
+            $channellist=$tree->init($this->model->order('weigh desc,id desc')->with('Sites,archives')->select(), 'pid');
+            $channellist = $tree->getTreeList($tree->getTreeArray(0), 'name');
+            foreach ($channellist as $k => $v){
                 $list[$v['id']]=$v['name'];
             }
             return json($list);

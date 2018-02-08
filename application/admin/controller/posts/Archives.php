@@ -50,34 +50,36 @@ class Archives extends Backend
     /**
      * 读取栏目列表
      */
-    private function initForm()
+    private function initForm($siteId=null)
     {
-        //从总后台进入
-        if ($this->auth->isSuperAdmin()){
+        $where=$first_siteid='';
+        if ($this->auth->isSuperAdmin()) {
             $sitelist = model('Sites')->all();
             $this->view->assign('siteList', $sitelist);
-            $first_siteid = $sitelist?$sitelist[0]['id']:null;
+
+            //记住下拉列表中第一个网站的ID，添加文章时，只读取对应的栏目等信息
+            if ($sitelist && $this->request->action()=='add') {
+                $first_siteid = $sitelist[0]['id'];
+                $where = ['site_id' => $first_siteid];
+            }
         }
-        //从站点后台进入
         else {
             $this->view->assign('siteList', null);
             $first_siteid = Session::get('user_site_id');
         }
+        if (!is_null($siteId)) $first_siteid=$siteId;
+
         $tree = Tree::instance();
-        $tree->init(model('channel')->with('sites')->order('site_id asc,weigh desc,id desc')->select(), 'pid');
+        $tree->init(model('channel')->with('sites')->where($where)->order('site_id asc,weigh desc,id desc')->select(), 'pid');
         $this->channellist = $tree->getTreeList($tree->getTreeArray(0), 'name');
         $channeldata = []; //0 => ['mode' => 'default','site_id'=>0, 'name' => __('None')]];
         foreach ($this->channellist as $k => $v)
         {
-            if(isset($first_siteid) && !is_null($first_siteid) && $v['site_id']!=$first_siteid) {
-                //do nothing
-            }else {
-                $channeldata[$v['id']] = $v;
-                $channeldata[$v['id']]['disabled'] = 0;
-                $channeldata[$v['id']]['sitename'] = $v['sites']['name'] == '' ? __('Main site') : $v['sites']['name'];
-                if ($v['type'] != 'list') {
-                    $channeldata[$v['id']]['disabled'] = 1;
-                }
+            $channeldata[$v['id']] = $v;
+            $channeldata[$v['id']]['disabled'] = 0;
+            $channeldata[$v['id']]['sitename'] = $v['sites']['name'] == '' ? __('Main site') : $v['sites']['name'];
+            if ($v['type'] != 'list') {
+                $channeldata[$v['id']]['disabled'] = 1;
             }
         }
         $this->view->assign("channelList", $channeldata);
@@ -113,7 +115,7 @@ class Archives extends Backend
                 ->where($where)
                 //->where('site_id', Session::get('admin.siteid'))
                 ->where('isDelete',0)
-                ->with('channel')
+                ->with('sites,channel')
                 ->field('subtitle,content',true, $tablename)
                 ->order($sort, $order)
                 ->limit($offset, $limit)
@@ -124,6 +126,7 @@ class Archives extends Backend
             return json($result);
         }
         $this->initForm();
+        $this->assignconfig('show_sitename', $this->auth->isSuperAdmin());
         return $this->view->fetch();
     }
 
@@ -266,7 +269,7 @@ class Archives extends Backend
             }
             $this->error(__('Parameter %s can not be empty', ''));
         }
-        $this->initForm();
+        $this->initForm($row->site_id);
         $channeldata = []; //0 => ['mode' => 'default','site_id'=>0, 'name' => __('None')]];
         foreach ($this->channellist as $k => $v)
         {

@@ -14,6 +14,16 @@
                                 <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="status=hidden"><i class="fa fa-eye-slash"></i> {:__('Set to hidden')}</a></li>
                             </ul>
                         </div>
+                        {notempty name="siteList"}
+                        <div class="btn-group" id="formg">
+                            <select id="c-site_id" class="selectpicker" data-live-search="true" name="site_id">
+                                <option value="0">{:__('Filter by site')}</option>
+                                {foreach name="siteList" item="vo"}
+                                <option  value="{$vo.id}">{$vo.name} ({$vo.domain})</option>
+                                {/foreach}
+                            </select>
+                        </div>
+                        {/notempty}
                     </div>
                     <table id="table" class="table table-striped table-bordered table-hover" 
                            data-operate-edit="{:$auth->check('posts/channel/edit')}"

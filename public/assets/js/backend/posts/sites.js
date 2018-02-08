@@ -25,12 +25,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                     [
                         {checkbox: true},
                         {field: 'id', title: __('Id')},
-                        {field: 'username', title: __('User_id')},
-                        {field: 'name', title: __('name')},
-                        {field: 'domain', title: __('Domain')},
-                        {field: 'lang', title: __('Lang')},
-                        {field: 'status', title: __('Status'), formatter: Table.api.formatter.status},
-                        {field: 'createtime', title: __('Createtime'), formatter: Table.api.formatter.datetime},
+                        {field: 'username', title: __('User_id'), operate:false},
+                        {field: 'name', title: __('name'),operate: 'LIKE %...%',placeholder: '关键字，模糊搜索',},
+                        {field: 'domain', title: __('Domain'),operate: 'LIKE %...%',placeholder: '关键字，模糊搜索',},
+                        {field: 'lang', title: __('Lang'), operate:false},
+                        {field: 'status', title: __('Status'),searchList: {normal: __('Normal'), hidden: __('Hidden')},  formatter: Table.api.formatter.status},
+                        {field: 'createtime', title: __('Createtime'), operate: 'BETWEEN', type: 'datetime', addclass: 'datetimepicker', data: 'data-date-format="YYYY-MM-DD"', formatter: Table.api.formatter.datetime},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]

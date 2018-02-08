@@ -57,7 +57,7 @@
 							<div class="form-group">
 								<label for="c-pid" class="control-label col-xs-12 col-sm-2">{:__('Pid')}:</label>
 								<div class="col-xs-12 col-sm-8">
-									<select id="c-pid" data-rule="required" class="form-control selectpicker" data-live-search="true" name="row[pid]">
+									<select id="c-pid" data-rule="required" class="form-control selectpicker" name="row[pid]">
 										{foreach name="parentList" item="vo"}
 										<option data-siteid="{$vo.site_id}" value="{$key}" {in name="key" value=""}selected{/in}>{$vo.name}</option>
 										{/foreach}

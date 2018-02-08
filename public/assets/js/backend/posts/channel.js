@@ -24,29 +24,59 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 sortName: 'weigh',
                 pagination: false,
                 escape: false,
-                commonSearch: false,
+                commonSearch: true,
                 search: false,
                 columns: [
                     [
                         {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'sites.name', title: __('Site_id')},
-                        {field: 'type', title: __('Type'), custom: {channel: 'info', list: 'success', redirect: 'primary'}, formatter: Table.api.formatter.flag},
-                        {field: 'name', title: __('Name'), align: 'left', formatter: Controller.api.formatter.catename},
-                        {field: 'diyname', title: __('Redirect'), formatter:function(value,row,index){
-                            return value==''? '' : '<a href="' + value + '" title="'+value+'" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-link"></i></a>';
-                        }},
+                        {field: 'id', title: __('Id'),operate:false},
+                        {field: 'site_id', title: __('Site_id'), visible:Config.show_sitename,
+                            formatter: function (value, row, index) {
+                                return row.sites==null?'':'<a href="javascript:;" class="searchit" data-field="site_id" data-value="' + row.site_id + '">' + row.sites.name + '</a>';
+                            }
+                        },
+                        {field: 'type', title: __('Type'), searchList: {channel: __('Channel'), list: __('list'), redirect: __('Redirect')},custom: {channel: 'info', list: 'success', redirect: 'primary'}, formatter: Table.api.formatter.flag},
+                        {field: 'name', title: __('Name'), align: 'left', operate: 'LIKE %...%',placeholder: '关键字，模糊搜索', formatter: Controller.api.formatter.catename},
+                        {field: 'diyname', title: __('Redirect'), operate:false,
+                            formatter:function(value,row,index){
+                                diyname = row['type']=='redirect' ? row['redirect'] : value==''? '': '/list/'+value+'.html';
+                                return diyname==''? '' : '<a href="' + diyname + '" title="'+diyname+'" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-link"></i></a>';
+                            }
+                        },
                         {field: 'flag', title: __('Flag'), operate: false, formatter: Table.api.formatter.flag},
-                        {field: 'weigh', title: __('Weigh'), visible:true},
-                        {field: 'archives.items', title: __('Items'), formatter:function(value,row,index){return (typeof value === 'number') ? value : 0;}},
-                        {field: 'status', title: __('Status'), operate: false, formatter: Table.api.formatter.status},
+                        {field: 'weigh', title: __('Weigh'), visible:true,operate:false},
+                        {field: 'archives.items', title: __('Items'),operate:false,
+                            formatter:function(value,row,index){
+                                return (typeof value === 'number') ? '<span class="label label-info">'+ value +'</span>' : 0;
+                            }},
+                        {field: 'status', title: __('Status'), searchList: {normal: __('Normal'), hidden: __('Hidden')}, formatter: Table.api.formatter.status},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]
             });
 
+            $(document).on('change','#c-site_id', function(){
+                var self = this;
+                if($(self).val()==0) return false;
+                var options = table.bootstrapTable('getOptions');
+                options.pageNumber = 1;
+                options.queryParams = function (params) {
+                    return {
+                        sort: params.sort,
+                        order: params.order,
+                        filter: JSON.stringify({site_id: $(self).val()}),
+                        op: JSON.stringify({site_id: '='}),
+                        offset: params.offset,
+                        limit: params.limit,
+                    };
+                };
+                //Toastr.info("数据加载中,请稍候...");
+                table.bootstrapTable('refresh');
+            });
+
             // 为表格绑定事件
             Table.api.bindevent(table);
+            Form.api.bindevent($("#formg"));
         },
         add: function () {
             Controller.api.bindevent();

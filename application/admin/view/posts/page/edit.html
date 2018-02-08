@@ -1,17 +1,4 @@
 <form id="edit-form" class="form-horizontal form-ajax" role="form" data-toggle="validator" method="POST" action="">
-    {notempty name="siteList"}
-    <div class="form-group">
-        <label for="c-site_id" class="control-label col-xs-12 col-sm-2">{:__('Site_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <select id="c-site_id" class="form-control selectpicker" name="row[site_id]">
-                {foreach name="siteList" item="vo"}
-                <option data-lang="{$vo.lang}" value="{$vo.id}">{$vo.name} ({$vo.domain})</option>
-                {/foreach}
-            </select>
-        </div>
-    </div>
-    {/notempty}
-    
     <div class="form-group">
         <label for="c-title" class="control-label col-xs-12 col-sm-2">{:__('Title')}:</label>
         <div class="col-xs-12 col-sm-8">

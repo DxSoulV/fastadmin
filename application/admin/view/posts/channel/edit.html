@@ -36,7 +36,7 @@
 						        <div class="control-radio col-xs-12 col-sm-8">
 									<div class="radio">
 									{foreach name="modelList" item="vo"}
-										<label for="c-model_{$vo['name']}"><input type="radio" name="row[model]" id="c-model_{$vo['name']}" value="{$vo['name']}" {in name="$vo['name']" value="$row.model"}checked{/in}>{$vo['title']}</label>
+										<label for="c-model_{$vo['name']}"><input type="radio" name="row[model]" id="c-model_{$vo['name']}" value="{$vo['name']}" {eq name="$vo['name']" value="$row['model']"}checked{/eq}>{$vo['title']}</label>
 										<span></span>
 									{/foreach}
 									</div>
@@ -48,7 +48,7 @@
 						        <div class="col-xs-12 col-sm-8">
 						            <select id="c-site_id" data-rule="required" class="form-control selectpicker" name="row[site_id]">
 						                {foreach name="siteList" item="vo"}
-						                <option value="{$vo.id}" {in name="key" value="{$vo['id']}"}selected{/eq}>{$vo.name} ({$vo.domain})</option>
+						                <option value="{$vo.id}" {eq name="$vo.id" value="$row['site_id']"}selected{/eq}>{$vo.name} ({$vo.domain})</option>
 						                {/foreach}
 						            </select>
 						        </div>
@@ -58,9 +58,9 @@
 						        <label for="c-pid" class="control-label col-xs-12 col-sm-2">{:__('Pid')}:</label>
 						        <div class="col-xs-12 col-sm-8">
 						
-						            <select id="c-pid" data-rule="required" class="form-control selectpicker" data-live-search="true" name="row[pid]">
+						            <select id="c-pid" data-rule="required" class="form-control selectpicker" name="row[pid]">
 						                {foreach name="parentList" item="vo"}
-						                <option data-siteid="{$vo.site_id}" class="{:$vo.site_id==$row.site_id?'':'hide'}" value="{$key}" {in name="key" value="$row.pid"}selected{/in}>{$vo.name}</option>
+						                <option data-siteid="{$vo.site_id}" value="{$key}" {eq name="$key" value="$row['pid']"}selected{/eq}>{$vo.name}</option>
 						                {/foreach}
 						            </select>
 						
