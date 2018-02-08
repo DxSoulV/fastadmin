@@ -1,0 +1,105 @@
+<form id="addParams" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+	<input type="hidden" name="fieldid" />
+    <div class="form-group">
+        <label for="c-type" class="control-label col-xs-2 col-sm-2">{:__('type')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <select id="c-type" name="type" class="form-control">
+                {foreach name="typeList" item="vo"}
+                <option value="{$key}" {in name="key" value="string"}selected{/in}>{$vo}</option>
+                {/foreach}
+            </select>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-field" class="control-label col-xs-2 col-sm-2">{:__('field')}:</label>
+        <div class="col-xs-12 col-sm-4">
+        	<input type="hidden" name="field-old" value="" />
+            <input id="c-field" class="form-control" name="field" type="text" value="" data-rule="required;fieldname;">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-fieldName" class="control-label col-xs-2 col-sm-2">{:__('fieldName')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-fieldName" data-rule="required" class="form-control" name="fieldname" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group tf tf-select tf-selects tf-checkbox tf-radio">
+        <label for="c-vars" class="control-label col-xs-2 col-sm-2">{:__('Vars')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-vars" class="form-control" name="vars" ></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-value" class="control-label col-xs-2 col-sm-2">{:__('value')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-value" class="form-control" name="value" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group tf tf-number">
+        <label for="c-float" class="control-label col-xs-2 col-sm-2">{:__('float')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-float" class="form-control" name="float" type="number" value="2">
+        </div>
+    </div>
+    <div class="form-group tf tf-string">
+        <label for="c-length" class="control-label col-xs-2 col-sm-2">{:__('length')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-length" class="form-control" name="length" type="number" value="255">
+        </div>
+    </div>
+    <div class="form-group tf tf-checkbox tf-radio tf-selects">
+        <label for="c-min" class="control-label col-xs-2 col-sm-2">{:__('min')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-min" class="form-control" name="min" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group tf tf-checkbox tf-selects">
+        <label for="c-max" class="control-label col-xs-2 col-sm-2">{:__('max')}:</label>
+        <div class="col-xs-12 col-sm-4">
+            <input id="c-max" class="form-control" name="max" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-tip" class="control-label col-xs-2 col-sm-2">{:__('Tip')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input type="text" class="form-control" id="c-tip" name="tip" value="" data-rule="" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-rule" class="control-label col-xs-2 col-sm-2">{:__('Rule')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input type="text" id="c-rule" class="form-control selectpage" data-source="posts/modelx/rulelist" data-multiple="true" name="rule" value="" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-success" class="control-label col-xs-2 col-sm-2">{:__('success')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input type="text" class="form-control" id="c-success" name="success" value="" data-rule="" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-error" class="control-label col-xs-2 col-sm-2">{:__('error')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input type="text" class="form-control" id="c-error" name="error" value="" data-rule="" />
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-extend" class="control-label col-xs-2 col-sm-2">{:__('Extend')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea name="extend" id="c-extend" cols="30" rows="3" class="form-control" data-rule=""></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label for="c-status" class="control-label col-xs-2 col-sm-2">{:__('Status')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            {:build_radios('status', ['normal'=>__('Normal'), 'hidden'=>__('Hidden')], 'normal')}
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-success btn-embossed btn-submit disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-reset btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>

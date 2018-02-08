@@ -1,0 +1,137 @@
+<style>
+.fieldlist dd ins:first-child{width:220px;}	
+</style>
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="" >
+    <div class="row">
+        <div class="col-md-8 col-sm-12">
+            <div class="panel panel-default panel-intro">
+                <div class="panel-heading">
+                    <ul class="nav nav-tabs">
+                        <li class="active"><a href="#basic" data-toggle="tab">{:__('Basic')}</a></li>
+                        <li><a href="#extra" data-toggle="tab">{:__('Extra')}</a></li>
+                    </ul>
+                </div>
+                <div class="panel-body">
+
+                    <div id="myTabContent" class="tab-content">
+                        <div class="tab-pane fade active in" id="basic">
+
+						    <div class="form-group">
+						        <label for="c-channel_id" class="control-label col-xs-12 col-sm-2">{:__('Channel_id')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            <select id="c-channel_id" data-rule="required" class="form-control selectpicker" name="row[channel_id]">
+						                {foreach name="channelList" item="vo"}
+						                <option data-siteid = "{$vo.site_id}" data-model="{$vo.model}" value="{$key}" {in name="key" value="$row['channel_id']"}selected{/in}  {eq name="vo.disabled" value="1"}disabled{/eq}>{$vo.name}</option>
+						                {/foreach}
+						            </select>
+						        </div>
+						        <input type="hidden" name="row[type]" id="c-type" value="{$row.type}">
+						    </div>
+						    <div class="form-group">
+						        <label for="c-title" class="control-label col-xs-12 col-sm-2">{:__('Title')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            <input id="c-title" data-rule="required" class="form-control" name="row[title]" type="text" value="{$row.title}">
+						        </div>
+						    </div>
+						    <div class="form-group">
+						        <label for="c-diyname" class="control-label col-xs-12 col-sm-2">{:__('Diyname')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            <input id="c-diyname" data-rule="diyname" class="form-control" name="row[diyname]" type="text" value="{$row.diyname}">
+						        </div>
+						    </div>
+						    <div class="form-group">
+						        <label for="c-subtitle" class="control-label col-xs-12 col-sm-2">{:__('subtitle')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            <input id="c-subtitle" class="form-control" name="row[subtitle]" type="text" value="{$row.subtitle}">
+						        </div>
+						    </div>
+						    <div class="form-group">
+						        <label for="c-cover" class="control-label col-xs-12 col-sm-2">{:__('Cover')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            <div class="form-inline">
+						                <input id="c-cover" class="form-control" size="45" name="row[cover]" type="text" value="{$row.cover}">
+						                <span><button type="button" id="plupload-image" class="btn btn-danger plupload" data-input-id="c-post_cover" data-mimetype="image/*" data-multiple="false" data-preview-id="p-image"><i class="fa fa-upload"></i> {:__('Upload')}</button></span>
+						                <span><button type="button" id="fachoose-image" class="btn btn-primary fachoose" data-input-id="c-post_cover" data-mimetype="image/*" data-multiple="false"><i class="fa fa-list"></i> {:__('Choose')}</button></span>
+						                <ul class="row list-inline plupload-preview" id="p-image"></ul>
+						            </div>
+						        </div>
+						    </div>
+						    <div class="form-group">
+						        <label for="c-content" class="control-label col-xs-12 col-sm-2">{:__('Content')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            <textarea id="c-content" data-rule="required" class="form-control summernote" rows="5" name="row[content]" cols="50">{$row.content}</textarea>
+						        </div>
+						    </div>
+						</div>
+						
+                    	<div class="tab-pane fade" id="extra">
+                    		{$extra}
+                    	</div>
+                    </div>
+					
+				    <div class="form-group normal-footer">
+				        <label class="control-label col-xs-12 col-sm-2"></label>
+				        <div class="col-xs-12 col-sm-8">
+				            <button type="submit" class="btn btn-success btn-embossed">{:__('OK')}</button>
+				            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+				        </div>
+				    </div>
+				</div>
+            </div>
+
+        </div>
+        <div class="col-md-4 col-sm-12">
+            <div class="panel panel-default panel-intro">
+                <div class="panel-heading">
+                    <div class="panel-lead"><em>{:__('Other')}</em></div>
+                </div>
+                <div class="panel-body">
+                    <div id="myTabContent" class="tab-content">
+                        <div class="tab-pane fade active in" id="one">
+                        	<div class="form-group has-success">
+                                <label for="c-views" class="control-label col-xs-12 col-sm-3">{:__('Views')}:</label>
+                                <div class="col-xs-12 col-sm-8">
+                                    <div class="input-group margin-bottom-sm">
+
+                                        <input id="c-views" class="form-control" name="row[views]" type="number" value="{$row.views}">
+                                        <span class="input-group-addon"><i class="fa fa-eye text-success"></i></span>
+                                    </div>
+                                </div>
+                            </div>
+						    <div class="form-group">
+						        <label for="c-status" class="control-label col-xs-12 col-sm-3">{:__('Status')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						            {:build_radios('row[status]', ['new'=>__('New'), 'normal'=>__('normal'), 'hidden'=>__('hidden')], $row['status'],'radio-info')}
+						        </div>
+						    </div>
+						    <div class="form-group">
+						        <label for="c-comment_status" class="control-label col-xs-12 col-sm-3">{:__('Comment_status')}:</label>
+						        <div class="col-xs-12 col-sm-8">
+						        	{:build_radios('row[comment_status]', ['open'=>__('Open'), 'close'=>__('Close')], $row['comment_status'],'radio-info')}
+						        </div>
+						    </div>
+						    <div class="form-group">
+						        <label class="control-label col-xs-12 col-sm-3">{:__('Multi-Language')}:</label>
+						        <div class="col-xs-12 col-sm-8" id="language_choose">
+						        	{$multilanguage}
+						        </div>
+						    </div>
+						    <div class="form-group">
+                                <label for="c-updatetime" class="control-label col-xs-12 col-sm-3">{:__('updatetime')}:</label>
+                                <div class="col-xs-12 col-sm-8">
+                                    <div class='input-group date datetimepicker'>
+                                    	<input type="hidden" name="row[updatetime_old]" value="{$row.updatetime|date='Y-m-d H:i:s',###}" />
+                                        <input type='text' id="c-updatetime" name="row[updatetime]"  value="{$row.updatetime|date='Y-m-d H:i:s',###}" class="form-control datetimepicker" />
+                                        <span class="input-group-addon">
+                                            <span class="fa fa-calendar"></span>
+                                        </span>
+                                    </div>
+                                </div>
+						    </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</form>

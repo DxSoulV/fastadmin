@@ -1,0 +1,48 @@
+<div class="panel panel-default panel-intro">
+    {:build_heading()}
+
+    <div class="panel-body">
+        <div id="myTabContent" class="tab-content">
+            <div class="tab-pane fade active in" id="one">
+                <div class="widget-body no-padding">
+                    <div id="toolbar" class="toolbar">
+                        {:build_toolbar(['refresh','add','move','del'], ['add'=>[url('posts/archives/add'), 'btn btn-success btn-addtabs', 'fa fa-plus', __('Add'), __('Add')], 'move'=>['javascript:;', 'btn btn-info btn-move btn-disabled', 'fa fa-arrow-right', __('Move'), __('Move')]])}
+                        <a href="javascript:;" class="btn btn-danger btn-restory btn-disabled disabled hidden"><i class="fa fa-undo"></i> {:__('Restore')}</a>
+                        <div class="dropdown btn-group {:$auth->check('posts/archives/multi')?'':'hide'}">
+                            <a class="btn btn-primary btn-more dropdown-toggle btn-disabled disabled" data-toggle="dropdown"><i class="fa fa-cog"></i> {:__('More')}</a>
+                            <ul class="dropdown-menu text-left" role="menu">
+                                <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="post_status=pass"><i class="fa fa-check-circle"></i> {:__('Set Passed')}</a></li>
+                                <li><a class="btn btn-link btn-multi btn-disabled disabled" href="javascript:;" data-params="post_status=fail"><i class="fa fa-times-circle"></i> {:__('Set Unpassed')}</a></li>
+                            </ul>
+                        </div>
+                        <a href="{:url('posts/archives/recyclebin')}" class="btn btn-danger btn-draft btn-dialog" title="{:__('Recyclebin')}"><i class="fa fa-recycle"></i> {:__('Recyclebin')}</a>
+                    </div>
+                    <table id="table" class="table table-striped table-bordered table-hover" 
+                           data-operate-edit="{:$auth->check('posts/archives/edit')}"
+                           data-operate-del="{:$auth->check('posts/archives/del')}"
+                           width="100%">
+                    </table>
+                </div>
+            </div>
+
+        </div>
+    </div>
+</div>
+
+<script id="channeltpl" type="text/html">
+    <div class="box box-solid bg-red-gradient">
+        <div class="box-header ui-sortable-handle" style="cursor: move;">温馨提示</div>
+        <div class="box-body">只能将数据移动到相同模型的栏目下，不同模型的数据移动将被忽略</div>
+        <div class="box-footer text-black">
+            <div class="row">
+                <div class="col-sm-6">
+                    <select name="channel" class="selectpicker" id="">
+                        {foreach name="channelList" item="vo"}
+		                <option data-siteid="{$vo.site_id}" data-model="{$vo.model}" value="{$key}" {eq name="vo.disabled" value="1"}disabled{/eq}>[{$vo.sitename}]{$vo.name}</option>
+		                {/foreach}
+                    </select>
+                </div>
+            </div>
+        </div>
+    </div>
+</script>
