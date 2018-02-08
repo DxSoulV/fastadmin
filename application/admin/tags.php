@@ -15,4 +15,15 @@ return [
     'app_end'      => [
         'app\\admin\\behavior\\AdminLog',
     ],
+
+    'archive_del'  => [
+        'seven\\behavior\\ArchiveDel',
+    ],
+
+    'module_init' => [
+        'seven\\behavior\\GetSiteId',
+    ],
+
+    'action_begin' => [
+    ],
 ];
