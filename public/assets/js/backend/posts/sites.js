@@ -31,7 +31,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                         {field: 'lang', title: __('Lang'), operate:false},
                         {field: 'status', title: __('Status'),searchList: {normal: __('Normal'), hidden: __('Hidden')},  formatter: Table.api.formatter.status},
                         {field: 'createtime', title: __('Createtime'), operate: 'BETWEEN', type: 'datetime', addclass: 'datetimepicker', data: 'data-date-format="YYYY-MM-DD"', formatter: Table.api.formatter.datetime},
-                        {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
+                        {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate,formatter: Table.api.formatter.operate}
                     ]
                 ]
             });
@@ -43,14 +43,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
         	Controller.api.bindevent();
         },
         edit: function () {
-            Controller.api.bindevent();
-        },
-        config: function(){
         	
             $.validator.config({
                 rules: {
                 	domain: function(ele){
-                    	_value = $.trim(element.value.toString());
+                    	_value = $.trim(ele.value.toString());
+                    	if(_value==$('#c-domain-old').val()) return ;
                         if (!_value.match(/^[A-Za-z0-9]+$/)) {
                             return __('Please enter a valid URL');
                         }
@@ -75,19 +73,44 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                     }
                 }
             });
+            
             Controller.api.bindevent();
         },
         api: {
             bindevent: function () {
-	            $(document).on("click", ".fieldlist .btn-append", function () {
-	                var rel = parseInt($(this).closest("dl").children('dd').length)-2;
-	                $(this).closest("dl").attr("rel", rel);
-	                $('<dd class="form-inline"><input type="text" name="custom['+ rel + '][field]" class="form-control" value="" size="20" /> <input type="text" name="custom[' + rel + '][value]" class="form-control" value="" size="50" /> <span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span></dd>').insertBefore($(this).parent());
+	            $(document).on('change', '.ctype',function(){
+	            	if($(this).val()=='') return false;
+	            	$tarDiv = $(this).closest('.row').find('.custom-val');
+	            	nodeName = $tarDiv.children(0).attr('name');
+	            	switch($(this).val()){
+	            		case "text":
+	            			$tarDiv.html('<input type="text" name="'+nodeName+'" class="form-control">')
+	            			break;
+	            		case "file":
+	            			
+		            		var random = $(this).closest('dd').data('index');// Math.floor(Math.random()*(10000-1+1)+1);
+		            		$tarDiv.html('<input id="c-file-'+random+'" class="form-control upfile" name="'+nodeName+'" type="text" value=""><span><button type="button" id="plupload-f'+random+'" class="btn btn-danger plupload" data-input-id="c-file-'+random+'" data-mimetype="*/*" data-multiple="false"><i class="fa fa-upload"></i>' + __("Upload") + '</button></span><span><button type="button" id="fachoose-f'+random+'" class="btn btn-primary fachoose" data-input-id="c-file-'+random+'" data-mimetype="*/*" data-multiple="false"><i class="fa fa-list"></i>' + __("Choose") + '</button></span><ul class="row list-inline plupload-preview" id="p-image"></ul>');
+		            		Form.api.bindevent($tarDiv);
+						    break;
+	            		case "textarea":
+	            			$tarDiv.html('<textarea name="'+nodeName+'" class="form-control" cols="50"></textarea>')
+	            			break;
+	            		default:
+	            			break;
+	            	}
+	            	return false;
 	            });
-	            $(document).on("click", ".fieldlist dd .btn-remove", function () {
-	            	var that=this;
-	        		$(that).parent().remove();
-	        		return;
+	            $(document).on("click", ".varlist .btn-append", function () {
+	                var rel = parseInt($(this).closest("dl").children('dd').length)-2;
+			        var html = Template('appendtpl', {key: rel});
+	            	$tar=$(html).insertBefore($(this).parent());
+	            	Form.api.bindevent($tar);
+	            });
+	            $(document).on("click", ".varlist dd .btn-remove", function (e) {
+	            	e.preventDefault();
+	        		$(this).closest(".form-inline").off();
+	        		$(this).closest(".form-inline").remove();
+	        		return false;
 	            });
 	            
 	            $(document).on('click', 'input[name*="row[lang]"]', function(e){
@@ -107,6 +130,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
 	            		});
 	            	}
 	            });
+	            
 	            
                 Form.api.bindevent($("form[role=form]"));
             }
