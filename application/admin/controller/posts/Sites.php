@@ -241,7 +241,7 @@ class Sites extends Backend
             $site_id = $this->request->post('site_id');
             $result['lang'] = Seven::build_langs('row[lang]', null, ['siteid' => $site_id]);
             $result['list'] = [];
-            $list = model('channel')->where('site_id', $site_id)->field('id,pid,type,name')->select();
+            $list = model('channel')->where('site_id', $site_id)->field('id,pid,type,model,name')->select();
             if ($list) {
                 $tree = \fast\Tree::instance();
                 $tree->init($list, 'pid');
