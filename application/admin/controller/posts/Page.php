@@ -6,7 +6,6 @@ use app\common\controller\Backend;
 
 use think\Hook;
 use seven\Seven;
-use app\admin\model\Sites;
 
 /**
  * 单页管理
@@ -71,7 +70,7 @@ class Page extends Backend
     {
         $first_siteid=null;
         if ($this->auth->isSuperAdmin()){
-            $sitelist = Sites::all();
+            $sitelist = \app\admin\model\Sites::all();;
             $this->view->assign('siteList', $sitelist);
             $first_siteid=$sitelist?$sitelist[0]['id']:$first_siteid;
         }

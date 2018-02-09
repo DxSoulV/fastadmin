@@ -2,16 +2,13 @@
 
 namespace app\admin\controller\posts;
 
-use app\admin\model\Channel;
 use app\common\controller\Backend;
-
 use think\Hook;
 use think\Session;
 use fast\Tree;
 use seven\Seven;
 use app\admin\model\PostsModelx as Modelx;
 use app\common\model\Counter;
-use app\admin\model\Sites;
 
 /**
  * 文档管理
@@ -54,7 +51,7 @@ class Archives extends Backend
     {
         $where=$first_siteid='';
         if ($this->auth->isSuperAdmin()) {
-            $sitelist = model('Sites')->all();
+            $sitelist = \app\admin\model\Sites::all();
             $this->view->assign('siteList', $sitelist);
 
             //记住下拉列表中第一个网站的ID，添加文章时，只读取对应的栏目等信息

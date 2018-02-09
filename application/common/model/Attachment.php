@@ -16,6 +16,12 @@ class Attachment extends Model
     protected $type = [
     ];
 
+    protected function base(&$query){
+        if(\think\Session::has("user_site_id")) {
+            $query->where(['site_id' =>\think\Session::get("user_site_id")]);
+        }
+    }
+
     public function setUploadtimeAttr($value)
     {
         return strtotime($value);

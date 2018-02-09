@@ -6,7 +6,6 @@ use app\common\controller\Backend;
 use fast\Tree;
 use think\Hook;
 use seven\Seven;
-use app\admin\model\Sites;
 use think\Session;
 
 /**
@@ -34,7 +33,7 @@ class Channel extends Backend
     {
         $first_siteid=null;
         if ($this->auth->isSuperAdmin()){
-            $sitelist = Sites::all();
+            $sitelist = \app\admin\model\Sites::all();;
             $this->view->assign('siteList', $sitelist);
             if ($sitelist && $this->request->action()=='add') {
                 $first_siteid = $sitelist[0]['id'] ;
@@ -122,7 +121,7 @@ class Channel extends Backend
             return json($result);
         }
         if ($this->auth->isSuperAdmin()){
-            $sitelist = Sites::all();
+            $sitelist = \app\admin\model\Sites::all();;
             $this->view->assign('siteList', $sitelist);
         }
         $this->assignconfig('show_sitename', $this->auth->isSuperAdmin());
