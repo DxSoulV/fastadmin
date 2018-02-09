@@ -218,6 +218,7 @@ class Sites extends Backend
         $row['custom'] = !empty($row->config->custom) ? json_decode($row->config->custom,true) : null;
         $this->view->assign("row", $row);
         $this->view->assign('editstyle', $this->auth->isSuperAdmin()?'1':'0');
+        $this->assignconfig('site_id',$row->id);
         $this->view->assign('multilanguage', Seven::build_langs('row[lang]', $row['lang'], ['type'=>'checkbox']));
         return $this->view->fetch();
     }

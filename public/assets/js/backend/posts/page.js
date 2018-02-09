@@ -64,13 +64,19 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         api: {
             bindevent: function () {
 		        $(document).on("change", "#c-site_id", function () {
-		            that=this;
-                    Fast.api.ajax({url: 'posts/sites/get_site_langs', data: {"lang": $(that).val()}}, function (r,data) {
+		            siteid=$(this).val();
+	                $('.plupload').data("siteid", siteid);
+	                $('.fachoose').data("siteid", siteid);
+                    Fast.api.ajax({url: 'posts/sites/get_site_langs', data: {"lang": siteid}}, function (r,data) {
                         $("#language_choose").html(data.html);
                         Form.api.bindevent($("#language_choose"));
                         return false;
                     });
 		        });
+		        
+		        
+	            $('.plupload').data("siteid", $("#c-site_id").val());
+	            $('.fachoose').data("siteid", $("#c-site_id").val());
 
                 Form.api.bindevent($("form[role=form]"));
             }

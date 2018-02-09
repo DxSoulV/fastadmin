@@ -189,22 +189,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
             
             $(document).on("change", "select[name='row[site_id]']", function () {
                 siteid=$(this).val();
-                /*
-                $("#c-channel_id option:selected").prop("selected", false);
-                $("#c-channel_id option").addClass("hide");
-                $("#c-channel_id option[data-siteid='" + $(that).val() + "']").removeClass("hide");
-
-                try{
-                    $("#c-channel_id").selectpicker("refresh");
-                }catch(e){}
-                $('#c-channel_id').trigger('change');
-
-                Fast.api.ajax({url: 'posts/sites/get_site_langs', data: {"lang": $(that).val()}}, function (data) {
-                    $("#language_choose").html(data.html);
-                    Form.api.bindevent($("#language_choose"));
-                    return false;
-                });
-                */
+                $('.plupload').data("siteid", siteid);
+                $('.fachoose').data("siteid", siteid);
                
                 $pid = $('#c-channel_id');
 
@@ -212,7 +198,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                 	if(ret.code=="1"){
                 		$pid.empty();
                 		$.each(ret.data.list, function(i,k){
-                			$pid.append("<option value='" + ret.data.list[i].id + "' "+(ret.data.list[i].disabled==1?'disabled':'')+">"+ ret.data.list[i].name + "</option>");
+                			$pid.append("<option data-model='"+ret.data.list[i].model+"' value='" + ret.data.list[i].id + "' "+(ret.data.list[i].disabled==1?'disabled':'')+">"+ ret.data.list[i].name + "</option>");
                 		});
                 		$pid.selectpicker("refresh");
                 		$pid.trigger('change');
@@ -222,18 +208,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                     return false;
                 });
 
-                /*
-                var ml = $('option:selected', this).data('lang');
-                if(ml==undefined) {
-                    $('input[name="row[lang]"]').prop('disabled', false).closest('label').show();
-                    return false;
-                }
-
-                $('input[name="row[lang]"]').prop('disabled', true).closest('label').hide();
-                $.each(ml.split(','), function(key,value){
-                    $('input[name="row[lang]"][value="'+value+'"]').prop('disabled', false).closest('label').show();
-                });
-                */
             });
             
             $(document).on("change", "select[name='row[channel_id]']", function () {
@@ -242,15 +216,20 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                     Fast.api.ajax({url: 'posts/archives/get_model_fields', data: {model: model}}, function (data) {
                         $("#extra").html(data.html);
                         Form.api.bindevent($("#extra"));
+		                $('#extra .plupload').data("siteid", $("select[name='row[site_id]']").val());
+		                $('#extra .fachoose').data("siteid", $("select[name='row[site_id]']").val());
                         return false;
                     });
                 }
                 $('input[name="row[type]"]').val(model);
             });
             
-            Controller.edit();
-            //if($('#c-site_id').size()>0) $('#c-site_id').trigger('change');
+            //$("select[name='row[site_id]']").trigger('change');
+            $('.plupload').data("siteid", $("select[name='row[site_id]']").val());
+            $('.fachoose').data("siteid", $("select[name='row[site_id]']").val());
             $("select[name='row[channel_id]']").trigger('change');
+            
+            Controller.edit();
         },
         edit: function () {
         	$("form").data("validator-options", {ignore: ':hidden'});
@@ -285,7 +264,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                 appendHtml += '<span><button type="button" id="fachoose-' + objID  + '" class="btn btn-primary fachoose" data-input-id="pa-' + objID  + '" data-attach-id="pa-' + objID + 'i'  + '" data-title-id="pa-' + objID + 't'+ '" data-mimetype="*/*" data-multiple="false"><i class="fa fa-list"></i> ' + __('Choose') + '</button></span> ';
                 appendHtml += '<span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span></dd>';
                 $(appendHtml).insertBefore($(this).parent());
-                Controller.api.bindevent();
+                Form.api.bindevent($(this).closest("dl"));
             });
             $(document).on("click", ".fieldlist dd .btn-remove", function () {
                 var rel = parseInt($(this).closest("dl").attr("rel"));

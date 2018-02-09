@@ -22,6 +22,11 @@ class Attachment extends Model
         }
     }
 
+    public function sites()
+    {
+        return $this->belongsTo('Sites', 'site_id','id')->field('id,name');
+    }
+
     public function setUploadtimeAttr($value)
     {
         return strtotime($value);

@@ -16,8 +16,14 @@ class TakeAttach
         if ($params instanceof \think\Model) {
             if(\think\Session::has('user_site_id')) {
                 $params->site_id = \think\Session::get('user_site_id');
+                $params->canDelete = 1;
                 $params->save();
                 return;
+            }
+            if(request()->param('siteid')) {
+                $params->site_id = request()->param('siteid');
+                $params->canDelete = 1;
+                $params->save();
             }
         }
         //del

@@ -38,6 +38,7 @@ class Attachment extends Backend
 
             $list = $this->model
                     ->where($where)
+                    ->with('sites')
                     ->order($sort, $order)
                     ->limit($offset, $limit)
                     ->select();
@@ -52,6 +53,7 @@ class Attachment extends Backend
 
             return json($result);
         }
+        $this->assignconfig('show_sitename', $this->auth->isSuperAdmin());
         return $this->view->fetch();
     }
 
@@ -64,6 +66,8 @@ class Attachment extends Backend
         {
             return $this->index();
         }
+        $siteId = $this->request->param("site_id");
+        $this->assignconfig('site_id',$siteId);
         return $this->view->fetch();
     }
 

@@ -116,6 +116,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
 	
 	            $(document).on("change", "select[name='row[site_id]']", function () {
 	                siteid=$(this).val();
+	                $('.plupload').data("siteid", siteid);
+	                $('.fachoose').data("siteid", siteid);
 	                //$("#c-pid option:first").prop("selected", true);
 	                //$("#c-pid option").addClass("hide");
 	                //$("#c-pid option[data-siteid='" + $(that).val() + "']").removeClass("hide");
@@ -147,6 +149,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
 	            });
 	
 	            $("select[name='row[model]']").trigger("change");
+	            $("select[name='row[site_id]']").trigger("change");
 	        	$("input[name='row[type]']:checked").trigger("click");
 	            
                 Form.api.bindevent($("form[role=form]"));

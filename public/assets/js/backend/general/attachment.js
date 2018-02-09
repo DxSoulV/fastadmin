@@ -24,9 +24,14 @@ define(['jquery', 'bootstrap', 'backend', 'form', 'table'], function ($, undefin
                     [
                         {field: 'state', checkbox: true, },
                         {field: 'id', title: __('Id')},
+                        {field: 'site_id', title: __('Site_id'), visible:Config.show_sitename,
+                            formatter: function (value, row, index) {
+                                return row.sites==null?'':'<a href="javascript:;" class="searchit" data-field="site_id" data-value="' + row.site_id + '">' + row.sites.name + '</a>';
+                            }
+                        },
                         {field: 'url', title: __('Preview'), formatter: Controller.api.formatter.thumb},
                         {field: 'url', title: __('Url'), formatter: function(value,row,index){
-                        	return '<a href="' + value + '" title="'+value+'" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-link"></i></a>';
+                        	return '<a href="' + Fast.api.cdnurl(value) + '" title="'+Fast.api.cdnurl(value)+'" target="_blank" class="btn btn-default btn-sm"><i class="fa fa-link"></i></a>';
                         }},
                         {field: 'imagewidth', title: __('Imagewidth')},
                         {field: 'imageheight', title: __('Imageheight')},
@@ -57,6 +62,17 @@ define(['jquery', 'bootstrap', 'backend', 'form', 'table'], function ($, undefin
             // 初始化表格
             table.bootstrapTable({
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
+                queryParams:function (params) {
+                	if(Config.site_id!=null){
+                    return {
+                        sort: params.sort,
+                        order: params.order,
+                        filter: JSON.stringify({site_id: Config.site_id}),
+                        op: JSON.stringify({site_id: '='}),
+                        offset: params.offset,
+                        limit: params.limit,
+                    };}
+                },
                 sortName: 'id',
                 columns: [
                     [

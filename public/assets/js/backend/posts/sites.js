@@ -91,6 +91,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
 		            		var random = $(this).closest('dd').data('index');// Math.floor(Math.random()*(10000-1+1)+1);
 		            		$tarDiv.html('<input id="c-file-'+random+'" class="form-control upfile" name="'+nodeName+'" type="text" value=""><span><button type="button" id="plupload-f'+random+'" class="btn btn-danger plupload" data-input-id="c-file-'+random+'" data-mimetype="*/*" data-multiple="false"><i class="fa fa-upload"></i>' + __("Upload") + '</button></span><span><button type="button" id="fachoose-f'+random+'" class="btn btn-primary fachoose" data-input-id="c-file-'+random+'" data-mimetype="*/*" data-multiple="false"><i class="fa fa-list"></i>' + __("Choose") + '</button></span><ul class="row list-inline plupload-preview" id="p-image"></ul>');
 		            		Form.api.bindevent($tarDiv);
+				            $('.plupload').data("siteid", Config.site_id);
+				            $('.fachoose').data("siteid", Config.site_id);
 						    break;
 	            		case "textarea":
 	            			$tarDiv.html('<textarea name="'+nodeName+'" class="form-control" cols="50"></textarea>')
