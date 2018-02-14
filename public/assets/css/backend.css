@@ -753,4 +753,6 @@ form.form-horizontal .control-label {
 .checkbox > label > input {
   margin: 2px 0 0;
 }
+/*增加对包含data-tips-image的元素鼠标移入时显示放大镜样式*/
+[data-tips-image]{cursor:pointer!important;cursor:-webkit-zoom-in!important;cursor:-moz-zoom-in!important;cursor:zoom-in!important}
 /*# sourceMappingURL=backend.css.map */
