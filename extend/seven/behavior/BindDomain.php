@@ -20,8 +20,9 @@ class BindDomain
         }
 
         foreach($rules as $k => $v){
-            Route::domain($v['s'], 'index'. $v['p']);
-            Route::domain('admin.'.$v['s'], 'admin'. $v['p']);
+            Route::domain($v['s'], $v['p']);
+            //Route::domain($v['s'], 'index'. $v['p']);
+            //Route::domain('admin.'.$v['s'], 'admin'. $v['p']);
         }
     }
 
