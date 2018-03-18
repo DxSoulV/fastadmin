@@ -264,8 +264,9 @@ class Ajax extends Backend
      */
     public function area()
     {
-        $province = $this->request->get('province');
-        $city = $this->request->get('city');
+        $params = $this->request->get("row/a");
+        $province = !empty($params['province']) ? $params['province'] : $this->request->get('province');
+        $city = !empty($params['city']) ? $params['city'] : $this->request->get('city');
         $where = ['pid' => 0, 'level' => 1];
         $provincelist = null;
         if ($province !== '')
