@@ -18,6 +18,13 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             var table = $("#table");
             var date = new Date();
 
+            //在表格内容渲染完成后回调的事件
+            table.on('post-body.bs.table', function (e, settings, json, xhr) {
+                $(".btn-add").data("area", ["1000px", "95%"]).data("title", '添加{%tableCNName%}');
+                $(".btn-editone").data("area", ["1000px", "95%"]).data("title", '编辑{%tableCNName%}');
+                $(".btn-edit").data("area", ["1000px", "95%"]).data("title", '编辑{%tableCNName%}');
+            });
+
             // 初始化表格
             table.bootstrapTable({
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
