@@ -12,8 +12,9 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     validClass: 'has-success',
                     invalidClass: 'has-error',
                     bindClassTo: '.form-group',
-                    formClass: 'n-default n-bootstrap',
-                    msgClass: 'n-right',
+                    formClass: 'n-yellow n-bootstrap',
+                    msgClass: 'n-top',
+                    theme: 'yellow_top',
                     stopOnError: true,
                     display: function (elem) {
                         return $(elem).closest('.form-group').find(".control-label").text().replace(/\:/, '');

@@ -25,7 +25,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 sortName: '{%order%}',
                 exportTypes: ['csv', 'excel'],
                 exportOptions: {
-                    fileName: '{%controllerUrl%}_' + date.getFullYear() + '-' + date.getMonth() + '-' + date.getDate(),
+                    fileName: '{%controllerUrl%}_' + [date.getFullYear(), date.getMonth() + 1, date.getDate()].join('-'),
                     ignoreColumn: [0, 'operate'], //默认不导出第一列(checkbox)与操作(operate)列
                 },
                 columns: [
