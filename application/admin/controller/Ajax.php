@@ -54,6 +54,7 @@ class Ajax extends Backend
 
         //判断是否已经存在附件
         $sha1 = $file->hash();
+        $extparam = $this->request->post();
 
         $upload = Config::get('upload');
 
@@ -99,7 +100,7 @@ class Ajax extends Backend
                 $imagewidth = isset($imgInfo[0]) ? $imgInfo[0] : $imagewidth;
                 $imageheight = isset($imgInfo[1]) ? $imgInfo[1] : $imageheight;
             }
-            $params = array(
+            $params = [
                 'filesize'    => $fileInfo['size'],
                 'imagewidth'  => $imagewidth,
                 'imageheight' => $imageheight,
@@ -110,13 +111,14 @@ class Ajax extends Backend
                 'uploadtime'  => time(),
                 'storage'     => 'local',
                 'sha1'        => $sha1,
-            );
+                'extparam'    => json_encode($extparam),
+            ];
             $attachment = model("attachment");
             $attachment->data(array_filter($params));
             $attachment->save();
             \think\Hook::listen("upload_after", $attachment);
             $this->success(__('Upload successful'), null, [
-                'url' => $uploadDir . $splInfo->getSaveName()
+                'url' => $uploadDir . $splInfo->getSaveName(),
             ]);
         } else {
             // 上传失败获取错误信息
@@ -178,7 +180,7 @@ class Ajax extends Backend
             $sour_value = $weighdata[$sour_id];
             //echo "移动的ID:{$sour_id}\n";
             //echo "替换的ID:{$desc_id}\n";
-            $weighids = array();
+            $weighids = [];
             $temp = array_values(array_diff_assoc($ids, $sour));
             foreach ($temp as $m => $n) {
                 if ($n == $sour_id) {
@@ -251,13 +253,10 @@ class Ajax extends Backend
     public function area()
     {
         $params = $this->request->get("row/a");
-        if (!empty($params))
-        {
+        if (!empty($params)) {
             $province = isset($params['province']) ? $params['province'] : '';
             $city = isset($params['city']) ? $params['city'] : null;
-        }
-        else
-        {
+        } else {
             $province = $this->request->get('province');
             $city = $this->request->get('city');
         }
