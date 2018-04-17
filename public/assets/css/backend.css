@@ -866,3 +866,7 @@ div.pre {
   border-radius: 3px;
   text-align: left;
 }
+
+#add-form .panel-body,#edit-form .panel-body{
+  padding-bottom:0;
+}
