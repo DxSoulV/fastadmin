@@ -2,6 +2,7 @@
 
 namespace app\admin\library\traits;
 
+use app\admin\library\Auth;
 use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\Reader\Xls;
@@ -84,6 +85,8 @@ trait Backend
             $params = $this->request->post("row/a");
             if ($params)
             {
+                $auth = Auth::instance();
+                $params['admin_id'] = $auth->isLogin() ? $auth->id : 0;
                 if ($this->dataLimit && $this->dataLimitFieldAutoFill)
                 {
                     $params[$this->dataLimitField] = $this->auth->id;

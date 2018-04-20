@@ -763,7 +763,7 @@ class Crud extends Command
                 'relationMethodList'      => '',
                 'controllerIndex'         => '',
                 'visibleFieldList'        => $fields ? "\$row->visible(['" . implode("','", array_filter(explode(',', $fields))) . "']);" : '',
-                'appendAttrList'          => implode(",\n", $appendAttrList) . ',',
+                'appendAttrList'          => implode(",\n", $appendAttrList),
                 'getEnumList'             => implode("\n\n", $getEnumArr),
                 'getAttrList'             => implode("\n\n", $getAttrArr),
                 'setAttrList'             => implode("\n\n", $setAttrArr),

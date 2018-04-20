@@ -215,16 +215,24 @@ class Ajax extends Backend
             case 'content' || 'all':
                 rmdirs(CACHE_PATH, false);
                 Cache::clear();
-                if ($type == 'content')
+                if ($type == 'content') {
                     break;
+                }
             case 'template' || 'all':
                 rmdirs(TEMP_PATH, false);
-                if ($type == 'template')
+                if ($type == 'template') {
                     break;
+                }
+            case 'log' || 'all':
+                rmdirs(LOG_PATH, false);
+                if ($type == 'log') {
+                    break;
+                }
             case 'addons' || 'all':
                 Service::refresh();
-                if ($type == 'addons')
+                if ($type == 'addons') {
                     break;
+                }
         }
 
         \think\Hook::listen("wipecache_after");

@@ -1,6 +1,6 @@
 <form id="add-form" role="form" data-toggle="validator" method="POST" action="">
 {%addList%}
-    <div class="form-group layer-footer text-center">
+    <div class="form-group layer-footer">
         <div class="pp_container text-center">
             <button type="submit" class="btn btn-success btn-embossed disabled">{:__('OK')}</button>
             <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
