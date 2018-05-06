@@ -44,8 +44,8 @@ class Live extends Api
 
 //        $pagesize = $this->request->request("per_page");
 
-        print_r($this->request->request("status"));
-        exit();
+//        print_r($this->request->request("status"));
+//        exit();
         if ($this->request->request("status")) {
             $where = array(
                 'status' => $this->request->request("status"),
