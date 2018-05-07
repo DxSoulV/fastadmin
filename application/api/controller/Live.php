@@ -3,6 +3,9 @@
 namespace app\api\controller;
 
 use app\common\controller\Api;
+use think\Db;
+use think\Exception;
+use think\Log;
 
 /**
  * 直播接口
@@ -26,7 +29,7 @@ class Live extends Api
     }
 
     /**
-     * 读取产品信息
+     * 读取直播流信息
      */
     public function index()
     {
@@ -44,12 +47,54 @@ class Live extends Api
 
 //        $pagesize = $this->request->request("per_page");
 
-//        print_r($this->request->request("status"));
-//        exit();
         if ($this->request->request("status")) {
             $where = array(
                 'status' => $this->request->request("status"),
             );
+        }
+
+        if ($this->request->request("username")) {
+            $username = $this->request->request("username");
+//        $username = 'qq';
+            $sql = "select b.* 
+                from fa_user as a,fa_live as b 
+                where a.id=b.user_id  and a.username = '$username'";
+
+            $list = Db::query($sql);
+            if (!empty($list)) {
+                return true;
+            } else {
+                //创建直播流
+                $sql = "select id
+                        from fa_user 
+                        where username = '$username'";
+
+                $list = Db::query($sql);
+                $user_id = $list[0]['id'];
+
+                $code = time();
+                $base_url = "rtmp://47.104.165.49:1935/live/";
+                $push_url = $base_url . $code;
+                $pull_url = $push_url;
+                $sql = "INSERT INTO fa_live(push_url,pull_url,user_id,status) VALUES ('$push_url','$pull_url','$user_id','1')";
+
+//                echo $sql;
+//                exit();
+                $rs = Db::execute($sql);
+                if ($rs === false) {
+                    echo '添加直播流失败';
+                } else {
+                    echo '添加直播流成功';
+                }
+
+                $list = array(
+                    'base_url'=>$base_url,
+                    'code'=>$code,
+                );
+
+                $result = array( "rows" => $list);
+                return json($result);
+            }
         }
 
 
@@ -67,7 +112,6 @@ class Live extends Api
         $result = array("total" => $total, "rows" => $list);
 
         return json($result);
-//        return ($where);
 
 
         //  }
