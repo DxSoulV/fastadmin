@@ -81,11 +81,11 @@ class Live extends Api
 //                echo $sql;
 //                exit();
                 $rs = Db::execute($sql);
-                if ($rs === false) {
-                    echo '添加直播流失败';
-                } else {
-                    echo '添加直播流成功';
-                }
+//                if ($rs === false) {
+//                    echo '添加直播流失败';
+//                } else {
+//                    echo '添加直播流成功';
+//                }
 
                 $list = array(
                     'base_url'=>$base_url,
