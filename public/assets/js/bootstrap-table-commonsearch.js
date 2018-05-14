@@ -194,7 +194,7 @@
                     }
                 } else {
                     value = $("[name='" + name + "']:checked", that.$commonsearch).val();
-                    value = (vObjCol && typeof vObjCol.process === 'function') ? vObjCol.process(obj.val()) : obj.val();
+                    value = (vObjCol && typeof vObjCol.process === 'function') ? vObjCol.process(value) : value;
                 }
             } else {
                 value = (vObjCol && typeof vObjCol.process === 'function') ? vObjCol.process(obj.val()) : obj.val();
@@ -321,7 +321,16 @@
         that.$container.on("click", "." + that.options.searchClass, function () {
             var obj = $("form [name='" + $(this).data("field") + "']", that.$commonsearch);
             if (obj.size() > 0) {
-                obj.val($(this).data("value"));
+                var value = $(this).data("value");
+                if (obj.is("select")) {
+                    console.log($("option[value='" + value + "']", obj));
+                    $("option[value='" + value + "']", obj).prop("selected", true);
+                } else if (obj.size() > 1) {
+                    $("form [name='" + $(this).data("field") + "'][value='" + value + "']", that.$commonsearch).prop("checked", true);
+                } else {
+                    obj.val(value);
+                }
+                obj.trigger("change");
                 $("form", that.$commonsearch).trigger("submit");
             }
         });
