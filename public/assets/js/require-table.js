@@ -458,6 +458,19 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                     } else {
                         return value ? Moment(parseInt(value) * 1000).format(datetimeFormat) : __('None');
                     }
+                },				
+				filesize: function (value, row, index) {
+                    if(value == null || value == ''){
+                        return "0 Bytes";
+                    }
+                    var unitArr = new Array("Bytes", "KB", "MB", "GB", "TB", "PB", "EB", "ZB", "YB");
+                    var i = 0;
+                    var srcsize = parseFloat(value);
+                    i = Math.floor(Math.log(srcsize) / Math.log(1024));
+                    var size = srcsize / Math.pow(1024,i);
+					//保留的小数位数
+                    size = size.toFixed(2);
+                    return size + unitArr[i];
                 },
                 operate: function (value, row, index) {
                     var table = this.table;
