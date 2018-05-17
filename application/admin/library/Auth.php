@@ -43,6 +43,10 @@ class Auth extends \fast\Auth
             $this->setError('Username is incorrect');
             return false;
         }
+		if ($admin->status == 'locked') {
+            $this->setError('Username is locked');
+            return false;
+        }
         if (Config::get('fastadmin.login_failure_retry') && $admin->loginfailure >= 10 && time() - $admin->updatetime < 86400) {
             $this->setError('Please try again after 1 day');
             return false;
