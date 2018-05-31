@@ -657,6 +657,11 @@ form.form-horizontal .control-label {
 .bootstrap-table .fa-toggle-on.fa-2x {
   font-size: 1.86em;
 }
+.bootstrap-table .form-commonsearch .form-group {
+  margin-left: 0;
+  margin-right: 0;
+  white-space: nowrap;
+}
 .toolbar {
   margin-top: 10px;
   margin-bottom: 10px;
@@ -675,6 +680,10 @@ form.form-horizontal .control-label {
 }
 .bootstrap-table td.bs-checkbox {
   vertical-align: middle;
+}
+table.table-nowrap tbody > tr > td,
+table.table-nowrap thead > tr > th {
+  white-space: nowrap;
 }
 .fixed-table-container thead th .sortable {
   padding-right: 0;
