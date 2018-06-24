@@ -25,6 +25,7 @@ return [
     'Username or password can not be empty'                      => '用户名密码不能为空',
     'Username or password is incorrect'                          => '用户名或密码不正确',
     'Username is incorrect'                                      => '用户名不正确',
+    'Username is locked'                                         => '用户名已锁定，请联系管理员',
     'Password is incorrect'                                      => '密码不正确',
     'Please try again after 1 day'                               => '请于1天后再尝试登录',
     'Login successful'                                           => '登录成功!',
