@@ -554,14 +554,14 @@ form.form-horizontal .control-label {
   float: left;
   background: none;
   margin-left: 0;
-  width: 80px;
+  /*width: 80px;*/
   clear: none;
 }
 #treeview .jstree-leaf {
   float: left;
   margin-left: 0;
   padding-left: 24px;
-  width: 80px;
+  /*width: 80px;*/
   clear: none;
   color: #777;
 }
