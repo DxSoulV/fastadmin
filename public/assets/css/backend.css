@@ -1,5 +1,5 @@
-@import url("../css/bootstrap.min.css");
-@import url("../css/fastadmin.min.css");
+@import url("../css/bootstrap.css");
+@import url("../css/fastadmin.css");
 @import url("../css/skins/skin-blue.css");
 @import url("../css/iconfont.css");
 @import url("../libs/font-awesome/css/font-awesome.min.css");
@@ -1044,3 +1044,4 @@ div.pre {
 #add-form .panel-body,#edit-form .panel-body{
   padding-bottom:0;
 }
+/*# sourceMappingURL=../css/backend.css.map */
