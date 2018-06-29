@@ -16,6 +16,10 @@ return array (
     array (
       0 => 'alisms',
     ),
+    'addon_after_upgrade' => 
+    array (
+      0 => 'cms',
+    ),
     'login_init' => 
     array (
       0 => 'loginbg',
@@ -29,6 +33,8 @@ return array (
     '/cms/a/[:diyname]' => 'cms/archives/index',
     '/cms/p/[:diyname]' => 'cms/page/index',
     '/cms/s' => 'cms/search/index',
+    '/docs/api' => 'docs/index/api',
+    '/docs/[:name]' => 'docs/index/index',
     '/example$' => 'example/index/index',
     '/example/d/[:name]' => 'example/demo/index',
     '/example/d1/[:name]' => 'example/demo/demo1',
