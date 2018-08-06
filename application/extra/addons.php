@@ -20,6 +20,10 @@ return array (
     array (
       0 => 'cms',
     ),
+    'app_init' => 
+    array (
+      0 => 'epay',
+    ),
     'login_init' => 
     array (
       0 => 'loginbg',

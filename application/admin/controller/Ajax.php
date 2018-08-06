@@ -106,7 +106,7 @@ class Ajax extends Backend
                 $imagewidth = isset($imgInfo[0]) ? $imgInfo[0] : $imagewidth;
                 $imageheight = isset($imgInfo[1]) ? $imgInfo[1] : $imageheight;
             }
-            $params = [
+            $params = array(
                 'admin_id'    => (int)$this->auth->id,
                 'user_id'     => 0,
                 'filesize'    => $fileInfo['size'],
@@ -120,13 +120,13 @@ class Ajax extends Backend
                 'storage'     => 'local',
                 'sha1'        => $sha1,
                 'extparam'    => json_encode($extparam),
-            ];
+            );
             $attachment = model("attachment");
             $attachment->data(array_filter($params));
             $attachment->save();
             \think\Hook::listen("upload_after", $attachment);
             $this->success(__('Upload successful'), null, [
-                'url' => $uploadDir . $splInfo->getSaveName(),
+                'url' => $uploadDir . $splInfo->getSaveName()
             ]);
         } else {
             // 上传失败获取错误信息
@@ -167,44 +167,30 @@ class Ajax extends Backend
             $ids = array_values(array_intersect($ids, $hasids));
         }
 
-        //直接修复排序
-        $one = Db::name($table)->field("{$field},COUNT(*) AS nums")->group($field)->having('nums > 1')->find();
-        if ($one) {
-            $list = Db::name($table)->field("$prikey,$field")->order($field, $orderway)->select();
-            foreach ($list as $k => $v) {
-                Db::name($table)->where($prikey, $v[$prikey])->update([$field => $k + 1]);
-            }
-            $this->success();
-        } else {
-            $list = Db::name($table)->field("$prikey,$field")->where($prikey, 'in', $ids)->order($field, $orderway)->select();
-            foreach ($list as $k => $v) {
-                $sour[] = $v[$prikey];
-                $weighdata[$v[$prikey]] = $v[$field];
-            }
-            $position = array_search($changeid, $ids);
-            $desc_id = $sour[$position];    //移动到目标的ID值,取出所处改变前位置的值
-            $sour_id = $changeid;
-            $desc_value = $weighdata[$desc_id];
-            $sour_value = $weighdata[$sour_id];
-            //echo "移动的ID:{$sour_id}\n";
-            //echo "替换的ID:{$desc_id}\n";
-            $weighids = [];
-            $temp = array_values(array_diff_assoc($ids, $sour));
-            foreach ($temp as $m => $n) {
-                if ($n == $sour_id) {
-                    $offset = $desc_id;
-                } else {
-                    if ($sour_id == $temp[0]) {
-                        $offset = isset($temp[$m + 1]) ? $temp[$m + 1] : $sour_id;
-                    } else {
-                        $offset = isset($temp[$m - 1]) ? $temp[$m - 1] : $sour_id;
-                    }
-                }
-                $weighids[$n] = $weighdata[$offset];
-                Db::name($table)->where($prikey, $n)->update([$field => $weighdata[$offset]]);
-            }
-            $this->success();
+        $list = Db::name($table)->field("$prikey,$field")->where($prikey, 'in', $ids)->order($field, $orderway)->select();
+        foreach ($list as $k => $v) {
+            $sour[] = $v[$prikey];
+            $weighdata[$v[$prikey]] = $v[$field];
         }
+        $position = array_search($changeid, $ids);
+        $desc_id = $sour[$position];    //移动到目标的ID值,取出所处改变前位置的值
+        $sour_id = $changeid;
+        $weighids = array();
+        $temp = array_values(array_diff_assoc($ids, $sour));
+        foreach ($temp as $m => $n) {
+            if ($n == $sour_id) {
+                $offset = $desc_id;
+            } else {
+                if ($sour_id == $temp[0]) {
+                    $offset = isset($temp[$m + 1]) ? $temp[$m + 1] : $sour_id;
+                } else {
+                    $offset = isset($temp[$m - 1]) ? $temp[$m - 1] : $sour_id;
+                }
+            }
+            $weighids[$n] = $weighdata[$offset];
+            Db::name($table)->where($prikey, $n)->update([$field => $weighdata[$offset]]);
+        }
+        $this->success();
     }
 
     /**
@@ -217,24 +203,20 @@ class Ajax extends Backend
             case 'content' || 'all':
                 rmdirs(CACHE_PATH, false);
                 Cache::clear();
-                if ($type == 'content') {
+                if ($type == 'content')
                     break;
-                }
             case 'template' || 'all':
                 rmdirs(TEMP_PATH, false);
-                if ($type == 'template') {
+                if ($type == 'template')
                     break;
-                }
             case 'log' || 'all':
                 rmdirs(LOG_PATH, false);
-                if ($type == 'log') {
+                if ($type == 'log')
                     break;
-                }
             case 'addons' || 'all':
                 Service::refresh();
-                if ($type == 'addons') {
+                if ($type == 'addons')
                     break;
-                }
         }
 
         \think\Hook::listen("wipecache_after");

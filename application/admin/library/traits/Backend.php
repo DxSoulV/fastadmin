@@ -104,6 +104,8 @@ trait Backend
                         $msg = "添加失败！【{$matches[1]}】的记录已存在";
                     };
                     $this->error($msg);
+                } catch (\think\Exception $e) {
+                    $this->error($e->getMessage());
                 }
             }
             $this->error(__('Parameter %s can not be empty', ''));
@@ -147,6 +149,8 @@ trait Backend
                         $msg = "编辑失败！【{$matches[1]}】的记录已存在";
                     };
                     $this->error($msg);
+                } catch (\think\Exception $e) {
+                    $this->error($e->getMessage());
                 }
             }
             $this->error(__('Parameter %s can not be empty', ''));
@@ -372,6 +376,8 @@ trait Backend
                 $msg = "导入失败，包含【{$matches[1]}】的记录已存在";
             };
             $this->error($msg);
+        } catch (\Exception $e) {
+            $this->error($e->getMessage());
         }
 
         $this->success();
