@@ -18,12 +18,17 @@
     var initCommonSearch = function (pColumns, that) {
         var vFormCommon = createFormCommon(pColumns, that);
 
-        var vModal = sprintf("<div class=\"commonsearch-table %s\">", that.options.searchFormVisible ? "" : "hidden");
+        var vModal = "<div class=\"commonsearch-table\">";
         vModal += vFormCommon;
         vModal += "</div>";
         that.$container.prepend($(vModal));
         that.$commonsearch = $(".commonsearch-table", that.$container);
         var form = $("form.form-commonsearch", that.$commonsearch);
+        if(!that.options.searchFormVisible){
+            setTimeout(function () {
+                that.$commonsearch.addClass('hidden');
+            },100);
+        }
 
         require(['form'], function (Form) {
             Form.api.bindevent(form);
