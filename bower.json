@@ -1,5 +1,6 @@
 {
   "name": "fastadmin",
+  "age":20,
   "description": "the fastest admin framework",
   "main": "",
   "license": "Apache2.0",
