@@ -28,5 +28,8 @@
     },
     "config": {
         "preferred-install": "dist"
+    },
+    "hello":{
+        "hello":"world"
     }
 }
