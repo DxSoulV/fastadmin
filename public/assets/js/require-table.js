@@ -44,6 +44,13 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                 import_url: '',
                 multi_url: '',
                 dragsort_url: 'ajax/weigh',
+            },
+            searchFormCss: {
+                form: 'form-commonsearch',
+                form_group: 'form-group col-xs-12 col-sm-6 col-md-4 col-lg-3',
+                label: 'control-label',
+                label_btn: 'control-label hidden-xs',
+                container: 'pp_container',
             }
         },
         // Bootstrap-table 列配置
@@ -123,6 +130,9 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                 }
                 //当内容渲染完成后
                 table.on('post-body.bs.table', function (e, settings, json, xhr) {
+                    var ScrollHeight = self == top ? $(window).height() : $('.content-wrapper', parent.document).height();
+                    table.closest('#main').height(ScrollHeight);
+                    table.closest('.slimScrollDiv').height(ScrollHeight);
                     $(Table.config.refreshbtn, toolbar).find(".fa").removeClass("fa-spin");
                     $(Table.config.disabledbtn, toolbar).toggleClass('disabled', true);
                     if ($(Table.config.firsttd, table).find("input[type='checkbox'][data-index]").size() > 0) {
@@ -150,6 +160,11 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                             $.drop({
                                 multi: true
                             });
+                        });
+                    }
+                    if (table.find("div.pre").size() > 0) {
+                        require(['slimscroll'], function () {
+                            $('div.pre').slimScroll({width: '300px', height: '50px'});
                         });
                     }
                 });

@@ -196,6 +196,13 @@ class Menu extends Command
             if (in_array('trashed', get_class_methods($model))) {
                 $withSofeDelete = true;
             }
+        } else {
+            preg_match_all("/\\\$this\->model\s*=\s*new\s+([a-zA-Z\\\]+);/", $classContent, $matches);
+            \think\Request::instance()->module('admin');
+            $model = new $matches[1][0];
+            if (in_array('trashed', get_class_methods($model))) {
+                $withSofeDelete = true;
+            }
         }
         //忽略的类
         if (stripos($classComment, "@internal") !== FALSE) {
