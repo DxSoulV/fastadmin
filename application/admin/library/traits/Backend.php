@@ -10,6 +10,17 @@ use PhpOffice\PhpSpreadsheet\Reader\Csv;
 
 trait Backend
 {
+    //设置关联查询JOIN预查询
+    protected $withModel = [];
+
+    /**
+     * 空操作
+     * @internal
+     */
+    public function _empty()
+    {
+        $this->error('好像迷路了……无法进行该操作！');
+    }
 
     /**
      * 查看
@@ -24,16 +35,32 @@ trait Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-            $total = $this->model
-                ->where($where)
-                ->order($sort, $order)
-                ->count();
 
-            $list = $this->model
-                ->where($where)
-                ->order($sort, $order)
-                ->limit($offset, $limit)
-                ->select();
+            if ($this->withModel) {
+                $total = $this->model
+                    ->with($this->withModel)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->count();
+
+                $list = $this->model
+                    ->with($this->withModel)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->limit($offset, $limit)
+                    ->select();
+            } else {
+                $total = $this->model
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->count();
+
+                $list = $this->model
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->limit($offset, $limit)
+                    ->select();
+            }
 
             $list = collection($list)->toArray();
             $result = array("total" => $total, "rows" => $list);
@@ -80,10 +107,12 @@ trait Backend
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a");
             if ($params) {
-                $auth = Auth::instance();
-                $params['admin_id'] = $auth->isLogin() ? $auth->id : 0;
-                if ($this->dataLimit && $this->dataLimitFieldAutoFill) {
-                    $params[$this->dataLimitField] = $this->auth->id;
+                if (!isset($params['admin_id'])) {
+                    $auth = Auth::instance();
+                    $params['admin_id'] = $auth->isLogin() ? $auth->id : 0;
+                    if ($this->dataLimit && $this->dataLimitFieldAutoFill) {
+                        $params[$this->dataLimitField] = $this->auth->id;
+                    }
                 }
                 try {
                     //是否采用模型验证
@@ -116,11 +145,12 @@ trait Backend
     /**
      * 编辑
      */
-    public function edit($ids = NULL)
+    public function edit($ids = null)
     {
         $row = $this->model->get($ids);
-        if (!$row)
+        if (!$row) {
             $this->error(__('No Results were found'));
+        }
         $adminIds = $this->getDataLimitAdminIds();
         if (is_array($adminIds)) {
             if (!in_array($row[$this->dataLimitField], $adminIds)) {
@@ -130,10 +160,12 @@ trait Backend
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a");
             if ($params) {
+                $pk = $this->model->getPk();
+                $params[$pk] = $row[$pk];
                 try {
                     //是否采用模型验证
                     if ($this->modelValidate) {
-                        $name = basename(str_replace('\\', '/', get_class($this->model)));
+                        $name = str_replace("\\model\\", "\\validate\\", get_class($this->model));
                         $validate = is_bool($this->modelValidate) ? ($this->modelSceneValidate ? $name . '.edit' : true) : $this->modelValidate;
                         $row->validate($validate);
                     }
@@ -328,6 +360,7 @@ trait Backend
         }
 
         //加载文件
+        $insert = [];
         try {
             if (!$PHPExcel = $reader->load($filePath)) {
                 $this->error(__('Unknown data format'));
@@ -336,17 +369,17 @@ trait Backend
             $allColumn = $currentSheet->getHighestDataColumn(); //取得最大的列号
             $allRow = $currentSheet->getHighestRow(); //取得一共有多少行
             $maxColumnNumber = Coordinate::columnIndexFromString($allColumn);
+            $fields = [];
             for ($currentRow = 1; $currentRow <= 1; $currentRow++) {
-                for ($currentColumn = 0; $currentColumn < $maxColumnNumber; $currentColumn++) {
+                for ($currentColumn = 1; $currentColumn <= $maxColumnNumber; $currentColumn++) {
                     $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getValue();
                     $fields[] = $val;
                 }
             }
 
-            $insert = [];
             for ($currentRow = 2; $currentRow <= $allRow; $currentRow++) {
                 $values = [];
-                for ($currentColumn = 0; $currentColumn < $maxColumnNumber; $currentColumn++) {
+                for ($currentColumn = 1; $currentColumn <= $maxColumnNumber; $currentColumn++) {
                     $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getValue();
                     $values[] = is_null($val) ? '' : $val;
                 }
@@ -369,6 +402,22 @@ trait Backend
         }
 
         try {
+            //是否包含admin_id字段
+            $has_admin_id = false;
+            foreach ($fieldArr as $name => $key) {
+                if ($key == 'admin_id') {
+                    $has_admin_id = true;
+                    break;
+                }
+            }
+            if ($has_admin_id) {
+                $auth = Auth::instance();
+                foreach ($insert as &$val) {
+                    if (!isset($val['admin_id']) || empty($val['admin_id'])) {
+                        $val['admin_id'] = $auth->isLogin() ? $auth->id : 0;
+                    }
+                }
+            }
             $this->model->saveAll($insert);
         } catch (\think\exception\PDOException $exception) {
             $msg = $exception->getMessage();

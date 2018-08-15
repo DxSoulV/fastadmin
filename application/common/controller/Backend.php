@@ -427,6 +427,7 @@ class Backend extends Controller
         $custom = (array)$this->request->request("custom/a");
         //是否返回树形结构
         $istree = $this->request->request("isTree", 0);
+        $ishtml = $this->request->request("isHtml", 0);
         if($istree) {
             $word = [];
             $pagesize = 99999;
@@ -473,21 +474,48 @@ class Backend extends Controller
                 unset($item['password'], $item['salt']);
                 $list[] = [
                     $primarykey => isset($item[$primarykey]) ? $item[$primarykey] : '',
-                    $field      => isset($item[$field]) ? $item[$field] : ''
+                    $field      => isset($item[$field]) ? $item[$field] : '',
+                    'pid'       => isset($item['pid']) ? $item['pid'] : 0
                 ];
             }
             if($istree) {
                 $tree = Tree::instance();
                 $tree->init(collection($list)->toArray(), 'pid');
-                $list = $tree->getTreeList($tree->getTreeArray(0), 'name');
-                foreach ($list as &$item) {
-                    $item = str_replace('&nbsp;', ' ', $item);
+                $list = $tree->getTreeList($tree->getTreeArray(0), $field);
+                if(!$ishtml){
+                    foreach ($list as &$item) {
+                        $item = str_replace('&nbsp;', ' ', $item);
+                    }
+                    unset($item);
                 }
-                unset($item);
             }
         }
         //这里一定要返回有list这个字段,total是可选的,如果total<=list的数量,则会隐藏分页按钮
         return json(['list' => $list, 'total' => $total]);
+    }
+
+    /**
+     * 获取楼宇列表
+    */
+    protected function building()
+    {
+        //TODO：权限隔离
+        $adminIds = $this->getDataLimitAdminIds();
+        if (is_array($adminIds)) {
+            $where[] = ['admin_id', 'in', $adminIds];
+        }
+        $where[] = ['status', 'gt', 0];
+        $where = function ($query) use ($where) {
+            foreach ($where as $k => $v) {
+                if (is_array($v)) {
+                    call_user_func_array([$query, 'where'], $v);
+                } else {
+                    $query->where($v);
+                }
+            }
+        };
+        $building = model('building')->where($where)->field('id,building_no,building_name,image,address,total_room_area,total_room_num')->select();
+        $this->view->assign('building', $building);
     }
 
 }
