@@ -329,8 +329,8 @@ class Crud extends Command
         $controllerUrl = strtolower(implode('/', $controllerArr));
         $controllerBaseName = strtolower(implode(DS, $controllerArr));
 
-        //视图文件
-        $viewDir = $adminPath . 'view' . DS . $controllerBaseName . DS;
+        //视图文件 -- 如果控制器名字为驼峰形式，目录名需要转为下划线
+        $viewDir = $adminPath . 'view' . DS . strtolower(preg_replace('/(?<=[a-z])([A-Z])/', '_$1', implode(DS, $controllerArr))) . DS;
 
         //最终将生成的文件路径
         $javascriptFile = ROOT_PATH . 'public' . DS . 'assets' . DS . 'js' . DS . 'backend' . DS . $controllerBaseName . '.js';
