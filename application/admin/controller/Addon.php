@@ -184,7 +184,6 @@ class Addon extends Backend
             try {
                 Service::unzip($tmpName);
                 @unlink($tmpFile);
-
                 // 兼容Mac本地打包的插件
                 $isMacOsx = 0;
                 $fileInfo = $info->getInfo();
