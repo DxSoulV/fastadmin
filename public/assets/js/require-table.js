@@ -262,6 +262,9 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                         placeHolderTemplate: ""
                     });
                 });
+				require(['colResizable'], function () {
+					$("table").colResizable();
+				});
                 $(table).on("click", "input[data-id][name='checkbox']", function (e) {
                     var ids = $(this).data("id");
                     var row = Table.api.getrowbyid(table, ids);
