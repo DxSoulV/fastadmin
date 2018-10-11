@@ -184,6 +184,12 @@ class Addon extends Backend
             try {
                 Service::unzip($tmpName);
                 @unlink($tmpFile);
+                // 兼容Mac本地打包的插件
+                $macOsxDir = $tmpAddonDir . '__MACOSX';
+                if (is_dir($macOsxDir)) {
+                    @rmdirs($macOsxDir);
+                }
+                
                 $infoFile = $tmpAddonDir . 'info.ini';
                 if (!is_file($infoFile)) {
                     throw new Exception(__('Addon info file was not found'));
@@ -202,6 +208,7 @@ class Addon extends Backend
 
                 //重命名插件文件夹
                 rename($tmpAddonDir, $newAddonDir);
+                
                 try {
                     //默认禁用该插件
                     $info = get_addon_info($name);
