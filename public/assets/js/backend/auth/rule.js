@@ -24,6 +24,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                 columns: [
                     [
                         {field: 'state', checkbox: true,},
+                        {
+                            field: 'id',
+                            title: '<a href="javascript:;" class="btn btn-success btn-xs btn-toggle"><i class="fa fa-chevron-up"></i></a>',
+                            operate: false,
+                            formatter: Controller.api.formatter.subnode
+                        },
                         {field: 'id', title: 'ID'},
                         {field: 'title', title: __('Title'), align: 'left', formatter: Controller.api.formatter.title},
                         {field: 'icon', title: __('Icon'), formatter: Controller.api.formatter.icon},
@@ -35,12 +41,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
                             title: __('Ismenu'),
                             align: 'center',
                             formatter: Table.api.formatter.toggle
-                        },
-                        {
-                            field: 'id',
-                            title: '<a href="javascript:;" class="btn btn-success btn-xs btn-toggle"><i class="fa fa-chevron-up"></i></a>',
-                            operate: false,
-                            formatter: Controller.api.formatter.subnode
                         },
                         {
                             field: 'operate',
@@ -62,8 +62,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'template'], function
             //当内容渲染完成后
             table.on('post-body.bs.table', function (e, settings, json, xhr) {
                 //默认隐藏所有子节点
-                //$("a.btn[data-id][data-pid][data-pid!=0]").closest("tr").hide();
-                $(".btn-node-sub.disabled").closest("tr").hide();
+                $("a.btn[data-id][data-pid][data-pid!=0]").closest("tr").hide();
+                //$(".btn-node-sub.disabled").closest("tr").hide();
 
                 //显示隐藏子节点
                 $(".btn-node-sub").off("click").on("click", function (e) {
