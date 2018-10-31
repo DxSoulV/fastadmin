@@ -568,4 +568,48 @@ BEGIN;
 INSERT INTO `fa_version` (`id`, `oldversion`, `newversion`, `packagesize`, `content`, `downloadurl`, `enforce`, `createtime`, `updatetime`, `weigh`, `status`) VALUES
 (1, '1.1.1,2', '1.2.1', '20M', '更新内容', 'https://www.fastadmin.net/download.html', 1, 1520425318, 0, 0, 'normal');
 COMMIT;
+
+#
+# 增加用户日志表
+#
+DROP TABLE IF EXISTS `fa_user_log`;
+CREATE TABLE `fa_user_log` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `user_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '用户ID',
+  `username` varchar(30) NOT NULL DEFAULT '' COMMENT '管理员名字',
+  `url` varchar(1500) NOT NULL DEFAULT '' COMMENT '操作页面',
+  `title` varchar(100) NOT NULL DEFAULT '' COMMENT '日志标题',
+  `content` text NOT NULL COMMENT '内容',
+  `ip` varchar(50) NOT NULL DEFAULT '' COMMENT 'IP',
+  `useragent` varchar(255) NOT NULL DEFAULT '' COMMENT 'User-Agent',
+  `createtime` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '操作时间',
+  PRIMARY KEY (`id`),
+  KEY `name` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=322 DEFAULT CHARSET=utf8 ROW_FORMAT=COMPACT COMMENT='用户日志';
+
+#
+# 增加用户规则表字段
+#
+ALTER TABLE IF EXISTS `fa_user_rule` 
+  add `icon` char(30) NOT NULL DEFAULT 'fa fa-circle-o' COMMENT '图标',
+  add `condition` varchar(255) NOT NULL DEFAULT '' COMMENT '条件',
+  add `type` enum('menu','file') NOT NULL DEFAULT 'file' COMMENT 'menu为菜单,file为权限节点';
+#
+# 修改用户规则表相应记录
+#
+BEGIN;
+REPLACE INTO `fa_user_rule` (`id`,`pid`,`name`,`title`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`,`icon`,`condition`,`type`) VALUES 
+(1,0,'dashboard','Dashboard','',1,1516168079,1540951909,99,'normal','fa fa-dashboard','','file'),
+(2,0,'api','API接口','',1,1516168062,1540953038,2,'hidden','fa fa-circle-o','','file'),
+(3,0,'user','会员中心','',1,1515386221,1540952296,12,'normal','fa fa-user-o','','file'),
+(4,2,'api/user','会员模块','',1,1515386221,1516168092,11,'hidden','fa fa-circle-o','','file'),
+(5,3,'user/changepwd','修改密码','',0,1515386262,1516015236,7,'normal','fa fa-circle-o','','file'),
+(6,3,'user/scorelog','积分日志','',0,1515386247,1515386247,5,'normal','fa fa-mobile-o','','file'),
+(7,3,'user/index','View','',0,1516015012,1516015012,10,'normal','fa fa-circle-o','','file');
+
+INSERT INTO `fa_user_rule` (`id`,`pid`,`name`,`title`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`,`icon`,`condition`,`type`) VALUES 
+(13,1,'dashboard/index','View','',0,1540952067,1540952079,13,'normal','fa fa-circle-o','','file'),
+(14,3,'user/userlog','用户日志','',0,1515386247,1515386247,5,'normal','fa fa-email-o','','file');
+COMMIT;
 SET FOREIGN_KEY_CHECKS = 1;
+
