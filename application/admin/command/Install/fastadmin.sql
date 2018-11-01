@@ -598,18 +598,28 @@ ALTER TABLE IF EXISTS `fa_user_rule`
 # 修改用户规则表相应记录
 #
 BEGIN;
-REPLACE INTO `fa_user_rule` (`id`,`pid`,`name`,`title`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`,`icon`,`condition`,`type`) VALUES 
-(1,0,'dashboard','Dashboard','',1,1516168079,1540951909,99,'normal','fa fa-dashboard','','file'),
-(2,0,'api','API接口','',1,1516168062,1540953038,2,'hidden','fa fa-circle-o','','file'),
-(3,0,'user','会员中心','',1,1515386221,1540952296,12,'normal','fa fa-user-o','','file'),
-(4,2,'api/user','会员模块','',1,1515386221,1516168092,11,'hidden','fa fa-circle-o','','file'),
-(5,3,'user/changepwd','修改密码','',0,1515386262,1516015236,7,'normal','fa fa-circle-o','','file'),
-(6,3,'user/scorelog','积分日志','',0,1515386247,1515386247,5,'normal','fa fa-mobile-o','','file'),
-(7,3,'user/index','View','',0,1516015012,1516015012,10,'normal','fa fa-circle-o','','file');
+REPLACE INTO `fa_user_rule` (`id`,`pid`,`icon`,`name`,`title`,`condition`,`remark`,`type`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`) VALUES 
+(1,0,'fa fa-dashboard','dashboard','Dashboard','','Dashboard tips','file',1,1516168079,1516168079,99,'normal'),
+(2,0,'','api','API接口','','','file',1,1516168062,1537758838,2,'hidden'),
+(3,1,'fa fa-circle-o','dashboard/index','View','','','file',0,1515386247,1515386247,5,'normal'),
+(4,2,'','api/user','会员模块','','','file',1,1515386221,1537758859,11,'hidden'),
+(5,0,'fa fa-user-o','user','User center','','','file',1,1515386262,1516015236,7,'normal'),
+(6,5,'fa fa-circle-o','user/profile','Profile','','','file',1,1516015012,1516015012,9,'normal'),
+(7,6,'fa fa-circle-o','user/profile/index','View','','','file',0,1516015012,1516015012,4,'normal'),
+(8,6,'fa fa-circle-o','user/profile/edit','Edit','','','file',0,1516015012,1516015012,4,'normal'),
+(9,4,'','api/user/login','登录','','','file',0,1515386247,1537758859,6,'hidden'),
+(10,4,'','api/user/register','注册','','','file',0,1515386262,1537758859,8,'hidden'),
+(11,4,'','api/user/index','会员中心','','','file',0,1516015012,1537758859,10,'hidden'),
+(12,4,'','api/user/profile','个人资料','','','file',0,1516015012,1537758859,3,'hidden');
 
-INSERT INTO `fa_user_rule` (`id`,`pid`,`name`,`title`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`,`icon`,`condition`,`type`) VALUES 
-(13,1,'dashboard/index','View','',0,1540952067,1540952079,13,'normal','fa fa-circle-o','','file'),
-(14,3,'user/userlog','用户日志','',0,1515386247,1515386247,5,'normal','fa fa-email-o','','file');
+INSERT INTO `fa_user_rule` (`id`,`pid`,`icon`,`name`,`title`,`condition`,`remark`,`type`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`) VALUES 
+(13,5,'user/scorelog','积分日志','',1,1541045799,1541052272,8,'normal','fa fa-circle-o','','file'),
+(14,13,'user/scorelog/index','查看','',0,1541045799,1541050931,0,'normal','fa fa-circle-o','','file'),
+(15,5,'user/changepwd','Change password','',1,1541045799,1541056067,7,'normal','fa fa-circle-o','','file'),
+(16,15,'user/changepwd/index','View',NULL,0,1541045799,1541045799,0,'normal','fa fa-circle-o','','file'),
+(17,5,'user/log','User log','',1,1516015012,1541043105,6,'normal','fa fa-circle-o','','file'),
+(18,17,'user/log/index','View','',0,1516015012,1537758859,3,'normal','fa fa-circle-o','','file');
+
 COMMIT;
 SET FOREIGN_KEY_CHECKS = 1;
 

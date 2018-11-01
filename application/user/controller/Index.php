@@ -6,6 +6,8 @@ use app\common\Controller\Userend;
 use think\Hook;
 use think\Config;
 use think\Cookie;
+use app\common\model\UserLog;
+
 /**
  * 会员中心入口文件
  */
@@ -75,13 +77,17 @@ class Index extends Userend
         return $this->view->fetch();
     }
         
-    public function login()
-    {
-        $this->redirect(url('index/user/login'));
-    }
-
     public function logout()
     {
-        $this->redirect(url('index/user/logout'));
+        //注销本站
+        UserLog::setTitle(__('Logout'));
+        $this->auth->logout();        
+        $synchtml = '';
+        ////////////////同步到Ucenter////////////////
+        if (defined('UC_STATUS') && UC_STATUS) {
+            $uc = new \addons\ucenter\library\client\Client();
+            $synchtml = $uc->uc_user_synlogout();
+        }
+        $this->success(__('Logout successful') . $synchtml, url('user/index/index'));
     }
 }

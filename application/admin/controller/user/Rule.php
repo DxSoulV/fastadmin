@@ -64,6 +64,69 @@ class Rule extends Backend
     }
 
     /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost())
+        {
+            $params = $this->request->post("row/a", [], 'strip_tags');
+            if ($params)
+            {
+                if (!$params['ismenu'] && !$params['pid'])
+                {
+                    $this->error(__('The non-menu rule must have parent'));
+                }
+                $result = $this->model->validate()->save($params);
+                if ($result === FALSE)
+                {
+                    $this->error($this->model->getError());
+                }
+                \think\Cache::rm('__usermenu__');
+                $this->success();
+            }
+            $this->error();
+        }
+        return $this->view->fetch();
+    }
+    
+    /**
+     * 编辑
+     */
+    public function edit($ids = NULL)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row)
+            $this->error(__('No Results were found'));
+            if ($this->request->isPost())
+            {
+                $params = $this->request->post("row/a", [], 'strip_tags');
+                if ($params)
+                {
+                    if (!$params['ismenu'] && !$params['pid'])
+                    {
+                        $this->error(__('The non-menu rule must have parent'));
+                    }
+                    //这里需要针对name做唯一验证
+                    $ruleValidate = \think\Loader::validate('UserRule');
+                    $ruleValidate->rule([
+                        'name' => 'require|format|unique:UserRule,name,' . $row->id,
+                    ]);
+                    $result = $row->validate()->save($params);
+                    if ($result === FALSE)
+                    {
+                        $this->error($row->getError());
+                    }
+                    \think\Cache::rm('__usermenu__');
+                    $this->success();
+                }
+                $this->error();
+            }
+            $this->view->assign("row", $row);
+            return $this->view->fetch();
+    }
+    
+    /**
      * 删除
      */
     public function del($ids = "")

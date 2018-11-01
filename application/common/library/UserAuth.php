@@ -382,19 +382,18 @@ class UserAuth
      */
     public function check($path = NULL, $module = NULL)
     {
-        if (!$this->_logined)
-            return false;
+        if (!$this->_logined) return false;
             
-            $ruleList = $this->getRuleList();
-            $rules = [];
-            foreach ($ruleList as $k => $v)
-            {
-                $rules[] = $v['name'];
-            }
-            //$url = ($module ? $module : request()->module()) . '/' . (is_null($path) ? $this->getRequestUri() : $path);
-            $url = is_null($path) ? $this->getRequestUri() : $path;
-            //$url = strtolower(str_replace('.', '/', $url));
-            return in_array($url, $rules) ? TRUE : FALSE;
+        $ruleList = $this->getRuleList();
+        $rules = [];
+        foreach ($ruleList as $k => $v)
+        {
+            $rules[] = $v['name'];
+        }
+        $url = ($module ? $module : request()->module()) . '/' . (is_null($path) ? $this->getRequestUri() : $path);
+        $url = is_null($path) ? $this->getRequestUri() : $path;
+        $url = strtolower(str_replace('.', '/', $url));
+        return in_array($url, $rules) ? TRUE : FALSE;
     }
     
     /**
@@ -637,8 +636,12 @@ class UserAuth
     {
         if ($this->breadcrumb || !$path)   return $this->breadcrumb;
         $path_rule_id = 0;
+        if(empty($this->rules)){
+            $this->rules = $this->getRuleList();
+        }
+        $path = str_replace(".", "/", $path);        
         foreach ($this->rules as $rule) {
-            $path_rule_id = $rule['name'] == $path ? $rule['id'] : $path_rule_id;
+            $path_rule_id = $rule['name']==$path ? $rule['id'] : $path_rule_id;
         }
         if ($path_rule_id) {
             $this->breadcrumb = Tree::instance()->init($this->rules)->getParents($path_rule_id, true);

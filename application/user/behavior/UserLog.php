@@ -5,7 +5,7 @@ namespace app\user\behavior;
 class UserLog
 {
 
-    public function run($params)
+    public function run(&$params)
     {
         if (request()->isPost())
         {

@@ -4,6 +4,7 @@ namespace app\common\model;
 
 use app\common\library\UserAuth as Auth;
 use think\Model;
+use think\Cookie;
 
 class UserLog extends Model
 {
@@ -27,32 +28,34 @@ class UserLog extends Model
     {
         self::$content = $content;
     }
-
+    
+    /*
+     * 日志记录
+     */
     public static function record($title = '')
     {
         $auth = Auth::instance();
+        $token = request()->server('HTTP_TOKEN', request()->request('token', Cookie::get('token')));
+        $auth->init($token);        
         $user_id = $auth->isLogin() ? $auth->id : 0;
         $username = $auth->isLogin() ? $auth->username : __('Unknown');
         $content = self::$content;
-        if (!$content)
-        {
+        if (!$content) {
             $content = request()->param();
-            foreach ($content as $k => $v)
-            {
-                if (is_string($v) && strlen($v) > 200 || stripos($k, 'password') !== false)
-                {
+            foreach ($content as $k => $v) {
+                if (is_string($v) && strlen($v) > 200 || stripos($k, 'password') !== false) {
                     unset($content[$k]);
                 }
             }
         }
         $title = self::$title;
-        if (!$title)
-        {
+        if (!$title) {
             $title = [];
-            $breadcrumb = Auth::instance()->getBreadcrumb();
-            foreach ($breadcrumb as $k => $v)
-            {
-                $title[] = $v['title'];
+            $breadcrumb = Auth::instance()->getBreadCrumb();
+            if($breadcrumb){
+                foreach ($breadcrumb as $k => $v) {
+                    $title[] = $v['title'];
+                }
             }
             $title = implode(' ', $title);
         }
@@ -65,11 +68,6 @@ class UserLog extends Model
             'useragent' => request()->server('HTTP_USER_AGENT'),
             'ip'        => request()->ip()
         ]);
-    }
-
-    public function user()
-    {
-        return $this->belongsTo('User', 'user_id')->setEagerlyType(0);
     }
 
 }

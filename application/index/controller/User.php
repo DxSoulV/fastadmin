@@ -3,6 +3,7 @@
 namespace app\index\controller;
 
 use app\common\controller\Frontend;
+use app\common\model\UserLog;
 use think\Config;
 use think\Cookie;
 use think\Hook;
@@ -182,6 +183,7 @@ class User extends Frontend
                 $this->error(__($validate->getError()), null, ['token' => $this->request->token()]);
                 return FALSE;
             }
+            UserLog::setTitle(__('Login'));
             if ($this->auth->login($account, $password)) {
                 $synchtml = '';
                 ////////////////同步到Ucenter////////////////
