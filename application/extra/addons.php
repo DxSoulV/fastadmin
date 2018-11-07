@@ -16,7 +16,7 @@ return array (
     array (
       0 => 'alisms',
     ),
-    'addon_after_upgrade' => 
+    'user_sidenav_after' => 
     array (
       0 => 'cms',
     ),
@@ -24,7 +24,7 @@ return array (
     array (
       0 => 'epay',
     ),
-    'login_init' => 
+    'admin_login_init' => 
     array (
       0 => 'loginbg',
     ),
