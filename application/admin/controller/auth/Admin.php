@@ -105,19 +105,6 @@ class Admin extends Backend
             		'extra_where' => ['IN',$this->childrenAdminIds]
             ];
             $list = $this->model->getAdminList($params);
-            /* $total = $this->model
-                    ->where($where)
-                    ->where('id', 'in', $this->childrenAdminIds)
-                    ->order($sort, $order)
-                    ->count();
-
-            $list = $this->model
-                    ->where($where)
-                    ->where('id', 'in', $this->childrenAdminIds)
-                    ->field(['password', 'salt', 'token'], true)
-                    ->order($sort, $order)
-                    ->limit($offset, $limit)
-                    ->select(); */
             foreach ($list['rows'] as $k => &$v)
             {
                 $groups = isset($adminGroupName[$v['id']]) ? $adminGroupName[$v['id']] : [];
@@ -125,7 +112,6 @@ class Admin extends Backend
                 $v['groups_text'] = implode(',', array_values($groups));
             }
             unset($v);
-            //$result = array("total" => $total, "rows" => $list);
 
             return json($list);
         }
