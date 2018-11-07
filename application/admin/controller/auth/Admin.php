@@ -96,29 +96,24 @@ class Admin extends Backend
                 $adminGroupName[$this->auth->id][$n['id']] = $n['name'];
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-            $total = $this->model
-                    ->where($where)
-                    ->where('id', 'in', $this->childrenAdminIds)
-                    ->order($sort, $order)
-                    ->count();
-
-            $list = $this->model
-                    ->where($where)
-                    ->where('id', 'in', $this->childrenAdminIds)
-                    ->field(['password', 'salt', 'token'], true)
-                    ->order($sort, $order)
-                    ->limit($offset, $limit)
-                    ->select();
-            foreach ($list as $k => &$v)
+            $params = [
+            		'where' => $where,
+            		'sort' => $sort,
+            		'order' => $order,
+            		'offset' => $offset,
+            		'limit' => $limit,
+            		'extra_where' => ['IN',$this->childrenAdminIds]
+            ];
+            $list = $this->model->getAdminList($params);
+            foreach ($list['rows'] as $k => &$v)
             {
                 $groups = isset($adminGroupName[$v['id']]) ? $adminGroupName[$v['id']] : [];
                 $v['groups'] = implode(',', array_keys($groups));
                 $v['groups_text'] = implode(',', array_values($groups));
             }
             unset($v);
-            $result = array("total" => $total, "rows" => $list);
 
-            return json($result);
+            return json($list);
         }
         return $this->view->fetch();
     }
@@ -136,22 +131,33 @@ class Admin extends Backend
                 $params['salt'] = Random::alnum();
                 $params['password'] = md5(md5($params['password']) . $params['salt']);
                 $params['avatar'] = '/assets/img/avatar.png'; //设置新管理员默认头像。
-                $result = $this->model->validate('Admin.add')->save($params);
-                if ($result === false)
-                {
-                    $this->error($this->model->getError());
+                try {
+                	$this->model->startTrans();
+                	$result = $this->model->validate('Admin.add')->save($params);
+                	if ($result === false)
+                	{
+                		exception($this->model->getError());
+                	}
+                	$group = $this->request->post("group/a");
+                	
+                	//过滤不允许的组别,避免越权
+                	$group = array_intersect($this->childrenGroupIds, $group);
+                	$dataset = [];
+                	foreach ($group as $value)
+                	{
+                		$dataset[] = ['uid' => $this->model->id, 'group_id' => $value];
+                	}
+                	$result = model('AuthGroupAccess')->saveAll($dataset);
+                	if ($result === false)
+                	{
+                		exception(model('AuthGroupAccess')->getError());
+                	}
+                	$this->success();
+                } catch (\Exception $e) {
+                	$this->model->rollback();
+                	$this->error($e->getMessage());
                 }
-                $group = $this->request->post("group/a");
-
-                //过滤不允许的组别,避免越权
-                $group = array_intersect($this->childrenGroupIds, $group);
-                $dataset = [];
-                foreach ($group as $value)
-                {
-                    $dataset[] = ['uid' => $this->model->id, 'group_id' => $value];
-                }
-                model('AuthGroupAccess')->saveAll($dataset);
-                $this->success();
+                
             }
             $this->error();
         }

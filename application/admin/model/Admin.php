@@ -2,10 +2,9 @@
 
 namespace app\admin\model;
 
-use think\Model;
-use think\Session;
+use app\common\model\Base;
 
-class Admin extends Model
+class Admin extends Base
 {
 
     // 开启自动写入时间戳字段
@@ -30,5 +29,11 @@ class Admin extends Model
     {
         return $encrypt($password . $salt);
     }
-
+    
+    public function getAdminList($params=null){
+    	$data = $this->listConditions($params);
+    	$list = $data['model']->select();
+    	$rows = $this->formatList($list, $params);
+    	return ['total' => $data['total'], 'rows' => $rows ];
+    }
 }
