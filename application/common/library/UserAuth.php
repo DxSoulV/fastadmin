@@ -351,8 +351,8 @@ class UserAuth
             $user->logintime = $time;
             
             $user->save();
-            
-            //查询用户信息之后, 查询用户的登记昵称
+
+            //查询用户信息之后, 查询用户的积分等级
             $levelId = $user['level'];
             $levelName = Db::name("user_level")->where("level_id", $levelId)->column("level_name");
             $user['level_name'] = $levelName;
@@ -472,12 +472,21 @@ class UserAuth
     }
     
     /**
-     * 设置允许输出的字段
+     * 重新设置允许输出的字段
      * @param array $fields
      */
     public function setAllowFields($fields)
     {
         $this->allowFields = $fields;
+    }
+    
+    /**
+     * 追加设置允许输出的字段
+     * @param array $fields
+     */
+    public function addAllowFields($fields)
+    {
+        $this->allowFields .= $fields;
     }
     
     /**
@@ -773,18 +782,63 @@ class UserAuth
     }
     
     /**
+     * 设置user扩展属性， name 为数组则为批量设置
+     * @access public
+     * @param  string|array $name  配置参数名（支持二级配置 . 号分割）
+     * @param  mixed        $value 配置值
+     * @param  string       $range 作用域
+     * @return mixed
+     */
+    public static function set($name, $value = null, $range = '')
+    {
+        $range = $range ?: self::$range;
+        
+        if (!isset(self::$_user[$range])) self::$_user[$range] = [];
+        
+        // 字符串则表示单个配置设置
+        if (is_string($name)) {
+            if (!strpos($name, '.')) {
+                self::$_user[$range][strtolower($name)] = $value;
+            } else {
+                // 二维数组
+                $name = explode('.', $name, 2);
+                self::$_user[$range][strtolower($name[0])][$name[1]] = $value;
+            }
+            return $value;
+        }
+        
+        // 数组则表示批量设置
+        if (is_array($name)) {
+            if (!empty($value)) {
+                self::$_user[$range][$value] = isset(self::$_user[$range][$value]) ?
+                array_merge(self::$_user[$range][$value], $name) :
+                $name;
+                
+                return self::$_user[$range][$value];
+            }
+            
+            return self::$_user[$range] = array_merge(
+                self::$_user[$range], array_change_key_case($name)
+                );
+        }
+        
+        // 为空直接返回已有配置
+        return self::$_user[$range];
+    }
+    
+    /**
      * 获取等级
      * @return array
-    public function getRank()
+     */
+    public function getLevel()
     {
         if ($this->_logined){//登录才能获取等级
             $rank = $this->_user->level;
             if (!$rank)  {
                 return false;
             }
-            return  UserRanks::get( $rank);
+            return  \think\Db::name('user_level')->where('level_id',$rank)->column('level_id,level_name,level_img');
         }
     }
-     */
     
 }

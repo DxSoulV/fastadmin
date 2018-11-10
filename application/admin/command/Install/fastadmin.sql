@@ -621,5 +621,48 @@ INSERT INTO `fa_user_rule` (`id`,`pid`,`icon`,`name`,`title`,`condition`,`remark
 (18,17,'user/log/index','View','',0,1516015012,1537758859,3,'normal','fa fa-circle-o','','file');
 
 COMMIT;
+
+#
+# 增加用户等级表
+#
+DROP TABLE IF EXISTS `fa_user_level`;
+CREATE TABLE `fa_user_level` (
+  `level_id` smallint(4) unsigned NOT NULL AUTO_INCREMENT COMMENT '表id',
+  `level_name` varchar(30) DEFAULT NULL COMMENT '头衔名称',
+  `amount` decimal(10,2) DEFAULT NULL COMMENT '必要积分',
+  `discount` smallint(4) DEFAULT '0' COMMENT '折扣',
+  `describe` varchar(200) DEFAULT NULL COMMENT '头街描述',
+  `level_img` varchar(150) DEFAULT NULL COMMENT '标识图片',
+  PRIMARY KEY (`level_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='会员等级';
+
+#
+# 增加用户等级数据
+#
+BEGIN;
+INSERT INTO `fa_user_level` VALUES 
+(1,'天降玄铁',0.00,100,'若如初相见，若如初相恋','uploads/user/level/20181110/57edd6ae5d8b8.png'),
+(2,'百炼成钢',100,95,'','uploads/user/level/20181110/57edd6d446b75.png'),
+(3,'倔强青铜',500,90,'','uploads/user/level/20181110/57edd6efc8757.png'),
+(4,'秩序白银',1000,85,'','uploads/user/level/20181110/57edd70cbd0f5.png'),
+(5,'荣耀黄金',5000,80,'',NULL),
+(6,'尊贵铂金',10000,75,'',NULL),
+(7,'永恒钻石',50000,65,'',NULL),
+(8,'至尊星耀',100000,60,'',NULL),
+(9,'最强王者',1000000,50,'',NULL);
+COMMIT;
+#
+# 增加后台菜单“用户等级”
+#
+BEGIN;
+INSERT INTO `fa_auth_rule` (`id`,`type`,`pid`,`name`,`title`,`icon`,`condition`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`) VALUES 
+(161,'file',66,'user/level','会员等级','fa fa-circle-o','','',1,1541814848,1541814848,0,'normal'),
+(162,'file',161,'user/level/index','查看','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(163,'file',161,'user/level/add','添加','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(164,'file',161,'user/level/edit','编辑','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(165,'file',161,'user/level/del','删除','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(166,'file',161,'user/level/multi','批量更新','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal');
+COMMIT;
+
 SET FOREIGN_KEY_CHECKS = 1;
 
