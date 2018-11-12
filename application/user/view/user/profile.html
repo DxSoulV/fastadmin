@@ -45,7 +45,7 @@
                             <button id="plupload-avatar" class="plupload" data-mimetype="png,jpg,jpeg,gif" data-input-id="c-avatar"><i class="fa fa-upload"></i> {:__('Upload')}</button>
                         </div>
 						<h3 class="profile-username text-center">{$user.username}
-							<img width="20" height="20" src="__CDN__{$level[$user['level']]['level_img']}" title="{$level[$user['level']]['level_name']}"/>
+							<img width="20" height="20" src="__CDN__{$user.level_img}" title="{$user.level_name}"/>
 						</h3>
 	                    <div class="form-group">
 	                        <label class="control-label">{:__('Nickname')}:</label>

@@ -15,7 +15,7 @@ class Profile extends Userend
     {
         //设置过滤方法
         $this->request->filter(['strip_tags']);
-        $this->assign('level',$this->auth->getLevel());        
+        $this->assign('user',$this->auth->getLevel());
         return $this->view->fetch('user/profile');
     }
             

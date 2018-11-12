@@ -27,7 +27,7 @@ class UserAuth
     //默认配置
     protected $config = [];
     protected $options = [];
-    protected $allowFields = ['id', 'username', 'nickname', 'mobile', 'avatar', 'score'];
+    protected $allowFields = ['nickname', 'mobile', 'avatar', 'score', 'bio'];
     //权限菜单
     protected $menus = [];
     //面包屑导航
@@ -486,7 +486,9 @@ class UserAuth
      */
     public function addAllowFields($fields)
     {
-        $this->allowFields .= $fields;
+        $this->allowFields = array_merge(
+            $this->allowFields, array_change_key_case($fields)
+        );
     }
     
     /**
@@ -786,44 +788,41 @@ class UserAuth
      * @access public
      * @param  string|array $name  配置参数名（支持二级配置 . 号分割）
      * @param  mixed        $value 配置值
-     * @param  string       $range 作用域
-     * @return mixed
+     * @return mixed 具有扩展属性的user对象
      */
-    public static function set($name, $value = null, $range = '')
+    public function set($name, $value = null)
     {
-        $range = $range ?: self::$range;
         
-        if (!isset(self::$_user[$range])) self::$_user[$range] = [];
+        if (!isset($this->_user)) $this->_user = [];
         
         // 字符串则表示单个配置设置
         if (is_string($name)) {
             if (!strpos($name, '.')) {
-                self::$_user[$range][strtolower($name)] = $value;
+                $this->_user[strtolower($name)] = $value;
             } else {
                 // 二维数组
                 $name = explode('.', $name, 2);
-                self::$_user[$range][strtolower($name[0])][$name[1]] = $value;
+                $this->_user[strtolower($name[0])][$name[1]] = $value;
             }
             return $value;
         }
         
         // 数组则表示批量设置
         if (is_array($name)) {
-            if (!empty($value)) {
-                self::$_user[$range][$value] = isset(self::$_user[$range][$value]) ?
-                array_merge(self::$_user[$range][$value], $name) :
-                $name;
-                
-                return self::$_user[$range][$value];
-            }
-            
-            return self::$_user[$range] = array_merge(
-                self::$_user[$range], array_change_key_case($name)
-                );
+            foreach($name as $k=>$v){
+                if (!strpos($k, '.')) {
+                    $this->_user[strtolower($k)] = $v;
+                } else {
+                    // 二维数组
+                    $k = explode('.', $k, 2);
+                    $this->_user[strtolower($k[0])][$k[1]] = $v;
+                }                
+            }            
+            return $this->_user;
         }
         
         // 为空直接返回已有配置
-        return self::$_user[$range];
+        return $this->_user;
     }
     
     /**
@@ -837,7 +836,9 @@ class UserAuth
             if (!$rank)  {
                 return false;
             }
-            return  \think\Db::name('user_level')->where('level_id',$rank)->column('level_id,level_name,level_img');
+            $lv = \think\Db::name('user_level')->where('level_id',$rank)->find();//->column('level_id,level_name,level_img');
+            $this->addAllowFields(['level_name','level_img']);
+            return $this->set(['level_name'=>$lv['level_name'],'level_img'=>$lv['level_img']]);
         }
     }
     
