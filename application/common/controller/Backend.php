@@ -12,7 +12,7 @@ use think\Session;
 /**
  * 后台控制器基类
  */
-class Backend extends Controller
+class Backend extends Base
 {
 
     /**
@@ -212,25 +212,6 @@ class Backend extends Controller
     }
 
     /**
-     * 加载语言文件
-     * @param string $name
-     */
-    protected function loadlang($name)
-    {
-        Lang::load(APP_PATH . $this->request->module() . '/lang/' . $this->request->langset() . '/' . str_replace('.', '/', $name) . '.php');
-    }
-
-    /**
-     * 渲染配置信息
-     * @param mixed $name 键名或数组
-     * @param mixed $value 值
-     */
-    protected function assignconfig($name, $value = '')
-    {
-        $this->view->config = array_merge($this->view->config ? $this->view->config : [], is_array($name) ? $name : [$name => $value]);
-    }
-
-    /**
      * 生成查询所需要的条件,排序方式
      * @param mixed $searchfields 快速查询的字段
      * @param boolean $relationSearch 是否关联查询
@@ -316,32 +297,32 @@ class Backend extends Controller
                     $arr = array_slice(explode(',', $v), 0, 2);
                     if (stripos($v, ',') === false || !array_filter($arr))
                         continue;
-                    //当出现一边为空时改变操作符
-                    if ($arr[0] === '') {
-                        $sym = $sym == 'BETWEEN' ? '<=' : '>';
-                        $arr = $arr[1];
-                    } else if ($arr[1] === '') {
-                        $sym = $sym == 'BETWEEN' ? '>=' : '<';
-                        $arr = $arr[0];
-                    }
-                    $where[] = [$k, $sym, $arr];
-                    break;
+                        //当出现一边为空时改变操作符
+                        if ($arr[0] === '') {
+                            $sym = $sym == 'BETWEEN' ? '<=' : '>';
+                            $arr = $arr[1];
+                        } else if ($arr[1] === '') {
+                            $sym = $sym == 'BETWEEN' ? '>=' : '<';
+                            $arr = $arr[0];
+                        }
+                        $where[] = [$k, $sym, $arr];
+                        break;
                 case 'RANGE':
                 case 'NOT RANGE':
                     $v = str_replace(' - ', ',', $v);
                     $arr = array_slice(explode(',', $v), 0, 2);
                     if (stripos($v, ',') === false || !array_filter($arr))
                         continue;
-                    //当出现一边为空时改变操作符
-                    if ($arr[0] === '') {
-                        $sym = $sym == 'RANGE' ? '<=' : '>';
-                        $arr = $arr[1];
-                    } else if ($arr[1] === '') {
-                        $sym = $sym == 'RANGE' ? '>=' : '<';
-                        $arr = $arr[0];
-                    }
-                    $where[] = [$k, str_replace('RANGE', 'BETWEEN', $sym) . ' time', $arr];
-                    break;
+                        //当出现一边为空时改变操作符
+                        if ($arr[0] === '') {
+                            $sym = $sym == 'RANGE' ? '<=' : '>';
+                            $arr = $arr[1];
+                        } else if ($arr[1] === '') {
+                            $sym = $sym == 'RANGE' ? '>=' : '<';
+                            $arr = $arr[0];
+                        }
+                        $where[] = [$k, str_replace('RANGE', 'BETWEEN', $sym) . ' time', $arr];
+                        break;
                 case 'LIKE':
                 case 'LIKE %...%':
                     $where[] = [$k, 'LIKE', "%{$v}%"];
@@ -367,7 +348,7 @@ class Backend extends Controller
         };
         return [$where, $sort, $order, $offset, $limit];
     }
-
+    
     /**
      * 获取数据限制的管理员ID
      * 禁用数据限制时返回的是null
@@ -387,7 +368,7 @@ class Backend extends Controller
         }
         return $adminIds;
     }
-
+    
     /**
      * Selectpage的实现方法
      *
@@ -399,7 +380,7 @@ class Backend extends Controller
     {
         //设置过滤方法
         $this->request->filter(['strip_tags', 'htmlspecialchars']);
-
+        
         //搜索关键词,客户端输入以空格分开,这里接收为数组
         $word = (array)$this->request->request("q_word/a");
         //当前页
@@ -425,7 +406,7 @@ class Backend extends Controller
             $order[$v[0]] = $v[1];
         }
         $field = $field ? $field : 'name';
-
+        
         //如果有primaryvalue,说明当前是初始化传值
         if ($primaryvalue !== null) {
             $where = [$primarykey => ['in', $primaryvalue]];
@@ -454,10 +435,10 @@ class Backend extends Controller
                 $this->model->where($this->dataLimitField, 'in', $adminIds);
             }
             $datalist = $this->model->where($where)
-                ->order($order)
-                ->page($page, $pagesize)
-                ->field($this->selectpageFields)
-                ->select();
+            ->order($order)
+            ->page($page, $pagesize)
+            ->field($this->selectpageFields)
+            ->select();
             foreach ($datalist as $index => $item) {
                 unset($item['password'], $item['salt']);
                 $list[] = [
@@ -469,5 +450,5 @@ class Backend extends Controller
         //这里一定要返回有list这个字段,total是可选的,如果total<=list的数量,则会隐藏分页按钮
         return json(['list' => $list, 'total' => $total]);
     }
-
+    
 }

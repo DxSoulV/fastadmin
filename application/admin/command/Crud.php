@@ -124,7 +124,7 @@ class Crud extends Command
             ->addOption('model', 'm', Option::VALUE_OPTIONAL, 'model name', null)
             ->addOption('fields', 'i', Option::VALUE_OPTIONAL, 'model visible fields', null)
             ->addOption('force', 'f', Option::VALUE_OPTIONAL, 'force override or force delete,without tips', null)
-            ->addOption('local', 'l', Option::VALUE_OPTIONAL, 'local model', 1)
+            ->addOption('local', 'l', Option::VALUE_OPTIONAL, 'local model', 0)
             ->addOption('relation', 'r', Option::VALUE_OPTIONAL | Option::VALUE_IS_ARRAY, 'relation table name without prefix', null)
             ->addOption('relationmodel', 'e', Option::VALUE_OPTIONAL | Option::VALUE_IS_ARRAY, 'relation model name', null)
             ->addOption('relationforeignkey', 'k', Option::VALUE_OPTIONAL | Option::VALUE_IS_ARRAY, 'relation foreign key', null)
@@ -241,6 +241,8 @@ class Crud extends Command
 
         //模块
         $moduleName = 'admin';
+        $moduleNameUser = 'user';
+        $userPath = $adminPath . '../' . $moduleNameUser . DS;        
         $modelModuleName = $local ? $moduleName : 'common';
         $validateModuleName = $local ? $moduleName : 'common';
 
@@ -315,6 +317,7 @@ class Crud extends Command
         $iconName = is_file($iconPath) && stripos(file_get_contents($iconPath), '@fa-var-' . $table . ':') ? 'fa fa-' . $table : 'fa fa-circle-o';
 
         //控制器
+        list($controllerNamespace, $controllerName, $controllerFileUser, $controllerArrUser) = $this->getControllerData($moduleNameUser, $controller, $table);
         list($controllerNamespace, $controllerName, $controllerFile, $controllerArr) = $this->getControllerData($moduleName, $controller, $table);
         //模型
         list($modelNamespace, $modelName, $modelFile, $modelArr) = $this->getModelData($modelModuleName, $model, $table);
@@ -323,21 +326,29 @@ class Crud extends Command
 
         $controllerUrl = strtolower(implode('/', $controllerArr));
         $controllerBaseName = strtolower(implode(DS, $controllerArr));
-
+        $controllerUrlUser = strtolower(implode('/', $controllerArrUser));
+        $controllerBaseNameUser = strtolower(implode(DS, $controllerArrUser));
+        
         //视图文件
         $viewDir = $adminPath . 'view' . DS . $controllerBaseName . DS;
-
+        $viewDirUser = $userPath . 'view' . DS . $controllerBaseNameUser . DS;
+        
         //最终将生成的文件路径
         $javascriptFile = ROOT_PATH . 'public' . DS . 'assets' . DS . 'js' . DS . 'backend' . DS . $controllerBaseName . '.js';
+        $javascriptFileUser = ROOT_PATH . 'public' . DS . 'assets' . DS . 'js' . DS . 'userend' . DS . $controllerBaseName . '.js';
         $addFile = $viewDir . 'add.html';
         $editFile = $viewDir . 'edit.html';
         $indexFile = $viewDir . 'index.html';
-        $langFile = $adminPath . 'lang' . DS . Lang::detect() . DS . $controllerBaseName . '.php';
-
+        $addFileUser = $viewDirUser . 'add.html';
+        $editFileUser = $viewDirUser . 'edit.html';
+        $indexFileUser = $viewDirUser . 'index.html';
+        //语言包共用
+        $langFile = APP_PATH . 'lang' . DS . Lang::detect() . DS . $controllerBaseName . '.php';
+        
         //是否为删除模式
         $delete = $input->getOption('delete');
         if ($delete) {
-            $readyFiles = [$controllerFile, $modelFile, $validateFile, $addFile, $editFile, $indexFile, $langFile, $javascriptFile];
+            $readyFiles = [$controllerFile,$controllerFileUser, $modelFile, $validateFile, $addFile, $editFile, $indexFile,$addFileUser, $editFileUser, $indexFileUser, $langFile, $javascriptFile, $javascriptFileUser];
             foreach ($readyFiles as $k => $v) {
                 $output->warning($v);
             }
@@ -369,7 +380,10 @@ class Crud extends Command
         if (is_file($controllerFile) && !$force) {
             throw new Exception("controller already exists!\nIf you need to rebuild again, use the parameter --force=true ");
         }
-
+        if (is_file($controllerFileUser) && !$force) {
+            throw new Exception("controller already exists!\nIf you need to rebuild again, use the parameter --force=true ");
+        }        
+        
         //非覆盖模式时如果存在模型文件则报错
         if (is_file($modelFile) && !$force) {
             throw new Exception("model already exists!\nIf you need to rebuild again, use the parameter --force=true ");
@@ -381,7 +395,7 @@ class Crud extends Command
         }
 
         require $adminPath . 'common.php';
-
+        
         //从数据库中获取表字段信息
         $sql = "SELECT * FROM `information_schema`.`columns` "
             . "WHERE TABLE_SCHEMA = ? AND table_name = ? "
@@ -478,6 +492,7 @@ class Crud extends Command
             $appendAttrList = [];
             $controllerAssignList = [];
             $headingHtml = '{:build_heading()}';
+            $headingJs = '';
 
             //循环所有字段,开始构造视图的HTML和JS信息
             foreach ($columnList as $k => $v) {
@@ -695,6 +710,7 @@ class Crud extends Command
                     }
                     if ($this->headingFilterField && $this->headingFilterField == $field && $itemArr) {
                         $headingHtml = $this->getReplacedStub('html/heading-html', ['field' => $field]);
+                        $headingJs = $this->getReplacedStub('html/heading-js', ['field' => $field]);
                     }
                     //排序方式,如果有指定排序字段,否则按主键排序
                     $order = $field == $this->sortField ? $this->sortField : $order;
@@ -770,6 +786,7 @@ class Crud extends Command
                 'relationMethodList'      => '',
                 'controllerIndex'         => '',
                 'headingHtml'             => $headingHtml,
+                'headingJs'               => $headingJs,
                 'visibleFieldList'        => $fields ? "\$row->visible(['" . implode("','", array_filter(explode(',', $fields))) . "']);" : '',
                 'appendAttrList'          => implode(",\n", $appendAttrList),
                 'getEnumList'             => implode("\n\n", $getEnumArr),
@@ -826,6 +843,7 @@ class Crud extends Command
 
             // 生成控制器文件
             $result = $this->writeToFile('controller', $data, $controllerFile);
+            $result = $this->writeToFile('controller', $data, $controllerFileUser);
             // 生成模型文件
             $result = $this->writeToFile('model', $data, $modelFile);
 
@@ -845,8 +863,12 @@ class Crud extends Command
             $result = $this->writeToFile('add', $data, $addFile);
             $result = $this->writeToFile('edit', $data, $editFile);
             $result = $this->writeToFile('index', $data, $indexFile);
+            $result = $this->writeToFile('add', $data, $addFileUser);
+            $result = $this->writeToFile('edit', $data, $editFileUser);
+            $result = $this->writeToFile('index', $data, $indexFileUser);
             // 生成JS文件
             $result = $this->writeToFile('javascript', $data, $javascriptFile);
+            $result = $this->writeToFile('javascript', $data, $javascriptFileUser);
             // 生成语言文件
             if ($langList) {
                 $result = $this->writeToFile('lang', $data, $langFile);
@@ -858,6 +880,7 @@ class Crud extends Command
         //继续生成菜单
         if ($menu) {
             exec("php think menu -c {$controllerUrl}");
+            exec("php think usermenu -c {$controllerUrlUser}");
         }
 
         $output->info("Build Successed");
@@ -1264,7 +1287,7 @@ EOD;
             $selectfilter = ' data-mimetype="image/*"';
         }
         $multiple = substr($field, -1) == 's' ? ' data-multiple="true"' : ' data-multiple="false"';
-        $preview = ' data-preview-id="p-' . $field . '"';
+        $preview = $uploadfilter ? ' data-preview-id="p-' . $field . '"' : '';
         $previewcontainer = $preview ? '<ul class="row list-inline plupload-preview" id="p-' . $field . '"></ul>' : '';
         return <<<EOD
 <div class="input-group">

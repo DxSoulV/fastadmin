@@ -424,14 +424,14 @@ CREATE TABLE `fa_user` (
   `nickname` varchar(50) NOT NULL DEFAULT '' COMMENT '昵称',
   `password` varchar(32) NOT NULL DEFAULT '' COMMENT '密码',
   `salt` varchar(30) NOT NULL DEFAULT '' COMMENT '密码盐',
-  `email` varchar(100) NOT NULL DEFAULT '' COMMENT '电子邮箱',
+  `email` varchar(100) DEFAULT '' COMMENT '电子邮箱',
   `mobile` varchar(11) NOT NULL DEFAULT '' COMMENT '手机号',
   `avatar` varchar(255) NOT NULL DEFAULT '' COMMENT '头像',
   `level` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '等级',
   `gender` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '性别',
-  `birthday` date COMMENT '生日',
+  `birthday` date DEFAULT NULL COMMENT '生日',
   `bio` varchar(100) NOT NULL DEFAULT '' COMMENT '格言',
-  `score` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '积分',
+  `score` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '可用积分',
   `successions` int(10) unsigned NOT NULL DEFAULT '1' COMMENT '连续登录天数',
   `maxsuccessions` int(10) unsigned NOT NULL DEFAULT '1' COMMENT '最大连续登录天数',
   `prevtime` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '上次登录时间',
@@ -445,17 +445,51 @@ CREATE TABLE `fa_user` (
   `token` varchar(50) NOT NULL DEFAULT '' COMMENT 'Token',
   `status` varchar(30) NOT NULL DEFAULT '' COMMENT '状态',
   `verification` varchar(255) NOT NULL DEFAULT '' COMMENT '验证',
+  `userfrom` tinyint(3) DEFAULT '0' COMMENT '推荐人',
+  `lockmoney` decimal(11,2) DEFAULT '0.00' COMMENT '锁定金额',
+  `discount` decimal(10,2) DEFAULT '1.00' COMMENT '会员折扣，默认1不享受',
+  `paypwd` varchar(32) DEFAULT NULL COMMENT '支付密码',
+  `usermoney` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '现金余额',
+  `isshoper` tinyint(3) NOT NULL DEFAULT '0' COMMENT '是否店主',
+  `totalscore` int(11) DEFAULT '0' COMMENT '总积分',
+  `user_money` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '用户金额',
+  `frozen_money` decimal(10,2) DEFAULT '0.00' COMMENT '冻结金额',
+  `distribut_money` decimal(10,2) DEFAULT '0.00' COMMENT '累积分佣金额',
+  `underling_number` int(5) DEFAULT '0' COMMENT '用户下线总数',
+  `address_id` mediumint(8) unsigned NOT NULL DEFAULT '0' COMMENT '默认收货地址',
+  `qq` varchar(20) NOT NULL DEFAULT '' COMMENT 'QQ',
+  `oauth` varchar(10) DEFAULT '' COMMENT '第三方来源 wx weibo alipay',
+  `openid` varchar(100) DEFAULT NULL COMMENT '第三方唯一标示',
+  `unionid` varchar(100) DEFAULT NULL,
+  `province` int(6) DEFAULT '0' COMMENT '省',
+  `city` int(6) DEFAULT '0' COMMENT '市',
+  `district` int(6) DEFAULT '0' COMMENT '区',
+  `total_amount` decimal(10,2) DEFAULT '0.00' COMMENT '消费累计额度',
+  `is_lock` tinyint(1) DEFAULT '0' COMMENT '是否被锁定冻结',
+  `is_distribut` tinyint(1) DEFAULT '0' COMMENT '是否为分销商 0 否 1 是',
+  `first_leader` int(11) DEFAULT '0' COMMENT '第一个上级',
+  `second_leader` int(11) DEFAULT '0' COMMENT '第二个上级',
+  `third_leader` int(11) DEFAULT '0' COMMENT '第三个上级',
+  `message_mask` tinyint(1) NOT NULL DEFAULT '63' COMMENT '消息掩码',
+  `push_id` varchar(30) NOT NULL DEFAULT '' COMMENT '推送id',
+  `distribut_level` tinyint(2) DEFAULT '0' COMMENT '分销商等级',
+  `is_vip` tinyint(1) DEFAULT '0' COMMENT '是否为VIP ：0不是，1是',
+  `truename` char(50) DEFAULT NULL COMMENT '真实姓名',
+  `truename_images` varchar(255) DEFAULT NULL COMMENT '身份证',
+  `truename_validated` tinyint(1) DEFAULT '0' COMMENT '实名认证',
+  `mobile_validated` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '是否验证手机',
+  `email_validated` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '是否验证电子邮箱',
   PRIMARY KEY (`id`),
-  KEY `username` (`username`),
   KEY `email` (`email`),
-  KEY `mobile` (`mobile`)
+  KEY `mobile` (`mobile`),
+  KEY `username` (`username`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 ROW_FORMAT=COMPACT COMMENT='会员表';
 
 -- ----------------------------
 -- Records of fa_user
 -- ----------------------------
 BEGIN;
-INSERT INTO `fa_user` VALUES (1, 1, 'admin', 'admin', 'c13f62012fd6a8fdf06b3452a94430e5', 'rpR6Bv', 'admin@163.com', '13888888888', '/assets/img/avatar.png', 0, 0, '2017-04-15', '', 0, 1, 1, 1516170492, 1516171614, '127.0.0.1', 0, '127.0.0.1', 1491461418, 0, 1516171614, '', 'normal','');
+INSERT INTO `fa_user` VALUES (1,1,'admin','admin','c13f62012fd6a8fdf06b3452a94430e5','rpR6Bv','admin@163.com','13888888888','/assets/img/avatar.png',1,0,'2017-04-15','',5,3,3,1541820187,1541820390,'127.0.0.1',0,'127.0.0.1',1491461418,0,1541820390,'','normal','',0,0.00,1.00,NULL,0.00,0,0,0.00,0.00,0.00,0,0,'','',NULL,NULL,0,0,0,0.00,0,0,0,0,0,63,'',0,0,NULL,NULL,0,0,0);
 COMMIT;
 
 -- ----------------------------
@@ -494,25 +528,34 @@ CREATE TABLE `fa_user_rule` (
   `updatetime` int(10) DEFAULT NULL COMMENT '更新时间',
   `weigh` int(10) DEFAULT '0' COMMENT '权重',
   `status` enum('normal','hidden') DEFAULT NULL COMMENT '状态',
+  `icon` char(30) NOT NULL DEFAULT 'fa fa-circle-o' COMMENT '图标',
+  `condition` varchar(255) NOT NULL DEFAULT '' COMMENT '条件',
+  `type` enum('menu','file') NOT NULL DEFAULT 'file' COMMENT 'menu为菜单,file为权限节点',
   PRIMARY KEY (`id`)
 ) ENGINE=InnoDB AUTO_INCREMENT=13 DEFAULT CHARSET=utf8 ROW_FORMAT=COMPACT COMMENT='会员规则表';
-
--- ----------------------------
--- Records of fa_user_rule
--- ----------------------------
+#
+# 修改用户规则表相应记录
+#
 BEGIN;
-INSERT INTO `fa_user_rule` VALUES (1, 0, 'index', '前台', '', 1, 1516168079, 1516168079, 1, 'normal');
-INSERT INTO `fa_user_rule` VALUES (2, 0, 'api', 'API接口', '', 1, 1516168062, 1516168062, 2, 'normal');
-INSERT INTO `fa_user_rule` VALUES (3, 1, 'user', '会员模块', '', 1, 1515386221, 1516168103, 12, 'normal');
-INSERT INTO `fa_user_rule` VALUES (4, 2, 'user', '会员模块', '', 1, 1515386221, 1516168092, 11, 'normal');
-INSERT INTO `fa_user_rule` VALUES (5, 3, 'index/user/login', '登录', '', 0, 1515386247, 1515386247, 5, 'normal');
-INSERT INTO `fa_user_rule` VALUES (6, 3, 'index/user/register', '注册', '', 0, 1515386262, 1516015236, 7, 'normal');
-INSERT INTO `fa_user_rule` VALUES (7, 3, 'index/user/index', '会员中心', '', 0, 1516015012, 1516015012, 9, 'normal');
-INSERT INTO `fa_user_rule` VALUES (8, 3, 'index/user/profile', '个人资料', '', 0, 1516015012, 1516015012, 4, 'normal');
-INSERT INTO `fa_user_rule` VALUES (9, 4, 'api/user/login', '登录', '', 0, 1515386247, 1515386247, 6, 'normal');
-INSERT INTO `fa_user_rule` VALUES (10, 4, 'api/user/register', '注册', '', 0, 1515386262, 1516015236, 8, 'normal');
-INSERT INTO `fa_user_rule` VALUES (11, 4, 'api/user/index', '会员中心', '', 0, 1516015012, 1516015012, 10, 'normal');
-INSERT INTO `fa_user_rule` VALUES (12, 4, 'api/user/profile', '个人资料', '', 0, 1516015012, 1516015012, 3, 'normal');
+INSERT INTO `fa_user_rule` (`id`,`pid`,`name`,`title`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`,`icon`,`condition`,`type`) VALUES 
+(1,0,'dashboard','Dashboard','Dashboard tips',1,1516168079,1516168079,99,'normal','fa fa-dashboard','','file'),
+(2,0,'api','API接口','',1,1516168062,1537758838,2,'hidden','','','file'),
+(3,1,'dashboard/index','View','',0,1515386247,1515386247,5,'normal','fa fa-circle-o','','file'),
+(4,2,'api/user','会员模块','',1,1515386221,1537758859,11,'hidden','','','file'),
+(5,0,'user','User center','',1,1515386262,1516015236,7,'normal','fa fa-user-o','','file'),
+(6,5,'user/profile','Profile','',1,1516015012,1516015012,10,'normal','fa fa-circle-o','','file'),
+(7,6,'user/profile/index','View','',0,1516015012,1516015012,4,'normal','fa fa-circle-o','','file'),
+(8,6,'user/profile/edit','Edit','',0,1516015012,1516015012,4,'normal','fa fa-circle-o','','file'),
+(9,4,'api/user/login','登录','',0,1515386247,1537758859,6,'hidden','','','file'),
+(10,4,'api/user/register','注册','',0,1515386262,1537758859,8,'hidden','','','file'),
+(11,4,'api/user/index','会员中心','',0,1516015012,1537758859,10,'hidden','','','file'),
+(12,4,'api/user/profile','个人资料','',0,1516015012,1537758859,3,'hidden','','','file'),
+(13,5,'user/scorelog','积分日志','',1,1541045799,1541052272,9,'normal','fa fa-circle-o','','file'),
+(14,13,'user/scorelog/index','查看','',0,1541045799,1541050931,0,'normal','fa fa-circle-o','','file'),
+(15,5,'user/changepwd','Change password','',1,1541045799,1541056067,8,'normal','fa fa-circle-o','','file'),
+(16,15,'user/changepwd/index','View',NULL,0,1541045799,1541045799,0,'normal','fa fa-circle-o','','file'),
+(17,5,'user/log','User log','',1,1516015012,1541043105,7,'normal','fa fa-circle-o','','file'),
+(18,17,'user/log/index','View','',0,1516015012,1537758859,3,'normal','fa fa-circle-o','','file');
 COMMIT;
 
 -- ----------------------------
@@ -568,4 +611,66 @@ BEGIN;
 INSERT INTO `fa_version` (`id`, `oldversion`, `newversion`, `packagesize`, `content`, `downloadurl`, `enforce`, `createtime`, `updatetime`, `weigh`, `status`) VALUES
 (1, '1.1.1,2', '1.2.1', '20M', '更新内容', 'https://www.fastadmin.net/download.html', 1, 1520425318, 0, 0, 'normal');
 COMMIT;
+
+#
+# 增加用户日志表
+#
+DROP TABLE IF EXISTS `fa_user_log`;
+CREATE TABLE `fa_user_log` (
+  `id` int(10) unsigned NOT NULL AUTO_INCREMENT COMMENT 'ID',
+  `user_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '用户ID',
+  `username` varchar(30) NOT NULL DEFAULT '' COMMENT '管理员名字',
+  `url` varchar(1500) NOT NULL DEFAULT '' COMMENT '操作页面',
+  `title` varchar(100) NOT NULL DEFAULT '' COMMENT '日志标题',
+  `content` text NOT NULL COMMENT '内容',
+  `ip` varchar(50) NOT NULL DEFAULT '' COMMENT 'IP',
+  `useragent` varchar(255) NOT NULL DEFAULT '' COMMENT 'User-Agent',
+  `createtime` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '操作时间',
+  PRIMARY KEY (`id`),
+  KEY `name` (`username`)
+) ENGINE=InnoDB AUTO_INCREMENT=322 DEFAULT CHARSET=utf8 ROW_FORMAT=COMPACT COMMENT='用户日志';
+
+#
+# 增加用户等级表
+#
+DROP TABLE IF EXISTS `fa_user_level`;
+CREATE TABLE `fa_user_level` (
+  `level_id` smallint(4) unsigned NOT NULL AUTO_INCREMENT COMMENT '表id',
+  `level_name` varchar(30) DEFAULT NULL COMMENT '头衔名称',
+  `amount` decimal(10,2) DEFAULT NULL COMMENT '必要积分',
+  `discount` smallint(4) DEFAULT '0' COMMENT '折扣',
+  `describe` varchar(200) DEFAULT NULL COMMENT '头街描述',
+  `level_img` varchar(150) DEFAULT NULL COMMENT '标识图片',
+  PRIMARY KEY (`level_id`)
+) ENGINE=InnoDB AUTO_INCREMENT=10 DEFAULT CHARSET=utf8 ROW_FORMAT=DYNAMIC COMMENT='会员等级';
+
+#
+# 增加用户等级数据
+#
+BEGIN;
+INSERT INTO `fa_user_level` VALUES 
+(1,'天降玄铁',0.00,100,'若如初相见，若如初相恋','/uploads/user/level/20181110/57edd6ae5d8b8.png'),
+(2,'百炼成钢',100,95,'','/uploads/user/level/20181110/57edd6d446b75.png'),
+(3,'倔强青铜',500,90,'','/uploads/user/level/20181110/57edd6efc8757.png'),
+(4,'秩序白银',1000,85,'','/uploads/user/level/20181110/57edd70cbd0f5.png'),
+(5,'荣耀黄金',5000,80,'',NULL),
+(6,'尊贵铂金',10000,75,'',NULL),
+(7,'永恒钻石',50000,65,'',NULL),
+(8,'至尊星耀',100000,60,'',NULL),
+(9,'最强王者',1000000,50,'',NULL);
+COMMIT;
+#
+# 增加后台菜单“用户等级”
+#
+BEGIN;
+INSERT INTO `fa_auth_rule` (`id`,`type`,`pid`,`name`,`title`,`icon`,`condition`,`remark`,`ismenu`,`createtime`,`updatetime`,`weigh`,`status`) VALUES 
+(161,'file',66,'user/level','会员等级','fa fa-circle-o','','',1,1541814848,1541814848,0,'normal'),
+(162,'file',161,'user/level/index','查看','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(163,'file',161,'user/level/add','添加','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(164,'file',161,'user/level/edit','编辑','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(165,'file',161,'user/level/del','删除','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal'),
+(166,'file',161,'user/level/multi','批量更新','fa fa-circle-o','','',0,1541814848,1541814848,0,'normal');
+COMMIT;
+
 SET FOREIGN_KEY_CHECKS = 1;
+

@@ -25,7 +25,7 @@ class Min extends Command
     {
         $this
                 ->setName('min')
-                ->addOption('module', 'm', Option::VALUE_REQUIRED, 'module name(frontend or backend),use \'all\' when build all modules', null)
+                ->addOption('module', 'm', Option::VALUE_REQUIRED, 'module name(frontend or backend or userend),use \'all\' when build all modules', null)
                 ->addOption('resource', 'r', Option::VALUE_REQUIRED, 'resource name(js or css),use \'all\' when build all resources', null)
                 ->addOption('optimize', 'o', Option::VALUE_OPTIONAL, 'optimize type(uglify|closure|none)', 'none')
                 ->setDescription('Compress js and css file');
@@ -37,7 +37,7 @@ class Min extends Command
         $resource = $input->getOption('resource') ?: '';
         $optimize = $input->getOption('optimize') ?: 'none';
 
-        if (!$module || !in_array($module, ['frontend', 'backend', 'all']))
+        if (!$module || !in_array($module, ['frontend', 'backend','userend', 'all']))
         {
             throw new Exception('Please input correct module name');
         }
@@ -46,7 +46,7 @@ class Min extends Command
             throw new Exception('Please input correct resource name');
         }
 
-        $moduleArr = $module == 'all' ? ['frontend', 'backend'] : [$module];
+        $moduleArr = $module == 'all' ? ['frontend', 'backend', 'userend'] : [$module];
         $resourceArr = $resource == 'all' ? ['js', 'css'] : [$resource];
 
         $minPath = __DIR__ . DS . 'Min' . DS;

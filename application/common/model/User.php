@@ -102,7 +102,8 @@ class User Extends Model
      */
     public static function nextlevel($score = 0)
     {
-        $lv = array(1 => 0, 2 => 30, 3 => 100, 4 => 500, 5 => 1000, 6 => 2000, 7 => 3000, 8 => 5000, 9 => 8000, 10 => 10000);
+        //$lv = array(1 => 0, 2 => 30, 3 => 100, 4 => 500, 5 => 1000, 6 => 2000, 7 => 3000, 8 => 5000, 9 => 8000, 10 => 10000);
+        $lv = \think\Db::name('user_ranks')->column('level_id,amount');
         $level = 1;
         foreach ($lv as $key => $value)
         {

@@ -3,6 +3,7 @@
 namespace app\index\controller;
 
 use app\common\controller\Frontend;
+use app\common\model\UserLog;
 use think\Config;
 use think\Cookie;
 use think\Hook;
@@ -58,7 +59,7 @@ class User extends Frontend
      * @param $name
      * @return mixed
      */
-    public function _empty($name)
+    public function _empty($name='')
     {
         $data = Hook::listen("user_request_empty", $name);
         foreach ($data as $index => $datum) {
@@ -130,7 +131,7 @@ class User extends Frontend
                     $uc = new \addons\ucenter\library\client\Client();
                     $synchtml = $uc->uc_user_synregister($this->auth->id, $password);
                 }
-                $this->success(__('Sign up successful') . $synchtml, $url ? $url : url('user/index'));
+                $this->success(__('Sign up successful') . $synchtml, $url ? $url : url('user/index/index'));
             } else {
                 $this->error($this->auth->getError(), null, ['token' => $this->request->token()]);
             }
@@ -138,7 +139,7 @@ class User extends Frontend
         //判断来源
         $referer = $this->request->server('HTTP_REFERER');
         if (!$url && (strtolower(parse_url($referer, PHP_URL_HOST)) == strtolower($this->request->host()))
-            && !preg_match("/(user\/login|user\/register)/i", $referer)) {
+            && !preg_match("/(index\/user\/login|index\/user\/register)/i", $referer)) {
             $url = $referer;
         }
         $this->view->assign('url', $url);
@@ -182,6 +183,7 @@ class User extends Frontend
                 $this->error(__($validate->getError()), null, ['token' => $this->request->token()]);
                 return FALSE;
             }
+            UserLog::setTitle(__('Login'));
             if ($this->auth->login($account, $password)) {
                 $synchtml = '';
                 ////////////////同步到Ucenter////////////////
@@ -189,7 +191,7 @@ class User extends Frontend
                     $uc = new \addons\ucenter\library\client\Client();
                     $synchtml = $uc->uc_user_synlogin($this->auth->id);
                 }
-                $this->success(__('Logged in successful') . $synchtml, $url ? $url : url('user/index'));
+                $this->success(__('Logged in successful') . $synchtml, $url ? $url : url('user/index/index'));
             } else {
                 $this->error($this->auth->getError(), null, ['token' => $this->request->token()]);
             }
@@ -197,7 +199,7 @@ class User extends Frontend
         //判断来源
         $referer = $this->request->server('HTTP_REFERER');
         if (!$url && (strtolower(parse_url($referer, PHP_URL_HOST)) == strtolower($this->request->host()))
-            && !preg_match("/(user\/login|user\/register)/i", $referer)) {
+            && !preg_match("/(index\/user\/login|index\/user\/register)/i", $referer)) {
             $url = $referer;
         }
         $this->view->assign('url', $url);
@@ -218,7 +220,7 @@ class User extends Frontend
             $uc = new \addons\ucenter\library\client\Client();
             $synchtml = $uc->uc_user_synlogout();
         }
-        $this->success(__('Logout successful') . $synchtml, url('user/index'));
+        $this->success(__('Logout successful') . $synchtml, url('index/index'));
     }
 
     /**
