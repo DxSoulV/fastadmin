@@ -424,14 +424,14 @@ CREATE TABLE `fa_user` (
   `nickname` varchar(50) NOT NULL DEFAULT '' COMMENT '昵称',
   `password` varchar(32) NOT NULL DEFAULT '' COMMENT '密码',
   `salt` varchar(30) NOT NULL DEFAULT '' COMMENT '密码盐',
-  `email` varchar(100) NOT NULL DEFAULT '' COMMENT '电子邮箱',
+  `email` varchar(100) DEFAULT '' COMMENT '电子邮箱',
   `mobile` varchar(11) NOT NULL DEFAULT '' COMMENT '手机号',
   `avatar` varchar(255) NOT NULL DEFAULT '' COMMENT '头像',
   `level` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '等级',
   `gender` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '性别',
-  `birthday` date COMMENT '生日',
+  `birthday` date DEFAULT NULL COMMENT '生日',
   `bio` varchar(100) NOT NULL DEFAULT '' COMMENT '格言',
-  `score` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '积分',
+  `score` int(11) unsigned NOT NULL DEFAULT '0' COMMENT '可用积分',
   `successions` int(10) unsigned NOT NULL DEFAULT '1' COMMENT '连续登录天数',
   `maxsuccessions` int(10) unsigned NOT NULL DEFAULT '1' COMMENT '最大连续登录天数',
   `prevtime` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '上次登录时间',
@@ -445,17 +445,51 @@ CREATE TABLE `fa_user` (
   `token` varchar(50) NOT NULL DEFAULT '' COMMENT 'Token',
   `status` varchar(30) NOT NULL DEFAULT '' COMMENT '状态',
   `verification` varchar(255) NOT NULL DEFAULT '' COMMENT '验证',
+  `userfrom` tinyint(3) DEFAULT '0' COMMENT '推荐人',
+  `lockmoney` decimal(11,2) DEFAULT '0.00' COMMENT '锁定金额',
+  `discount` decimal(10,2) DEFAULT '1.00' COMMENT '会员折扣，默认1不享受',
+  `paypwd` varchar(32) DEFAULT NULL COMMENT '支付密码',
+  `usermoney` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '现金余额',
+  `isshoper` tinyint(3) NOT NULL DEFAULT '0' COMMENT '是否店主',
+  `totalscore` int(11) DEFAULT '0' COMMENT '总积分',
+  `user_money` decimal(10,2) NOT NULL DEFAULT '0.00' COMMENT '用户金额',
+  `frozen_money` decimal(10,2) DEFAULT '0.00' COMMENT '冻结金额',
+  `distribut_money` decimal(10,2) DEFAULT '0.00' COMMENT '累积分佣金额',
+  `underling_number` int(5) DEFAULT '0' COMMENT '用户下线总数',
+  `address_id` mediumint(8) unsigned NOT NULL DEFAULT '0' COMMENT '默认收货地址',
+  `qq` varchar(20) NOT NULL DEFAULT '' COMMENT 'QQ',
+  `oauth` varchar(10) DEFAULT '' COMMENT '第三方来源 wx weibo alipay',
+  `openid` varchar(100) DEFAULT NULL COMMENT '第三方唯一标示',
+  `unionid` varchar(100) DEFAULT NULL,
+  `province` int(6) DEFAULT '0' COMMENT '省',
+  `city` int(6) DEFAULT '0' COMMENT '市',
+  `district` int(6) DEFAULT '0' COMMENT '区',
+  `total_amount` decimal(10,2) DEFAULT '0.00' COMMENT '消费累计额度',
+  `is_lock` tinyint(1) DEFAULT '0' COMMENT '是否被锁定冻结',
+  `is_distribut` tinyint(1) DEFAULT '0' COMMENT '是否为分销商 0 否 1 是',
+  `first_leader` int(11) DEFAULT '0' COMMENT '第一个上级',
+  `second_leader` int(11) DEFAULT '0' COMMENT '第二个上级',
+  `third_leader` int(11) DEFAULT '0' COMMENT '第三个上级',
+  `message_mask` tinyint(1) NOT NULL DEFAULT '63' COMMENT '消息掩码',
+  `push_id` varchar(30) NOT NULL DEFAULT '' COMMENT '推送id',
+  `distribut_level` tinyint(2) DEFAULT '0' COMMENT '分销商等级',
+  `is_vip` tinyint(1) DEFAULT '0' COMMENT '是否为VIP ：0不是，1是',
+  `truename` char(50) DEFAULT NULL COMMENT '真实姓名',
+  `truename_images` varchar(255) DEFAULT NULL COMMENT '身份证',
+  `truename_validated` tinyint(1) DEFAULT '0' COMMENT '实名认证',
+  `mobile_validated` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '是否验证手机',
+  `email_validated` tinyint(1) unsigned NOT NULL DEFAULT '0' COMMENT '是否验证电子邮箱',
   PRIMARY KEY (`id`),
-  KEY `username` (`username`),
   KEY `email` (`email`),
-  KEY `mobile` (`mobile`)
+  KEY `mobile` (`mobile`),
+  KEY `username` (`username`)
 ) ENGINE=InnoDB AUTO_INCREMENT=2 DEFAULT CHARSET=utf8 ROW_FORMAT=COMPACT COMMENT='会员表';
 
 -- ----------------------------
 -- Records of fa_user
 -- ----------------------------
 BEGIN;
-INSERT INTO `fa_user` VALUES (1, 1, 'admin', 'admin', 'c13f62012fd6a8fdf06b3452a94430e5', 'rpR6Bv', 'admin@163.com', '13888888888', '/assets/img/avatar.png', 0, 0, '2017-04-15', '', 0, 1, 1, 1516170492, 1516171614, '127.0.0.1', 0, '127.0.0.1', 1491461418, 0, 1516171614, '', 'normal','');
+INSERT INTO `fa_user` VALUES (1,1,'admin','admin','c13f62012fd6a8fdf06b3452a94430e5','rpR6Bv','admin@163.com','13888888888','/assets/img/avatar.png',1,0,'2017-04-15','',5,3,3,1541820187,1541820390,'127.0.0.1',0,'127.0.0.1',1491461418,0,1541820390,'','normal','',0,0.00,1.00,NULL,0.00,0,0,0.00,0.00,0.00,0,0,'','',NULL,NULL,0,0,0,0.00,0,0,0,0,0,63,'',0,0,NULL,NULL,0,0,0);
 COMMIT;
 
 -- ----------------------------
@@ -615,10 +649,10 @@ CREATE TABLE `fa_user_level` (
 #
 BEGIN;
 INSERT INTO `fa_user_level` VALUES 
-(1,'天降玄铁',0.00,100,'若如初相见，若如初相恋','uploads/user/level/20181110/57edd6ae5d8b8.png'),
-(2,'百炼成钢',100,95,'','uploads/user/level/20181110/57edd6d446b75.png'),
-(3,'倔强青铜',500,90,'','uploads/user/level/20181110/57edd6efc8757.png'),
-(4,'秩序白银',1000,85,'','uploads/user/level/20181110/57edd70cbd0f5.png'),
+(1,'天降玄铁',0.00,100,'若如初相见，若如初相恋','/uploads/user/level/20181110/57edd6ae5d8b8.png'),
+(2,'百炼成钢',100,95,'','/uploads/user/level/20181110/57edd6d446b75.png'),
+(3,'倔强青铜',500,90,'','/uploads/user/level/20181110/57edd6efc8757.png'),
+(4,'秩序白银',1000,85,'','/uploads/user/level/20181110/57edd70cbd0f5.png'),
 (5,'荣耀黄金',5000,80,'',NULL),
 (6,'尊贵铂金',10000,75,'',NULL),
 (7,'永恒钻石',50000,65,'',NULL),
