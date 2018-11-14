@@ -302,7 +302,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             container.data("index", index + 1);
                             var row = row ? row : {};
                             var vars = {index: index, name: name, data: data, row: row};
-                            var html = template ? Template(template, vars) : Template.render(Form.config.fieldlisttpl, vars);
+                            var html = template ? Template.render(template, vars) : Template.render(Form.config.fieldlisttpl, vars);
                             $(html).insertBefore($(this).closest("dd"));
                             $(this).trigger("fa.event.appendfieldlist", $(this).closest("dd").prev());
                         });
