@@ -19,7 +19,7 @@ return [
     'app_namespace'          => 'app',
     // 应用调试模式
     'app_debug'              => Env::get('app.debug', false),
-    // 应用Trace
+    // 应用Trace，在 FastAdmin 后台建议将 trace 关闭
     'app_trace'              => Env::get('app.trace', false),
     // 应用模式状态
     'app_status'             => '',
