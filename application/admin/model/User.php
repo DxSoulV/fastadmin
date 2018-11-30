@@ -42,7 +42,7 @@ class User extends Model
         self::beforeUpdate(function ($row) {
             $changedata = $row->getChangedData();
             if (isset($changedata['money'])) {
-                $origin = $row->getOriginData();
+                $origin = $row->getData();
                 MoneyLog::create(['user_id' => $row['id'], 'money' => $changedata['money'] - $origin['money'], 'memo' => '管理员变更金额']);
             }
         });
