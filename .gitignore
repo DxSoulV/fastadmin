@@ -8,6 +8,7 @@
 /public/assets/addons/*
 /public/uploads/*
 .idea
+.vscode
 composer.lock
 *.log
 *.css.map
