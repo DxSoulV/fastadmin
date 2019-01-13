@@ -14,3 +14,4 @@ composer.lock
 !.gitkeep
 .env
 /.svn
+.vscode
