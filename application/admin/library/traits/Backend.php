@@ -7,8 +7,20 @@ use PhpOffice\PhpSpreadsheet\Cell\Coordinate;
 use PhpOffice\PhpSpreadsheet\Reader\Xlsx;
 use PhpOffice\PhpSpreadsheet\Reader\Xls;
 use PhpOffice\PhpSpreadsheet\Reader\Csv;
+
 trait Backend
 {
+    //设置关联查询JOIN预查询
+    protected $withModel = [];
+
+    /**
+     * 空操作
+     * @internal
+     */
+    public function _empty()
+    {
+        $this->error('好像迷路了……无法进行该操作！');
+    }
 
     /**
      * 排除前台提交过来的字段
@@ -48,16 +60,32 @@ trait Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-            $total = $this->model
-                ->where($where)
-                ->order($sort, $order)
-                ->count();
 
-            $list = $this->model
-                ->where($where)
-                ->order($sort, $order)
-                ->limit($offset, $limit)
-                ->select();
+            if ($this->withModel) {
+                $total = $this->model
+                    ->with($this->withModel)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->count();
+
+                $list = $this->model
+                    ->with($this->withModel)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->limit($offset, $limit)
+                    ->select();
+            } else {
+                $total = $this->model
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->count();
+
+                $list = $this->model
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->limit($offset, $limit)
+                    ->select();
+            }
 
             $list = collection($list)->toArray();
             $result = array("total" => $total, "rows" => $list);
