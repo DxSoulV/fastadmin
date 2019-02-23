@@ -64,6 +64,13 @@ define(['jquery', 'bootstrap', 'plupload', 'template'], function ($, undefined, 
                         urlArr.push(data.url);
                         inputObj.val(urlArr.join(",")).trigger("change");
                     }
+                    //如果有图片框则显示
+                    var image_id = $(button).data("image-id") ? $(button).data("image-id") : "";
+                    if (image_id) {
+                        var imageObj = $("#" + image_id);
+                        imageObj.attr('href', data.url);
+                        imageObj.children("img").attr('src', data.url);
+                    }
                     //如果有回调函数
                     var onDomUploadSuccess = $(button).data("upload-success");
                     if (onDomUploadSuccess) {
