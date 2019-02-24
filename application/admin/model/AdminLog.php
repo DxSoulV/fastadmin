@@ -45,7 +45,7 @@ class AdminLog extends Model
                 }
             }
         }
-        $title = self::$title;
+        $title = !empty($title) ? $title : self::$title;
         if (!$title)
         {
             $title = [];
