@@ -12,7 +12,7 @@ class {%modelName%} extends Model
 
     // 表名
     protected ${%modelTableType%} = '{%modelTableTypeName%}';
-    
+
     // 自动写入时间戳字段
     protected $autoWriteTimestamp = {%modelAutoWriteTimestamp%};
 
@@ -25,9 +25,9 @@ class {%modelName%} extends Model
     protected $append = [
 {%appendAttrList%}
     ];
-    
+
 {%modelInit%}
-    
+
 {%getEnumList%}
 
 {%getAttrList%}
