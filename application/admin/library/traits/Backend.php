@@ -13,6 +13,15 @@ trait Backend
 {
 
     /**
+     * 空操作
+     * @internal
+     */
+    public function _empty()
+    {
+        $this->error(__('An unexpected error occurred'));
+    }
+
+    /**
      * 排除前台提交过来的字段
      * @param $params
      * @return array

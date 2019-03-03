@@ -17,6 +17,8 @@ return [
     'Del'                                                   => '删除',
     'Delete'                                                => '删除',
     'Import'                                                => '导入',
+    'Download bulk import template'                         => '下载批量导入模版',
+    '%s template'                                           => '%s模版',
     'Export'                                                => '导出',
     'All'                                                   => '全部',
     'Detail'                                                => '详情',
