@@ -3,6 +3,9 @@
     <head>
         <!-- 加载样式及META信息 -->
         {include file="common/meta" /}
+        <script type="text/javascript">
+            if(self != top) { top.location = self.location; }
+        </script>
     </head>
     <body class="hold-transition skin-green sidebar-mini fixed {if $config.fastadmin.multiplenav}multiplenav{/if}" id="tabs">
         <div class="wrapper">
