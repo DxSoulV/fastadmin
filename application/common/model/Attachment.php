@@ -25,7 +25,7 @@ class Attachment extends Model
     {
         // 如果已经上传该资源，则不再记录
         self::beforeInsert(function ($model) {
-            if (self::where('url', '=', $model['url'])->find()) {
+            if (self::where('sha1', '=', $model['sha1'])->find()) {
                 return false;
             }
         });
