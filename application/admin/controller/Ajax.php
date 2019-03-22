@@ -124,9 +124,15 @@ class Ajax extends Backend
             $attachment = model("attachment");
             $attachment->data(array_filter($params));
             $attachment->save();
+
+            $lastId = empty($attachment['id'])
+                ? $attachment->where('sha1', '=', $params['sha1'])->value('id')
+                : $attachment['id'];
+
             \think\Hook::listen("upload_after", $attachment);
             $this->success(__('Upload successful'), null, [
-                'url' => $uploadDir . $splInfo->getSaveName()
+                'url' => $uploadDir . $splInfo->getSaveName(),
+                'id'  => $lastId
             ]);
         } else {
             // 上传失败获取错误信息
