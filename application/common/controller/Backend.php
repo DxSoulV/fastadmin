@@ -3,6 +3,7 @@
 namespace app\common\controller;
 
 use app\admin\library\Auth;
+use app\common\library\Fast;
 use think\Config;
 use think\Controller;
 use think\Hook;
@@ -121,13 +122,14 @@ class Backend extends Controller
         $path = str_replace('.', '/', $controllername) . '/' . $actionname;
 
         // 定义是否Addtabs请求
-        !defined('IS_ADDTABS') && define('IS_ADDTABS', input("addtabs") ? TRUE : FALSE);
+        Fast::$IS_ADDTABS = input("addtabs") ? TRUE : FALSE;
 
         // 定义是否Dialog请求
-        !defined('IS_DIALOG') && define('IS_DIALOG', input("dialog") ? TRUE : FALSE);
+        Fast::$IS_DIALOG = input("dialog") ? TRUE : FALSE;
+        $this->assign('IS_DIALOG', Fast::$IS_DIALOG);
 
         // 定义是否AJAX请求
-        !defined('IS_AJAX') && define('IS_AJAX', $this->request->isAjax());
+        Fast::$IS_AJAX = $this->request->isAjax();
 
         $this->auth = Auth::instance();
 
@@ -157,7 +159,7 @@ class Backend extends Controller
         }
 
         // 非选项卡时重定向
-        if (!$this->request->isPost() && !IS_AJAX && !IS_ADDTABS && !IS_DIALOG && input("ref") == 'addtabs') {
+        if (!$this->request->isPost() && !Fast::$IS_AJAX && !Fast::$IS_ADDTABS && !Fast::$IS_DIALOG && input("ref") == 'addtabs') {
             $url = preg_replace_callback("/([\?|&]+)ref=addtabs(&?)/i", function ($matches) {
                 return $matches[2] == '&' ? $matches[1] : '';
             }, $this->request->url());
