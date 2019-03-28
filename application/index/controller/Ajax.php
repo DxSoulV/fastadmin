@@ -21,12 +21,11 @@ class Ajax extends Frontend
      */
     public function lang()
     {
-        header('Content-Type: application/javascript');
         $callback = $this->request->get('callback');
         $controllername = input("controllername");
         $this->loadlang($controllername);
         //强制输出JSON Object
-        $result = jsonp(Lang::get(), 200, [], ['json_encode_param' => JSON_FORCE_OBJECT | JSON_UNESCAPED_UNICODE]);
+        $result = jsonp(Lang::get(), 200, ['Content-Type' => 'application/javascript'], ['json_encode_param' => JSON_FORCE_OBJECT | JSON_UNESCAPED_UNICODE]);
         return $result;
     }
     
