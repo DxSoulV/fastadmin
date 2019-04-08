@@ -431,6 +431,11 @@ class Backend extends Controller
         $searchfield = (array)$this->request->request("searchField/a");
         //自定义搜索条件
         $custom = (array)$this->request->request("custom/a");
+        // 返回哪些字段的内容
+        // 0 id name 字段
+        // 1 全部字段
+        $returnAllField = $this->request->request("returnAllField/d");
+
         //是否返回树形结构
         $istree = $this->request->request("isTree", 0);
         $ishtml = $this->request->request("isHtml", 0);
@@ -482,11 +487,13 @@ class Backend extends Controller
                 ->select();
             foreach ($datalist as $index => $item) {
                 unset($item['password'], $item['salt']);
-                $list[] = [
-                    $primarykey => isset($item[$primarykey]) ? $item[$primarykey] : '',
-                    $field      => isset($item[$field]) ? $item[$field] : '',
-                    'pid'       => isset($item['pid']) ? $item['pid'] : 0
-                ];
+                if($returnAllField == 0) {
+                    $list[] = [
+                        $primarykey => isset($item[$primarykey]) ? $item[$primarykey] : '',
+                        $field      => isset($item[$field]) ? $item[$field] : '',
+                        'pid'       => isset($item['pid']) ? $item['pid'] : 0
+                    ];
+                }
             }
             if($istree) {
                 $tree = Tree::instance();
@@ -501,7 +508,7 @@ class Backend extends Controller
             }
         }
         //这里一定要返回有list这个字段,total是可选的,如果total<=list的数量,则会隐藏分页按钮
-        return json(['list' => $list, 'total' => $total]);
+        return json(['list' => $returnAllField==0?$list:$datalist, 'total' => $total]);
     }
 
 }
