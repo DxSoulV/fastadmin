@@ -386,6 +386,12 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
         },
         api: {
             submit: function (form, success, error, submit) {
+                // input 为 disabled 属性的控件去掉只读,否则控件值提交不上去
+                var disabled_obj = $('input:disabled');
+                $.each(disabled_obj, function(i, j) {
+                    $(this).removeAttr('disabled');
+                });
+
                 if (form.size() === 0) {
                     Toastr.error("表单未初始化完成,无法提交");
                     return false;
