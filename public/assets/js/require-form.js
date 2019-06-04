@@ -426,7 +426,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                                 nonSelectedListLabel: '',
                                 selectedListLabel: '',
                                 filterTextClear: __('Show All'),
-                                filterPlaceHolder: __('filter'),
+                                filterPlaceHolder: __('Filter'),
                                 moveSelectedLabel: __('Select'),
                                 moveAllLabel: __('Select All'),
                                 removeSelectedLabel: __('Remove'),
