@@ -375,7 +375,27 @@ class FormBuilder
         $options['class'] = isset($options['class']) ? $options['class'] . (stripos($options['class'], 'form-control') !== false ? '' : ' slider form-control') : 'slider form-control';
         return $this->input('text', $name, $value, $options);
     }
-
+    /**
+     * 生成双边选择框
+     *
+     * @param string $name       名称
+     * @param mixed  $value
+     * @param string $url        数据源地址
+     * @param string $field      显示的字段名称,默认为name
+     * @param string $primaryKey 主键,数据库中保存的值,默认为id
+     * @param array  $options
+     * @return string
+     */
+    public function doublebox($name, $value, $url, $field = null, $primaryKey = null, $options = [])
+    {
+        $options = array_merge($options, ['data-source' => $url, 'data-field' => $field ? $field : 'name', 'data-primary-key' => $primaryKey ? $primaryKey : 'id']，'data-value' => $value ? $value : '');
+        $options['class'] = isset($options['class']) ? $options['class'] . 'doublebox' : 'doublebox';
+        $options['multiple'] = "true";
+        if (!isset($options['name'])) {
+            $options['name'] = $name;
+        }
+        return "<select{$options}></select>";
+    }
     /**
      * 生成下拉列表框
      *

@@ -392,6 +392,58 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                         });
                     });
                 }
+            },
+            doublebox: function(form){
+                require(['doublebox-bootstrap'], function () {
+                    var $doublebox = $('.doublebox', form);
+                    var options = $doublebox.data();
+                    $doublebox.height(options.height ? options.height : 100);
+                    var url = $doublebox.data('source');
+                    var value = $doublebox.data('value').toString();
+                    var keyField = $doublebox.data('primary-key') ? $doublebox.data('primary-key') : 'id';
+                    var showField = $doublebox.data('field') ? $doublebox.data('field') : 'name';
+                    var arrayValue = [];
+                    if (url !== '' && typeof (url) !== undefined && $.trim(url).length > 0) {
+                        $.get(url, {
+                            pageNumber:1,
+                            pageSize:9999,
+                            showField: showField,
+                            keyField: keyField
+                        }, function (data) {
+                            if (value !== '' && typeof (value) !== undefined && $.trim(value).length > 0) {
+                                value = value.split(',');
+                                $.each(value, function (key, val) {
+                                    for (let i = 0; i < data.list.length; i++) {
+                                        var element = data.list[i];
+                                        if (element[keyField].toString() === val.toString()) {
+                                            arrayValue.push(element);
+                                            data.list.splice(i--, 1);
+                                        }
+                                    }
+                                });
+                            }
+                            var defaults = {
+                                nonSelectedListLabel: '',
+                                selectedListLabel: '',
+                                filterTextClear: __('Show All'),
+                                filterPlaceHolder: __('filter'),
+                                moveSelectedLabel: __('Select'),
+                                moveAllLabel: __('Select All'),
+                                removeSelectedLabel: __('Remove'),
+                                removeAllLabel: __('Remove All'),
+                                preserveSelectionOnMove: 'moved',
+                                moveOnSelect: true,
+                                nonSelectedList: data.list,
+                                selectedList: arrayValue,
+                                optionValue: keyField,
+                                optionText: showField,
+                                doubleMove: true
+                            };
+                            var options = $.extend(defaults, options);
+                            $doublebox.doublebox(options);
+                        })
+                    }
+                });
             }
         },
         api: {
