@@ -365,7 +365,7 @@ if (!function_exists('hsv2rgb')) {
 
 if (!function_exists('console')) {
     /**
-     * 控制台输出
+     * 控制台调试输出
      * @param $var
      * @param string $level
      */
