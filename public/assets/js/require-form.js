@@ -392,6 +392,24 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                         });
                     });
                 }
+            },
+            tags: function(form){
+                if ($(".fastadmin-tags", form).size() > 0) {
+                    require(['tags'], function () {
+                        $(".fastadmin-tags", form).each(function(){
+                            let options = {
+                                confirmKeys: [13],
+                                cancelConfirmKeysOnEmpty: false
+                            }
+                            let num = $(this).data('num');
+                            if (num > 0){
+                                options.maxTags = num
+                            }
+
+                            $(this).tagsinput(options);
+                        });
+                    });
+                }
             }
         },
         api: {
