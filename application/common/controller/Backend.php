@@ -266,7 +266,7 @@ class Backend extends Controller
         if ($relationSearch) {
             if (!empty($this->model)) {
                 $name = \think\Loader::parseName(basename(str_replace('\\', '/', get_class($this->model))));
-                $tableName = $name . '.';
+                $tableName = Config::get('database.prefix') . $name . '.';
             }
             $sortArr = explode(',', $sort);
             foreach ($sortArr as $index => & $item) {
