@@ -37,7 +37,7 @@ class AdminLog extends Model
         if (!$content) {
             $content = request()->param();
             foreach ($content as $k => $v) {
-                if (is_string($v) && strlen($v) > 200 || stripos($k, 'password') !== false) {
+                if (is_string($v) && strlen($v) > 200 || stripos($k, 'password') !== false || is_array($v) || is_object($v)) {
                     unset($content[$k]);
                 }
             }
