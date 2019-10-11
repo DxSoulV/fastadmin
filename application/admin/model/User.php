@@ -29,6 +29,21 @@ class User extends Model
 
     protected static function init()
     {
+        self::beforeInsert(function ($row) {
+            $changed = $row->getChangedData();
+            $salt = \fast\Random::alnum();
+            $row->password = \app\common\library\Auth::instance()->getEncryptPassword($changed['password'], $salt);
+            $row->salt = $salt;
+            $row->nickname = $row->nickname ? $row->nickname : $row->username;
+            $row->joinip = $row->loginip = '127.0.0.1';
+            $row->jointime = request()->time();
+            //如果生日为空
+            if (isset($row->birthday) && empty($row->birthday)) {
+                unset($row->birthday);
+            }
+        });
+
+
         self::beforeUpdate(function ($row) {
             $changed = $row->getChangedData();
             //如果有修改密码
@@ -40,6 +55,10 @@ class User extends Model
                 } else {
                     unset($row->password);
                 }
+            }
+            //如果生日为空
+            if (isset($row->birthday) && empty($row->birthday)) {
+                unset($row->birthday);
             }
         });
 

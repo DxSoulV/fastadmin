@@ -13,6 +13,7 @@ class User extends Backend
 {
 
     protected $relationSearch = true;
+    protected $modelValidate = true;
 
 
     /**
@@ -58,6 +59,15 @@ class User extends Backend
             return json($result);
         }
         return $this->view->fetch();
+    }
+
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        $this->view->assign('groupList', build_select('row[group_id]', \app\admin\model\UserGroup::column('id,name'), 0, ['class' => 'form-control selectpicker']));
+        return parent::add();
     }
 
     /**
