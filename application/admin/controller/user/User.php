@@ -13,6 +13,7 @@ class User extends Backend
 {
 
     protected $relationSearch = true;
+    protected $modelValidate = true;
 
 
     /**
