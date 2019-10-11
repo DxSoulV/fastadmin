@@ -62,6 +62,15 @@ class User extends Backend
     }
 
     /**
+     * 添加
+     */
+    public function add()
+    {
+        $this->view->assign('groupList', build_select('row[group_id]', \app\admin\model\UserGroup::column('id,name'), 0, ['class' => 'form-control selectpicker']));
+        return parent::add();
+    }
+
+    /**
      * 编辑
      */
     public function edit($ids = NULL)
