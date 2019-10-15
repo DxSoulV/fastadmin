@@ -301,6 +301,10 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                         $(document).on('change keyup', ".fieldlist input,.fieldlist textarea,.fieldlist select", function () {
                             refresh($(this).closest("dl").data("name"));
                         });
+                        //监听时间选择器的事件
+                        $(document).on('dp.change','.datetimepicker', function (e) {
+                            refresh($(this).closest("dl").data("name"));
+                        });
                         //追加控制
                         $(".fieldlist", form).on("click", ".btn-append,.append", function (e, row) {
                             var container = $(this).closest("dl");
