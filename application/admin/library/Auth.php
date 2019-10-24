@@ -186,7 +186,7 @@ class Auth extends \fast\Auth
                 return false;
             }
         }
-        if (!isset($admin['loginip']) || $admin['loginip'] != request()->ip(0, false)) {
+        if (!isset($admin['loginip']) || $admin['loginip'] != request()->ip()) {
             return false;
         }
         $this->logined = true;
