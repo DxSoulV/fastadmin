@@ -128,7 +128,7 @@ trait Backend
                 } catch (PDOException $e) {
                     Db::rollback();
                     $this->error($e->getMessage());
-                } catch (Exception $e) {
+                } catch (\Exception $e) {
                     Db::rollback();
                     $this->error($e->getMessage());
                 }
@@ -179,7 +179,7 @@ trait Backend
                 } catch (PDOException $e) {
                     Db::rollback();
                     $this->error($e->getMessage());
-                } catch (Exception $e) {
+                } catch (\Exception $e) {
                     Db::rollback();
                     $this->error($e->getMessage());
                 }
@@ -218,7 +218,7 @@ trait Backend
             } catch (PDOException $e) {
                 Db::rollback();
                 $this->error($e->getMessage());
-            } catch (Exception $e) {
+            } catch (\Exception $e) {
                 Db::rollback();
                 $this->error($e->getMessage());
             }
@@ -255,7 +255,7 @@ trait Backend
         } catch (PDOException $e) {
             Db::rollback();
             $this->error($e->getMessage());
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Db::rollback();
             $this->error($e->getMessage());
         }
@@ -291,7 +291,7 @@ trait Backend
         } catch (PDOException $e) {
             Db::rollback();
             $this->error($e->getMessage());
-        } catch (Exception $e) {
+        } catch (\Exception $e) {
             Db::rollback();
             $this->error($e->getMessage());
         }
@@ -327,7 +327,7 @@ trait Backend
                     } catch (PDOException $e) {
                         Db::rollback();
                         $this->error($e->getMessage());
-                    } catch (Exception $e) {
+                    } catch (\Exception $e) {
                         Db::rollback();
                         $this->error($e->getMessage());
                     }
