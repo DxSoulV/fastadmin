@@ -38,7 +38,7 @@ class Attachment extends Backend
             if (isset($filterArr['mimetype']) && stripos($filterArr['mimetype'], ',') !== false) {
 				$mimetype=$filterArr['mimetype'];
 				unset($filterArr['mimetype']);
-                $this->request->get(['filter' => json_encode(array_merge($filterArr))]);
+                $this->request->get(['filter' => json_encode($filterArr)]);
                 $mimetypeQuery = function ($query) use ($mimetype) {
                     $mimetypeArr = explode(',', $mimetype);
                     foreach ($mimetypeArr as $index => $item) {
