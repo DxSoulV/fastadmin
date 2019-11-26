@@ -34,6 +34,7 @@ use ArrayAccess;
  * @method string timerange(string $name, string $value, array $options = []) static 时间区间组件
  * @method string datetimerange(string $name, string $value, array $options = []) static 日期时间区间组件
  * @method string fieldlist(string $name, string $value, string $title = null, string $template = null, array $options = []) static 字段列表组件
+ * @method string tablelist(string $name, string $value, string $title = null, string $template = null, array $options = []) static 字段列表组件
  * @method string cxselect(string $url, array $names = [], array $values = [], array $options = []) static 联动组件
  * @method string selectRange(string $name, string $begin, string $end, string $selected = null, array $options = []) static 选择数字区间
  * @method string selectYear(string $name, string $begin, string $end, string $selected = null, array $options = []) static 选择年
@@ -678,6 +679,43 @@ EOD;
     <dd><a href="javascript:;" class="btn btn-sm btn-success btn-append"><i class="fa fa-plus"></i> {$append}</a></dd>
     <textarea name="{$name}" class="form-control hide" cols="30" rows="5">{$value}</textarea>
 </dl>
+EOD;
+        return $html;
+    }
+
+        /**
+     * 生成动态表格列表组件
+     *
+     * @param string $name
+     * @param mixed  $value
+     * @param array  $title
+     * @param string $template
+     * @param array  $options
+     * @return string
+     */
+    public function tablelist($name, $value, $title = null, $template = null, $options = [])
+    {
+        $append = __('Append');
+        $template = $template ? 'data-template="' . $template . '"' : '';
+        $attributes = $this->attributes($options);
+        if (is_null($title)) {
+            $title = [__('Key'), __('Value')];
+        }
+        $ins = implode("\n", array_map(function ($value) {
+            return "<th>{$value}</th>";
+        }, $title));
+        $value = is_array($value) ? json_encode($value) : $value;
+        $html = <<<EOD
+<div class="tablelist" data-name="{$name}" {$template} {$attributes}>
+    <table class="table table-bordered table-condensed text-center">
+        <tr>
+        {$ins}
+        <th>操作</th>
+        </tr>
+    </table>
+    <a href="javascript:;" class="btn btn-sm btn-success btn-append"><i class="fa fa-plus"></i> {$append}</a>
+    <textarea name="{$name}" class="form-control hide" cols="30" rows="5">{$value}</textarea>
+</div>
 EOD;
         return $html;
     }
