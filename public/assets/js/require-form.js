@@ -1,12 +1,15 @@
-define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, Upload, Validator) {
+define(['jquery', 'bootstrap', 'upload', 'validator'], function($, undefined, Upload, Validator) {
     var Form = {
         config: {
-            fieldlisttpl: '<dd class="form-inline"><input type="text" name="<%=name%>[<%=index%>][key]" class="form-control" value="<%=row.key%>" size="10" /> <input type="text" name="<%=name%>[<%=index%>][value]" class="form-control" value="<%=row.value%>" /> <span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span> <span class="btn btn-sm btn-primary btn-dragsort"><i class="fa fa-arrows"></i></span></dd>'
+            fieldlisttpl: '<dd class="form-inline"><input type="text" name="<%=name%>[<%=index%>][key]" class="form-control" value="<%=row.key%>" size="10" /> <input type="text" name="<%=name%>[<%=index%>][value]" class="form-control" value="<%=row.value%>" /> <span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span> <span class="btn btn-sm btn-primary btn-dragsort"><i class="fa fa-arrows"></i></span></dd>',
+            tablelisttpl: '<tr><td><input type="text" name="<%=name%>[<%=index%>][key]" class="form-control" value="<%=row.key%>" size="10" /></td><td><input type="text" name="<%=name%>[<%=index%>][value]" class="form-control" value="<%=row.value%>" /></td><td><span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span> <span class="btn btn-sm btn-primary btn-dragsort"><i class="fa fa-arrows"></i></span></td></tr>'
         },
         events: {
-            validator: function (form, success, error, submit) {
+            validator: function(form, success, error, submit) {
                 if (!form.is("form"))
                     return;
+                let options = form.data("validator-options");
+                options = options && options.charAt(0) === '{' ? (new Function('return ' + options))() : {};
                 //绑定表单事件
                 form.validator($.extend({
                     validClass: 'has-success',
@@ -15,17 +18,17 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     formClass: 'n-default n-bootstrap',
                     msgClass: 'n-right',
                     stopOnError: true,
-                    display: function (elem) {
+                    display: function(elem) {
                         return $(elem).closest('.form-group').find(".control-label").text().replace(/\:/, '');
                     },
-                    dataFilter: function (data) {
+                    dataFilter: function(data) {
                         if (data.code === 1) {
                             return data.msg ? { "ok": data.msg } : '';
                         } else {
                             return data.msg;
                         }
                     },
-                    target: function (input) {
+                    target: function(input) {
                         var target = $(input).data("target");
                         if (target && $(target).size() > 0) {
                             return $(target);
@@ -37,12 +40,13 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                         }
                         return $msgbox;
                     },
-                    valid: function (ret) {
-                        var that = this, submitBtn = $(".layer-footer [type=submit]", form);
+                    valid: function(ret) {
+                        var that = this,
+                            submitBtn = $(".layer-footer [type=submit]", form);
                         that.holdSubmit(true);
                         submitBtn.addClass("disabled");
                         //验证通过提交表单
-                        var submitResult = Form.api.submit($(ret), function (data, ret) {
+                        var submitResult = Form.api.submit($(ret), function(data, ret) {
                             that.holdSubmit(false);
                             submitBtn.removeClass("disabled");
                             if (false === $(this).triggerHandler("success.form", [data, ret])) {
@@ -60,7 +64,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             var index = parent.Layer.getFrameIndex(window.name);
                             parent.Layer.close(index);
                             return false;
-                        }, function (data, ret) {
+                        }, function(data, ret) {
                             that.holdSubmit(false);
                             if (false === $(this).triggerHandler("error.form", [data, ret])) {
                                 return false;
@@ -79,30 +83,30 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                         }
                         return false;
                     }
-                }, form.data("validator-options") || {}));
+                }, options || {}));
 
                 //移除提交按钮的disabled类
                 $(".layer-footer [type=submit],.fixed-footer [type=submit],.normal-footer [type=submit]", form).removeClass("disabled");
             },
-            selectpicker: function (form) {
+            selectpicker: function(form) {
                 //绑定select元素事件
                 if ($(".selectpicker", form).size() > 0) {
-                    require(['bootstrap-select', 'bootstrap-select-lang'], function () {
+                    require(['bootstrap-select', 'bootstrap-select-lang'], function() {
                         $('.selectpicker', form).selectpicker();
-                        $(form).on("reset", function () {
-                            setTimeout(function () {
+                        $(form).on("reset", function() {
+                            setTimeout(function() {
                                 $('.selectpicker').selectpicker('refresh').trigger("change");
                             }, 1);
                         });
                     });
                 }
             },
-            selectpage: function (form) {
+            selectpage: function(form) {
                 //绑定selectpage元素事件
                 if ($(".selectpage", form).size() > 0) {
-                    require(['selectpage'], function () {
+                    require(['selectpage'], function() {
                         $('.selectpage', form).selectPage({
-                            eAjaxSuccess: function (data) {
+                            eAjaxSuccess: function(data) {
                                 data.list = typeof data.rows !== 'undefined' ? data.rows : (typeof data.list !== 'undefined' ? data.list : []);
                                 data.totalRow = typeof data.total !== 'undefined' ? data.total : (typeof data.totalRow !== 'undefined' ? data.totalRow : data.list.length);
                                 return data;
@@ -110,23 +114,23 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                         });
                     });
                     //给隐藏的元素添加上validate验证触发事件
-                    $(document).on("change", ".sp_hidden", function () {
+                    $(document).on("change", ".sp_hidden", function() {
                         $(this).trigger("validate");
                     });
-                    $(document).on("change", ".sp_input", function () {
+                    $(document).on("change", ".sp_input", function() {
                         $(this).closest(".sp_container").find(".sp_hidden").trigger("change");
                     });
-                    $(form).on("reset", function () {
-                        setTimeout(function () {
+                    $(form).on("reset", function() {
+                        setTimeout(function() {
                             $('.selectpage', form).selectPageClear();
                         }, 1);
                     });
                 }
             },
-            cxselect: function (form) {
+            cxselect: function(form) {
                 //绑定cxselect元素事件
                 if ($("[data-toggle='cxselect']", form).size() > 0) {
-                    require(['cxselect'], function () {
+                    require(['cxselect'], function() {
                         $.cxSelect.defaults.jsonName = 'name';
                         $.cxSelect.defaults.jsonValue = 'value';
                         $.cxSelect.defaults.jsonSpace = 'data';
@@ -134,22 +138,22 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     });
                 }
             },
-            citypicker: function (form) {
+            citypicker: function(form) {
                 //绑定城市远程插件
                 if ($("[data-toggle='city-picker']", form).size() > 0) {
-                    require(['citypicker'], function () {
-                        $(form).on("reset", function () {
-                            setTimeout(function () {
+                    require(['citypicker'], function() {
+                        $(form).on("reset", function() {
+                            setTimeout(function() {
                                 $("[data-toggle='city-picker']").citypicker('refresh');
                             }, 1);
                         });
                     });
                 }
             },
-            datetimepicker: function (form) {
+            datetimepicker: function(form) {
                 //绑定日期时间元素事件
                 if ($(".datetimepicker", form).size() > 0) {
-                    require(['bootstrap-datetimepicker'], function () {
+                    require(['bootstrap-datetimepicker'], function() {
                         var options = {
                             format: 'YYYY-MM-DD HH:mm:ss',
                             icons: {
@@ -171,10 +175,10 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     });
                 }
             },
-            daterangepicker: function (form) {
+            daterangepicker: function(form) {
                 //绑定日期时间元素事件
                 if ($(".datetimerange", form).size() > 0) {
-                    require(['bootstrap-daterangepicker'], function () {
+                    require(['bootstrap-daterangepicker'], function() {
                         var ranges = {};
                         ranges[__('Today')] = [Moment().startOf('day'), Moment().endOf('day')];
                         ranges[__('Yesterday')] = [Moment().subtract(1, 'days').startOf('day'), Moment().subtract(1, 'days').endOf('day')];
@@ -196,16 +200,16 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             },
                             ranges: ranges,
                         };
-                        var origincallback = function (start, end) {
+                        var origincallback = function(start, end) {
                             $(this.element).val(start.format(this.locale.format) + " - " + end.format(this.locale.format));
                             $(this.element).trigger('blur');
                         };
-                        $(".datetimerange", form).each(function () {
+                        $(".datetimerange", form).each(function() {
                             var callback = typeof $(this).data('callback') == 'function' ? $(this).data('callback') : origincallback;
-                            $(this).on('apply.daterangepicker', function (ev, picker) {
+                            $(this).on('apply.daterangepicker', function(ev, picker) {
                                 callback.call(picker, picker.startDate, picker.endDate);
                             });
-                            $(this).on('cancel.daterangepicker', function (ev, picker) {
+                            $(this).on('cancel.daterangepicker', function(ev, picker) {
                                 $(this).val('').trigger('blur');
                             });
                             $(this).daterangepicker($.extend(true, options, $(this).data()), callback);
@@ -213,23 +217,23 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     });
                 }
             },
-            plupload: function (form) {
+            plupload: function(form) {
                 //绑定plupload上传元素事件
                 if ($(".plupload", form).size() > 0) {
                     Upload.api.plupload($(".plupload", form));
                 }
             },
-            faselect: function (form) {
+            faselect: function(form) {
                 //绑定fachoose选择附件事件
                 if ($(".fachoose", form).size() > 0) {
-                    $(".fachoose", form).on('click', function () {
+                    $(".fachoose", form).on('click', function() {
                         var that = this;
                         var multiple = $(this).data("multiple") ? $(this).data("multiple") : false;
                         var mimetype = $(this).data("mimetype") ? $(this).data("mimetype") : '';
                         var admin_id = $(this).data("admin-id") ? $(this).data("admin-id") : '';
                         var user_id = $(this).data("user-id") ? $(this).data("user-id") : '';
                         parent.Fast.api.open("general/attachment/select?element_id=" + $(this).attr("id") + "&multiple=" + multiple + "&mimetype=" + mimetype + "&admin_id=" + admin_id + "&user_id=" + user_id, __('Choose'), {
-                            callback: function (data) {
+                            callback: function(data) {
                                 var button = $("#" + $(that).attr("id"));
                                 var maxcount = $(button).data("maxcount");
                                 var input_id = $(button).data("input-id") ? $(button).data("input-id") : "";
@@ -262,17 +266,17 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     });
                 }
             },
-            fieldlist: function (form) {
+            fieldlist: function(form) {
                 //绑定fieldlist
                 if ($(".fieldlist", form).size() > 0) {
-                    require(['dragsort', 'template'], function (undefined, Template) {
+                    require(['dragsort', 'template'], function(undefined, Template) {
                         //刷新隐藏textarea的值
-                        var refresh = function (name) {
+                        var refresh = function(name) {
                             var data = {};
                             var textarea = $("textarea[name='" + name + "']", form);
                             var container = textarea.closest("dl");
                             var template = container.data("template");
-                            $.each($("input,select,textarea", container).serializeArray(), function (i, j) {
+                            $.each($("input,select,textarea", container).serializeArray(), function(i, j) {
                                 var reg = /\[(\w+)\]\[(\w+)\]$/g;
                                 var match = reg.exec(j.name);
                                 if (!match)
@@ -284,7 +288,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                                 data[match[1]][match[2]] = j.value;
                             });
                             var result = template ? [] : {};
-                            $.each(data, function (i, j) {
+                            $.each(data, function(i, j) {
                                 if (j) {
                                     if (!template) {
                                         if (j.key != '') {
@@ -298,12 +302,13 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             textarea.val(JSON.stringify(result));
                         };
                         //监听文本框改变事件
-                        $(document).on('change keyup', ".fieldlist input,.fieldlist textarea,.fieldlist select", function () {
+                        $(document).on('blur change keyup', ".fieldlist input,.fieldlist textarea,.fieldlist select", function() {
                             refresh($(this).closest("dl").data("name"));
                         });
                         //追加控制
-                        $(".fieldlist", form).on("click", ".btn-append,.append", function (e, row) {
+                        $(".fieldlist", form).on("click", ".btn-append,.append", function(e, row) {
                             var container = $(this).closest("dl");
+                            var layout = container.data("layout");
                             var index = container.data("index");
                             var name = container.data("name");
                             var template = container.data("template");
@@ -311,28 +316,51 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             index = index ? parseInt(index) : 0;
                             container.data("index", index + 1);
                             var row = row ? row : {};
-                            var vars = {index: index, name: name, data: data, row: row};
-                            var html = template ? Template(template, vars) : Template.render(Form.config.fieldlisttpl, vars);
-                            $(html).insertBefore($(this).closest("dd"));
-                            $(this).trigger("fa.event.appendfieldlist", $(this).closest("dd").prev());
+                            var vars = { index: index, name: name, data: data, row: row };
+                            if (layout == 'table') {
+                                var table = $(container).children('table');
+                                var html = template ? Template(template, vars) : Template.render(Form.config.tablelisttpl, vars);
+                                $(html).insertAfter($(table).find("tr:last"));
+                                $(this).trigger("fa.event.appendfieldlist", $(table).find("tr:last"));
+                            } else {
+                                var html = template ? Template(template, vars) : Template.render(Form.config.fieldlisttpl, vars);
+                                $(html).insertBefore($(this).closest("dd"));
+                                $(this).trigger("fa.event.appendfieldlist", $(this).closest("dd").prev());
+                            }
                         });
                         //移除控制
-                        $(".fieldlist", form).on("click", "dd .btn-remove", function () {
+                        $(".fieldlist", form).on("click", "dd .btn-remove,tr .btn-remove", function() {
                             var container = $(this).closest("dl");
-                            $(this).closest("dd").remove();
+                            var layout = container.data("layout");
+                            if (layout == 'table') {
+                                $(this).closest("tr").remove();
+                            }else{
+                                $(this).closest("dd").remove();
+                            } 
                             refresh(container.data("name"));
                         });
                         //拖拽排序
-                        $("dl.fieldlist", form).dragsort({
-                            itemSelector: 'dd',
-                            dragSelector: ".btn-dragsort",
-                            dragEnd: function () {
-                                refresh($(this).closest("dl").data("name"));
-                            },
-                            placeHolderTemplate: "<dd></dd>"
+                        $("dl.fieldlist", form).each(function(index, element) {
+                            var layout = $(this).data("layout");
+                            var itemSelector = 'dd';
+                            var placeHolderTemplate = "<dd></dd>";
+                            if (layout == 'table') {
+                                itemSelector = 'tr';
+                                placeHolderTemplate = "<tr></tr>";
+                                element = $(element).children('table')
+                            }
+                            $(element).dragsort({
+                                itemSelector: itemSelector,
+                                dragSelector: ".btn-dragsort",
+                                dragEnd: function() {
+                                    refresh($(this).closest("dl").data("name"));
+                                },
+                                placeHolderTemplate: placeHolderTemplate
+                            });
                         });
+
                         //渲染数据
-                        $(".fieldlist", form).each(function () {
+                        $(".fieldlist", form).each(function() {
                             var container = this;
                             var textarea = $("textarea[name='" + $(this).data("name") + "']", form);
                             if (textarea.val() == '') {
@@ -342,9 +370,8 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             var json = {};
                             try {
                                 json = JSON.parse(textarea.val());
-                            } catch (e) {
-                            }
-                            $.each(json, function (i, j) {
+                            } catch (e) {}
+                            $.each(json, function(i, j) {
                                 $(".btn-append,.append", container).trigger('click', template ? j : {
                                     key: i,
                                     value: j
@@ -354,8 +381,8 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     });
                 }
             },
-            switcher: function (form) {
-                form.on("click", "[data-toggle='switcher']", function () {
+            switcher: function(form) {
+                form.on("click", "[data-toggle='switcher']", function() {
                     if ($(this).hasClass("disabled")) {
                         return false;
                     }
@@ -376,15 +403,15 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     return false;
                 });
             },
-            bindevent: function (form) {
+            bindevent: function(form) {
 
             },
-            slider: function (form) {
+            slider: function(form) {
                 if ($(".slider", form).size() > 0) {
-                    require(['bootstrap-slider'], function () {
-                        $('.slider').removeClass('hidden').css('width', function (index, value) {
+                    require(['bootstrap-slider'], function() {
+                        $('.slider').removeClass('hidden').css('width', function(index, value) {
                             return $(this).parents('.form-control').width();
-                        }).slider().on('slide', function (ev) {
+                        }).slider().on('slide', function(ev) {
                             var data = $(this).data();
                             if (typeof data.unit !== 'undefined') {
                                 $(this).parents('.form-control').siblings('.value').text(ev.value + data.unit);
@@ -395,7 +422,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
             }
         },
         api: {
-            submit: function (form, success, error, submit) {
+            submit: function(form, success, error, submit) {
                 if (form.size() === 0) {
                     Toastr.error("表单未初始化完成,无法提交");
                     return false;
@@ -413,10 +440,10 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                 var params = {};
                 var multipleList = $("[name$='[]']", form);
                 if (multipleList.size() > 0) {
-                    var postFields = form.serializeArray().map(function (obj) {
+                    var postFields = form.serializeArray().map(function(obj) {
                         return $(obj).prop("name");
                     });
-                    $.each(multipleList, function (i, j) {
+                    $.each(multipleList, function(i, j) {
                         if (postFields.indexOf($(this).prop("name")) < 0) {
                             params[$(this).prop("name")] = '';
                         }
@@ -428,13 +455,13 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                     url: url,
                     data: form.serialize() + (Object.keys(params).length > 0 ? '&' + $.param(params) : ''),
                     dataType: 'json',
-                    complete: function (xhr) {
+                    complete: function(xhr) {
                         var token = xhr.getResponseHeader('__token__');
                         if (token) {
                             $("input[name='__token__']").val(token);
                         }
                     }
-                }, function (data, ret) {
+                }, function(data, ret) {
                     $('.form-group', form).removeClass('has-feedback has-success has-error');
                     if (data && typeof data === 'object') {
                         //刷新客户端token
@@ -451,7 +478,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             return false;
                         }
                     }
-                }, function (data, ret) {
+                }, function(data, ret) {
                     if (data && typeof data === 'object' && typeof data.token !== 'undefined') {
                         $("input[name='__token__']").val(data.token);
                     }
@@ -463,7 +490,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                 });
                 return true;
             },
-            bindevent: function (form, success, error, submit) {
+            bindevent: function(form, success, error, submit) {
 
                 form = typeof form === 'object' ? form : $(form);
 
