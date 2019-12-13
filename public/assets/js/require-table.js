@@ -449,6 +449,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                                 src: Fast.api.cdnurl(value),
                             });
                         });
+                        $("html body").css('height',screen.height);
                         Layer.photos({
                             photos: {
                                 "start": $(this).parent().index(),
