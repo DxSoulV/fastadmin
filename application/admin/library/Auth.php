@@ -282,7 +282,8 @@ class Auth extends \fast\Auth
             }
         }
         // 取出所有分组
-        $groupList = \app\admin\model\AuthGroup::where(['status' => 'normal'])->select();
+//        $groupList = \app\admin\model\AuthGroup::where(['status' => 'normal'])->select();
+        $groupList = \app\admin\model\AuthGroup::all();
         $objList = [];
         foreach ($groups as $k => $v) {
             if ($v['rules'] === '*') {
