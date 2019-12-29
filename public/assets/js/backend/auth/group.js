@@ -50,6 +50,24 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'jstree'], function (
                         {field: 'pid', title: __('Parent')},
                         {field: 'name', title: __('Name'), align: 'left'},
                         {field: 'status', title: __('Status'), formatter: Table.api.formatter.status},
+                        {field: 'expiretime', title: __('Expire time'), formatter: function (value,row,index) {
+                            if (0 === value) {
+                                return '<a class="label label-success addtabsit">永久</a>';
+                            } else {
+                                if (value >= parseInt(new Date().getTime()/1000)) {
+                                    var date = new Date(value * 1000);
+                                    var Y = date.getFullYear() + '-';
+                                    var M = (date.getMonth() + 1 < 10 ? '0' + (date.getMonth() + 1) : date.getMonth() + 1) + '-';
+                                    var D = date.getDate() + ' ';
+                                    var h = date.getHours() + ':';
+                                    var m = date.getMinutes() + ':';
+                                    var s = date.getSeconds();
+                                    return '<a class="label label-success addtabsit">'+(Y + M + D + h + m + s)+'</a>';
+                                } else  {
+                                    return '<a class="label label-warning addtabsit">已过期</a>';
+                                }
+                            }
+                        }},
                         {
                             field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: function (value, row, index) {
                                 if (Config.admin.group_ids.indexOf(parseInt(row.id)) > -1) {
@@ -121,6 +139,18 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'jstree'], function (
                 });
                 $(document).on("click", "#expandall", function () {
                     $("#treeview").jstree($(this).prop("checked") ? "open_all" : "close_all");
+                });
+                //过期时间: 永久和选择时间
+                $(document).on("click", "#for_ever", function () {
+                    $("#expiretime-select").attr("style","display:none;");
+                    $("input[name='row[expiretime]']").val('0');
+                    $("#select_time").removeAttr("checked");
+                });
+                $(document).on("click", "#select_time", function () {
+                    $("#expiretime-select").attr("style","display:block;");
+                    $("#for_ever").removeAttr("checked");
+                    var nowDate = new Date();
+                    $("input[name='row[expiretime]']").val(nowDate.getFullYear() + '-' + (nowDate.getMonth()+1) + '-' + nowDate.getDate() + ' 23:59:59');
                 });
                 $("select[name='row[pid]']").trigger("change");
             },
