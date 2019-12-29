@@ -129,6 +129,7 @@ class Admin extends Backend
                 $params['salt'] = Random::alnum();
                 $params['password'] = md5(md5($params['password']) . $params['salt']);
                 $params['avatar'] = '/assets/img/avatar.png'; //设置新管理员默认头像。
+                $params['expiretime'] = $params['expiretime']==0 ? 0 : strtotime($params['expiretime']);
                 $result = $this->model->validate('Admin.add')->save($params);
                 if ($result === false) {
                     $this->error($this->model->getError());
@@ -174,6 +175,7 @@ class Admin extends Backend
                 } else {
                     unset($params['password'], $params['salt']);
                 }
+                $params['expiretime'] = $params['expiretime']==0 ? 0 : strtotime($params['expiretime']);
                 //这里需要针对username和email做唯一验证
                 $adminValidate = \think\Loader::validate('Admin');
                 $adminValidate->rule([
@@ -208,6 +210,7 @@ class Admin extends Backend
         foreach ($grouplist as $k => $v) {
             $groupids[] = $v['id'];
         }
+        $row['expiretime'] = $row['expiretime'] === 0 ? 0 : date("Y-m-d H:i:s", $row['expiretime']);
         $this->view->assign("row", $row);
         $this->view->assign("groupids", $groupids);
         return $this->view->fetch();

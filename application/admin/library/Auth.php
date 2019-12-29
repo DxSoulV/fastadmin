@@ -47,6 +47,10 @@ class Auth extends \fast\Auth
             $this->setError('Admin is forbidden');
             return false;
         }
+        if ($admin['expiretime'] < time() && $admin['expiretime']!=0) {
+            $this->setError('Admin is expired');
+            return false;
+        }
         if (Config::get('fastadmin.login_failure_retry') && $admin->loginfailure >= 10 && time() - $admin->updatetime < 86400) {
             $this->setError('Please try again after 1 day');
             return false;
@@ -282,7 +286,8 @@ class Auth extends \fast\Auth
             }
         }
         // 取出所有分组
-        $groupList = \app\admin\model\AuthGroup::where(['status' => 'normal'])->select();
+//        $groupList = \app\admin\model\AuthGroup::where(['status' => 'normal'])->select();
+        $groupList = \app\admin\model\AuthGroup::all();
         $objList = [];
         foreach ($groups as $k => $v) {
             if ($v['rules'] === '*') {
