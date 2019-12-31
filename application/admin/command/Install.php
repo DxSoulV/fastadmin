@@ -103,6 +103,23 @@ class Install extends Command
 
         \think\Cache::rm('__menu__');
 
+        // 生成站点配置文件
+        $config = [];
+        foreach (model('app\common\model\Config')->all() as $k => $v) {
+            $value = $v->toArray();
+            if (in_array($value['type'], ['selects', 'checkbox', 'images', 'files'])) {
+                $value['value'] = explode(',', $value['value']);
+            }
+            if ($value['type'] == 'array') {
+                $value['value'] = (array)json_decode($value['value'], true);
+            }
+            $config[$value['name']] = $value['value'];
+        }
+        file_put_contents(
+            APP_PATH . 'extra' . DS . 'site.php',
+            '<?php' . "\n\nreturn " . var_export($config, true) . ";"
+        );
+
         $output->info("Install Successed!");
     }
 }
