@@ -37,6 +37,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'email', title: __('Email')},
                         {field: 'status', title: __("Status"), formatter: Table.api.formatter.status},
                         {field: 'logintime', title: __('Login time'), formatter: Table.api.formatter.datetime, operate: 'RANGE', addclass: 'datetimerange', sortable: true},
+                        {field: 'expiretime', title: __('Expire time'), formatter: Table.api.formatter.expiretime, expireOn:'now'},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: function (value, row, index) {
                                 if(row.id == Config.admin.id){
                                     return '';
@@ -52,9 +53,27 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
         add: function () {
             Form.api.bindevent($("form[role=form]"));
+            Controller.api.bindevent();
         },
         edit: function () {
             Form.api.bindevent($("form[role=form]"));
+            Controller.api.bindevent();
+        },
+        api: {
+            bindevent: function () {
+                //过期时间: 永久和选择时间
+                $(document).on("click", "#for_ever", function () {
+                    $("#expiretime-select").attr("style","display:none;");
+                    $("input[name='row[expiretime]']").val('0');
+                    $("#select_time").removeAttr("checked");
+                });
+                $(document).on("click", "#select_time", function () {
+                    $("#expiretime-select").attr("style","display:block;");
+                    $("#for_ever").removeAttr("checked");
+                    var nowDate = new Date();
+                    $("input[name='row[expiretime]']").val(nowDate.getFullYear() + '-' + (nowDate.getMonth()+1) + '-' + nowDate.getDate() + ' 23:59:59');
+                });
+            }
         }
     };
     return Controller;

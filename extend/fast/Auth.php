@@ -153,11 +153,12 @@ class Auth
         }
 
         // 执行查询
+        $nowTime = time();
         $user_groups = Db::name($this->config['auth_group_access'])
             ->alias('aga')
             ->join('__' . strtoupper($this->config['auth_group']) . '__ ag', 'aga.group_id = ag.id', 'LEFT')
             ->field('aga.uid,aga.group_id,ag.id,ag.pid,ag.name,ag.rules')
-            ->where("aga.uid='{$uid}' and ag.status='normal'")
+            ->where("aga.uid='{$uid}' and ag.status='normal' and (ag.expiretime>={$nowTime} or ag.expiretime=0)")
             ->select();
         $groups[$uid] = $user_groups ?: [];
         return $groups[$uid];

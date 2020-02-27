@@ -111,6 +111,11 @@ class Group extends Backend
             // 如果当前组别不是超级管理员则需要过滤规则节点,不能超当前组别的权限
             $rules = in_array('*', $currentrules) ? $rules : array_intersect($currentrules, $rules);
             $params['rules'] = implode(',', $rules);
+            //日期转时间戳
+            $params['expiretime'] = empty($params['expiretime']) ? 0 : strtotime($params['expiretime']);
+            if (false === $params['expiretime']) {
+                $this->error(__('Invalid format of expire time'));
+            }
             if ($params) {
                 $this->model->create($params);
                 $this->success();
@@ -144,6 +149,11 @@ class Group extends Backend
                 $this->error(__('The parent group can not be its own child or itself'));
             }
             $params['rules'] = explode(',', $params['rules']);
+            //日期转时间戳
+            $params['expiretime'] = empty($params['expiretime']) ? 0 : strtotime($params['expiretime']);
+            if (false === $params['expiretime']) {
+                $this->error(__('Invalid format of expire time'));
+            }
 
             $parentmodel = model("AuthGroup")->get($params['pid']);
             if (!$parentmodel) {
@@ -180,6 +190,7 @@ class Group extends Backend
             $this->error();
             return;
         }
+        $row['expiretime'] = $row['expiretime'] === 0 ? 0 : date("Y-m-d H:i:s", $row['expiretime']);
         $this->view->assign("row", $row);
         return $this->view->fetch();
     }

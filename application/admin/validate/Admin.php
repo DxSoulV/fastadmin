@@ -11,10 +11,11 @@ class Admin extends Validate
      * 验证规则
      */
     protected $rule = [
-        'username' => 'require|regex:\w{3,12}|unique:admin',
+        'username' => 'require|max:50|unique:admin',
         'nickname' => 'require',
-        'password' => 'require|regex:\S{32}',
+        'password' => 'require',
         'email'    => 'require|email|unique:admin,email',
+        'expiretime' => 'require|integer'
     ];
 
     /**
@@ -33,8 +34,8 @@ class Admin extends Validate
      * 验证场景
      */
     protected $scene = [
-        'add'  => ['username', 'email', 'nickname', 'password'],
-        'edit' => ['username', 'email', 'nickname', 'password'],
+        'add'  => ['username', 'email', 'nickname', 'password', 'expiretime'],
+        'edit' => ['username', 'email', 'nickname', 'expiretime'],
     ];
 
     public function __construct(array $rules = [], $message = [], $field = [])
@@ -45,11 +46,6 @@ class Admin extends Validate
             'password' => __('Password'),
             'email'    => __('Email'),
         ];
-        $this->message = array_merge($this->message, [
-            'username.regex' => __('Please input correct username'),
-            'password.regex' => __('Please input correct password')
-        ]);
         parent::__construct($rules, $message, $field);
     }
-
 }

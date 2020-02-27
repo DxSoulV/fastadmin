@@ -599,6 +599,37 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                         return value ? Moment(parseInt(value) * 1000).format(datetimeFormat) : __('None');
                     }
                 },
+                expiretime: function (value, row, index) {
+                    if (!value && value!==0) {
+                        return __('None');
+                    }
+                    var result = '';
+                    var color = 'success';
+                    //永久标识
+                    var forerver = [0,'0000-00-00 00:00:00', '0000-00-00 00:00:00.000000'];
+                    if ($.inArray(value, forerver) !== -1) {
+                        result = "永久"
+                    } else  {
+                        //过期时间
+                        var expireTimestamp = Moment().unix();
+                        if (typeof this.expireOn !== 'undefined') {
+                            var condition = isNaN(this.expireOn) ? (this.expireOn.toLowerCase() !== 'now') : (this.expireOn !== 0);
+                            if (condition) {
+                                expireTimestamp = isNaN(this.expireOn) ? Moment(this.expireOn).unix() : Moment(parseInt(this.expireOn) * 1000).unix()
+                            }
+                        }
+                        //当前value时间
+                        var valueTimestamp = isNaN(value) ? Moment(value).unix() : Moment(parseInt(value) * 1000).unix();
+
+                        if (valueTimestamp >= expireTimestamp) {
+                            result = Moment(parseInt(valueTimestamp) * 1000).format('YYYY-MM-DD HH:mm:ss');
+                        } else  {
+                            result = '已过期';
+                            color = 'danger';
+                        }
+                    }
+                    return '<span class="label label-' + color + '">' + result + '</span>';
+                },
                 operate: function (value, row, index) {
                     var table = this.table;
                     // 操作配置
