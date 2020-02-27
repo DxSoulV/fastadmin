@@ -190,6 +190,24 @@ if (isset($_SERVER['REQUEST_METHOD']) && $_SERVER['REQUEST_METHOD'] == 'POST') {
             $adminName = substr(str_shuffle(str_repeat($x, ceil(10 / strlen($x)))), 1, 10) . '.php';
             rename($adminFile, ROOT_PATH . 'public' . DS . $adminName);
         }
+
+        // 生成站点配置文件
+        $config = [];
+        $config_list = $pdo->query("SELECT * FROM {$mysqlPrefix}config ORDER BY id ASC");
+        foreach ($config_list as $k => $v) {
+            if (in_array($v['type'], ['selects', 'checkbox', 'images', 'files'])) {
+                $v['value'] = explode(',', $v['value']);
+            }
+            if ($v['type'] == 'array') {
+                $v['value'] = (array)json_decode($v['value'], true);
+            }
+            $config[$v['name']] = $v['value'];
+        }
+        file_put_contents(
+            APP_PATH . 'extra' . DS . 'site.php',
+            '<?php' . "\n\nreturn " . var_export($config, true) . ";"
+        );
+
         echo "success|{$adminName}";
     } catch (PDOException $e) {
         $err = $e->getMessage();
