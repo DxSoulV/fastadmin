@@ -36,6 +36,28 @@ class Auth
         $this->options = array_merge($this->config, $options);
     }
 
+
+    /**
+     * 获取用户id
+     *
+     * @return int
+     */
+    public static function id()
+    {
+        $user = self::user();
+        return $user?$user['id']:null;
+    }
+
+    /**
+     * 获取User模型
+     *
+     * @return User
+     */
+    public static function user()
+    {
+        return (self::instance())->getUser();
+    }
+
     /**
      *
      * @param array $options 参数
