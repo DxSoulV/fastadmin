@@ -65,13 +65,13 @@
                 <!-- 账号信息下拉框 -->
                 <li class="dropdown user user-menu">
                     <a href="#" class="dropdown-toggle" data-toggle="dropdown">
-                        <img src="{$admin.avatar|cdnurl|htmlentities}" class="user-image" alt="{$admin.nickname|htmlentities}">
+                        <img src="{if $admin.avatar == '/assets/img/avatar.png'}{$admin.avatar}{else}{$admin.avatar|cdnurl|htmlentities}{/if}" class="user-image" alt="{$admin.nickname|htmlentities}">
                         <span class="hidden-xs">{$admin.nickname|htmlentities}</span>
                     </a>
                     <ul class="dropdown-menu">
                         <!-- User image -->
                         <li class="user-header">
-                            <img src="{$admin.avatar|cdnurl|htmlentities}" class="img-circle" alt="">
+                            <img src="{if $admin.avatar == '/assets/img/avatar.png'}{$admin.avatar}{else}{$admin.avatar|cdnurl|htmlentities}{/if}" class="img-circle" alt="">
 
                             <p>
                                 {$admin.nickname|htmlentities}
