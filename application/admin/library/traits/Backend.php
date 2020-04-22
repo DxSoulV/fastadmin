@@ -463,7 +463,7 @@ trait Backend
                     }
                 }
             }
-            $this->model->saveAll($insert);
+            $this->model->saveAll($insert, false);
         } catch (PDOException $exception) {
             $msg = $exception->getMessage();
             if (preg_match("/.+Integrity constraint violation: 1062 Duplicate entry '(.+)' for key '(.+)'/is", $msg, $matches)) {
