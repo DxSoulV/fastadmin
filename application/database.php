@@ -18,7 +18,7 @@ return [
     // 服务器地址
     'hostname'        => Env::get('database.hostname', '127.0.0.1'),
     // 数据库名
-    'database'        => Env::get('database.database', 'fastadmin'),
+    'database'        => Env::get('database.database', 'dev.fastadmin.tk'),
     // 用户名
     'username'        => Env::get('database.username', 'root'),
     // 密码
@@ -29,8 +29,8 @@ return [
     'dsn'             => '',
     // 数据库连接参数
     'params'          => [],
-    // 数据库编码默认采用utf8
-    'charset'         => Env::get('database.charset', 'utf8'),
+    // 数据库编码默认采用 utf8mb4
+    'charset'         => Env::get('database.charset', 'utf8mb4'),
     // 数据库表前缀
     'prefix'          => Env::get('database.prefix', 'fa_'),
     // 数据库调试模式
