@@ -250,7 +250,7 @@ class Config extends Backend
 				$this->error(__('Please input correct email'));
 			}
 			\think\Config::set('site', array_merge(\think\Config::get('site'), $row));
-			$email = new Email;
+			$email = new Email();
 			$result = $email
 				->to($receiver)
 				->subject(__("This is a test mail"))
