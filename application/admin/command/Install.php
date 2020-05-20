@@ -197,7 +197,7 @@ class Install extends Command
         $adminFile = ROOT_PATH . 'public' . DS . 'admin.php';
 
         // 数据库配置文件
-        $dbConfigFile = APP_PATH . 'database.php';
+        $dbConfigFile = CONF_PATH . 'database.php';
         $config = @file_get_contents($dbConfigFile);
         $callback = function ($matches) use ($mysqlHostname, $mysqlHostport, $mysqlUsername, $mysqlPassword, $mysqlDatabase, $mysqlPrefix) {
             $field = "mysql" . ucfirst($matches[1]);
@@ -232,7 +232,7 @@ class Install extends Command
         //修改站点名称
         if ($siteName != __('My Website')) {
             $instance->name('config')->where('name', 'name')->update(['value' => $siteName]);
-            $configFile = APP_PATH . 'extra' . DS . 'site.php';
+            $configFile = CONF_PATH . 'extra' . DS . 'site.php';
             $config = include $configFile;
             $configList = $instance->name("config")->select();
             foreach ($configList as $k => $value) {
@@ -240,7 +240,7 @@ class Install extends Command
                     $value['value'] = explode(',', $value['value']);
                 }
                 if ($value['type'] == 'array') {
-                    $value['value'] = (array)json_decode($value['value'], true);
+                    $value['value'] = (array) json_decode($value['value'], true);
                 }
                 $config[$value['name']] = $value['value'];
             }
@@ -271,7 +271,7 @@ class Install extends Command
         ];
 
         //数据库配置文件
-        $dbConfigFile = APP_PATH . 'database.php';
+        $dbConfigFile = CONF_PATH . 'database.php';
 
         if (version_compare(PHP_VERSION, '5.5.0', '<')) {
             throw new Exception(__("The current version %s is too low, please use PHP 5.5 or higher", PHP_VERSION));
