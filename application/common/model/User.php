@@ -43,6 +43,8 @@ class User extends Model
             //如果不需要启用首字母头像，请使用
             //$value = '/assets/img/avatar.png';
             $value = letter_avatar($data['nickname']);
+        }else{
+            $value =  cdnurl($value, true);
         }
         return $value;
     }
