@@ -135,6 +135,7 @@ class Ajax extends Backend
                 'storage'     => 'local',
                 'sha1'        => $sha1,
                 'extparam'    => json_encode($extparam),
+                'name'    => $fileInfo['name'],
             );
             $attachment = model("attachment");
             $attachment->data(array_filter($params));
