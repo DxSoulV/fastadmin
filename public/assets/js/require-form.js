@@ -299,6 +299,10 @@ define(['jquery', 'bootstrap', 'upload', 'validator'], function ($, undefined, U
                             });
                             textarea.val(JSON.stringify(result));
                         };
+                        // 移除之前绑定事件
+                        $(document).off('change keyup changed', ".fieldlist input,.fieldlist textarea,.fieldlist select");
+                        $(".fieldlist", form).off("click", ".btn-append,.append");
+                        $(".fieldlist", form).off("click", ".btn-remove");
                         //监听文本框改变事件
                         $(document).on('change keyup changed', ".fieldlist input,.fieldlist textarea,.fieldlist select", function () {
                             refresh($(this).closest(".fieldlist").data("name"));
