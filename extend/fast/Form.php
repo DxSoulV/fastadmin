@@ -521,7 +521,7 @@ class FormBuilder
             $no = $options['no'];
         }
         $selected = $no == $value ? "fa-flip-horizontal text-gray" : "";
-        $disabled = (isset($options['disabled']) && $options['disabled']) || in_array('disabled', $options) ? "disabled" : '';
+        $disabled = (isset($options['disabled']) && $options['disabled']) || in_array('disabled', $options, true) ? "disabled" : '';
         $color = isset($options['color']) ? $options['color'] : 'success';
         unset($options['yes'], $options['no'], $options['color'], $options['disabled']);
         $attr = $this->attributes($options);
