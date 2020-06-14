@@ -2,6 +2,7 @@
 
 return [
     'Id'                 => 'ID',
+    'name'                 => '名称',
     'Admin_id'           => '管理员ID',
     'User_id'            => '会员ID',
     'Url'                => '物理路径',

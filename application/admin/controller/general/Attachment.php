@@ -17,6 +17,10 @@ class Attachment extends Backend
      * @var \app\common\model\Attachment
      */
     protected $model = null;
+    /**
+     * 快速搜索时执行查找的字段
+     */
+    protected $searchFields = 'id,name';
 
     public function _initialize()
     {

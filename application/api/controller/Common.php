@@ -126,8 +126,9 @@ class Common extends Api
                 'uploadtime'  => time(),
                 'storage'     => 'local',
                 'sha1'        => $sha1,
+                'name'        => $fileInfo['name'],
             );
-            $attachment = model("attachment");
+            $attachment = $attachment = new \app\common\model\Attachment();
             $attachment->data(array_filter($params));
             $attachment->save();
             \think\Hook::listen("upload_after", $attachment);
