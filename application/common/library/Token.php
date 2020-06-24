@@ -108,7 +108,7 @@ class Token
      */
     public static function get($token, $default = false)
     {
-        return self::init()->get($token, $default);
+        return self::init()->get($token) ?: $default;
     }
 
     /**
@@ -151,9 +151,9 @@ class Token
      * @param  string $token Token标记
      * @return boolean
      */
-    public static function clear($user_id = null)
+    public static function clear($token = null)
     {
-        return self::init()->clear($user_id);
+        return self::init()->clear($token);
     }
 
 }
