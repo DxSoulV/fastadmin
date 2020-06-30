@@ -516,8 +516,10 @@ class Backend extends Controller
     {
         $token = $this->request->post('__token__');
 
+        $res = $this->validate(['__token__' => $token], ['token']);
+
         //验证Token
-        if (!Validate::is($token, "token", ['__token__' => $token])) {
+        if (!$res)) {
             $this->error(__('Token verification error'), '', ['__token__' => $this->request->token()]);
         }
 
