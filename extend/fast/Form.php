@@ -1015,7 +1015,7 @@ EOD;
         $uploadBtn = $upload ? $this->button('<i class="fa fa-upload"></i> ' . __('Upload'), array_merge($options, $uploadAttr)) : '';
         $options = [
             'id'            => "fachoose-{$domname}",
-            'class'         => "btn btn-danger fachoose",
+            'class'         => "btn btn-primary fachoose",
             'data-input-id' => "c-{$domname}",
         ];
         if ($preview) {
