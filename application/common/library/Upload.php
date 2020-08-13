@@ -248,6 +248,9 @@ class Upload
         $destDir = RUNTIME_PATH . 'chunks';
         $fileName = $chunkid . "-" . $chunkindex . '.part';
         $destFile = $destDir . DS . $fileName;
+        if(!file_exists($destDir)) {
+            @mkdir($destDir, 0777， true);
+        }
         if (!move_uploaded_file($this->file->getPathname(), $destFile)) {
             throw new UploadException(__('Chunk file write error'));
         }
