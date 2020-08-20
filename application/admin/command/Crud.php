@@ -1303,11 +1303,12 @@ EOD;
     /**
      * 根据以下格式从备注信息中解析扩展信息
      * 
-     * =>{"search":true,"hidden":true,"memo":"从大到小排序"}
+     * =>{"search":true,"hidden":true,"memo":"从大到小排序","sortable":true}
      * 
      * search true 加入快速搜索字段中
      * hidden true 表格字段隐藏
      * memo "文字说明" 字段备注
+     * sortable true 开启字段排序
      */
     protected function getExtendsArray(& $comment){
         $extends = [];
@@ -1494,6 +1495,11 @@ EOD;
         // 表格列表默认隐藏字段
         if(isset($fieldExtends['hidden']) && $fieldExtends['hidden']){
             $html .= ", switchable: false, visible: false";
+        }
+
+        // 表格列表排序
+        if(isset($fieldExtends['sortable']) && $fieldExtends['sortable']){
+            $html .= ", sortable: true";
         }
 
         // 文件、图片、权重等字段默认不加入搜索栏，字符串类型默认LIKE
