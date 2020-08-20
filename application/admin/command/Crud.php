@@ -564,9 +564,15 @@ class Crud extends Command
             $controllerAssignList = [];
             $headingHtml = '{:build_heading()}';
             $recyclebinHtml = '';
+            $searchFields = [];
 
             //循环所有字段,开始构造视图的HTML和JS信息
             foreach ($columnList as $k => $v) {
+                $extends = $this->getExtendsArray($v['COLUMN_COMMENT']);
+                if(isset($extends['search']) && $extends['search']){
+                    $searchFields[] = $v['COLUMN_NAME'];
+                }
+
                 $field = $v['COLUMN_NAME'];
                 $itemArr = [];
                 // 这里构建Enum和Set类型的列表数据
@@ -886,6 +892,7 @@ class Crud extends Command
                 'getAttrList'             => implode("\n\n", $getAttrArr),
                 'setAttrList'             => implode("\n\n", $setAttrArr),
                 'modelInit'               => $modelInit,
+                'searchFields'            => implode(',', $searchFields),
             ];
 
             //如果使用关联模型
@@ -1276,6 +1283,22 @@ EOD;
             }
         }
         return $itemArr;
+    }
+
+    /**
+     * 根据以下格式从备注信息中解析扩展信息
+     * 
+     * =>{"search":true}
+     * 
+     * search true 加入快速搜索字段中
+     */
+    protected function getExtendsArray(& $comment){
+        $extends = [];
+        if (stripos($comment, '=>') !== false) {
+            list($comment, $extends) = explode('=>', $comment);
+            $extends = json_decode($extends, true);
+        }
+        return $extends;
     }
 
     protected function getFieldType(& $v)

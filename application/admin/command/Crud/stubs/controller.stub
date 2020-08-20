@@ -13,6 +13,11 @@ class {%controllerName%} extends Backend
 {
     
     /**
+     * 快速搜索时执行查找的字段
+     */
+    protected $searchFields = '{%searchFields%}';
+    
+    /**
      * {%modelName%}模型对象
      * @var \{%modelNamespace%}\{%modelName%}
      */
