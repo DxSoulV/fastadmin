@@ -858,6 +858,7 @@ class Crud extends Command
 
             //表注释
             $tableComment = $modelTableInfo['Comment'];
+            $tableExtends = $this->getExtendsArray($tableComment);
             $tableComment = mb_substr($tableComment, -1) == '表' ? mb_substr($tableComment, 0, -1) . '管理' : $tableComment;
 
             $modelInit = '';
@@ -908,6 +909,7 @@ class Crud extends Command
                 'setAttrList'             => implode("\n\n", $setAttrArr),
                 'modelInit'               => $modelInit,
                 'searchFields'            => implode(',', $searchFields),
+                'tableRemark'            => isset($tableExtends['remark']) && $tableExtends['remark'] ? $tableExtends['remark'] : '',
             ];
 
             //如果使用关联模型
