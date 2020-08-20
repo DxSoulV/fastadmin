@@ -572,6 +572,14 @@ class Crud extends Command
                 if(isset($extends['search']) && $extends['search']){
                     $searchFields[] = $v['COLUMN_NAME'];
                 }
+                // 解析字段备注
+                $memo = '';
+                if(isset($extends['memo']) && $extends['memo']){
+                    $memo = $extends['memo'];
+                    if(!preg_match('/^\<.*\>/i', $memo)){
+                        $memo = "<span class='help-block'>{$memo}</span>";
+                    }
+                }
 
                 $field = $v['COLUMN_NAME'];
                 $itemArr = [];
@@ -771,10 +779,17 @@ class Crud extends Command
                         }
                         //如果是图片或文件
                         if ($isUpload) {
-                            $formAddElement = $this->getImageUpload($field, $formAddElement);
-                            $formEditElement = $this->getImageUpload($field, $formEditElement);
+                            $formAddElement = $this->getImageUpload($field, $formAddElement, $memo);
+                            $formEditElement = $this->getImageUpload($field, $formEditElement, $memo);
                         }
                     }
+
+                    //添加备注
+                    if ($memo && (!isset($isUpload) || !$isUpload)){
+                        $formAddElement = $formAddElement . $memo;
+                        $formEditElement = $formEditElement . $memo;
+                    }
+
                     //构造添加和编辑HTML信息
                     $addList[] = $this->getFormGroup($field, $formAddElement);
                     $editList[] = $this->getFormGroup($field, $formEditElement);
@@ -1288,10 +1303,11 @@ EOD;
     /**
      * 根据以下格式从备注信息中解析扩展信息
      * 
-     * =>{"search":true,"hidden":true}
+     * =>{"search":true,"hidden":true,"memo":"从大到小排序"}
      * 
      * search true 加入快速搜索字段中
      * hidden true 表格字段隐藏
+     * memo "文字说明" 字段备注
      */
     protected function getExtendsArray(& $comment){
         $extends = [];
@@ -1409,7 +1425,7 @@ EOD;
      * @param string $content
      * @return string
      */
-    protected function getImageUpload($field, $content)
+    protected function getImageUpload($field, $content, $memo= '')
     {
         $uploadfilter = $selectfilter = '';
         if ($this->isMatchSuffix($field, $this->imageField)) {
@@ -1428,6 +1444,7 @@ EOD;
                 </div>
                 <span class="msg-box n-right" for="c-{$field}"></span>
             </div>
+            {$memo}
             {$previewcontainer}
 EOD;
     }
