@@ -793,7 +793,7 @@ class Crud extends Command
                     }
                     if (!$fields || in_array($field, explode(',', $fields))) {
                         //构造JS列信息
-                        $javascriptList[] = $this->getJsColumn($field, $v['DATA_TYPE'], $inputType && in_array($inputType, ['select', 'checkbox', 'radio']) ? '_text' : '', $itemArr);
+                        $javascriptList[] = $this->getJsColumn($field, $v['DATA_TYPE'], $inputType && in_array($inputType, ['select', 'checkbox', 'radio']) ? '_text' : '', $itemArr, $extends);
                     }
                     if ($this->headingFilterField && $this->headingFilterField == $field && $itemArr) {
                         $headingHtml = $this->getReplacedStub('html/heading-html', ['field' => $field, 'fieldName' => Loader::parseName($field, 1, false)]);
@@ -1288,9 +1288,10 @@ EOD;
     /**
      * 根据以下格式从备注信息中解析扩展信息
      * 
-     * =>{"search":true}
+     * =>{"search":true,"hidden":true}
      * 
      * search true 加入快速搜索字段中
+     * hidden true 表格字段隐藏
      */
     protected function getExtendsArray(& $comment){
         $extends = [];
@@ -1439,7 +1440,7 @@ EOD;
      * @param array  $itemArr
      * @return string
      */
-    protected function getJsColumn($field, $datatype = '', $extend = '', $itemArr = [])
+    protected function getJsColumn($field, $datatype = '', $extend = '', $itemArr = [], $fieldExtends= [])
     {
         $lang = mb_ucfirst($field);
         $formatter = '';
@@ -1471,6 +1472,11 @@ EOD;
         $searchList = str_replace(['":"', '"}', ')","'], ['":', '}', '),"'], $searchList);
         if ($itemArr) {
             $html .= ", searchList: " . $searchList;
+        }
+
+        // 表格列表默认隐藏字段
+        if(isset($fieldExtends['hidden']) && $fieldExtends['hidden']){
+            $html .= ", switchable: false, visible: false";
         }
 
         // 文件、图片、权重等字段默认不加入搜索栏，字符串类型默认LIKE
