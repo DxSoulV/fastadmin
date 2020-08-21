@@ -573,11 +573,11 @@ class Crud extends Command
                     $searchFields[] = $v['COLUMN_NAME'];
                 }
                 // 解析字段备注
-                $memo = '';
-                if(isset($extends['memo']) && $extends['memo']){
-                    $memo = $extends['memo'];
-                    if(!preg_match('/^\<.*\>/i', $memo)){
-                        $memo = "<span class='help-block'>{$memo}</span>";
+                $remark = '';
+                if(isset($extends['remark']) && $extends['remark']){
+                    $remark = $extends['remark'];
+                    if(!preg_match('/^\<.*\>/i', $remark)){
+                        $remark = "<span class='help-block'>{$remark}</span>";
                     }
                 }
 
@@ -779,15 +779,15 @@ class Crud extends Command
                         }
                         //如果是图片或文件
                         if ($isUpload) {
-                            $formAddElement = $this->getImageUpload($field, $formAddElement, $memo);
-                            $formEditElement = $this->getImageUpload($field, $formEditElement, $memo);
+                            $formAddElement = $this->getImageUpload($field, $formAddElement, $remark);
+                            $formEditElement = $this->getImageUpload($field, $formEditElement, $remark);
                         }
                     }
 
                     //添加备注
-                    if ($memo && (!isset($isUpload) || !$isUpload)){
-                        $formAddElement = $formAddElement . $memo;
-                        $formEditElement = $formEditElement . $memo;
+                    if ($remark && (!isset($isUpload) || !$isUpload)){
+                        $formAddElement = $formAddElement . $remark;
+                        $formEditElement = $formEditElement . $remark;
                     }
 
                     //构造添加和编辑HTML信息
@@ -1305,11 +1305,11 @@ EOD;
     /**
      * 根据以下格式从备注信息中解析扩展信息
      * 
-     * =>{"search":true,"hidden":true,"memo":"从大到小排序","sortable":true}
+     * =>{"search":true,"hidden":true,"remark":"从大到小排序","sortable":true}
      * 
      * search true 加入快速搜索字段中
      * hidden true 表格字段隐藏
-     * memo "文字说明" 字段备注
+     * remark "文字说明" 字段备注
      * sortable true 开启字段排序
      */
     protected function getExtendsArray(& $comment){
@@ -1428,7 +1428,7 @@ EOD;
      * @param string $content
      * @return string
      */
-    protected function getImageUpload($field, $content, $memo= '')
+    protected function getImageUpload($field, $content, $remark= '')
     {
         $uploadfilter = $selectfilter = '';
         if ($this->isMatchSuffix($field, $this->imageField)) {
@@ -1447,7 +1447,7 @@ EOD;
                 </div>
                 <span class="msg-box n-right" for="c-{$field}"></span>
             </div>
-            {$memo}
+            {$remark}
             {$previewcontainer}
 EOD;
     }
