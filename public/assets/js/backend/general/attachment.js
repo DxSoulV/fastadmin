@@ -112,7 +112,7 @@ define(['jquery', 'bootstrap', 'backend', 'form', 'table'], function ($, undefin
                         // 感觉用不上宽高
                         // {field: 'imagewidth', title: __('Imagewidth'), operate: false},
                         // {field: 'imageheight', title: __('Imageheight'), operate: false},
-                        {field: "imagetype", title: __("Imagetype"), operate: "IN"},
+                        {field: 'imagetype', title: __('Imagetype'), operate: 'IN'},
                         {
                             field: 'mimetype', title: __('Mimetype'), operate: 'LIKE %...%',
                             process: function (value, arg) {
