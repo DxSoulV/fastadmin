@@ -109,8 +109,10 @@ define(['jquery', 'bootstrap', 'backend', 'form', 'table'], function ($, undefin
                         {field: 'user_id', title: __('User_id'), formatter: Table.api.formatter.search, visible: false},
                         {field: 'url', title: __('Preview'), formatter: Controller.api.formatter.thumb, operate: false},
                         {field: 'filename', title: __('Filename'), formatter: Table.api.formatter.search, operate: 'like'},
-                        {field: 'imagewidth', title: __('Imagewidth'), operate: false},
-                        {field: 'imageheight', title: __('Imageheight'), operate: false},
+                        // 感觉用不上宽高
+                        // {field: 'imagewidth', title: __('Imagewidth'), operate: false},
+                        // {field: 'imageheight', title: __('Imageheight'), operate: false},
+                        {field: 'imagetype', title: __('Imagetype'), operate: 'IN'},
                         {
                             field: 'mimetype', title: __('Mimetype'), operate: 'LIKE %...%',
                             process: function (value, arg) {
