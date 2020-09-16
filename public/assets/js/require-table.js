@@ -14,10 +14,16 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
             titleForm: '', //为空则不显示标题，不定义默认显示：普通搜索
             idTable: 'commonTable',
             showExport: true,
-            exportDataType: "all",
+            exportDataType: "auto",
             exportTypes: ['json', 'xml', 'csv', 'txt', 'doc', 'excel'],
             exportOptions: {
                 fileName: 'export_' + Moment().format("YYYY-MM-DD"),
+                preventInjection: false,
+                mso: {
+                    onMsoNumberFormat: function (cell, row, col) {
+                        return !isNaN($(cell).text()) ? '\\@' : '';
+                    },
+                },
                 ignoreColumn: [0, 'operate'] //默认不导出第一列(checkbox)与操作(operate)列
             },
             pageSize: localStorage.getItem("pagesize") || 10,
@@ -237,6 +243,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                         });
                     }
                 });
+                var exportDataType = options.exportDataType;
                 // 处理选中筛选框后按钮的状态统一变更
                 table.on('check.bs.table uncheck.bs.table check-all.bs.table uncheck-all.bs.table post-body.bs.table', function (e) {
                     var allIds = table.bootstrapTable("getData").map(function (item) {
@@ -261,6 +268,10 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                     } else {
                         options.selectedIds = selectedIds;
                         options.selectedData = selectedData;
+                    }
+                    //如果导出类型为auto时则自动判断
+                    if (exportDataType === 'auto') {
+                        options.exportDataType = selectedIds.length > 0 ? 'selected' : 'all';
                     }
                     $(Table.config.disabledbtn, toolbar).toggleClass('disabled', !options.selectedIds.length);
 
