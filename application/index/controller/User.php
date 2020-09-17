@@ -244,6 +244,7 @@ class User extends Frontend
             ];
 
             $msg = [
+                'renewpassword.confirm' => '确认新密码和新密码不一致'
             ];
             $data = [
                 'oldpassword'   => $oldpassword,
