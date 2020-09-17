@@ -56,6 +56,7 @@ class Backend extends Controller
 
     /**
      * 是否是关联查询
+     * @deprecated 已使用自动判断
      */
     protected $relationSearch = false;
 
@@ -249,20 +250,18 @@ class Backend extends Controller
     /**
      * 生成查询所需要的条件,排序方式
      * @param mixed   $searchfields   快速查询的字段
-     * @param boolean $relationSearch 是否关联查询
      * @return array
      */
-    protected function buildparams($searchfields = null, $relationSearch = null)
+    protected function buildparams($searchfields = null)
     {
         $searchfields = is_null($searchfields) ? $this->searchFields : $searchfields;
-        $relationSearch = is_null($relationSearch) ? $this->relationSearch : $relationSearch;
         $search = $this->request->get("search", '');
         $filter = $this->request->get("filter", '');
         $op = $this->request->get("op", '', 'trim');
         $sort = $this->request->get("sort", !empty($this->model) && $this->model->getPk() ? $this->model->getPk() : 'id');
         $order = $this->request->get("order", "DESC");
         $offset = $this->request->get("offset/d", 0);
-        $limit = $this->request->get("limit/d", 10);
+        $limit = $this->request->get("limit/d", 999999);
         //新增自动计算页码
         $page = $limit ? intval($offset / $limit) + 1 : 1;
         if ($this->request->has("page")) {
@@ -273,20 +272,13 @@ class Backend extends Controller
         $op = (array)json_decode($op, true);
         $filter = $filter ? $filter : [];
         $where = [];
-        $name = '';
-        $tableName = '';
-        if ($relationSearch) {
-            if (!empty($this->model)) {
-                $name = $this->model->getTable();
-                $tableName = $name . '.';
-            }
-            $sortArr = explode(',', $sort);
-            foreach ($sortArr as $index => & $item) {
-                $item = stripos($item, ".") === false ? $tableName . trim($item) : $item;
-            }
-            unset($item);
-            $sort = implode(',', $sortArr);
+        $tableName = '__TABLE__.';
+        $sortArr = explode(',', $sort);
+        foreach ($sortArr as $index => & $item) {
+            $item = stripos($item, ".") === false ? $tableName . trim($item) : $item;
         }
+        unset($item);
+        $sort = implode(',', $sortArr);
         $adminIds = $this->getDataLimitAdminIds();
         if (is_array($adminIds)) {
             $where[] = [$tableName . $this->dataLimitField, 'in', $adminIds];
@@ -344,7 +336,7 @@ class Backend extends Controller
                     foreach ($v as $index => $item) {
                         $item = str_replace([' ', ',', "'"], '', $item);
                         $item = addslashes(htmlentities(strip_tags($item)));
-                        $where[] = "FIND_IN_SET('{$item}', `" . ($relationSearch ? str_replace('.', '`.`', $k) : $k) . "`)";
+                        $where[] = "FIND_IN_SET('{$item}', `" . str_replace('.', '`.`', $k) . "`)";
                     }
                     break;
                 case 'IN':
@@ -385,12 +377,12 @@ class Backend extends Controller
                         $arr = $arr[0];
                     }
                     $tableArr = explode('.', $k);
-                    if (count($tableArr) > 1 && $tableArr[0] != $name) {
+                    if (count($tableArr) > 1 && $tableArr[0] != '__TABLE__') {
                         //修复关联模型下时间无法搜索的BUG
                         $relation = Loader::parseName($tableArr[0], 1, false);
                         $this->model->alias([$this->model->$relation()->getTable() => $tableArr[0]]);
                     }
-                    $where[] = [$k, str_replace('RANGE', 'BETWEEN', $sym) . ' time', $arr];
+                    $where[] = [$k, str_replace('RANGE', 'BETWEEN', $sym) . ' TIME', $arr];
                     break;
                 case 'NULL':
                 case 'IS NULL':
@@ -471,7 +463,7 @@ class Backend extends Controller
         $ishtml = $this->request->request("isHtml", 0);
         if ($istree) {
             $word = [];
-            $pagesize = 99999;
+            $pagesize = 999999;
         }
         $order = [];
         foreach ($orderby as $k => $v) {
@@ -482,7 +474,7 @@ class Backend extends Controller
         //如果有primaryvalue,说明当前是初始化传值
         if ($primaryvalue !== null) {
             $where = [$primarykey => ['in', $primaryvalue]];
-            $pagesize = 99999;
+            $pagesize = 999999;
         } else {
             $where = function ($query) use ($word, $andor, $field, $searchfield, $custom) {
                 $logic = $andor == 'AND' ? '&' : '|';
