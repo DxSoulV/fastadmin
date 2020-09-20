@@ -215,6 +215,21 @@ class Install extends Command
             throw new Exception(__('The current permissions are insufficient to write the file %s', 'application/database.php'));
         }
 
+        // 生成Env配置文件
+        $envFile  = ROOT_PATH . '.env.sample';
+        $envStr   = @file_get_contents($envFile);
+        $callback = function ($matches) use ($mysqlHostname, $mysqlHostport, $mysqlUsername, $mysqlPassword, $mysqlDatabase, $mysqlPrefix) {
+            $field   = "mysql" . ucfirst($matches[1]);
+            $replace = $$field;
+            return "{$matches[1]} = {$replace}" . PHP_EOL;
+        };
+        $envConf  = preg_replace_callback('/(hostname|database|username|password|hostport|prefix)\s*=\s*(.*?)\n/', $callback, $envStr);
+
+        $result = @file_put_contents(ROOT_PATH . '.env', $envConf);
+        if (!$result) {
+            throw new Exception(__('The current permissions are insufficient to write the file %s', '.env'));
+        }
+
         // 变更默认管理员密码
         $adminPassword = $adminPassword ? $adminPassword : Random::alnum(8);
         $adminEmail = $adminEmail ? $adminEmail : "admin@admin.com";
