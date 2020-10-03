@@ -95,6 +95,7 @@ class Addon extends Command
                 ];
                 $this->writeToFile("addon", $data, $addonDir . ucfirst($name) . '.php');
                 $this->writeToFile("config", $data, $addonDir . 'config.php');
+                $this->writeToFile("configHtml", $data, $addonDir . 'config.html');
                 $this->writeToFile("info", $data, $addonDir . 'info.ini');
                 $this->writeToFile("controller", $data, $addonDir . 'controller' . DS . 'Index.php');
                 if ($createTableSql) {
