@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>{%name%}</title>
+  <!-- Loading Bootstrap -->
+  <link href="__CDN__/assets/css/backend{$Think.config.app_debug?'':'.min'}.css?v={$Think.config.site.version}" rel="stylesheet">
+
+  <!-- HTML5 shim, for IE6-8 support of HTML5 elements. All other JS at the end of file. -->
+  <!--[if lt IE 9]>
+    <script src="__CDN__/assets/js/html5shiv.js"></script>
+    <script src="__CDN__/assets/js/respond.min.js"></script>
+  <![endif]-->
+  <script type="text/javascript">
+      window.require = {config: JSON.parse(`{:json_encode(['config' => $config, 'site' => $site, 'info' => $info, 'lang' => $lang])}`)}
+  </script>
+</head>
+<body>
+    <p>{%name%}自定义配置页面</p>
+</body>
+<script src="__CDN__/assets/js/require{$Think.config.app_debug?'':'.min'}.js" data-main="__CDN__/assets/js/require-addons{$Think.config.app_debug?'':'.min'}.js?v={$site.version|htmlentities}"></script>
+</html>
