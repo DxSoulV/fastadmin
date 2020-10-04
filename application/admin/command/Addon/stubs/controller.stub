@@ -3,13 +3,39 @@
 namespace addons\{%addon%}\controller;
 
 use think\addons\Controller;
+use think\Lang;
 
 class Index extends Controller
 {
+    protected function _initialize()
+    {
+        parent::_initialize();
+
+        $this->view->assign('info', get_addon_info($this->addon));
+        $this->view->assign('lang', strip_tags($this->request->langset()));
+    }
+
+    public function lang()
+    {
+        header('Content-Type: application/javascript');
+        header("Cache-Control: public");
+        header("Pragma: cache");
+
+        $offset = 30 * 60 * 60 * 24; // 缓存一个月
+        header("Expires: " . gmdate("D, d M Y H:i:s", time() + $offset) . " GMT");
+
+        //默认只加载了控制器对应的语言名，你还根据控制器名来加载额外的语言包
+        return jsonp(Lang::get(), 200, [], ['json_encode_param' => JSON_FORCE_OBJECT | JSON_UNESCAPED_UNICODE]);
+    }
 
     public function index()
     {
         $this->error("当前插件暂无前台页面");
+    }
+
+    public function config()
+    {
+        return $this->view->fetch(ADDON_PATH . $this->addon . DS . 'config.html');
     }
 
 }

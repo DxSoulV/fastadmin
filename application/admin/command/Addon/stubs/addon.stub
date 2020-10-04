@@ -10,6 +10,8 @@ use think\Addons;
  */
 class {%addonClassName%} extends Addons
 {
+    // 启用自定义插件配置页
+    public $configView = false;
 
     /**
      * 插件安装方法

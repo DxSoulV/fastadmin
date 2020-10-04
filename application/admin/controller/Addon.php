@@ -90,6 +90,10 @@ class Addon extends Backend
             }
             $this->error(__('Parameter %s can not be empty', ''));
         }
+        $instance = get_addon_instance($name);
+        if (isset($instance->configView) && $instance->configView) {
+            $this->redirect('/addons/' . $name . '/index/config');
+        }
         $tips = [];
         foreach ($config as $index => &$item) {
             if ($item['name'] == '__tips__') {
@@ -98,8 +102,6 @@ class Addon extends Backend
             }
         }
         $this->view->assign("addon", ['info' => $info, 'config' => $config, 'tips' => $tips]);
-        $configFile = ADDON_PATH . $name . DS . 'config.html';
-        $viewFile = is_file($configFile) ? $configFile : '';
         return $this->view->fetch($viewFile);
     }
 
