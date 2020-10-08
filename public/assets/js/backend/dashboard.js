@@ -31,9 +31,9 @@ define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echart
                 },
                 yAxis: {},
                 grid: [{
-                    left: 'left',
-                    top: 'top',
-                    right: '10',
+                    left: 35,
+                    top: 10,
+                    right: 40,
                     bottom: 30
                 }],
                 series: [{
