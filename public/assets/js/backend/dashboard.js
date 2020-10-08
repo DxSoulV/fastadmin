@@ -1,4 +1,4 @@
-define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echarts-theme'], function ($, undefined, Backend, Datatable, Table, Echarts) {
+define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echarts-theme', 'template'], function ($, undefined, Backend, Datatable, Table, Echarts, undefined, Template) {
 
     var Controller = {
         index: function () {
@@ -15,7 +15,7 @@ define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echart
                     trigger: 'axis'
                 },
                 legend: {
-                    data: ['下单', '成交']
+                    data: [__('Sales'), __('Orders')]
                 },
                 toolbox: {
                     show: false,
@@ -29,37 +29,33 @@ define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echart
                     boundaryGap: false,
                     data: Orderdata.column
                 },
-                yAxis: {
-
-                },
+                yAxis: {},
                 grid: [{
-                        left: 'left',
-                        top: 'top',
-                        right: '10',
-                        bottom: 30
-                    }],
+                    left: 'left',
+                    top: 'top',
+                    right: '10',
+                    bottom: 30
+                }],
                 series: [{
-                        name: '成交',
-                        type: 'line',
-                        smooth: true,
-                        areaStyle: {
-                            normal: {
-                            }
-                        },
-                        lineStyle: {
-                            normal: {
-                                width: 1.5
-                            }
-                        },
-                        data: Orderdata.paydata
+                    name: __('Sales'),
+                    type: 'line',
+                    smooth: true,
+                    areaStyle: {
+                        normal: {}
                     },
+                    lineStyle: {
+                        normal: {
+                            width: 1.5
+                        }
+                    },
+                    data: Orderdata.paydata
+                },
                     {
-                        name: '下单',
+                        name: __('Orders'),
                         type: 'line',
                         smooth: true,
                         areaStyle: {
-                            normal: {
-                            }
+                            normal: {}
                         },
                         lineStyle: {
                             normal: {
@@ -92,11 +88,11 @@ define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echart
                         data: Orderdata.column
                     },
                     series: [{
-                            name: '成交',
-                            data: Orderdata.paydata
-                        },
+                        name: __('Sales'),
+                        data: Orderdata.paydata
+                    },
                         {
-                            name: '下单',
+                            name: __('Orders'),
                             data: Orderdata.createdata
                         }]
                 });
@@ -104,6 +100,13 @@ define(['jquery', 'bootstrap', 'backend', 'addtabs', 'table', 'echarts', 'echart
             $(window).resize(function () {
                 myChart.resize();
             });
+
+            $(document).on("click", ".btn-refresh", function () {
+                setTimeout(function () {
+                    myChart.resize();
+                }, 0);
+            });
+
         }
     };
 

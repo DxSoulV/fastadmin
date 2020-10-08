@@ -1,8 +1,7 @@
 /*
- * Skin: Black
+ * Skin: Black light
  * -----------
  */
-/* skin-black navbar */
 .skin-black-light .main-header {
   -webkit-box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.05);
   box-shadow: 0px 1px 1px rgba(0, 0, 0, 0.05);
@@ -15,10 +14,10 @@
   border-right: 1px solid #eee;
 }
 .skin-black-light .main-header .navbar {
-  background-color: #fff;
+  background-color: #222d32;
 }
 .skin-black-light .main-header .navbar .nav > li > a {
-  color: #333;
+  color: #fff;
 }
 .skin-black-light .main-header .navbar .nav > li > a:hover,
 .skin-black-light .main-header .navbar .nav > li > a:active,
@@ -27,50 +26,52 @@
 .skin-black-light .main-header .navbar .nav .open > a:hover,
 .skin-black-light .main-header .navbar .nav .open > a:focus,
 .skin-black-light .main-header .navbar .nav > .active > a {
-  background: #fff;
-  color: #999;
+  background: rgba(0, 0, 0, 0.3);
+  color: #f6f6f6;
+}
+.skin-black-light .main-header .navbar .nav-addtabs li > .close-tab {
+  color: #f6f6f6;
 }
 .skin-black-light .main-header .navbar .sidebar-toggle {
-  color: #333;
+  color: #fff;
 }
 .skin-black-light .main-header .navbar .sidebar-toggle:hover {
-  color: #999;
-  background: #fff;
+  color: #f6f6f6;
+  background: rgba(0, 0, 0, 0.3);
 }
 .skin-black-light .main-header .navbar > .sidebar-toggle {
   color: #333;
   border-right: 1px solid #eee;
 }
 .skin-black-light .main-header .navbar .navbar-nav > li > a {
-  border-right: 1px solid #eee;
+  color: #fff;
 }
 .skin-black-light .main-header .navbar .navbar-custom-menu .navbar-nav > li > a,
 .skin-black-light .main-header .navbar .navbar-right > li > a {
-  border-left: 1px solid #eee;
+  border-left: none;
   border-right-width: 0;
 }
-.skin-black-light .main-header > .logo {
-  background-color: #fff;
-  color: #333;
+.skin-black-light .main-header .logo {
+  background-color: #222d32;
+  color: #fff;
   border-bottom: 0 solid transparent;
-  border-right: 1px solid #eee;
 }
-.skin-black-light .main-header > .logo:hover {
-  background-color: #fcfcfc;
+.skin-black-light .main-header .logo:hover {
+  background-color: #202a2f;
 }
 @media (max-width: 767px) {
-  .skin-black-light .main-header > .logo {
-    background-color: #222;
+  .skin-black-light .main-header .logo {
+    background-color: #222d32;
     color: #fff;
     border-bottom: 0 solid transparent;
     border-right: none;
   }
-  .skin-black-light .main-header > .logo:hover {
-    background-color: #1f1f1f;
+  .skin-black-light .main-header .logo:hover {
+    background-color: #202a2f;
   }
 }
 .skin-black-light .main-header li.user-header {
-  background-color: #222;
+  background-color: #222d32;
 }
 .skin-black-light .content-header {
   background: transparent;
@@ -100,18 +101,15 @@
 }
 .skin-black-light .sidebar-menu > li > a {
   border-left: 3px solid transparent;
-  font-weight: 600;
 }
 .skin-black-light .sidebar-menu > li:hover > a,
 .skin-black-light .sidebar-menu > li.active > a {
   color: #000;
   background: #f4f4f5;
+  border-left-color: #222d32;
 }
 .skin-black-light .sidebar-menu > li.active {
-  border-left-color: #fff;
-}
-.skin-black-light .sidebar-menu > li.active > a {
-  font-weight: 600;
+  border-left-color: #222d32;
 }
 .skin-black-light .sidebar-menu > li > .treeview-menu {
   background: #f4f4f5;
@@ -169,6 +167,24 @@
 @media (min-width: 768px) {
   .skin-black-light.sidebar-mini.sidebar-collapse .sidebar-menu > li > .treeview-menu {
     border-left: 1px solid #d2d6de;
+  }
+}
+.skin-black-light .main-sidebar {
+  -webkit-box-shadow: 7px 0 14px rgba(0, 0, 0, 0.03);
+  box-shadow: 7px 0 14px rgba(0, 0, 0, 0.03);
+}
+.skin-black-light .content-wrapper,
+.skin-black-light .main-footer {
+  border-left: none;
+}
+@media (max-width: 767px) {
+  .skin-black-light.multiplenav .sidebar .mobilenav a.btn-app {
+    background: #eceff3;
+    color: #757575;
+  }
+  .skin-black-light.multiplenav .sidebar .mobilenav a.btn-app.active {
+    background: #222d32;
+    color: #fff;
   }
 }
 /*# sourceMappingURL=skin-black-light.css.map */

@@ -2,17 +2,13 @@
 
 namespace app\admin\behavior;
 
-use think\Config;
-
 class AdminLog
 {
-
     public function run(&$params)
     {
-        if (request()->isPost())
-        {
+        //只记录POST请求的日志
+        if (request()->isPost() && config('fastadmin.auto_record_log')) {
             \app\admin\model\AdminLog::record();
         }
     }
-
 }

@@ -2,33 +2,61 @@
 
 namespace app\index\controller;
 
+use addons\wechat\model\WechatCaptcha;
 use app\common\controller\Frontend;
-use fast\Random;
-use fast\third\Application;
-use fast\ucenter\client\Client;
+use app\common\library\Ems;
+use app\common\library\Sms;
+use app\common\model\Attachment;
 use think\Config;
 use think\Cookie;
-use think\Loader;
+use think\Hook;
+use think\Session;
+use think\Validate;
 
 /**
  * 会员中心
  */
 class User extends Frontend
 {
-
-    // 使用布局
-    protected $layout = 'bootstrap';
-    protected $noNeedLogin = ['*'];
+    protected $layout = 'default';
+    protected $noNeedLogin = ['login', 'register', 'third'];
+    protected $noNeedRight = ['*'];
 
     public function _initialize()
     {
         parent::_initialize();
-        //导入UC常量
-        Loader::import('uc', APP_PATH);
+        $auth = $this->auth;
+
+        if (!Config::get('fastadmin.usercenter')) {
+            $this->error(__('User center already closed'));
+        }
+
+        //监听注册登录退出的事件
+        Hook::add('user_login_successed', function ($user) use ($auth) {
+            $expire = input('post.keeplogin') ? 30 * 86400 : 0;
+            Cookie::set('uid', $user->id, $expire);
+            Cookie::set('token', $auth->getToken(), $expire);
+        });
+        Hook::add('user_register_successed', function ($user) use ($auth) {
+            Cookie::set('uid', $user->id);
+            Cookie::set('token', $auth->getToken());
+        });
+        Hook::add('user_delete_successed', function ($user) use ($auth) {
+            Cookie::delete('uid');
+            Cookie::delete('token');
+        });
+        Hook::add('user_logout_successed', function ($user) use ($auth) {
+            Cookie::delete('uid');
+            Cookie::delete('token');
+        });
     }
 
+    /**
+     * 会员中心
+     */
     public function index()
     {
+        $this->view->assign('title', __('User center'));
         return $this->view->fetch();
     }
 
@@ -37,37 +65,77 @@ class User extends Frontend
      */
     public function register()
     {
-        $url = $this->request->get('url', '/');
-        if ($this->user->check())
-            $this->error(__('You\'ve logged in, do not login again'), $url);
-        if ($this->request->isPost())
-        {
+        $url = $this->request->request('url', '');
+        if ($this->auth->id) {
+            $this->success(__('You\'ve logged in, do not login again'), $url ? $url : url('user/index'));
+        }
+        if ($this->request->isPost()) {
             $username = $this->request->post('username');
             $password = $this->request->post('password');
-            $repassword = $password;
             $email = $this->request->post('email');
+            $mobile = $this->request->post('mobile', '');
             $captcha = $this->request->post('captcha');
-            if (!captcha_check($captcha))
-            {
+            $token = $this->request->post('__token__');
+            $rule = [
+                'username'  => 'require|length:3,30',
+                'password'  => 'require|length:6,30',
+                'email'     => 'require|email',
+                'mobile'    => 'regex:/^1\d{10}$/',
+                '__token__' => 'require|token',
+            ];
+
+            $msg = [
+                'username.require' => 'Username can not be empty',
+                'username.length'  => 'Username must be 3 to 30 characters',
+                'password.require' => 'Password can not be empty',
+                'password.length'  => 'Password must be 6 to 30 characters',
+                'email'            => 'Email is incorrect',
+                'mobile'           => 'Mobile is incorrect',
+            ];
+            $data = [
+                'username'  => $username,
+                'password'  => $password,
+                'email'     => $email,
+                'mobile'    => $mobile,
+                '__token__' => $token,
+            ];
+            //验证码
+            $captchaResult = true;
+            $captchaType = config("fastadmin.user_register_captcha");
+            if ($captchaType) {
+                if ($captchaType == 'mobile') {
+                    $captchaResult = Sms::check($mobile, $captcha, 'register');
+                } elseif ($captchaType == 'email') {
+                    $captchaResult = Ems::check($email, $captcha, 'register');
+                } elseif ($captchaType == 'wechat') {
+                    $captchaResult = WechatCaptcha::check($captcha, 'register');
+                } elseif ($captchaType == 'text') {
+                    $captchaResult = \think\Validate::is($captcha, 'captcha');
+                }
+            }
+            if (!$captchaResult) {
                 $this->error(__('Captcha is incorrect'));
             }
-            if ($this->user->register($username, $password, $email))
-            {
-                $synchtml = '';
-                ////////////////同步到Ucenter////////////////
-                if (defined('UC_STATUS') && UC_STATUS)
-                {
-                    $uc = new Client();
-                    $synchtml = $uc->uc_user_synregister($this->user->id, $password);
-                }
-                $referer = Cookie::get('referer_url');
-                $this->success(__('Sign up successful') . $synchtml, $url);
+            $validate = new Validate($rule, $msg);
+            $result = $validate->check($data);
+            if (!$result) {
+                $this->error(__($validate->getError()), null, ['token' => $this->request->token()]);
             }
-            else
-            {
-                $this->error($this->user->getError());
+            if ($this->auth->register($username, $password, $email, $mobile)) {
+                $this->success(__('Sign up successful'), $url ? $url : url('user/index'));
+            } else {
+                $this->error($this->auth->getError(), null, ['token' => $this->request->token()]);
             }
         }
+        //判断来源
+        $referer = $this->request->server('HTTP_REFERER');
+        if (!$url && (strtolower(parse_url($referer, PHP_URL_HOST)) == strtolower($this->request->host()))
+            && !preg_match("/(user\/login|user\/register|user\/logout)/i", $referer)) {
+            $url = $referer;
+        }
+        $this->view->assign('captchaType', config('fastadmin.user_register_captcha'));
+        $this->view->assign('url', $url);
+        $this->view->assign('title', __('Register'));
         return $this->view->fetch();
     }
 
@@ -76,101 +144,72 @@ class User extends Frontend
      */
     public function login()
     {
-        $url = $this->request->get('url', '/');
-        if ($this->user->check())
-            $this->error(__('You\'ve logged in, do not login again'), $url);
-        if ($this->request->isPost())
-        {
+        $url = $this->request->request('url', '');
+        if ($this->auth->id) {
+            $this->success(__('You\'ve logged in, do not login again'), $url ? $url : url('user/index'));
+        }
+        if ($this->request->isPost()) {
             $account = $this->request->post('account');
             $password = $this->request->post('password');
-//            $captcha = $this->request->post('captcha');
-//            if (!captcha_check($captcha))
-//            {
-//                $this->error(__('Captcha is incorrect'));
-//            }
-            if ($this->user->login($account, $password))
-            {
-                $synchtml = '';
-                ////////////////同步到Ucenter////////////////
-                if (defined('UC_STATUS') && UC_STATUS)
-                {
-                    $uc = new Client();
-                    $synchtml = $uc->uc_user_synlogin($this->user->id);
-                }
-                $this->success(__('Logged in successful') . $synchtml, $url);
+            $keeplogin = (int)$this->request->post('keeplogin');
+            $token = $this->request->post('__token__');
+            $rule = [
+                'account'   => 'require|length:3,50',
+                'password'  => 'require|length:6,30',
+                '__token__' => 'require|token',
+            ];
+
+            $msg = [
+                'account.require'  => 'Account can not be empty',
+                'account.length'   => 'Account must be 3 to 50 characters',
+                'password.require' => 'Password can not be empty',
+                'password.length'  => 'Password must be 6 to 30 characters',
+            ];
+            $data = [
+                'account'   => $account,
+                'password'  => $password,
+                '__token__' => $token,
+            ];
+            $validate = new Validate($rule, $msg);
+            $result = $validate->check($data);
+            if (!$result) {
+                $this->error(__($validate->getError()), null, ['token' => $this->request->token()]);
+                return false;
             }
-            else
-            {
-                $this->error($this->user->getError());
+            if ($this->auth->login($account, $password)) {
+                $this->success(__('Logged in successful'), $url ? $url : url('user/index'));
+            } else {
+                $this->error($this->auth->getError(), null, ['token' => $this->request->token()]);
             }
         }
+        //判断来源
+        $referer = $this->request->server('HTTP_REFERER');
+        if (!$url && (strtolower(parse_url($referer, PHP_URL_HOST)) == strtolower($this->request->host()))
+            && !preg_match("/(user\/login|user\/register|user\/logout)/i", $referer)) {
+            $url = $referer;
+        }
+        $this->view->assign('url', $url);
+        $this->view->assign('title', __('Login'));
         return $this->view->fetch();
     }
 
     /**
-     * 注销登录
+     * 退出登录
      */
-    function logout()
+    public function logout()
     {
-        //注销本站
-        $this->user->logout();
-        $synchtml = '';
-        ////////////////同步到Ucenter////////////////
-        if (defined('UC_STATUS') && UC_STATUS)
-        {
-            $uc = new Client();
-            $synchtml = $uc->uc_user_synlogout();
-        }
-        $this->success(__('Logout successful') . $synchtml, '/');
+        //退出本站
+        $this->auth->logout();
+        $this->success(__('Logout successful'), url('user/index'));
     }
 
     /**
-     * 第三方登录跳转和回调处理
+     * 个人信息
      */
-    public function third()
+    public function profile()
     {
-        $action = $this->request->param('action');
-        $platform = $this->request->param('platform');
-        $config = Config::get('third');
-        if (!isset($config[$platform]))
-        {
-            $this->error(__('Invalid parameters'));
-            return;
-        }
-        $thirdapp = new Application();
-        if ($action == 'redirect')
-        {
-            // 跳转到登录授权页面
-            $this->redirect($thirdapp->{$platform}->getAuthorizeUrl());
-        }
-        else if ($action == 'callback')
-        {
-            // 授权成功后的回调
-            $result = $thirdapp->{$platform}->getUserInfo();
-            if ($result)
-            {
-                $loginret = $this->user->connect($platform, $result);
-                if ($loginret)
-                {
-                    $synchtml = '';
-                    ////////////////同步到Ucenter////////////////
-                    if (defined('UC_STATUS') && UC_STATUS)
-                    {
-                        $uc = new Client();
-                        $synchtml = $uc->uc_user_synlogin($this->user->id);
-                    }
-                    $this->success(__('Logged in successful') . $synchtml, '/');
-                    return;
-                }
-            }
-            $this->error(__('Operation failed'), 'user/login');
-        }
-        else
-        {
-            $this->error(__('Invalid parameters'));
-        }
-
-        return;
+        $this->view->assign('title', __('Profile'));
+        return $this->view->fetch();
     }
 
     /**
@@ -178,45 +217,96 @@ class User extends Frontend
      */
     public function changepwd()
     {
-        if ($this->request->isPost())
-        {
+        if ($this->request->isPost()) {
             $oldpassword = $this->request->post("oldpassword");
             $newpassword = $this->request->post("newpassword");
-            //判断旧密码是否正确
-            if ($this->user->password == $this->user->getEncryptPassword($oldpassword, $this->user->salt))
-            {
-                ////////////////同步到Ucenter////////////////
-                if (defined('UC_STATUS') && UC_STATUS)
-                {
-                    $uc = new Client();
-                    $ret = $uc->uc_user_edit($this->user->id, $this->user->username, $newpassword, $this->user->email, $this->user->mobile);
-                    // 如果小于0则说明发生错误
-                    if ($ret < 0)
-                    {
-                        $this->error(__('Change password failure'));
-                    }
-                }
+            $renewpassword = $this->request->post("renewpassword");
+            $token = $this->request->post('__token__');
+            $rule = [
+                'oldpassword'   => 'require|length:6,30',
+                'newpassword'   => 'require|length:6,30',
+                'renewpassword' => 'require|length:6,30|confirm:newpassword',
+                '__token__'     => 'token',
+            ];
 
-                $salt = Random::alnum();
-                $newpassword = $this->user->getEncryptPassword($newpassword, $salt);
-                $this->user->save(['password' => $newpassword, 'salt' => $salt]);
-                $this->user->logout();
-                $synchtml = '';
-                ////////////////同步到Ucenter////////////////
-                if (defined('UC_STATUS') && UC_STATUS)
-                {
-                    $uc = new Client();
-                    $synchtml = $uc->uc_user_synlogout();
-                }
-                $this->success(__('Change password successful') . $synchtml, "user/login");
+            $msg = [
+                'renewpassword.confirm' => __('Password and confirm password don\'t match')
+            ];
+            $data = [
+                'oldpassword'   => $oldpassword,
+                'newpassword'   => $newpassword,
+                'renewpassword' => $renewpassword,
+                '__token__'     => $token,
+            ];
+            $field = [
+                'oldpassword'   => __('Old password'),
+                'newpassword'   => __('New password'),
+                'renewpassword' => __('Renew password')
+            ];
+            $validate = new Validate($rule, $msg, $field);
+            $result = $validate->check($data);
+            if (!$result) {
+                $this->error(__($validate->getError()), null, ['token' => $this->request->token()]);
+                return false;
             }
-            else
-            {
-                //旧密码不正确
-                $this->error(__('Password is incorrect'));
+
+            $ret = $this->auth->changepwd($newpassword, $oldpassword);
+            if ($ret) {
+                $this->success(__('Reset password successful'), url('user/login'));
+            } else {
+                $this->error($this->auth->getError(), null, ['token' => $this->request->token()]);
             }
         }
+        $this->view->assign('title', __('Change password'));
         return $this->view->fetch();
     }
 
+    public function attachment()
+    {
+        //设置过滤方法
+        $this->request->filter(['strip_tags']);
+        if ($this->request->isAjax()) {
+            $mimetypeQuery = [];
+            $filter = $this->request->request('filter');
+            $filterArr = (array)json_decode($filter, true);
+            if (isset($filterArr['mimetype']) && preg_match("/[]\,|\*]/", $filterArr['mimetype'])) {
+                $this->request->get(['filter' => json_encode(array_diff_key($filterArr, ['mimetype' => '']))]);
+                $mimetypeQuery = function ($query) use ($filterArr) {
+                    $mimetypeArr = explode(',', $filterArr['mimetype']);
+                    foreach ($mimetypeArr as $index => $item) {
+                        if (stripos($item, "/*") !== false) {
+                            $query->whereOr('mimetype', 'like', str_replace("/*", "/", $item) . '%');
+                        } else {
+                            $query->whereOr('mimetype', 'like', '%' . $item . '%');
+                        }
+                    }
+                };
+            }
+            $model = new Attachment();
+            $offset = $this->request->get("offset", 0);
+            $limit = $this->request->get("limit", 0);
+            $total = $model
+                ->where($mimetypeQuery)
+                ->where('user_id', $this->auth->id)
+                ->order("id", "DESC")
+                ->count();
+
+            $list = $model
+                ->where($mimetypeQuery)
+                ->where('user_id', $this->auth->id)
+                ->order("id", "DESC")
+                ->limit($offset, $limit)
+                ->select();
+            $cdnurl = preg_replace("/\/(\w+)\.php$/i", '', $this->request->root());
+            foreach ($list as $k => &$v) {
+                $v['fullurl'] = ($v['storage'] == 'local' ? $cdnurl : $this->view->config['upload']['cdnurl']) . $v['url'];
+            }
+            unset($v);
+            $result = array("total" => $total, "rows" => $list);
+
+            return json($result);
+        }
+        $this->view->assign("mimetypeList", \app\common\model\Attachment::getMimetypeList());
+        return $this->view->fetch();
+    }
 }
