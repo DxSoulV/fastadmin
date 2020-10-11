@@ -177,6 +177,16 @@ class Ajax extends Backend
                 continue;
             }
             $weighids[$n] = $weighdata[$offset];
+            if ($weighdata[$offset] == $weighdata[$sour_id] && $offset != $sour_id) {
+                $weighdata[$offset]++;
+                $step = 1;
+                foreach ($weighdata as $key => $wd) {
+                    if ($key < $sour_id && $key != $offset) {
+                        $weighdata[$key] = $weighdata[$offset] + $step++;
+                        Db::name($table)->where($prikey, $key)->update([$field => $weighdata[$key]]);
+                    }
+                }
+            }
             Db::name($table)->where($prikey, $n)->update([$field => $weighdata[$offset]]);
         }
         $this->success();
