@@ -1,0 +1,39 @@
+require.config({
+  urlArgs: 'v=' + requirejs.s.contexts._.config.config.info.version,
+  baseUrl: requirejs.s.contexts._.config.config.site.cdnurl + '/assets/js/',
+  paths: {
+    'lang': 'empty:',
+    'jquery': '../libs/jquery/dist/jquery.min',
+    'form': 'require-form',
+    'upload': 'require-upload',
+    'selectpage': '../libs/fastadmin-selectpage/selectpage',
+    'layer': '../libs/fastadmin-layer/dist/layer',
+    'validator': '../libs/nice-validator/dist/jquery.validator',
+    'validator-lang': '../libs/nice-validator/dist/local/zh-CN',
+    'bootstrap': '../libs/bootstrap/dist/js/bootstrap.min',
+    'bootstrap-datetimepicker': '../libs/eonasdan-bootstrap-datetimepicker/build/js/bootstrap-datetimepicker.min',
+    'bootstrap-daterangepicker': '../libs/bootstrap-daterangepicker/daterangepicker',
+    'bootstrap-select': '../libs/bootstrap-select/dist/js/bootstrap-select.min',
+    'bootstrap-select-lang': '../libs/bootstrap-select/dist/js/i18n/defaults-zh_CN',
+    'citypicker': '../libs/fastadmin-citypicker/dist/js/city-picker.min',
+    'citypicker-data': '../libs/fastadmin-citypicker/dist/js/city-picker.data'
+    // 需要更多请自行扩展
+  },
+  shim: {
+    'validator-lang': ['validator'],
+    'bootstrap': ['jquery'],
+    'bootstrap-daterangepicker': [
+      'moment/locale/zh-cn'
+    ],
+    'bootstrap-datetimepicker': [
+      'moment/locale/zh-cn',
+    ],
+    'bootstrap-select-lang': ['bootstrap-select'],
+    'citypicker': ['citypicker-data', 'css!../libs/fastadmin-citypicker/dist/css/city-picker.css']
+    // 需要更多请自行扩展
+  }
+})
+require(['jquery'], function ($) {
+  console.log('Hello {%name%}!')
+  $('.template').text('Hello {%name%}!')
+})
