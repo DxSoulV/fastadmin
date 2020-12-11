@@ -153,6 +153,9 @@ class Install extends Command
     {
         $this->checkenv();
 
+        // 统一长度
+        $len = 10;
+
         if ($mysqlDatabase == '') {
             throw new Exception(__('Please input correct database'));
         }
@@ -199,6 +202,18 @@ class Install extends Command
         // 后台入口文件
         $adminFile = ROOT_PATH . 'public' . DS . 'admin.php';
 
+        // 解决重复安装的问题
+        if (!is_file($adminFile)) {
+            $files = glob('*.php');
+            foreach ($files as $file) {
+                if (preg_match('/^[a-zA-Z]{' . $len . '}\.php$/', $file, $flag)) {
+                    $adminFile = ROOT_PATH . 'public' . DS . $flag[0];
+                    break;
+                }
+            }
+            unset($files);
+        }
+
         // 数据库配置文件
         $dbConfigFile = APP_PATH . 'database.php';
         $config = @file_get_contents($dbConfigFile);
@@ -234,7 +249,7 @@ class Install extends Command
         // 修改后台入口
         $adminName = '';
         if (is_file($adminFile)) {
-            $adminName = Random::alpha(10) . '.php';
+            $adminName = Random::alpha($len) . '.php';
             rename($adminFile, ROOT_PATH . 'public' . DS . $adminName);
         }
 
