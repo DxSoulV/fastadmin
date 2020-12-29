@@ -13,7 +13,7 @@
             table.bootstrapTable({
                 url: '{%controllerUrl%}/recyclebin' + location.search,
                 pk: 'id',
-                sortName: 'id',
+                sortName: 'deletetime',
                 columns: [
                     [
                         {checkbox: true},
