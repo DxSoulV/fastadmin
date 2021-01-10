@@ -546,7 +546,7 @@ class Backend extends Controller
 
                 $primaryvalue = implode(',', $primaryvalue);
 
-                $this->model->orderRaw("FIELD(`{$primarykey}`, {$primaryvalue})");
+                $this->model->orderRaw("FIELD(`{$primarykey}`, '{$primaryvalue}')");
             } else {
                 $this->model->order($order);
             }
