@@ -330,6 +330,9 @@ class Extractor
             $title = isset($matchArr[1]) && isset($matchArr[1][0]) ? $matchArr[1][0] : '';
             $annotations['ApiTitle'] = [$title];
         }
+        
+        $annotations['ApiNew'] = [stripos($docblock, '@ApiNew') !== false];
+        $annotations['ApiModify'] = [stripos($docblock, '@ApiModify') !== false];
 
         return $annotations;
     }

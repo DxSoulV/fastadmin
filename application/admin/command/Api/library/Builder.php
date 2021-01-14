@@ -205,6 +205,8 @@ class Builder
                     'returnparamslist'  => $this->generateReturnParamsTemplate($docs),
                     'weigh'             => is_array($docs['ApiWeigh'][0]) ? $docs['ApiWeigh'][0]['data'] : $docs['ApiWeigh'][0],
                     'return'            => isset($docs['ApiReturn']) ? is_array($docs['ApiReturn'][0]) ? $docs['ApiReturn'][0]['data'] : $docs['ApiReturn'][0] : '',
+                    'is_new'            => $docs['ApiNew'][0],
+                    'is_modify'         => $docs['ApiModify'][0],
                 ];
                 $counter++;
             }
@@ -221,7 +223,7 @@ class Builder
         }
         $docslist = array_merge(array_flip(array_keys($sectorArr)), $docslist);
         $docslist = array_filter($docslist , function($v) {return is_array($v) ; }) ;
-        return $docslist;
+        return [$allClassAnnotations, $docslist];
     }
 
     public function getView()
@@ -237,8 +239,20 @@ class Builder
      */
     public function render($template, $vars = [])
     {
-        $docslist = $this->parse();
-
-        return $this->view->display(file_get_contents($template), array_merge($vars, ['docslist' => $docslist]));
+        list($classList, $docslist) = $this->parse();
+        $newClassList = [];
+        foreach ($classList as $class){
+            $classTitle = $class['ApiTitle'][0];
+            // 类注释中明确标识 ApiModify 或者方法中存在 ApiModify
+            $is_modify = $class['ApiModify'][0] || in_array(true, array_column($docslist[$classTitle], 'is_modify'));
+            // 类注释中明确标识 ApiNew 或者方法全是 ApiNew
+            // modify 状态则不用再判断，
+            $is_new = !$is_modify && ($class['ApiNew'][0] || !in_array(false, array_column($docslist[$classTitle], 'is_new')));
+            $newClassList[$classTitle] = [
+                'is_new' => $is_new,
+                'is_modify' => $is_modify,
+            ];
+        }
+        return $this->view->display(file_get_contents($template), array_merge($vars, ['classlist' => $newClassList, 'docslist' => $docslist]));
     }
 }
