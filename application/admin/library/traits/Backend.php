@@ -438,6 +438,18 @@ trait Backend
                     $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getValue();
                     $values[] = is_null($val) ? '' : $val;
                 }
+                //start 修复导入空白数据的bug
+                $count = 0;
+                foreach($values as $k => $v){
+                    if(strlen($v) == 0){
+                        $count ++;
+                    }
+                }
+                
+                if(count($values) == $count){
+                    continue;
+                }
+                //end
                 $row = [];
                 $temp = array_combine($fields, $values);
                 foreach ($temp as $k => $v) {
