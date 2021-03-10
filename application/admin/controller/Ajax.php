@@ -55,6 +55,9 @@ class Ajax extends Backend
      */
     public function upload()
     {
+        \think\Hook::add('upload_uploader', function (&$params) {
+            $params['admin_id'] = $this->auth->id;
+        });
         Config::set('default_return_type', 'json');
         //必须设定cdnurl为空,否则cdnurl函数计算错误
         Config::set('upload.cdnurl', '');

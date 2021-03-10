@@ -68,6 +68,9 @@ class Common extends Api
      */
     public function upload()
     {
+        Hook::add('upload_uploader', function (&$params) {
+            $params['user_id'] = $this->auth->id;
+        });
         Config::set('default_return_type', 'json');
         //必须设定cdnurl为空,否则cdnurl函数计算错误
         Config::set('upload.cdnurl', '');

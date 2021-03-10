@@ -325,9 +325,14 @@ class Upload
             }
         }
         $this->file = $file;
+        $uploader = [
+            'admin_id'  => 0,
+            'user_id'   => 0,
+        ];
+        Hook::listen('upload_uploader', $uploader);
         $params = array(
-            'admin_id'    => (int)session('admin.id'),
-            'user_id'     => (int)cookie('uid'),
+            'admin_id'    => $uploader['admin_id'],
+            'user_id'     => $uploader['user_id'],
             'filename'    => substr(htmlspecialchars(strip_tags($this->fileInfo['name'])), 0, 100),
             'filesize'    => $this->fileInfo['size'],
             'imagewidth'  => $this->fileInfo['imagewidth'],
