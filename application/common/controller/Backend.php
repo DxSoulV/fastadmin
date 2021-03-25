@@ -142,7 +142,7 @@ class Backend extends Controller
                 Hook::listen('admin_nologin', $this);
                 $url = Session::get('referer');
                 $url = $url ? $url : $this->request->url();
-                if ($url == '/') {
+                if ($url == '/' || $url == $this->request->server('SCRIPT_NAME')) {
                     $this->redirect('index/login', [], 302, ['referer' => $url]);
                     exit;
                 }
