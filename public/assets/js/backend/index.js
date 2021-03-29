@@ -364,7 +364,7 @@ define(['jquery', 'bootstrap', 'backend', 'addtabs', 'adminlte', 'form'], functi
             var lastlogin = localStorage.getItem("lastlogin");
             if (lastlogin) {
                 lastlogin = JSON.parse(lastlogin);
-                $("#profile-img").attr("src", Backend.api.cdnurl(lastlogin.avatar));
+                $("#profile-img").attr("src", lastlogin.avatar);
                 $("#profile-name").val(lastlogin.username);
             }
 

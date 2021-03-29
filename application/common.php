@@ -460,3 +460,15 @@ if (!function_exists('xss_clean')) {
         return \app\common\library\Security::instance()->xss_clean($content, $is_image);
     }
 }
+
+if (!function_exists('avatar_url')) {
+    /**
+     * 用于修复默认头像的展示错误
+     * @param $url
+     * @return string
+     */
+    function avatar_url($url)
+    {
+        return $url === '/assets/img/avatar.png' ? $url : cdnurl($url);
+    }
+}

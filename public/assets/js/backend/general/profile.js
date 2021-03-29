@@ -38,10 +38,10 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form', 'upload'], function (
             Table.api.bindevent(table);//当内容渲染完成后
 
             // 给上传按钮添加上传成功事件
-            $("#faupload-avatar").data("upload-success", function (data) {
-                var url = Backend.api.cdnurl(data.url);
+            $("#c-avatar").change(function () {
+                var url = Backend.api.cdnurl($(this).val());
                 $(".profile-user-img").prop("src", url);
-                Toastr.success("上传成功！");
+                Toastr.success("选择成功！");
             });
 
             // 给表单绑定事件
