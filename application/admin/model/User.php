@@ -70,19 +70,22 @@ class User extends Model
 
     public function getPrevtimeTextAttr($value, $data)
     {
-        $value = $value ? $value : $data['prevtime'];
+        $prevtime = isset($data['prevtime']) ? $data['prevtime'] : "";
+        $value = $value ? $value : $prevtime;
         return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
     }
 
     public function getLogintimeTextAttr($value, $data)
     {
-        $value = $value ? $value : $data['logintime'];
+        $logintime = isset($data['logintime']) ? $data['logintime'] : "";
+        $value = $value ? $value : $logintime;
         return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
     }
 
     public function getJointimeTextAttr($value, $data)
     {
-        $value = $value ? $value : $data['jointime'];
+        $jointime = isset($data['jointime']) ? $data['jointime'] : "";
+        $value = $value ? $value : $jointime;
         return is_numeric($value) ? date("Y-m-d H:i:s", $value) : $value;
     }
 
