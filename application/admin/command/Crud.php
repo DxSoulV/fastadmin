@@ -26,8 +26,7 @@ class Crud extends Command
      * 受保护的系统表,crud不会生效
      */
     protected $systemTable = [
-       'admin','admin_log','auth_group','auth_group_access','auth_rule', 
-       'attachment', 'config','category'
+       'admin','admin_log','auth_group','auth_group_access','auth_rule', 'attachment', 'config','category'
     ];
 
     /**
