@@ -64,7 +64,7 @@ class Install extends Command
         }
 
         $adminUsername = 'admin';
-        $adminPassword = Random::alnum(10);
+        $adminPassword = Config::get('app_debug') ? '123456' : Random::alnum(10);
         $adminEmail = 'admin@admin.com';
         $siteName = __('My Website');
 
@@ -246,28 +246,33 @@ class Install extends Command
         // 修改后台入口
         $adminName = '';
         if (is_file($adminFile)) {
-            $adminName = Random::alpha(10) . '.php';
-            rename($adminFile, ROOT_PATH . 'public' . DS . $adminName);
+            if (Config::get('app_debug')) {
+                $adminName = 'admin.php';
+            } else {
+                $adminName = Random::alpha(10) . '.php';
+                rename($adminFile, ROOT_PATH . 'public' . DS . $adminName);
+            }
         }
 
         //修改站点名称
         if ($siteName != config('site.name')) {
             $instance->name('config')->where('name', 'name')->update(['value' => $siteName]);
-            $siteConfigFile = CONF_PATH . 'extra' . DS . 'site.php';
-            $siteConfig = include $siteConfigFile;
-            $configList = $instance->name("config")->select();
-            foreach ($configList as $k => $value) {
-                if (in_array($value['type'], ['selects', 'checkbox', 'images', 'files'])) {
-                    $value['value'] = explode(',', $value['value']);
-                }
-                if ($value['type'] == 'array') {
-                    $value['value'] = (array)json_decode($value['value'], true);
-                }
-                $siteConfig[$value['name']] = $value['value'];
-            }
-            $siteConfig['name'] = $siteName;
-            file_put_contents($siteConfigFile, '<?php' . "\n\nreturn " . var_export_short($siteConfig) . ";\n");
         }
+
+        // 生成站点配置文件
+        $siteConfigFile = CONF_PATH . 'extra' . DS . 'site.php';
+        $siteConfig = [];
+        $configList = $instance->name("config")->select();
+        foreach ($configList as $k => $value) {
+            if (in_array($value['type'], ['selects', 'checkbox', 'images', 'files'])) {
+                $value['value'] = explode(',', $value['value']);
+            }
+            if ($value['type'] == 'array') {
+                $value['value'] = (array)json_decode($value['value'], true);
+            }
+            $siteConfig[$value['name']] = $value['value'];
+        }
+        file_put_contents($siteConfigFile, '<?php' . "\n\nreturn " . var_export_short($siteConfig) . ";\n");
 
         $installLockFile = INSTALL_PATH . "install.lock";
         //检测能否成功写入lock文件
