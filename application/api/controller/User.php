@@ -6,6 +6,7 @@ use app\common\controller\Api;
 use app\common\library\Ems;
 use app\common\library\Sms;
 use fast\Random;
+use think\Config;
 use think\Validate;
 
 /**
@@ -43,7 +44,7 @@ class User extends Api
      */
     public function login()
     {
-        $account = $this->request->post('account');
+        $account  = $this->request->post('account');
         $password = $this->request->post('password');
         if (!$account || !$password) {
             $this->error(__('Invalid parameters'));
@@ -66,7 +67,7 @@ class User extends Api
      */
     public function mobilelogin()
     {
-        $mobile = $this->request->post('mobile');
+        $mobile  = $this->request->post('mobile');
         $captcha = $this->request->post('captcha');
         if (!$mobile || !$captcha) {
             $this->error(__('Invalid parameters'));
@@ -110,9 +111,9 @@ class User extends Api
     {
         $username = $this->request->post('username');
         $password = $this->request->post('password');
-        $email = $this->request->post('email');
-        $mobile = $this->request->post('mobile');
-        $code = $this->request->post('code');
+        $email    = $this->request->post('email');
+        $mobile   = $this->request->post('mobile');
+        $code     = $this->request->post('code');
         if (!$username || !$password) {
             $this->error(__('Invalid parameters'));
         }
@@ -155,11 +156,11 @@ class User extends Api
      */
     public function profile()
     {
-        $user = $this->auth->getUser();
+        $user     = $this->auth->getUser();
         $username = $this->request->post('username');
         $nickname = $this->request->post('nickname');
-        $bio = $this->request->post('bio');
-        $avatar = $this->request->post('avatar', '', 'trim,strip_tags,htmlspecialchars');
+        $bio      = $this->request->post('bio');
+        $avatar   = $this->request->post('avatar', '', 'trim,strip_tags,htmlspecialchars');
         if ($username) {
             $exists = \app\common\model\User::where('username', $username)->where('id', '<>', $this->auth->id)->find();
             if ($exists) {
@@ -174,7 +175,7 @@ class User extends Api
             }
             $user->nickname = $nickname;
         }
-        $user->bio = $bio;
+        $user->bio    = $bio;
         $user->avatar = $avatar;
         $user->save();
         $this->success();
@@ -189,8 +190,8 @@ class User extends Api
      */
     public function changeemail()
     {
-        $user = $this->auth->getUser();
-        $email = $this->request->post('email');
+        $user    = $this->auth->getUser();
+        $email   = $this->request->post('email');
         $captcha = $this->request->post('captcha');
         if (!$email || !$captcha) {
             $this->error(__('Invalid parameters'));
@@ -205,10 +206,10 @@ class User extends Api
         if (!$result) {
             $this->error(__('Captcha is incorrect'));
         }
-        $verification = $user->verification;
+        $verification        = $user->verification;
         $verification->email = 1;
-        $user->verification = $verification;
-        $user->email = $email;
+        $user->verification  = $verification;
+        $user->email         = $email;
         $user->save();
 
         Ems::flush($email, 'changeemail');
@@ -224,8 +225,8 @@ class User extends Api
      */
     public function changemobile()
     {
-        $user = $this->auth->getUser();
-        $mobile = $this->request->post('mobile');
+        $user    = $this->auth->getUser();
+        $mobile  = $this->request->post('mobile');
         $captcha = $this->request->post('captcha');
         if (!$mobile || !$captcha) {
             $this->error(__('Invalid parameters'));
@@ -240,10 +241,10 @@ class User extends Api
         if (!$result) {
             $this->error(__('Captcha is incorrect'));
         }
-        $verification = $user->verification;
+        $verification         = $user->verification;
         $verification->mobile = 1;
-        $user->verification = $verification;
-        $user->mobile = $mobile;
+        $user->verification   = $verification;
+        $user->mobile         = $mobile;
         $user->save();
 
         Sms::flush($mobile, 'changemobile');
@@ -259,10 +260,10 @@ class User extends Api
      */
     public function third()
     {
-        $url = url('user/index');
+        $url      = url('user/index');
         $platform = $this->request->post("platform");
-        $code = $this->request->post("code");
-        $config = get_addon_config('third');
+        $code     = $this->request->post("code");
+        $config   = get_addon_config('third');
         if (!$config || !isset($config[$platform])) {
             $this->error(__('Invalid parameters'));
         }
@@ -274,7 +275,7 @@ class User extends Api
             if ($loginret) {
                 $data = [
                     'userinfo'  => $this->auth->getUserinfo(),
-                    'thirdinfo' => $result
+                    'thirdinfo' => $result,
                 ];
                 $this->success(__('Logged in successful'), $data);
             }
@@ -292,11 +293,11 @@ class User extends Api
      */
     public function resetpwd()
     {
-        $type = $this->request->post("type");
-        $mobile = $this->request->post("mobile");
-        $email = $this->request->post("email");
+        $type        = $this->request->post("type");
+        $mobile      = $this->request->post("mobile");
+        $email       = $this->request->post("email");
         $newpassword = $this->request->post("newpassword");
-        $captcha = $this->request->post("captcha");
+        $captcha     = $this->request->post("captcha");
         if (!$newpassword || !$captcha) {
             $this->error(__('Invalid parameters'));
         }
