@@ -238,6 +238,24 @@ $(function () {
  */
 function _init() {
     'use strict';
+
+
+    /***
+     * @Description    Hide sidebar of body class  when after clicked submenu.
+     * @param null
+     * @return  null
+     * @author pbenz
+     * @since  2020/11/17 09:05:26
+     */
+    $(".treeview-menu li a").on("click",function(){
+        if ((navigator.userAgent.match(/(iPhone|daoiPod|Android|ios|iOS|iPad|Backerry|WebOS|Symbian|Windows Phone|Phone)/i))) {
+               $(document.body).removeClass('sidebar-open');
+            }
+     });
+  
+
+
+
     /* Layout
      * ======
      * Fixes the layout height in case min-height fails.
@@ -247,6 +265,9 @@ function _init() {
      *        $.AdminLTE.layout.fix()
      *        $.AdminLTE.layout.fixSidebar()
      */
+
+
+     
     $.AdminLTE.layout = {
         activate: function () {
             var _this = this;
