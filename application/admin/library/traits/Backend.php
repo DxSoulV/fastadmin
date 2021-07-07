@@ -346,7 +346,6 @@ trait Backend
         }
         $this->error(__('Parameter %s can not be empty', 'ids'));
     }
-
     /**
      * 导入
      */
@@ -398,15 +397,23 @@ trait Backend
         $table = $this->model->getQuery()->getTable();
         $database = \think\Config::get('database.database');
         $fieldArr = [];
-        $list = db()->query("SELECT COLUMN_NAME,COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND TABLE_SCHEMA = ?", [$table, $database]);
+        $list = db()->query("SELECT COLUMN_NAME,COLUMN_COMMENT,DATA_TYPE FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND TABLE_SCHEMA = ?", [$table, $database]);
+        $enum_temp = [];
+        
         foreach ($list as $k => $v) {
             if ($importHeadType == 'comment') {
-                $fieldArr[$v['COLUMN_COMMENT']] = $v['COLUMN_NAME'];
+                $column_comment  = $v['COLUMN_COMMENT'];
+
+                if($v['DATA_TYPE'] == 'enum'){
+                    $temp_column_comment = explode(':', $v['COLUMN_COMMENT']);
+                    $column_comment = $temp_column_comment[0];
+                    $enum_temp[$v['COLUMN_NAME']] = explode(',', $temp_column_comment[1]);
+                }
+                $fieldArr[$column_comment] = $v['COLUMN_NAME'];
             } else {
                 $fieldArr[$v['COLUMN_NAME']] = $v['COLUMN_NAME'];
             }
         }
-
         //加载文件
         $insert = [];
         try {
@@ -431,10 +438,32 @@ trait Backend
                     $val = $currentSheet->getCellByColumnAndRow($currentColumn, $currentRow)->getValue();
                     $values[] = is_null($val) ? '' : $val;
                 }
+                //start 修复导入空白数据的bug
+                $count = 0;
+                foreach($values as $k => $v){
+                    if(strlen($v) == 0){
+                        $count ++;
+                    }
+                }
+                
+                if(count($values) == $count){
+                    continue;
+                }
+                //end
                 $row = [];
                 $temp = array_combine($fields, $values);
                 foreach ($temp as $k => $v) {
                     if (isset($fieldArr[$k]) && $k !== '') {
+                        if(isset($enum_temp[$fieldArr[$k]])){
+                            foreach($enum_temp[$fieldArr[$k]] as $k1 => $v1){
+                                $v1 = explode('=', $v1);
+                                if(isset($v1[1]) && ($v1[1] == $v)){
+                                    $v = $v1[0];
+                                }
+
+                            }
+                            
+                        }
                         $row[$fieldArr[$k]] = $v;
                     }
                 }
