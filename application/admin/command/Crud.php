@@ -583,9 +583,23 @@ class Crud extends Command
             $controllerAssignList = [];
             $headingHtml = '{:build_heading()}';
             $recyclebinHtml = '';
+            $searchFields = [];
 
             //循环所有字段,开始构造视图的HTML和JS信息
             foreach ($columnList as $k => $v) {
+                $extends = $this->getExtendsArray($v['COLUMN_COMMENT']);
+                if(isset($extends['search']) && $extends['search']){
+                    $searchFields[] = $v['COLUMN_NAME'];
+                }
+                // 解析字段备注
+                $remark = '';
+                if(isset($extends['remark']) && $extends['remark']){
+                    $remark = $extends['remark'];
+                    if(!preg_match('/^\<.*\>/i', $remark)){
+                        $remark = "<span class='help-block'>{$remark}</span>";
+                    }
+                }
+
                 $field = $v['COLUMN_NAME'];
                 $itemArr = [];
                 // 这里构建Enum和Set类型的列表数据
@@ -789,10 +803,17 @@ class Crud extends Command
                         }
                         //如果是图片或文件
                         if ($isUpload) {
-                            $formAddElement = $this->getImageUpload($field, $formAddElement);
-                            $formEditElement = $this->getImageUpload($field, $formEditElement);
+                            $formAddElement = $this->getImageUpload($field, $formAddElement, $remark);
+                            $formEditElement = $this->getImageUpload($field, $formEditElement, $remark);
                         }
                     }
+
+                    //添加备注
+                    if ($remark && (!isset($isUpload) || !$isUpload)){
+                        $formAddElement = $formAddElement . $remark;
+                        $formEditElement = $formEditElement . $remark;
+                    }
+
                     //构造添加和编辑HTML信息
                     $addList[] = $this->getFormGroup($field, $formAddElement);
                     $editList[] = $this->getFormGroup($field, $formEditElement);
@@ -811,7 +832,7 @@ class Crud extends Command
                     }
                     if (!$fields || in_array($field, explode(',', $fields))) {
                         //构造JS列信息
-                        $javascriptList[] = $this->getJsColumn($field, $v['DATA_TYPE'], $inputType && in_array($inputType, ['select', 'checkbox', 'radio']) ? '_text' : '', $itemArr);
+                        $javascriptList[] = $this->getJsColumn($field, $v['DATA_TYPE'], $inputType && in_array($inputType, ['select', 'checkbox', 'radio']) ? '_text' : '', $itemArr, $extends);
                     }
                     if ($this->headingFilterField && $this->headingFilterField == $field && $itemArr) {
                         $headingHtml = $this->getReplacedStub('html/heading-html', ['field' => $field, 'fieldName' => Loader::parseName($field, 1, false)]);
@@ -861,6 +882,7 @@ class Crud extends Command
 
             //表注释
             $tableComment = $modelTableInfo['Comment'];
+            $tableExtends = $this->getExtendsArray($tableComment);
             $tableComment = mb_substr($tableComment, -1) == '表' ? mb_substr($tableComment, 0, -1) . '管理' : $tableComment;
 
             $modelInit = '';
@@ -910,6 +932,8 @@ class Crud extends Command
                 'getAttrList'             => implode("\n\n", $getAttrArr),
                 'setAttrList'             => implode("\n\n", $setAttrArr),
                 'modelInit'               => $modelInit,
+                'searchFields'            => implode(',', $searchFields),
+                'tableRemark'            => isset($tableExtends['remark']) && $tableExtends['remark'] ? $tableExtends['remark'] : '',
             ];
 
             //如果使用关联模型
@@ -1302,6 +1326,25 @@ EOD;
         return $itemArr;
     }
 
+    /**
+     * 根据以下格式从备注信息中解析扩展信息
+     * 
+     * =>{"search":true,"hidden":true,"remark":"从大到小排序","sortable":true}
+     * 
+     * search true 加入快速搜索字段中
+     * hidden true 表格字段隐藏
+     * remark "文字说明" 字段备注
+     * sortable true 开启字段排序
+     */
+    protected function getExtendsArray(& $comment){
+        $extends = [];
+        if (stripos($comment, '=>') !== false) {
+            list($comment, $extends) = explode('=>', $comment);
+            $extends = json_decode($extends, true);
+        }
+        return $extends;
+    }
+
     protected function getFieldType(& $v)
     {
         $inputType = 'text';
@@ -1409,7 +1452,7 @@ EOD;
      * @param string $content
      * @return string
      */
-    protected function getImageUpload($field, $content)
+    protected function getImageUpload($field, $content, $remark= '')
     {
         $uploadfilter = $selectfilter = '';
         if ($this->isMatchSuffix($field, $this->imageField)) {
@@ -1428,6 +1471,7 @@ EOD;
                 </div>
                 <span class="msg-box n-right" for="c-{$field}"></span>
             </div>
+            {$remark}
             {$previewcontainer}
 EOD;
     }
@@ -1440,7 +1484,7 @@ EOD;
      * @param array  $itemArr
      * @return string
      */
-    protected function getJsColumn($field, $datatype = '', $extend = '', $itemArr = [])
+    protected function getJsColumn($field, $datatype = '', $extend = '', $itemArr = [], $fieldExtends= [])
     {
         $lang = mb_ucfirst($field);
         $formatter = '';
@@ -1472,6 +1516,16 @@ EOD;
         $searchList = str_replace(['":"', '"}', ')","'], ['":', '}', '),"'], $searchList);
         if ($itemArr) {
             $html .= ", searchList: " . $searchList;
+        }
+
+        // 表格列表默认隐藏字段
+        if(isset($fieldExtends['hidden']) && $fieldExtends['hidden']){
+            $html .= ", switchable: false, visible: false";
+        }
+
+        // 表格列表排序
+        if(isset($fieldExtends['sortable']) && $fieldExtends['sortable']){
+            $html .= ", sortable: true";
         }
 
         // 文件、图片、权重等字段默认不加入搜索栏，字符串类型默认LIKE
