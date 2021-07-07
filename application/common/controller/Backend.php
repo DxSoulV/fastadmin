@@ -253,9 +253,10 @@ class Backend extends Controller
      * 生成查询所需要的条件,排序方式
      * @param mixed   $searchfields   快速查询的字段
      * @param boolean $relationSearch 是否关联查询
+	 * @param callable|mixed $searchCallback 搜索条件修改
      * @return array
      */
-    protected function buildparams($searchfields = null, $relationSearch = null)
+    protected function buildparams($searchfields = null, $relationSearch = null, $searchCallback = null)
     {
         $searchfields = is_null($searchfields) ? $this->searchFields : $searchfields;
         $relationSearch = is_null($relationSearch) ? $this->relationSearch : $relationSearch;
@@ -413,6 +414,9 @@ class Backend extends Controller
             $this->model->alias($alias);
         }
         $model = $this->model;
+		if ($searchCallback && is_callable($searchCallback)) {
+			$where = call_user_func_array($searchCallback, [$where]);
+		}
         $where = function ($query) use ($where, $alias, $bind, &$model) {
             if (!empty($model)) {
                 $model->alias($alias);
