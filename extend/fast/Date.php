@@ -125,6 +125,7 @@ class Date
     public static function human($remote, $local = null)
     {
         $timediff = (is_null($local) || $local ? time() : $local) - $remote;
+        $tense = $timediff < 0 ? 'after' : 'ago';
         $chunks = array(
             array(60 * 60 * 24 * 365, 'year'),
             array(60 * 60 * 24 * 30, 'month'),
@@ -135,6 +136,8 @@ class Date
             array(1, 'second')
         );
 
+        $name = 'second';
+        $count = 0;
         for ($i = 0, $j = count($chunks); $i < $j; $i++) {
             $seconds = $chunks[$i][0];
             $name = $chunks[$i][1];
@@ -142,7 +145,7 @@ class Date
                 break;
             }
         }
-        return __("%d {$name}%s ago", $count, ($count > 1 ? 's' : ''));
+        return __("%d $name%s $tense", $count, ($count > 1 ? 's' : ''));
     }
 
     /**
