@@ -242,6 +242,7 @@ define(['jquery', 'bootstrap', 'upload', 'validator', 'validator-lang'], functio
             faselect: function (form) {
                 //绑定fachoose选择附件事件
                 if ($(".faselect,.fachoose", form).size() > 0) {
+                    $(".faselect,.fachoose", form).unbind('click');
                     $(".faselect,.fachoose", form).on('click', function () {
                         var that = this;
                         var multiple = $(this).data("multiple") ? $(this).data("multiple") : false;
