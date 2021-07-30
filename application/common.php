@@ -481,3 +481,67 @@ if (!function_exists('check_ip_allowed')) {
         }
     }
 }
+
+if (!function_exists('startWith')) {
+    /**
+     * 判定字符串是否以$needle开始
+     * @param string $haystack 待判定字符串
+     * @param string $needle 开始字符串
+     * @return bool
+     */
+    function startWith(string $haystack, string $needle): bool
+    {
+        if (!$needle){
+            return true;
+        }
+        return strpos($haystack, $needle) === 0;
+    }
+}
+
+if (!function_exists('endWith')) {
+    /**
+     * 判断字符串是否以$needle结尾
+     * @param string $haystack 待判定字符串
+     * @param string $needle 结尾字符串
+     * @return bool
+     */
+    function endWith(string $haystack, string $needle): bool
+    {
+        $length = strlen($needle);
+        if ($length == 0) {
+            return true;
+        }
+        return (substr($haystack, -$length) === $needle);
+    }
+}
+
+if (!function_exists('searchDir')) {
+    /**
+     * 递归扫描某目录下所有文件
+     * @param string $path 待扫描目录
+     * @param array $files 文件列表
+     * @param string $filePrefix 条件：扫描文件名前缀为此字符串的文件
+     * @param string $fileSuffix 条件：扫描文件名后缀为此字符串的文件
+     * @return array | null 传递$files 则不需要接收返回值
+     */
+    function searchDir(string $path, &$files = [], $filePrefix = '', $fileSuffix = '')
+    {
+        if (is_dir($path)) {
+
+            $opendir = opendir($path);
+
+            while ($file = readdir($opendir)) {
+                if ($file != '.' && $file != '..') {
+                    searchDir($path . DS . $file, $files, $filePrefix, $fileSuffix);
+                }
+            }
+            closedir($opendir);
+        }
+        if (is_file($path)) {
+            if (startWith(basename($path), $filePrefix) && endWith($path, $fileSuffix)){
+                $files[] = $path;
+            }
+        }
+        return $files;
+    }
+}
