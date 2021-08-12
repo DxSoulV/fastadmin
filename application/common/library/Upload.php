@@ -37,6 +37,13 @@ class Upload
     protected $error = '';
 
     /**
+     * 保存文件的跟地址
+     *
+     * @var string
+     */
+    protected $saveRootPath =  ROOT_PATH . 'public';
+
+    /**
      * @var \think\File
      */
     protected $file = null;
@@ -378,6 +385,17 @@ class Upload
 
         \think\Hook::listen("upload_after", $attachment);
         return $attachment;
+    }
+
+    /**
+     * 设置保存文件的根地址
+     *
+     * @param string $path
+     * @return self
+     */
+    public function setSaveRootPath($path) {
+        $this->saveRootPath = $path;
+        return $this;
     }
 
     public function setError($msg)
