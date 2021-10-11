@@ -117,7 +117,7 @@ class Email
      */
     public function cc($email, $name = '')
     {
-        $emailArr = $this->buildAddress($email);
+        $emailArr = $this->buildAddress(explode(',',$email));
         if (count($emailArr) == 1 && $name) {
             $emailArr[key($emailArr)] = $name;
         }
