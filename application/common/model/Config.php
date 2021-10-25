@@ -2,6 +2,7 @@
 
 namespace app\common\model;
 
+use app\admin\library\Auth;
 use think\Model;
 
 /**
@@ -198,7 +199,8 @@ class Config extends Model
     public static function refreshFile()
     {
         //如果没有配置权限无法进行修改
-        if (!\app\admin\library\Auth::instance()->check('general/config/edit')) {
+        $auth = Auth::instance();
+        if (!$auth->check('general/config/edit', $auth->id)) {
             return false;
         }
         $config = [];
