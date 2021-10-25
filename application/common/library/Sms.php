@@ -2,7 +2,12 @@
 
 namespace app\common\library;
 
+use PDOStatement;
+use think\db\exception\DataNotFoundException;
+use think\db\exception\ModelNotFoundException;
+use think\exception\DbException;
 use think\Hook;
+use think\Model;
 
 /**
  * 短信验证码类
@@ -25,29 +30,32 @@ class Sms
     /**
      * 获取最后一次手机发送的数据
      *
-     * @param   int    $mobile 手机号
-     * @param   string $event  事件
-     * @return  Sms
+     * @param string $mobile 手机号
+     * @param string $event 事件
+     * @return array|bool|PDOStatement|string|Model
+     * @throws DataNotFoundException
+     * @throws ModelNotFoundException
+     * @throws DbException
      */
-    public static function get($mobile, $event = 'default')
+    public static function get(string $mobile, string $event = 'default')
     {
         $sms = \app\common\model\Sms::
         where(['mobile' => $mobile, 'event' => $event])
             ->order('id', 'DESC')
             ->find();
         Hook::listen('sms_get', $sms, null, true);
-        return $sms ? $sms : null;
+        return $sms ?: null;
     }
 
     /**
      * 发送验证码
      *
-     * @param   int    $mobile 手机号
-     * @param   int    $code   验证码,为空时将自动生成4位数字
-     * @param   string $event  事件
-     * @return  boolean
+     * @param string   $mobile 手机号
+     * @param int|null $code   验证码,为空时将自动生成4位数字
+     * @param string   $event  事件
+     * @return boolean
      */
-    public static function send($mobile, $code = null, $event = 'default')
+    public static function send(string $mobile, int $code = null, string $event = 'default'): bool
     {
         $code = is_null($code) ? mt_rand(1000, 9999) : $code;
         $time = time();
@@ -64,12 +72,12 @@ class Sms
     /**
      * 发送通知
      *
-     * @param   mixed  $mobile   手机号,多个以,分隔
-     * @param   string $msg      消息内容
-     * @param   string $template 消息模板
+     * @param   string      $mobile   手机号,多个以,分隔
+     * @param   string      $msg      消息内容
+     * @param   string|null $template 消息模板
      * @return  boolean
      */
-    public static function notice($mobile, $msg = '', $template = null)
+    public static function notice(string $mobile, string $msg = '', string $template = null): bool
     {
         $params = [
             'mobile'   => $mobile,
@@ -77,18 +85,21 @@ class Sms
             'template' => $template
         ];
         $result = Hook::listen('sms_notice', $params, null, true);
-        return $result ? true : false;
+        return (bool)$result;
     }
 
     /**
      * 校验验证码
      *
-     * @param   int    $mobile 手机号
-     * @param   int    $code   验证码
-     * @param   string $event  事件
-     * @return  boolean
+     * @param string   $mobile 手机号
+     * @param int|null $code 验证码
+     * @param string   $event 事件
+     * @return boolean
+     * @throws DataNotFoundException
+     * @throws DbException
+     * @throws ModelNotFoundException
      */
-    public static function check($mobile, $code, $event = 'default')
+    public static function check(string $mobile,int $code, string $event = 'default'): bool
     {
         $time = time() - self::$expire;
         $sms = \app\common\model\Sms::where(['mobile' => $mobile, 'event' => $event])
@@ -118,11 +129,11 @@ class Sms
     /**
      * 清空指定手机号验证码
      *
-     * @param   int    $mobile 手机号
+     * @param   string $mobile 手机号
      * @param   string $event  事件
      * @return  boolean
      */
-    public static function flush($mobile, $event = 'default')
+    public static function flush(string $mobile, string $event = 'default'): bool
     {
         \app\common\model\Sms::
         where(['mobile' => $mobile, 'event' => $event])
