@@ -73,6 +73,10 @@ class Config extends Backend
         }
         $index = 0;
         foreach ($siteList as $k => &$v) {
+            foreach ($v['list'] as &$item) {
+                $item['tag_id'] = str_replace('.', '__', $item['name']);
+            }
+
             $v['active'] = !$index ? true : false;
             $index++;
         }
