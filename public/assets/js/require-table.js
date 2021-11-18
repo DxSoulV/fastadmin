@@ -185,6 +185,17 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                     if (typeof data.rows === 'undefined' && typeof data.code != 'undefined') {
                         Toastr.error(data.msg);
                     }
+
+                    if (table.bootstrapTable('getOptions').fixedColumns){
+                        $('.fixed-table-container>.fixed-columns tbody tr ' + 'input[name="' + table.bootstrapTable('getOptions').selectItemName + '"]').off("click").click(function (eve) {
+                            if ($(this).parents("tr").hasClass('selected')) {
+                                table.bootstrapTable('uncheck', $(this).data("index"));
+                            } else {
+                                table.bootstrapTable('check', $(this).data("index"));
+                            }
+                            eve.stopPropagation();
+                        });
+                    }
                 });
                 //当刷新表格时
                 table.on('refresh.bs.table', function (e, settings, data) {

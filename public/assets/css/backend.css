@@ -793,7 +793,7 @@ table.table-nowrap thead > tr > th {
   white-space: nowrap;
 }
 .fixed-table-container thead th .sortable {
-  padding-right: 0;
+  padding-right: 16px;
 }
 .dropdown-submenu {
   position: relative;
