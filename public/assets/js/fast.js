@@ -187,7 +187,8 @@ define(['jquery', 'bootstrap', 'toastr', 'layer', 'lang'], function ($, undefine
                     }
                 }, options ? options : {});
                 if ($(window).width() < 480 || (/iPad|iPhone|iPod/.test(navigator.userAgent) && !window.MSStream && top.$(".tab-pane.active").size() > 0)) {
-                    options.area = [top.$(".tab-pane.active").width() + "px", top.$(".tab-pane.active").height() + "px"];
+                    options.area[0] = top.$(".tab-pane.active").width() ? top.$(".tab-pane.active").width() + 'px' : options.area[0]
+                    options.area[1] = top.$(".tab-pane.active").height() ? top.$(".tab-pane.active").height() + 'px' : options.area[1]
                     options.offset = [top.$(".tab-pane.active").scrollTop() + "px", "0px"];
                 }
                 return Layer.open(options);
