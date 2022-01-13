@@ -48,6 +48,15 @@ class Admin extends Backend
         } else {
             $result = [];
             $groups = $this->auth->getGroups();
+            $groupIds = [];
+            foreach ($groups as $k => $v) {
+                $groupIds[] = $v['id'];
+            }
+            foreach ($groups as $k => $v) {
+                if (in_array($v['pid'], $groupIds)) {
+                    unset($groups[$k]);
+                }
+            }
             foreach ($groups as $m => $n) {
                 $childlist = Tree::instance()->getTreeList(Tree::instance()->getTreeArray($n['id']));
                 $temp = [];
