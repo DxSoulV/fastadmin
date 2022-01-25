@@ -435,7 +435,11 @@ trait Backend
                 $temp = array_combine($fields, $values);
                 foreach ($temp as $k => $v) {
                     if (isset($fieldArr[$k]) && $k !== '') {
-                        $row[$fieldArr[$k]] = $v;
+                        if ($k == "createtime" || $k == "创建时间") {
+                            $row[$fieldArr[$k]] = time();
+                        } else {
+                            $row[$fieldArr[$k]] = $v;
+                        }
                     }
                 }
                 if ($row) {
