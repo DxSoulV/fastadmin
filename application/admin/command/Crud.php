@@ -663,6 +663,11 @@ class Crud extends Command
 
         $order = $priKey;
 
+        // 表检测是否存在company_id字段
+        if ($modelTableName!=="fa_company" && !key_exists('company_id', $fieldArr)) {
+            throw new Exception('table [' . $modelTableName . '] must be contain field [ company_id ]');
+        }
+
         //如果是关联模型
         foreach ($relations as $index => &$relation) {
             if ($relation['relationMode'] == 'hasone') {
