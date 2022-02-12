@@ -2,24 +2,46 @@
 
 namespace app\common\library;
 
+use Exception;
+use app\common\library\JsonProtocol;
+
 /**
- * Carinnerctrl.php
- * @copyright           airplus
- * @license             http://www.airplus.com
- * @lastmodify          2016-7-27
+ * SocketClient.php
+ * @copyright           air-plus
+ * @license             https://open.air-plus.com
+ * @lastmodify          2022-02-04
  * */
 class SocketClient
 {
+    /**
+     * 发送数据和接收数据的超时时间  单位S
+     * @var integer
+     */
+    const TIME_OUT = 5;
+
     /**
      * socket instance
      * @var string
      */
     protected static $instances = [];
 
-    protected $config = [
-        'connUrl' => "tcp://127.0.0.1:8288"
-    ];
-    protected $options = [];
+    /**
+     * 服务端地址
+     * @var array
+     */
+    protected static $addressArray = [];
+
+    /**
+     * 到服务端的socket连接
+     * @var resource
+     */
+    protected  $connection = null;
+
+    /**
+     * 实例的服务名
+     * @var string
+     */
+    protected $serviceName = '';
 
     /**
      * 设置/获取服务端地址
@@ -35,97 +57,57 @@ class SocketClient
     }
 
     /**
-     *
-     * @param array $options 参数
-     * @return Auth
+     * 获取一个实例
+     * @param string $service_name
+     * @return instance of SocketClient
      */
-    public static function instance(array $options = [])
+    public static function instance($service_name)
     {
-        if (is_null(self::$instance)) {
-            self::$instance = new static($options);
+        if(!isset(self::$instances[$service_name]))
+        {
+            self::$instances[$service_name] = new self($service_name);
         }
-
-        return self::$instance;
+        return self::$instances[$service_name];
     }
 
     /**
-     * the method for calling box
-     * @param string $cmd
-     * @param string $dev_id
-     * @return boolean|Ambigous <multitype:string , mixed>
+     * 构造函数
+     * @param string $service_name
      */
-    public static function boxcall(string $cmd, string $dev_id, $content="", $only_send=false)
+    protected function __construct($service_name)
     {
-        $connection = null;
-        $req['command'] = $cmd;
-        $req['serialNo'] = $dev_id;
-        if(!empty($content)) $req['content'] = $content;
-        if(self::sendData($connection, $req)===false) {
-            return BikeUtil::format_return_array(BikeConstant::Interface_Error_Code, "设备指令发送失败");
-        }
-        if($only_send) {
-            return BikeUtil::format_return_array(BikeConstant::Interface_Pass_Code, "设备指令已下发");
+        $this->serviceName = $service_name;
+    }
+
+    /**
+     * @param $arguments
+     * @return mixed|void
+     * @throws \Exception
+     */
+    public function boxcall($arguments)
+    {
+        if(key_exists('send_only', $arguments) && $arguments['send_only']) {
+            unset($arguments['send_only']);
+            $this->sendData($arguments);
         } else {
-            return self::recvData($connection);
+            $this->sendData($arguments);
+            return $this->recvData();
         }
     }
 
     /**
-     * the method for calling box - only send without recv
-     * @param string $cmd
-     * @param string $dev_id
-     * @return boolean|Ambigous <multitype:string , mixed>
-     */
-    private static function boxcall_onlysend($cmd, $dev_id, $content= "")
-    {
-        $connection = null;
-        $req['command'] = $cmd;
-        $req['serialNo'] = $dev_id;
-        if(!empty($content)) $req['content'] = $content;
-        if(self::sendData($connection, $req)===false) {
-            return BikeUtil::format_return_array(BikeConstant::Interface_Error_Code, "设备指令发送失败");
-        }
-        return null;
-    }
-    
-    /**
-     * 打开到服务端的连接
-     * @return void
-     */
-    private static function openConnection() {
-        $address = BikeConstant::LH_CAR_APP_SOCKET_CONN_ADDR_PORT;
-        $connection = stream_socket_client($address, $err_no, $err_msg);
-        if(!$connection) return false;
-        stream_set_blocking($connection, true);
-        stream_set_timeout($connection, BikeConstant::SOCKET_CONN_TIMEOUT);
-        return $connection;
-    }
-    
-    /**
-     * 关闭到服务端的连接
-     * @return void
-     */
-    private static function closeConnection($connection)
-    {
-        fclose($connection);
-    }
-    
-    /**
-     * 发送数据给box服务端
+     * 发送数据给Box Server
      * @param string $method
      * @param array $arguments
+     * @throws \Exception
      */
-    private static function sendData(&$connection, $array)
+    protected function sendData($arguments)
     {
-        $connection = self::openConnection();
-        if($connection===false) {
-            return false;
-        } else {
-            $data = json_encode($array)."\n";
-            if(fwrite($connection, $data) !== strlen($data))
-            {
-                return false;
-            }
+        $this->openConnection();
+        $bin_data = JsonProtocol::encode($arguments);
+        if(fwrite($this->connection, $bin_data) !== strlen($bin_data))
+        {
+            throw new \Exception('Can not send data');
         }
         return true;
     }
@@ -134,20 +116,40 @@ class SocketClient
      * 从box服务端接收数据
      * @throws Exception
      */
-    private static function recvData($connection)
+    protected function recvData()
     {
-        if($connection===false) {
-            return BikeUtil::format_return_array(BikeConstant::Interface_Error_Code, "连接控制服务器失败");
-        } else {
-            $ret = fgets($connection);
-            if(!$ret)
-            {
-                self::closeConnection($connection);
-                return BikeUtil::format_return_array(BikeConstant::Interface_Error_Code, "控制指令数据接收失败");
-            }
-            self::closeConnection($connection);
-            //return json_decode(trim($ret), true);
-            return trim($ret);
+        $ret = fgets($this->connection);
+        $this->closeConnection();
+        if(!$ret)
+        {
+            throw new Exception("接收数据超时");
         }
+        return JsonProtocol::decode($ret);
+    }
+
+    /**
+     * 打开到服务端的连接
+     * @return void
+     */
+    protected function openConnection()
+    {
+        $address = self::$addressArray[array_rand(self::$addressArray)];
+        $this->connection = stream_socket_client($address, $err_no, $err_msg);
+        if(!$this->connection)
+        {
+            throw new Exception("can not connect to $address , $err_no:$err_msg");
+        }
+        stream_set_blocking($this->connection, true);
+        stream_set_timeout($this->connection, self::TIME_OUT);
+    }
+
+    /**
+     * 关闭到服务端的连接
+     * @return void
+     */
+    protected function closeConnection()
+    {
+        fclose($this->connection);
+        $this->connection = null;
     }
 }

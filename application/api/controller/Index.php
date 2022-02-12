@@ -3,6 +3,9 @@
 namespace app\api\controller;
 
 use app\common\controller\Api;
+use app\common\library\SocketClient;
+use think\cache\driver\Redis;
+use think\Exception;
 
 /**
  * 首页接口
@@ -19,5 +22,32 @@ class Index extends Api
     public function index()
     {
         $this->success('请求成功');
+    }
+
+    public function socktest()
+    {
+        $address_array = ["tcp://127.0.0.1:8288"];
+        $sockClient = SocketClient::instance("socktest");
+        SocketClient::config($address_array);
+        $params = $this->request->param();
+        if(empty($params)) {
+            $params['command'] = "startpower";
+            $params['serialNo'] = "0002123123132131";
+        }
+        try {
+            $return = $sockClient->boxcall($params);
+            var_dump($return['code']);
+        } catch (Exception $e) {
+            var_dump($e->getMessage());
+        }
+    }
+
+    public function redistest()
+    {
+        $redis = new Redis();
+        $result = $redis -> set("adminsaas_test", "success");
+        var_dump($result);
+        $result = $redis -> get("adminsaas_test");
+        var_dump($result);
     }
 }

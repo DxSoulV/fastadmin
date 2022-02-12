@@ -1,11 +1,12 @@
 <?php
+
 namespace app\common\library;
 
 /**
- * JsonProtocol.class.php
- * @copyright           cobike
- * @license             http://www.api.hiride.cn
- * @lastmodify          2016-10-09
+ * JsonProtocol.php
+ * @copyright           air-plus
+ * @license             https://open.air-plus.cn
+ * @lastmodify          2022-02-04
  * */
 
 /**
