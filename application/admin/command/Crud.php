@@ -664,8 +664,6 @@ class Crud extends Command
         $order = $priKey;
 
         // 表检测是否存在company_id字段
-        var_dump($modelTableName);
-        var_dump($fieldArr);
         if ($modelTableName!=="fa_company" && !in_array('company_id', $fieldArr)) {
             throw new Exception('table [' . $modelTableName . '] must contain field [ company_id ]');
         }
