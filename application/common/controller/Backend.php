@@ -3,8 +3,11 @@
 namespace app\common\controller;
 
 use app\admin\library\Auth;
+use ReflectionObject;
 use think\Config;
 use think\Controller;
+use think\Db;
+use think\Exception;
 use think\Hook;
 use think\Lang;
 use think\Loader;
@@ -193,6 +196,21 @@ class Backend extends Controller
         $lang = strip_tags($this->request->langset());
 
         $site = Config::get("site");
+
+        // 根据登录账号显示公司名称
+        if(Session::get("admin") && key_exists('company_id', Session::get("admin"))) {
+            $company_id = Session::get("admin")['company_id'];
+            if($company_id != 0) {
+                try {
+                    $row = Db::name("company")->where(["id"=>intval($company_id)])->select();
+                    if(count($row)>0) {
+                        $site['name'] = $row[0]['shortname'];
+                    }
+                } catch (Exception $exception) {
+                    // do nothing
+                }
+            }
+        }
 
         $upload = \app\common\model\Config::upload();
 
@@ -532,12 +550,35 @@ class Backend extends Controller
         if (is_array($adminIds)) {
             $this->model->where($this->dataLimitField, 'in', $adminIds);
         }
+        // selectpage add company_id filter
+        $ref = new ReflectionObject($this->model);
+        $company_id = Session::get("admin")['company_id'];
+        if($company_id > 0) {
+            if(strcmp($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$company_model)==0) {
+                $this->model->where('id', 'eq', $company_id);
+            } else if(in_array($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$no_company_model)) {
+                // do nothing
+            } else {
+                $this->model->where('company_id', 'eq', $company_id);
+            }
+        }
         $list = [];
         $total = $this->model->where($where)->count();
         if ($total > 0) {
             if (is_array($adminIds)) {
                 $this->model->where($this->dataLimitField, 'in', $adminIds);
             }
+            // selectpage add company_id filter
+            if($company_id > 0) {
+                if(strcmp($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$company_model)==0) {
+                    $this->model->where('id', 'eq', $company_id);
+                } else if(in_array($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$no_company_model)) {
+                    // do nothing
+                } else {
+                    $this->model->where('company_id', 'eq', $company_id);
+                }
+            }
+
 
             $fields = is_array($this->selectpageFields) ? $this->selectpageFields : ($this->selectpageFields && $this->selectpageFields != '*' ? explode(',', $this->selectpageFields) : []);
 

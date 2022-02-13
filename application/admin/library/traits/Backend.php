@@ -11,9 +11,14 @@ use PhpOffice\PhpSpreadsheet\Reader\Csv;
 use think\Db;
 use think\exception\PDOException;
 use think\exception\ValidateException;
+use ReflectionObject;
+use think\Session;
 
 trait Backend
 {
+    public static $company_model = "app\admin\model\Company";
+
+    public static $no_company_model = ["app\admin\model\Command", "app\admin\model\Lhparaset", "app\admin\model\Brand", "app\admin\model\Carmodel", "app\admin\model\Devtype", "app\admin\model\Amapkey", "app\admin\model\Amapservice"];
 
     /**
      * 排除前台提交过来的字段
@@ -42,6 +47,11 @@ trait Backend
      */
     public function index()
     {
+        $ref = new ReflectionObject($this->model);
+        if(strcmp($ref->getProperties()[0]->class, self::$company_model)!=0 && !in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
+            //当前是否为关联查询
+            $this->relationSearch = true;
+        }
         //设置过滤方法
         $this->request->filter(['strip_tags', 'trim']);
         if ($this->request->isAjax()) {
@@ -50,14 +60,47 @@ trait Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
-                ->where($where)
-                ->order($sort, $order)
-                ->paginate($limit);
-
+            $company_id = Session::get("admin")['company_id'];
+            if($company_id==0) {        // 系统管理员
+                if(strcmp($ref->getProperties()[0]->class, self::$company_model)==0 || in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
+                    $list = $this->model
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                } else {
+                    $list = $this->model
+                        ->with(['company'])
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                }
+            } else {
+                if (strcmp($ref->getProperties()[0]->class, self::$company_model) == 0) {
+                    $list = $this->model
+                        ->where(['id'=>$company_id])
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                } else if(in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
+                    $list = $this->model
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                } else {
+                    $list = $this->model
+                        ->with(['company'])
+                        ->where(['company_id'=>$company_id])
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                }
+            }
+            if(strcmp($ref->getProperties()[0]->class, "app\admin\model\Company")!=0 && !in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
+                foreach ($list as $row) {
+                    $row->getRelation('company')->visible(['name']);
+                }
+            }
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();
