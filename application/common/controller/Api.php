@@ -2,6 +2,8 @@
 
 namespace app\common\controller;
 
+use app\api\model\User as UserModel;
+use app\common\exception\BaseException;
 use app\common\library\Auth;
 use think\Config;
 use think\exception\HttpResponseException;
@@ -323,5 +325,25 @@ class Api
 
         //刷新Token
         $this->request->token();
+    }
+
+    /**
+     * 获取当前用户信息
+     * @param bool $is_force
+     * @return UserModel|bool|null
+     * @throws BaseException
+     * @throws \think\exception\DbException
+     */
+    protected function getUser($is_force = true)
+    {
+        if (!$token = $this->request->param('token')) {
+            $is_force && $this->throwError('缺少必要的参数：token', -1);
+            return false;
+        }
+        if (!$user = UserModel::getUser($token)) {
+            $is_force && $this->throwError('没有找到用户信息', -1);
+            return false;
+        }
+        return $user;
     }
 }

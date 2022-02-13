@@ -512,3 +512,96 @@ EOT;
         return $icon;
     }
 }
+
+/**
+ * 获取全局唯一标识符
+ * @param bool $trim
+ * @return string
+ */
+if (!function_exists('getGuidV4')) {
+    function getGuidV4($trim = true)
+    {
+        // Windows
+        if (function_exists('com_create_guid') === true) {
+            $charid = com_create_guid();
+            return $trim == true ? trim($charid, '{}') : $charid;
+        }
+        // OSX/Linux
+        if (function_exists('openssl_random_pseudo_bytes') === true) {
+            $data = openssl_random_pseudo_bytes(16);
+            $data[6] = chr(ord($data[6]) & 0x0f | 0x40);    // set version to 0100
+            $data[8] = chr(ord($data[8]) & 0x3f | 0x80);    // set bits 6-7 to 10
+            return vsprintf('%s%s-%s-%s-%s-%s%s%s', str_split(bin2hex($data), 4));
+        }
+        // Fallback (PHP 4.2+)
+        mt_srand((double)microtime() * 10000);
+        $charid = strtolower(md5(uniqid(rand(), true)));
+        $hyphen = chr(45);                  // "-"
+        $lbrace = $trim ? "" : chr(123);    // "{"
+        $rbrace = $trim ? "" : chr(125);    // "}"
+        $guidv4 = $lbrace .
+            substr($charid, 0, 8) . $hyphen .
+            substr($charid, 8, 4) . $hyphen .
+            substr($charid, 12, 4) . $hyphen .
+            substr($charid, 16, 4) . $hyphen .
+            substr($charid, 20, 12) .
+            $rbrace;
+        return $guidv4;
+    }
+}
+
+/**
+ * 时间戳转换日期
+ * @param $timeStamp
+ * @return false|string
+ */
+if (!function_exists('format_time')) {
+    function format_time($timeStamp)
+    {
+        return date('Y-m-d H:i:s', $timeStamp);
+    }
+}
+
+/**
+ * 左侧填充0
+ * @param $value
+ * @param int $padLength
+ * @return string
+ */
+if (!function_exists('pad_left')) {
+    function pad_left($value, $padLength = 2)
+    {
+        return \str_pad($value, $padLength, "0", STR_PAD_LEFT);
+    }
+}
+
+/**
+ * 过滤emoji表情
+ * @param $text
+ * @return null|string|string[]
+ */
+if (!function_exists('filter_emoji')) {
+    function filter_emoji($text)
+    {
+        // 此处的preg_replace用于过滤emoji表情
+        // 如需支持emoji表情, 需将mysql的编码改为utf8mb4
+        return preg_replace('/[\xf0-\xf7].{3}/', '', $text);
+    }
+}
+
+/**
+ * 获取当前域名及根路径
+ * @return string
+ */
+if (!function_exists('base_url')) {
+    function base_url()
+    {
+        static $baseUrl = '';
+        if (empty($baseUrl)) {
+            $request = Request::instance();
+            $subDir = str_replace('\\', '/', dirname($request->server('PHP_SELF')));
+            $baseUrl = $request->scheme() . '://' . $request->host() . $subDir . ($subDir === '/' ? '' : '/');
+        }
+        return $baseUrl;
+    }
+}
