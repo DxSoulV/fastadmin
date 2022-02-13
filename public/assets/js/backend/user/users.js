@@ -1,0 +1,74 @@
+define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefined, Backend, Table, Form) {
+
+    var Controller = {
+        index: function () {
+            // 初始化表格参数配置
+            Table.api.init({
+                extend: {
+                    index_url: 'user/users/index' + location.search,
+                    add_url: 'user/users/add',
+                    edit_url: 'user/users/edit',
+                    del_url: 'user/users/del',
+                    multi_url: 'user/users/multi',
+                    import_url: 'user/users/import',
+                    table: 'users',
+                }
+            });
+
+            var table = $("#table");
+
+            // 初始化表格
+            table.bootstrapTable({
+                url: $.fn.bootstrapTable.defaults.extend.index_url,
+                pk: 'id',
+                sortName: 'id',
+                fixedColumns: true,
+                fixedRightNumber: 1,
+                columns: [
+                    [
+                        {checkbox: true},
+                        {field: 'id', title: __('Id')},
+                        {field: 'open_id', title: __('Open_id'), operate: 'LIKE'},
+                        {field: 'nickName', title: __('Nickname'), operate: 'LIKE'},
+                        {field: 'avatarUrl', title: __('Avatarurl'), operate: 'LIKE', formatter: Table.api.formatter.url},
+                        {field: 'gender', title: __('Gender')},
+                        {field: 'country', title: __('Country'), operate: 'LIKE'},
+                        {field: 'province', title: __('Province'), operate: 'LIKE'},
+                        {field: 'city', title: __('City'), operate: 'LIKE'},
+                        {field: 'address_id', title: __('Address_id')},
+                        {field: 'balance', title: __('Balance'), operate:'BETWEEN'},
+                        {field: 'powers', title: __('Powers')},
+                        {field: 'points', title: __('Points')},
+                        {field: 'pay_money', title: __('Pay_money'), operate:'BETWEEN'},
+                        {field: 'expend_money', title: __('Expend_money'), operate:'BETWEEN'},
+                        {field: 'grade_id', title: __('Grade_id')},
+                        {field: 'is_dealer', title: __('Is_dealer')},
+                        {field: 'is_shopkeeper', title: __('Is_shopkeeper')},
+                        {field: 'is_delete', title: __('Is_delete')},
+                        {field: 'company_id', title: __('Company_id')},
+                        {field: 'create_time', title: __('Create_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'update_time', title: __('Update_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'status', title: __('Status')},
+                        {field: 'company.name', title: __('Company.name')},
+                        {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
+                    ]
+                ]
+            });
+
+            // 为表格绑定事件
+            Table.api.bindevent(table);
+        },
+        add: function () {
+            Controller.api.bindevent();
+        },
+        edit: function () {
+            Controller.api.bindevent();
+        },
+        api: {
+            bindevent: function () {
+                Form.api.bindevent($("form[role=form]"));
+            }
+        }
+    };
+    return Controller;
+});
