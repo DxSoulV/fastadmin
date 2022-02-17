@@ -4,8 +4,7 @@ namespace app\common\model;
 
 use app\common\exception\BaseException;
 use app\common\library\RedisKey;
-use think\Cache;
-use think\Db;
+use Redis;
 
 /**
  * 微信小程序模型
