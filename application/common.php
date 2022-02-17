@@ -5,6 +5,7 @@
 use Symfony\Component\VarExporter\VarExporter;
 use think\exception\HttpResponseException;
 use think\Response;
+use think\Request;
 
 if (!function_exists('__')) {
 
