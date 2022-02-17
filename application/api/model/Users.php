@@ -5,7 +5,6 @@ namespace app\api\model;
 use app\common\exception\BaseException;
 use app\common\library\RedisKey;
 use app\common\model\Users as UserModel;
-use app\common\model\Company as CompanyModel;
 use app\common\model\Wxapp as WxappModel;
 
 /**

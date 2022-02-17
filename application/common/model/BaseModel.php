@@ -2,10 +2,10 @@
 
 namespace app\common\model;
 
-use app\common\library\token\driver\Redis;
 use think\Model;
 use think\Request;
 use think\Session;
+use Redis;
 
 /**
  * 模型基类

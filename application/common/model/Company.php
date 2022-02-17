@@ -4,7 +4,6 @@ namespace app\common\model;
 
 use app\common\exception\BaseException;
 use app\common\library\RedisKey;
-use Redis;
 
 /**
  * 企业模型
