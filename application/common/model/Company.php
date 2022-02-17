@@ -58,7 +58,7 @@ class Company extends BaseModel
         if (empty($where)) {
             throw new BaseException(['msg' => '企业Id Mapping条件为空']);
         }
-        if (count($where) > 0) {
+        if (count($where) > 1) {
             throw new BaseException(['msg' => '企业Id Mapping条件超限']);
         }
         $mapping_key = array_values($where)[0];

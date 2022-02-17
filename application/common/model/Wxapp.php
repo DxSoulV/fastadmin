@@ -55,11 +55,10 @@ class Wxapp extends BaseModel
      */
     public static function getMappingWxappId($where = [])
     {
-        var_dump($where);
         if (empty($where)) {
             throw new BaseException(['msg' => '小程序Id Mapping条件为空']);
         }
-        if (count($where) > 0) {
+        if (count($where) > 1) {
             throw new BaseException(['msg' => '小程序Id Mapping条件超限']);
         }
         $mapping_key = array_values($where)[0];
