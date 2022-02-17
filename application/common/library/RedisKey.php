@@ -30,6 +30,4 @@ class RedisKey
 
     const AIRPLUS_HASH_USERS_INFO = self::PROJECT_NAME_PREFIX . "hash_users_info";
 
-    const AIRPLUS_HASH_USERS_INFO = self::PROJECT_NAME_PREFIX . "hash_users_info";
-
 }
