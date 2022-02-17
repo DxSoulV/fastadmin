@@ -4,6 +4,7 @@ namespace app\api\controller;
 
 use app\api\model\Users as UserModel;
 use app\common\controller\Api;
+use think\Exception;
 
 /**
  * 用户管理
@@ -25,26 +26,14 @@ class Users extends Api
     public function login()
     {
         $model = new UserModel;
-        return $this->renderSuccess([
-            'user_id' => $model->login($this->request->post()),
-            'token' => $model->getToken()
-        ]);
-    }
-
-    /**
-     * 用户cloud云登录
-     * @return array
-     * @throws \app\common\exception\BaseException
-     * @throws \think\Exception
-     * @throws \think\exception\DbException
-     */
-    public function wxcloudlogin()
-    {
-        $model = new UserModel;
-        return $this->renderSuccess([
-            'user_id' => $model->wxcloudlogin($this->request->post()),
-            'token' => $model->getToken()
-        ]);
+        try {
+            return $this->renderSuccess([
+                'user_id' => $model->login($this->request->post()),
+                'token' => $model->getToken()
+            ]);
+        } catch (Exception $e) {
+            return $this->renderError($e->getMessage());
+        }
     }
 
     /**
@@ -71,7 +60,11 @@ class Users extends Api
     public function detail()
     {
         // 当前用户信息
-        $userInfo = $this->getUser();
+        try {
+            $userInfo = $this->getUser();
+        } catch (Exception $e) {
+            return $this->renderError($e->getMessage());
+        }
         return $this->renderSuccess(compact('userInfo'));
     }
 
