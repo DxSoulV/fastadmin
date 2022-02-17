@@ -2,12 +2,11 @@
 
 namespace app\api\model;
 
-use think\Cache;
-use app\common\library\wechat\WxUser;
 use app\common\exception\BaseException;
+use app\common\library\RedisKey;
 use app\common\model\Users as UserModel;
-use app\api\model\dealer\Referee as RefereeModel;
-use app\api\model\dealer\Setting as DealerSettingModel;
+use app\common\model\Company as CompanyModel;
+use app\common\model\Wxapp as WxappModel;
 
 /**
  * 用户模型类
@@ -37,35 +36,11 @@ class Users extends UserModel
      */
     public static function getUser($token)
     {
-        $cache = Cache::get($token);
-        $openId = "";
-        if($cache) $openId = Cache::get($token)['openid'];
-        return self::detail(['open_id' => $openId], ['address', 'addressDefault', 'grade']);
-    }
-
-    /**
-     * 用户登录
-     * @param array $post
-     * @return string
-     * @throws BaseException
-     * @throws \think\Exception
-     * @throws \think\exception\DbException
-     */
-    public function login($post)
-    {
-        // 微信登录 获取session_key
-        $session = $this->wxlogin($post['code']);
-        // 自动注册用户
-//         $refereeId = isset($post['referee_id']) ? $post['referee_id'] : null;
-        // 用户注册时候不绑定referee关系
-        $refereeId = null;
-        $userInfo = json_decode(htmlspecialchars_decode($post['user_info']), true);
-        $user_id = $this->register($session['openid'], $userInfo, $refereeId);
-        // 生成token (session3rd)
-        $this->token = $this->token($session['openid']);
-        // 记录缓存, 7天
-        Cache::set($this->token, $session, 86400 * 7);
-        return $user_id;
+        $user_id = Cache::get($token);
+//        $openId = "";
+//        if($cache) $openId = Cache::get($token)['openid'];
+//        return self::detail(['open_id' => $openId], ['address', 'addressDefault', 'grade']);
+        return self::detail($user_id);
     }
 
     /**
@@ -76,20 +51,13 @@ class Users extends UserModel
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function wxcloudlogin($post)
+    public function login($post)
     {
-        // 微信登录 获取session_key
-        $session = $this->wxlogin($post['code']);
-        // 自动注册用户
-//         $refereeId = isset($post['referee_id']) ? $post['referee_id'] : null;
-        // 用户注册时候不绑定referee关系
-        $refereeId = null;
-        $userInfo = json_decode(htmlspecialchars_decode($post['user_info']), true);
-        $user_id = $this->register($session['openid'], $userInfo, $refereeId);
+        $user_id = $this->register($post);
         // 生成token (session3rd)
-        $this->token = $this->token($session['openid']);
+        $this->token = $this->token($post['open_id']);
         // 记录缓存, 7天
-        Cache::set($this->token, $session, 86400 * 7);
+        Cache::set($this->token, $user_id, 86400 * 7);
         return $user_id;
     }
 
@@ -100,29 +68,6 @@ class Users extends UserModel
     public function getToken()
     {
         return $this->token;
-    }
-
-    /**
-     * 微信登录
-     * @param $code
-     * @return array|mixed
-     * @throws BaseException
-     * @throws \think\exception\DbException
-     */
-    private function wxlogin($code)
-    {
-        // 获取当前小程序信息
-        $wxConfig = Wxapp::getWxappCache();
-        // 验证appid和appsecret是否填写
-        if (empty($wxConfig['app_id']) || empty($wxConfig['app_secret'])) {
-            throw new BaseException(['msg' => '请到 [后台-小程序设置] 填写appid 和 appsecret']);
-        }
-        // 微信登录 (获取session_key)
-        $WxUser = new WxUser($wxConfig['app_id'], $wxConfig['app_secret']);
-        if (!$session = $WxUser->sessionKey($code)) {
-            throw new BaseException(['msg' => $WxUser->getError()]);
-        }
-        return $session;
     }
 
     /**
@@ -138,43 +83,36 @@ class Users extends UserModel
         // 当前时间戳 (精确到毫秒)
         $timeStamp = microtime(true);
         // 自定义一个盐
-        $salt = 'token_salt';
+        $salt = RedisKey::PROJECT_NAME_PREFIX;
         return md5("{$wxapp_id}_{$timeStamp}_{$openid}_{$guid}_{$salt}");
     }
 
     /**
      * 自动注册用户
-     * @param $open_id
      * @param $data
-     * @param int $refereeId
-     * @return mixed
      * @throws \Exception
      * @throws \think\exception\DbException
      */
-    private function register($open_id, $data, $refereeId = null)
+    private function register($data)
     {
         // 查询用户是否已存在
-        $user = self::detail(['open_id' => $open_id]);
+        $user = self::detail(['open_id' => $data['open_id']]);
         $model = $user ?: $this;
         $this->startTrans();
         try {
+            $wxapp_id = WxappModel::getMappingWxappId(['app_id'=>$data['app_id']]);
+            $wxapp_arr = WxappModel::getWxappCache($wxapp_id);
             // 保存/更新用户记录
+            unset($data['app_id']);
             if (!$model->allowField(true)->save(array_merge($data, [
-                'open_id' => $open_id,
-                'wxapp_id' => self::$wxapp_id
+                'company_id' => $wxapp_arr['company_id']
             ]))) {
                 throw new BaseException(['msg' => '用户注册失败']);
             }
-            // 记录推荐人关系
-            if (!$user && $refereeId > 0) {
-                RefereeModel::createRelation($model['user_id'], $refereeId);
-            }
-            $this->commit();
         } catch (\Exception $e) {
-            $this->rollback();
             throw new BaseException(['msg' => $e->getMessage()]);
         }
-        return $model['user_id'];
+        return $model['id'];
     }
 
     /**

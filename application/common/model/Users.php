@@ -61,13 +61,13 @@ class Users extends BaseModel
      * @return null|static
      * @throws \think\exception\DbException
      */
-    public static function detail($where, $with = ['address', 'addressDefault'])
+    public static function detail($where, $with = [])
     {
         $filter = ['is_delete' => 0];
         if (is_array($where)) {
             $filter = array_merge($filter, $where);
         } else {
-            $filter['user_id'] = (int)$where;
+            $filter['id'] = (int)$where;
         }
         return static::get($filter, $with);
     }

@@ -22,6 +22,13 @@ use think\Validate;
 class Api
 {
 
+    const JSON_SUCCESS_STATUS = 1;
+
+    const JSON_ERROR_STATUS = 0;
+
+    /* @ver $client_id 商户client id */
+    protected $client_id;
+
     /**
      * @var Request Request 实例
      */
@@ -345,5 +352,50 @@ class Api
             return false;
         }
         return $user;
+    }
+
+    /**
+     * 输出错误信息
+     * @param int $code
+     * @param $msg
+     * @throws BaseException
+     */
+    protected function throwError($msg, $code = 0)
+    {
+        throw new BaseException(['code' => $code, 'msg' => $msg]);
+    }
+
+    /**
+     * 返回封装后的 API 数据到客户端
+     * @param int $code
+     * @param string $msg
+     * @param array $data
+     * @return array
+     */
+    protected function renderJson($code = self::JSON_SUCCESS_STATUS, $msg = '', $data = [])
+    {
+        return compact('code', 'msg', 'data');
+    }
+
+    /**
+     * 返回操作成功json
+     * @param array $data
+     * @param string|array $msg
+     * @return array
+     */
+    protected function renderSuccess($data = [], $msg = 'success')
+    {
+        return $this->renderJson(self::JSON_SUCCESS_STATUS, $msg, $data);
+    }
+
+    /**
+     * 返回操作失败json
+     * @param string $msg
+     * @param array $data
+     * @return array
+     */
+    protected function renderError($msg = 'error', $data = [])
+    {
+        return $this->renderJson(self::JSON_ERROR_STATUS, $msg, $data);
     }
 }

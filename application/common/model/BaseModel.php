@@ -73,7 +73,7 @@ class BaseModel extends Model
     protected static function setApiWxappId()
     {
         $request = Request::instance();
-        self::$wxapp_id = $request->param('wxapp_id');
+        self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $request->param('app_id')]);
     }
 
     /**
