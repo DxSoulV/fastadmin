@@ -4,6 +4,7 @@ namespace app\api\controller;
 
 use app\api\model\Users as UserModel;
 use app\common\controller\Api;
+use app\common\exception\BaseException;
 use think\Exception;
 
 /**
@@ -31,7 +32,7 @@ class Users extends Api
                 'user_id' => $model->login($this->request->post()),
                 'token' => $model->getToken()
             ]);
-        } catch (Exception $e) {
+        } catch (BaseException $e) {
             return $this->renderError($e->getMessage());
         }
     }
@@ -62,7 +63,7 @@ class Users extends Api
         // 当前用户信息
         try {
             $userInfo = $this->getUser();
-        } catch (Exception $e) {
+        } catch (BaseException $e) {
             return $this->renderError($e->getMessage());
         }
         return $this->renderSuccess(compact('userInfo'));
