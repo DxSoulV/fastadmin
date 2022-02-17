@@ -28,6 +28,7 @@ class BaseModel extends Model
         parent::init();
         // 初始化redis
         self::$redis = new Redis();
+        self::$redis -> pconnect("127.0.0.1");
         // 获取当前域名
         self::$base_url = base_url();
         // 后期静态绑定wxapp_id
