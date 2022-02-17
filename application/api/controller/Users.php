@@ -4,7 +4,6 @@ namespace app\api\controller;
 
 use app\api\model\Users as UserModel;
 use app\common\controller\Api;
-use app\common\exception\BaseException;
 use think\Exception;
 
 /**
@@ -20,9 +19,7 @@ class Users extends Api
     /**
      * 用户自动登录
      * @return array
-     * @throws \app\common\exception\BaseException
      * @throws \think\Exception
-     * @throws \think\exception\DbException
      */
     public function login()
     {
@@ -32,7 +29,7 @@ class Users extends Api
                 'user_id' => $model->login($this->request->post()),
                 'token' => $model->getToken()
             ]);
-        } catch (BaseException $e) {
+        } catch (Exception $e) {
             return $this->renderError($e->getMessage());
         }
     }
@@ -40,9 +37,7 @@ class Users extends Api
     /**
      * h5登录用于测试
      * @return array
-     * @throws \app\common\exception\BaseException
      * @throws \think\Exception
-     * @throws \think\exception\DbException
      */
     public function login2h5()
     {

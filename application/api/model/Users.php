@@ -97,7 +97,6 @@ class Users extends UserModel
         // 查询用户是否已存在
         $user = self::detail(['open_id' => $data['open_id']]);
         $model = $user ?: $this;
-        $this->startTrans();
         try {
             $wxapp_id = WxappModel::getMappingWxappId(['app_id'=>$data['app_id']]);
             $wxapp_arr = WxappModel::getWxappCache($wxapp_id);
