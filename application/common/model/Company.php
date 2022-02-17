@@ -38,10 +38,10 @@ class Company extends BaseModel
         if (is_null($company_id)) {
             throw new BaseException(['msg' => 'id不可为空']);
         }
-        if (!$data = Redis::hGet(RedisKey::AIRPLUS_HASH_COMPANY_INFO, $company_id)) {
+        if (!$data = self::$redis->hGet(RedisKey::AIRPLUS_HASH_COMPANY_INFO, $company_id)) {
             $data = self::detail($company_id);
             if (empty($data)) throw new BaseException(['msg' => '未找到当前企业信息']);
-            Redis::hSet(RedisKey::AIRPLUS_HASH_COMPANY_INFO, $company_id, $data);
+            self::$redis->hSet(RedisKey::AIRPLUS_HASH_COMPANY_INFO, $company_id, $data);
         }
         return $data;
     }
@@ -62,12 +62,12 @@ class Company extends BaseModel
             throw new BaseException(['msg' => '企业Id Mapping条件超限']);
         }
         $mapping_key = array_values($where)[0];
-        if (!$company_id = Redis::hGet(RedisKey::AIRPLUS_HASH_COMPANY_FIELD_MAPPING_COMPANY_ID, $mapping_key)) {
+        if (!$company_id = self::$redis->hGet(RedisKey::AIRPLUS_HASH_COMPANY_FIELD_MAPPING_COMPANY_ID, $mapping_key)) {
             $data = self::get($where);
             if (empty($data)) throw new BaseException(['msg' => '未找到企业信息']);
             $company_id = $data['id'];
-            Redis::hSet(RedisKey::AIRPLUS_HASH_COMPANY_INFO, $company_id, $data);
-            Redis::hSet(RedisKey::AIRPLUS_HASH_COMPANY_FIELD_MAPPING_COMPANY_ID, $mapping_key, $company_id);
+            self::$redis->hSet(RedisKey::AIRPLUS_HASH_COMPANY_INFO, $company_id, $data);
+            self::$redis->hSet(RedisKey::AIRPLUS_HASH_COMPANY_FIELD_MAPPING_COMPANY_ID, $mapping_key, $company_id);
         }
         return $company_id;
     }

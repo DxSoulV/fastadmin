@@ -2,6 +2,7 @@
 
 namespace app\common\model;
 
+use app\common\library\token\driver\Redis;
 use think\Model;
 use think\Request;
 use think\Session;
@@ -13,6 +14,7 @@ use think\Session;
  */
 class BaseModel extends Model
 {
+    public static $redis;
     public static $wxapp_id;
     public static $base_url;
 
@@ -24,6 +26,8 @@ class BaseModel extends Model
     public static function init()
     {
         parent::init();
+        // 初始化redis
+        self::$redis = new Redis();
         // 获取当前域名
         self::$base_url = base_url();
         // 后期静态绑定wxapp_id
