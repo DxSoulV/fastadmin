@@ -12,6 +12,9 @@ use app\common\controller\Api;
  */
 class Users extends Api
 {
+    protected $noNeedLogin = ['login'];
+    protected $noNeedRight = '*';
+
     /**
      * 用户自动登录
      * @return array
