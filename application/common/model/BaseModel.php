@@ -5,7 +5,7 @@ namespace app\common\model;
 use think\Model;
 use think\Request;
 use think\Session;
-use think\cache\driver\Redis;
+use Redis;
 
 /**
  * 模型基类
