@@ -22,7 +22,7 @@ class Wxapp extends BaseModel
      */
     public static function detail($id = null)
     {
-        return static::get($id);
+        return get_object_vars(static::get($id));
     }
 
     /**

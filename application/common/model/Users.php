@@ -69,7 +69,7 @@ class Users extends BaseModel
         } else {
             $filter['id'] = (int)$where;
         }
-        return static::get($filter, $with);
+        return get_object_vars(static::get($filter, $with));
     }
 
     /**
