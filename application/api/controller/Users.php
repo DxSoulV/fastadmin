@@ -46,6 +46,7 @@ class Users extends Api
             'token' => $model->getToken()
         ]);
     }
+
     /**
      * 当前用户详情
      * @return array
@@ -57,6 +58,24 @@ class Users extends Api
         // 当前用户信息
         try {
             $userInfo = $this->getUser();
+        } catch (BaseException $e) {
+            return $this->error($e->getMessage());
+        }
+        return $this->renderSuccess(compact('userInfo'));
+    }
+
+    /**
+     * 更新用户信息
+     * @return array
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     */
+    public function userinfo()
+    {
+        $model = new UserModel;
+        // 当前用户信息
+        try {
+            $userInfo = $model->userinfo($this->request->param());
         } catch (BaseException $e) {
             return $this->error($e->getMessage());
         }

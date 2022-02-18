@@ -49,7 +49,6 @@ class Users extends UserModel
      * @return string
      * @throws BaseException
      * @throws \think\Exception
-     * @throws \think\exception\DbException
      */
     public function login($post)
     {
@@ -59,6 +58,30 @@ class Users extends UserModel
         // 记录缓存, 7天
         Cache::set($this->token, $user_id, 86400 * 7);
         return $user_id;
+    }
+
+    /**
+     * 更新用户信息
+     * @param array $post
+     * @return int|true
+     * @throws \think\Exception
+     */
+    public function userinfo($data)
+    {
+        // 查询用户是否已存在
+        $user = self::getUser($data['token']);
+        $model = $user ?: $this;
+        try {
+            // 保存/更新用户记录
+            unset($data['token']);
+            $result = $model->allowField(true)->save($data);
+            if ($result === false) {
+                throw new BaseException(['msg' => '更新用户信息失败']);
+            }
+        } catch (\Exception $e) {
+            throw new BaseException(['msg' => $e->getMessage()]);
+        }
+        return $model;
     }
 
     /**
