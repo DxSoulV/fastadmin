@@ -44,13 +44,15 @@ class Wxapp extends BaseModel
         if (is_null($id)) {
             throw new BaseException(['msg' => 'id不可为空']);
         }
-        if (!$data = self::$redis->hGet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id)) {
+        if (!$cache = self::$redis->hGet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id)) {
             $data = self::detail($id);
             if (empty($data)) throw new BaseException(['msg' => '未找到当前小程序信息']);
-            $json = RedisKey::redisCacheDataParser($data);
-            self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, $json);
+            $array = $data->getData();
+            self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, json_encode($array, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE));
+        } else {
+            $array = json_decode($cache, true);
         }
-        return json_decode($data, true);
+        return $array;
     }
     /**
      * 根据小程序表其他字段获取小程序表Id
@@ -72,7 +74,7 @@ class Wxapp extends BaseModel
             $data = self::detail($where);
             if (empty($data)) throw new BaseException(['msg' => '未找到小程序信息']);
             $id = $data['id'];
-            self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, RedisKey::redisCacheDataParser($data));
+            self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, json_encode($data->getData(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES));
             self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_FIELD_MAPPING_WXAPP_ID, $mapping_key, $id);
         }
         return $id;

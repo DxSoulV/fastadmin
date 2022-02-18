@@ -103,11 +103,15 @@ class Users extends UserModel
             $wxapp_arr = WxappModel::getWxappCache($wxapp_id);
             // 保存/更新用户记录
             unset($data['app_id']);
-            if (!$model->allowField(true)->save(array_merge($data, [
+//            if (!$model->allowField(true)->save(array_merge($data, [
+//                'company_id' => $wxapp_arr['company_id']
+//            ]))) {
+//                throw new BaseException(['msg' => '用户注册失败']);
+//            }
+            var_dump($data);
+            $model->allowField(true)->save(array_merge($data, [
                 'company_id' => $wxapp_arr['company_id']
-            ]))) {
-                throw new BaseException(['msg' => '用户注册失败']);
-            }
+            ]));
         } catch (\Exception $e) {
             throw new BaseException(['msg' => $e->getMessage()]);
         }
