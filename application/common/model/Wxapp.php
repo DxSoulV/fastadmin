@@ -22,7 +22,7 @@ class Wxapp extends BaseModel
      */
     public static function detail($where, $with = [])
     {
-        $filter = ['status' => 1];
+        $filter = ['is_delete' => 0];
         if (is_array($where)) {
             $filter = array_merge($filter, $where);
         } else {
