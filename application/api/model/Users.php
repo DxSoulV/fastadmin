@@ -2,6 +2,7 @@
 
 namespace app\api\model;
 
+use think\Cache;
 use app\common\exception\BaseException;
 use app\common\library\RedisKey;
 use app\common\model\Users as UserModel;
