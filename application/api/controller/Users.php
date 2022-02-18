@@ -13,7 +13,6 @@ use think\Exception;
  */
 class Users extends Api
 {
-    protected $noNeedLogin = ['login'];
     protected $noNeedRight = '*';
 
     /**
