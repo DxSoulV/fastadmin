@@ -16,6 +16,7 @@ class BaseModel extends Model
 {
     public static $redis;
     public static $wxapp_id;
+    public static $company_id = 0;
     public static $base_url;
 
     protected $alias = '';
@@ -32,7 +33,9 @@ class BaseModel extends Model
         // 获取当前域名
         self::$base_url = base_url();
         // 后期静态绑定wxapp_id
-        self::bindWxappId();
+//        self::bindWxappId();
+        // 后期静态绑定company_id
+        self::bindCompanyId();
     }
 
     /**
@@ -64,6 +67,21 @@ class BaseModel extends Model
     }
 
     /**
+     * 后期静态绑定类名称
+     * 用于定义全局查询范围的company_id条件
+     * 子类调用方式:
+     *   非静态方法:  self::$company_id
+     *   静态方法中:  $self = new static();   $self::$company_id
+     */
+    private static function bindCompanyId()
+    {
+        if ($module = self::getCalledModule()) {
+            $callfunc = 'set' . ucfirst($module) . 'WxappId';
+            method_exists(new self, $callfunc) && self::$callfunc();
+        }
+    }
+
+    /**
      * 设置wxapp_id (store模块)
      */
     protected static function setStoreWxappId()
@@ -79,6 +97,8 @@ class BaseModel extends Model
     {
         $request = Request::instance();
         self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $request->param('app_id')]);
+        $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
+        self::$company_id = $wxapp_arr['company_id'];
     }
 
     /**
@@ -87,8 +107,8 @@ class BaseModel extends Model
      */
     protected function base($query)
     {
-        if (self::$wxapp_id > 0) {
-            $query->where($query->getTable() . '.wxapp_id', self::$wxapp_id);
+        if (self::$company_id > 0) {
+            $query->where($query->getTable() . '.company_id', self::$company_id);
         }
     }
 
