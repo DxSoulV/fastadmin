@@ -29,7 +29,6 @@ class Wxapp extends BaseModel
             $filter['id'] = (int)$where;
         }
         $detail = static::get($filter, $with);
-        var_dump($detail);
         return $detail;
     }
 
@@ -48,6 +47,7 @@ class Wxapp extends BaseModel
         if (!$data = self::$redis->hGet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id)) {
             $data = self::detail($id);
             if (empty($data)) throw new BaseException(['msg' => '未找到当前小程序信息']);
+            var_dump($data->getData());
             self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, $data);
         }
         return $data;
