@@ -20,9 +20,15 @@ class Wxapp extends BaseModel
      * @return static|null
      * @throws \think\exception\DbException
      */
-    public static function detail($id = null)
+    public static function detail($where, $with = [])
     {
-        return get_object_vars(static::get($id));
+        $filter = ['status' => 1];
+        if (is_array($where)) {
+            $filter = array_merge($filter, $where);
+        } else {
+            $filter['id'] = (int)$where;
+        }
+        return get_object_vars(static::get($filter, $with));
     }
 
     /**
@@ -61,7 +67,7 @@ class Wxapp extends BaseModel
         }
         $mapping_key = array_values($where)[0];
         if (!$id = self::$redis->hGet(RedisKey::AIRPLUS_HASH_WXAPP_FIELD_MAPPING_WXAPP_ID, $mapping_key)) {
-            $data = static::get($where);
+            $data = self::detail($where);
             if (empty($data)) throw new BaseException(['msg' => '未找到小程序信息']);
             $id = $data['id'];
             self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, $data);
