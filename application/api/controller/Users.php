@@ -26,7 +26,7 @@ class Users extends Api
         $model = new UserModel;
         try {
             return $this->renderSuccess([
-                'user_id' => $model->login($this->request->post()),
+                'user_id' => $model->login($this->request->param()),
                 'token' => $model->getToken()
             ]);
         } catch (Exception $e) {
