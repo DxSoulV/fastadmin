@@ -35,7 +35,7 @@ class BaseModel extends Model
         // 后期静态绑定wxapp_id
 //        self::bindWxappId();
         // 后期静态绑定company_id
-        self::bindCompanyId();
+//        self::bindCompanyId();
     }
 
     /**
