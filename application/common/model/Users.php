@@ -11,7 +11,7 @@ use app\common\model\user\PointsLog as PointsLogModel;
  */
 class Users extends BaseModel
 {
-    protected $name = 'user';
+    protected $name = 'users';
 
     // 性别
     private $gender = ['未知', '男', '女'];
