@@ -30,7 +30,7 @@ class Users extends Api
                 'token' => $model->getToken()
             ]);
         } catch (Exception $e) {
-            return $this->renderError($e->getMessage());
+            return $this->error($e->getMessage());
         }
     }
 
@@ -59,7 +59,7 @@ class Users extends Api
         try {
             $userInfo = $this->getUser();
         } catch (BaseException $e) {
-            return $this->renderError($e->getMessage());
+            return $this->error($e->getMessage());
         }
         return $this->renderSuccess(compact('userInfo'));
     }

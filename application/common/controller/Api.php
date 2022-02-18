@@ -385,17 +385,6 @@ class Api
      */
     protected function renderSuccess($data = [], $msg = 'success')
     {
-        return $this->renderJson(self::JSON_SUCCESS_STATUS, $msg, $data);
-    }
-
-    /**
-     * 返回操作失败json
-     * @param string $msg
-     * @param array $data
-     * @return array
-     */
-    protected function renderError($msg = 'error', $data = [])
-    {
-        return $this->renderJson(self::JSON_ERROR_STATUS, $msg, $data);
+        return $this->success($msg, $data);
     }
 }
