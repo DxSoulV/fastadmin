@@ -102,6 +102,7 @@ class Users extends UserModel
             $wxapp_arr = WxappModel::getWxappCache($wxapp_id);
             // 保存/更新用户记录
             unset($data['app_id']);
+            var_dump($data);
             if (!$model->allowField(true)->save(array_merge($data, [
                 'company_id' => $wxapp_arr['company_id']
             ]))) {
