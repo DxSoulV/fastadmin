@@ -30,4 +30,9 @@ class RedisKey
 
     const AIRPLUS_HASH_USERS_INFO = self::PROJECT_NAME_PREFIX . "hash_users_info";
 
+    public static function redisCacheDataParser($data)
+    {
+        return json_encode($data->getData(), JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_UNICODE);
+    }
+
 }
