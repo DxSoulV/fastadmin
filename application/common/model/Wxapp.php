@@ -28,7 +28,9 @@ class Wxapp extends BaseModel
         } else {
             $filter['id'] = (int)$where;
         }
-        return get_object_vars(static::get($filter, $with));
+        $detail = static::get($filter, $with);
+        var_dump($detail);
+        return $detail;
     }
 
     /**
