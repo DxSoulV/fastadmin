@@ -2,7 +2,7 @@
 
 namespace app\common\controller;
 
-use app\api\model\User as UserModel;
+use app\api\model\Users as UserModel;
 use app\common\exception\BaseException;
 use app\common\library\Auth;
 use think\Config;

@@ -108,10 +108,10 @@ class Users extends UserModel
 //            ]))) {
 //                throw new BaseException(['msg' => '用户注册失败']);
 //            }
-            var_dump($data);
-            $model->allowField(true)->save(array_merge($data, [
+            $result = $model->allowField(true)->save(array_merge($data, [
                 'company_id' => $wxapp_arr['company_id']
             ]));
+            var_dump($result);
         } catch (\Exception $e) {
             throw new BaseException(['msg' => $e->getMessage()]);
         }
