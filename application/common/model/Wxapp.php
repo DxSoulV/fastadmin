@@ -47,9 +47,10 @@ class Wxapp extends BaseModel
         if (!$data = self::$redis->hGet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id)) {
             $data = self::detail($id);
             if (empty($data)) throw new BaseException(['msg' => '未找到当前小程序信息']);
-            self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, RedisKey::redisCacheDataParser($data));
+            $json = RedisKey::redisCacheDataParser($data);
+            self::$redis->hSet(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id, $json);
         }
-        return $data;
+        return json_decode($data, true);
     }
     /**
      * 根据小程序表其他字段获取小程序表Id
