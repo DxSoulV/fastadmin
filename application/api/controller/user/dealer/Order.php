@@ -2,17 +2,17 @@
 
 namespace app\api\controller\user\dealer;
 
-use app\api\controller\Controller;
 use app\api\model\dealer\Setting;
 use app\api\model\dealer\User as DealerUserModel;
 use app\api\model\dealer\Order as OrderModel;
+use app\common\controller\Api;
 
 /**
  * 分销商订单
  * Class Order
  * @package app\api\controller\user\dealer
  */
-class Order extends Controller
+class Order extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;

@@ -2,17 +2,17 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
 use app\api\model\Express as ExpressModel;
 use app\api\model\OrderGoods as OrderGoodsModel;
 use app\api\model\OrderRefund as OrderRefundModel;
+use app\common\controller\Api;
 
 /**
  * 订单售后服务
  * Class service
  * @package app\api\controller\user\order
  */
-class Refund extends Controller
+class Refund extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;

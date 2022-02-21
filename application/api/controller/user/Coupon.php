@@ -2,15 +2,15 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
 use app\api\model\UserCoupon as UserCouponModel;
+use app\common\controller\Api;
 
 /**
  * 用户优惠券
  * Class Coupon
  * @package app\api\controller
  */
-class Coupon extends Controller
+class Coupon extends Api
 {
     /* @var UserCouponModel $model */
     private $model;

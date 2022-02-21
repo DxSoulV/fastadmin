@@ -2,10 +2,10 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
 use app\api\model\Setting as SettingModel;
+use app\common\controller\Api;
 
-class Wallet extends Controller
+class Wallet extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;

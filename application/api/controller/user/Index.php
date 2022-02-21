@@ -2,17 +2,17 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
 use app\api\model\Users as UserModel;
 use app\api\model\Order as OrderModel;
 use app\api\model\Setting as SettingModel;
+use app\common\controller\Api;
 
 /**
  * 个人中心主页
  * Class Index
  * @package app\api\controller\user
  */
-class Index extends Controller
+class Index extends Api
 {
     /**
      * 获取当前用户信息

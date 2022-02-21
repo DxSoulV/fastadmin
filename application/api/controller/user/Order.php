@@ -2,10 +2,9 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
-
 use app\api\model\Order as OrderModel;
 use app\api\model\Setting as SettingModel;
+use app\common\controller\Api;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\service\qrcode\Extract as ExtractQRcode;
@@ -15,7 +14,7 @@ use app\common\service\qrcode\Extract as ExtractQRcode;
  * Class Order
  * @package app\api\controller\user
  */
-class Order extends Controller
+class Order extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;

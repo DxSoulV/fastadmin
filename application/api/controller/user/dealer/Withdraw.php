@@ -2,17 +2,17 @@
 
 namespace app\api\controller\user\dealer;
 
-use app\api\controller\Controller;
 use app\api\model\dealer\Setting;
 use app\api\model\dealer\User as DealerUserModel;
 use app\api\model\dealer\Withdraw as WithdrawModel;
+use app\common\controller\Api;
 
 /**
  * 分销商提现
  * Class Withdraw
  * @package app\api\controller\user\dealer
  */
-class Withdraw extends Controller
+class Withdraw extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;

@@ -2,7 +2,7 @@
 
 namespace app\api\controller\user\dealer;
 
-use app\api\controller\Controller;
+use app\common\controller\Api;
 use app\common\exception\BaseException;
 use app\api\model\dealer\Apply as DealerApplyModel;
 use app\api\model\dealer\Referee as RefereeModel;
@@ -12,7 +12,7 @@ use app\api\model\dealer\Referee as RefereeModel;
  * Class Apply
  * @package app\api\controller\user\dealer
  */
-class Apply extends Controller
+class Apply extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;

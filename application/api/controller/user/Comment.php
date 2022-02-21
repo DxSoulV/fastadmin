@@ -2,17 +2,17 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
 use app\api\model\Order as OrderModel;
 use app\api\model\OrderGoods as OrderGoodsModel;
 use app\api\model\Comment as CommentModel;
+use app\common\controller\Api;
 
 /**
  * 订单评价管理
  * Class Comment
  * @package app\api\controller\user
  */
-class Comment extends Controller
+class Comment extends Api
 {
     /**
      * 待评价订单商品列表

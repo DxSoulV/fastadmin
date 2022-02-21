@@ -2,17 +2,17 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
 use app\api\model\dealer\Setting;
 use app\api\model\dealer\User as DealerUserModel;
 use app\api\model\dealer\Apply as DealerApplyModel;
+use app\common\controller\Api;
 
 /**
  * 分销中心
  * Class Dealer
  * @package app\api\controller\user
  */
-class Dealer extends Controller
+class Dealer extends Api
 {
     /* @var \app\api\model\User $user */
     private $user;
