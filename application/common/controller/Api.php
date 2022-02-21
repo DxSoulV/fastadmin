@@ -362,7 +362,7 @@ class Api
      */
     protected function throwError($msg, $code = 0)
     {
-        throw new BaseException(['code' => $code, 'msg' => $msg]);
+        return $this->error($msg, null, $code);
     }
 
     /**
