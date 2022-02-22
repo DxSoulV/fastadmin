@@ -19,7 +19,7 @@ class User extends BaseModel
      */
     public function user()
     {
-        return $this->belongsTo('app\common\model\User');
+        return $this->belongsTo('app\common\model\Users');
     }
 
     /**
@@ -29,7 +29,7 @@ class User extends BaseModel
     public function referee()
     {
         return $this->belongsTo('app\common\model\User', 'referee_id')
-            ->field(['user_id', 'nickName']);
+            ->field(['users_id', 'nickName']);
     }
 
     /**

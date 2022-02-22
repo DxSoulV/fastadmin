@@ -31,7 +31,7 @@ class Dealer extends Api
         // 用户信息
         $this->user = $this->getUser();
         // 分销商用户信息
-        $this->dealer = DealerUserModel::detail($this->user['user_id']);
+        $this->dealer = DealerUserModel::detail($this->user['id']);
         // 分销商设置
         $this->setting = Setting::getAll();
     }

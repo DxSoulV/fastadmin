@@ -19,7 +19,7 @@ class Referee extends BaseModel
      */
     public function user()
     {
-        return $this->belongsTo('app\api\model\User');
+        return $this->belongsTo('app\api\model\Users');
     }
 
     /**
