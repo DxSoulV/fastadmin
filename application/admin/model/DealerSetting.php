@@ -4,14 +4,8 @@ namespace app\admin\model;
 
 use think\Model;
 
-
 class DealerSetting extends Model
 {
-
-    
-
-    
-
     // 表名
     protected $name = 'dealer_setting';
     
@@ -25,17 +19,20 @@ class DealerSetting extends Model
 
     // 追加属性
     protected $append = [
-
+        'become_cond_text'
     ];
-    
 
-    
+    public function getBecomeCondList()
+    {
+        return ['1' => __('需后台审核'), 'hidden' => __('无需审核')];
+    }
 
-
-
-
-
-
+    public function getStatusTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['become_cond'];
+        $list = $this->getBecomeCondList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
     public function company()
     {
