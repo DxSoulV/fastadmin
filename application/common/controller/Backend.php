@@ -41,6 +41,12 @@ class Backend extends Controller
     protected $layout = 'default';
 
     /**
+     * 登录用户所属企业
+     * @var int
+     */
+    protected $company_id = -1;
+
+    /**
      * 权限控制类
      * @var Auth
      */
@@ -199,10 +205,10 @@ class Backend extends Controller
 
         // 根据登录账号显示公司名称
         if(Session::get("admin") && key_exists('company_id', Session::get("admin"))) {
-            $company_id = Session::get("admin")['company_id'];
-            if($company_id != 0) {
+            $this->company_id = Session::get("admin")['company_id'];
+            if($this->company_id > 0) {
                 try {
-                    $row = Db::name("company")->where(["id"=>intval($company_id)])->select();
+                    $row = Db::name("company")->where(["id"=>intval($this->company_id)])->select();
                     if(count($row)>0) {
                         $site['name'] = $row[0]['shortname'];
                     }
@@ -245,6 +251,8 @@ class Backend extends Controller
         $this->assign('auth', $this->auth);
         //渲染管理员对象
         $this->assign('admin', Session::get('admin'));
+        //渲染所属企业Id
+        $this->assign('company_id', $this->company_id);
     }
 
     /**
@@ -552,14 +560,13 @@ class Backend extends Controller
         }
         // selectpage add company_id filter
         $ref = new ReflectionObject($this->model);
-        $company_id = Session::get("admin")['company_id'];
-        if($company_id > 0) {
+        if($this->company_id > 0) {
             if(strcmp($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$company_model)==0) {
-                $this->model->where('id', 'eq', $company_id);
+                $this->model->where('id', 'eq', $this->company_id);
             } else if(in_array($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$no_company_model)) {
                 // do nothing
             } else {
-                $this->model->where('company_id', 'eq', $company_id);
+                $this->model->where('company_id', 'eq', $this->company_id);
             }
         }
         $list = [];
@@ -569,13 +576,13 @@ class Backend extends Controller
                 $this->model->where($this->dataLimitField, 'in', $adminIds);
             }
             // selectpage add company_id filter
-            if($company_id > 0) {
+            if($this->company_id > 0) {
                 if(strcmp($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$company_model)==0) {
-                    $this->model->where('id', 'eq', $company_id);
+                    $this->model->where('id', 'eq', $this->company_id);
                 } else if(in_array($ref->getProperties()[0]->class, \app\admin\library\traits\Backend::$no_company_model)) {
                     // do nothing
                 } else {
-                    $this->model->where('company_id', 'eq', $company_id);
+                    $this->model->where('company_id', 'eq', $this->company_id);
                 }
             }
 
