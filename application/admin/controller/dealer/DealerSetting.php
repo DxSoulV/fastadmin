@@ -22,7 +22,6 @@ class DealerSetting extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\DealerSetting;
-        $this->view->assign('company_id', $this->company_id);
     }
 
 

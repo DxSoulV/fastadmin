@@ -251,8 +251,6 @@ class Backend extends Controller
         $this->assign('auth', $this->auth);
         //渲染管理员对象
         $this->assign('admin', Session::get('admin'));
-        //view渲染所属企业Id
-        $this->view->assign('company_id', $this->company_id);
     }
 
     /**

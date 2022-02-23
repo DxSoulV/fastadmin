@@ -171,6 +171,7 @@ trait Backend
             }
             $this->error(__('Parameter %s can not be empty', ''));
         }
+        $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }
 
