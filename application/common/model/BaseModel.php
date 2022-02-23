@@ -2,6 +2,8 @@
 
 namespace app\common\model;
 
+use app\common\exception\BaseException;
+use think\Cache;
 use think\Model;
 use think\Request;
 use think\Session;
@@ -32,10 +34,10 @@ class BaseModel extends Model
         self::$redis -> pconnect("127.0.0.1");
         // 获取当前域名
         self::$base_url = base_url();
+        // 后期静态绑定company_id
+        self::bindCompanyId();
         // 后期静态绑定wxapp_id
 //        self::bindWxappId();
-        // 后期静态绑定company_id
-//        self::bindCompanyId();
     }
 
     /**
@@ -76,7 +78,7 @@ class BaseModel extends Model
     private static function bindCompanyId()
     {
         if ($module = self::getCalledModule()) {
-            $callfunc = 'set' . ucfirst($module) . 'WxappId';
+            $callfunc = 'set' . ucfirst($module) . 'CompanyId';
             method_exists(new self, $callfunc) && self::$callfunc();
         }
     }
@@ -99,6 +101,26 @@ class BaseModel extends Model
         self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $request->param('app_id')]);
         $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
         self::$company_id = $wxapp_arr['company_id'];
+    }
+
+    /**
+     * 设置company_id (api模块)
+     */
+    protected static function setApiCompanyId()
+    {
+        $request = Request::instance();
+        $param = $request->param();
+        if(key_exists('app_id', $param)) {
+            self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $param('app_id')]);
+            $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
+            self::$company_id = $wxapp_arr['company_id'];
+        } else if(key_exists('token', $param)) {
+            $user_id = Cache::get($param['token']);
+            $users = Users::detail($user_id);
+            self::$company_id = $users['company_id'];
+        }
+        if(self::$company_id == 0)
+            throw new BaseException(['msg' => 'Company初始化失败']);
     }
 
     /**

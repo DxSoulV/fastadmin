@@ -52,10 +52,10 @@ class Setting extends BaseModel
      * @param null $wxapp_id
      * @return array|mixed
      */
-    public static function getAll($wxapp_id = null)
+    public static function getAll($company_id = null)
     {
         $self = new static;
-        is_null($wxapp_id) && $wxapp_id = $self::$wxapp_id;
+        is_null($company_id) && $company_id = $self::$wxapp_id;
         if (!$data = Cache::get('dealer_setting_' . $wxapp_id)) {
             $data = array_column(collection($self::all())->toArray(), null, 'key');
             Cache::tag('cache')->set('dealer_setting_' . $wxapp_id, $data);
