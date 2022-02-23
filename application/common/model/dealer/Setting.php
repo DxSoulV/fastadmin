@@ -2,6 +2,7 @@
 
 namespace app\common\model\dealer;
 
+use app\common\exception\BaseException;
 use app\common\model\BaseModel;
 use think\Cache;
 
@@ -49,7 +50,7 @@ class Setting extends BaseModel
 
     /**
      * 获取分销商设置
-     * @param null $wxapp_id
+     * @param null $company_id
      * @return array|mixed
      */
     public static function getAll($company_id = null)
@@ -57,7 +58,10 @@ class Setting extends BaseModel
         $self = new static;
         is_null($company_id) && $company_id = $self::$company_id;
         if (!$data = Cache::get('dealer_setting_' . $company_id)) {
-            $data = array_column(collection($self::get(['company_id'=>$company_id]))->toArray(), null, 'key');
+            if(!$setting = $self::get(['company_id'=>$company_id])) {
+                throw new BaseException(['msg' => '分销商设置不存在']);
+            }
+            $data = array_column(collection()->toArray($setting), null, 'key');
             var_dump($data);
             Cache::tag('cache')->set('dealer_setting_' . $company_id, $data);
         }
