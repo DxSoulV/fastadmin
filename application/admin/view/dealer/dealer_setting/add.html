@@ -1,0 +1,76 @@
+<form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
+
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Is_open')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-is_open" data-rule="required" class="form-control" name="row[is_open]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Become_cond')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-become_cond" data-rule="required" class="form-control" name="row[become_cond]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Commission_type')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-commission_type" data-rule="required" class="form-control" name="row[commission_type]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Commission_percent')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-commission_percent" data-rule="required" class="form-control" name="row[commission_percent]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Commission_amount')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-commission_amount" data-rule="required" class="form-control" name="row[commission_amount]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Settle_type')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-settle_type" data-rule="required" class="form-control" name="row[settle_type]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Settle_money')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-settle_money" data-rule="required" class="form-control" name="row[settle_money]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Settle_days')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-settle_days" data-rule="required" class="form-control" name="row[settle_days]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('License')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-license" data-rule="required" class="form-control " rows="5" name="row[license]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Qrcode')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <textarea id="c-qrcode" data-rule="required" class="form-control " rows="5" name="row[qrcode]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-company_id" data-rule="required" data-source="company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group layer-footer">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8">
+            <button type="submit" class="btn btn-primary btn-embossed disabled">{:__('OK')}</button>
+            <button type="reset" class="btn btn-default btn-embossed">{:__('Reset')}</button>
+        </div>
+    </div>
+</form>
