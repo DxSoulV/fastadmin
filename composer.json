@@ -23,15 +23,13 @@
         "topthink/think-helper": "^1.0.7",
         "karsonzhang/fastadmin-addons": "~1.3.2",
         "overtrue/pinyin": "^3.0",
-        "phpoffice/phpspreadsheet": "1.12",
-        "overtrue/wechat": "4.2.11",
         "nelexa/zip": "^3.3",
         "ext-json": "*",
         "ext-curl": "*",
         "ext-pdo": "*",
         "ext-bcmath": "*",
         "txthinking/mailer": "^2.0",
-        "ext-redis": "^5.3"
+        "workerman/gateway-worker": "^3.0"
     },
     "config": {
         "preferred-install": "dist"
