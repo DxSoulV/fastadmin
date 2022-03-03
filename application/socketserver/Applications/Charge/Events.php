@@ -21,7 +21,7 @@
 
 use \GatewayWorker\Lib\Db;
 use \GatewayWorker\Lib\DbRedis;
-use \Workerman\Business\SocketProcessor;
+use \Charge\Business\SocketProcessor;
 
 /**
  * 主逻辑
