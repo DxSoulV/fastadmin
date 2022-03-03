@@ -5,7 +5,7 @@ namespace app\api\controller\user\dealer;
 use app\common\controller\Api;
 use app\common\exception\BaseException;
 use app\api\model\dealer\Apply as DealerApplyModel;
-use app\api\model\dealer\Referee as RefereeModel;
+use app\api\model\staff\Referee as RefereeModel;
 
 /**
  * 分销商申请
@@ -38,22 +38,25 @@ class Apply extends Api
      */
     public function submit($name = '', $mobile = '', $referee_id = 0)
     {
+        if(empty($name) || empty($mobile)) {
+            $this->error('参数错误');
+        }
         $model = new DealerApplyModel;
         if ($referee_id > 0) {
             // 记录推荐人关系
             $model->startTrans();
             try {
-                RefereeModel::createRelation($this->user['user_id'], $referee_id);
+                RefereeModel::createRelation($this->user['id'], $referee_id);
                 $model->commit();
             } catch (\Exception $e) {
                 $model->rollback();
-                throw new BaseException(['msg' => $e->getMessage()]);
+                $this->error($e->getMessage());
             }
         }
         if ($model->submit($this->user, $name, $mobile)) {
             return $this->renderSuccess();
         }
-        return $this->renderError($model->getError() ?: '提交失败');
+        return $this->error($model->getError() ?: '提交失败');
     }
 
     /**

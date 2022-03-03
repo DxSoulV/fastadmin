@@ -28,7 +28,7 @@ class Referee extends RefereeModel
     public static function createRelation($user_id, $referee_id)
     {
         // 分销商基本设置
-        $setting = Setting::getItem('basic');
+        $setting = Setting::getAll();
         // 是否开启分销功能
         if (!$setting['is_open']) {
             return false;
@@ -50,19 +50,19 @@ class Referee extends RefereeModel
         $model = new self;
         $model->add($referee_id, $user_id, 1);
         // # 记录二级推荐关系
-        if ($setting['level'] >= 2) {
-            // 二级分销商id
-            $referee_2_id = self::getRefereeUserId($referee_id, 1, true);
-            // 新增关系记录
-            $referee_2_id > 0 && $model->add($referee_2_id, $user_id, 2);
-        }
+//        if ($setting['level'] >= 2) {
+//            // 二级分销商id
+//            $referee_2_id = self::getRefereeUserId($referee_id, 1, true);
+//            // 新增关系记录
+//            $referee_2_id > 0 && $model->add($referee_2_id, $user_id, 2);
+//        }
         // # 记录三级推荐关系
-        if ($setting['level'] == 3) {
-            // 三级分销商id
-            $referee_3_id = self::getRefereeUserId($referee_id, 2, true);
-            // 新增关系记录
-            $referee_3_id > 0 && $model->add($referee_3_id, $user_id, 3);
-        }
+//        if ($setting['level'] == 3) {
+//            // 三级分销商id
+//            $referee_3_id = self::getRefereeUserId($referee_id, 2, true);
+//            // 新增关系记录
+//            $referee_3_id > 0 && $model->add($referee_3_id, $user_id, 3);
+//        }
         return true;
     }
 
@@ -75,12 +75,12 @@ class Referee extends RefereeModel
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    private function add($dealer_id, $user_id, $level = 1)
+    private function add($staff_id, $dealer_id, $level = 1)
     {
         // 新增推荐关系
-        $wxapp_id = self::$wxapp_id;
+        $company_id = self::$company_id;
         $create_time = time();
-        $this->insert(compact('dealer_id', 'user_id', 'level', 'wxapp_id', 'create_time'));
+        $this->insert(compact('staff_id', 'dealer_id', 'level', 'company_id', 'create_time'));
         // 记录分销商成员数量
         User::setMemberInc($dealer_id, $level);
         return true;

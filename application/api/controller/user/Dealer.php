@@ -50,9 +50,9 @@ class Dealer extends Api
             // 分销商用户信息
             'dealer' => $this->dealer,
             // 背景图
-            'background' => $this->setting['background']['values']['index'],
+//            'background' => $this->setting['background']['values']['index'],
             // 页面文字
-            'words' => $this->setting['words']['values'],
+//            'words' => $this->setting['words']['values'],
         ]);
     }
 
@@ -73,15 +73,15 @@ class Dealer extends Api
             // 当前是否为分销商
             'is_dealer' => $this->isDealerUser(),
             // 当前是否在申请中
-            'is_applying' => DealerApplyModel::isApplying($this->user['user_id']),
+            'is_applying' => DealerApplyModel::isApplying($this->user['id']),
             // 推荐人昵称
             'referee_name' => $referee_name,
             // 背景图
-            'background' => $this->setting['background']['values']['apply'],
+//            'background' => $this->setting['background']['values']['apply'],
             // 页面文字
-            'words' => $this->setting['words']['values'],
+//            'words' => $this->setting['words']['values'],
             // 申请协议
-            'license' => $this->setting['license']['values']['license'],
+            'license' => $this->setting['license'],
         ]);
     }
 

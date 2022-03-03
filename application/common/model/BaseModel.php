@@ -111,7 +111,7 @@ class BaseModel extends Model
         $request = Request::instance();
         $param = $request->param();
         if(key_exists('app_id', $param)) {
-            self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $param('app_id')]);
+            self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $param['app_id']]);
             $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
             self::$company_id = $wxapp_arr['company_id'];
         } else if(key_exists('token', $param)) {

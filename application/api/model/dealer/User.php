@@ -41,7 +41,8 @@ class User extends UserModel
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public static function setMemberInc($dealer_id, $level)
+    public static function
+    setMemberInc($dealer_id, $level)
     {
         $fields = [1 => 'first_num', 2 => 'second_num', 3 => 'third_num'];
         $model = static::detail($dealer_id);

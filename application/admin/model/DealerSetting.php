@@ -24,10 +24,10 @@ class DealerSetting extends Model
 
     public function getBecomeCondList()
     {
-        return ['1' => __('需后台审核'), 'hidden' => __('无需审核')];
+        return ['10' => __('需后台审核'), '20' => __('无需审核')];
     }
 
-    public function getStatusTextAttr($value, $data)
+    public function getBecomeCondTextAttr($value, $data)
     {
         $value = $value ? $value : $data['become_cond'];
         $list = $this->getBecomeCondList();

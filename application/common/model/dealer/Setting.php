@@ -39,12 +39,12 @@ class Setting extends BaseModel
     /**
      * 获取指定项设置
      * @param $key
-     * @param $wxapp_id
+     * @param $company_id
      * @return array
      */
-    public static function getItem($key, $wxapp_id = null)
+    public static function getItem($key, $company_id = null)
     {
-        $data = static::getAll($wxapp_id);
+        $data = static::getAll($company_id);
         return isset($data[$key]) ? $data[$key]['values'] : [];
     }
 
@@ -58,15 +58,13 @@ class Setting extends BaseModel
         $self = new static;
         is_null($company_id) && $company_id = $self::$company_id;
         if (!$data = Cache::get('dealer_setting_' . $company_id)) {
-            if(!$setting = $self::get(['company_id'=>$company_id])) {
+            if(!$setting = $self::all(['company_id'=>$company_id])) {
                 throw new BaseException(['msg' => '分销商设置不存在']);
             }
-            $data = array_column(collection()->toArray($setting), null, 'key');
-            var_dump($data);
+            $data = array_column(collection($setting)->toArray(), null, 'key');
             Cache::tag('cache')->set('dealer_setting_' . $company_id, $data);
         }
-        return $data;
-//        return array_merge_multiple($self->defaultData(), $data);
+        return $data[0];
     }
 
     /**

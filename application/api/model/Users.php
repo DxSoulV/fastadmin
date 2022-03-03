@@ -29,6 +29,18 @@ class Users extends UserModel
     ];
 
     /**
+     * 是否为企业员工
+     * @param $user_id
+     * @return bool
+     * @throws \think\exception\DbException
+     */
+    public static function isStaffUser($user_id)
+    {
+        $user = self::detail($user_id);
+        return !!$user && !$user['is_delete'] && $user['is_staff'];
+    }
+
+    /**
      * 获取用户信息
      * @param $token
      * @return null|static

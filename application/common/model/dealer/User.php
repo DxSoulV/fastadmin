@@ -40,7 +40,7 @@ class User extends BaseModel
      */
     public static function detail($user_id)
     {
-        return self::get($user_id, ['user', 'referee']);
+        return self::get(['users_id'=>$user_id]);
     }
 
     /**

@@ -1,39 +1,52 @@
 <form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
 
+    {:token()}
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Is_open')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-is_open" data-rule="required" class="form-control" name="row[is_open]" type="number" value="{$row.is_open|htmlentities}">
+            <input id="c-is_open" data-rule="required" class="form-control" name="row[is_open]" type="hidden" value="{$row.is_open}">
+            <a href="javascript:;" data-toggle="switcher" class="btn-switcher" data-input-id="c-is_open" data-yes="1" data-no="0" >
+                <i class="fa fa-toggle-on text-success {eq name="$row.is_open" value="0"}fa-flip-horizontal text-gray{/eq} fa-2x"></i>
+            </a>
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Become_cond')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-become_cond" data-rule="required" class="form-control" name="row[become_cond]" type="number" value="{$row.become_cond|htmlentities}">
+            {:Form::radios('row[become_cond]', $becomeCondList, $row['become_cond'])}
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Commission_type')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-commission_type" data-rule="required" class="form-control" name="row[commission_type]" type="number" value="{$row.commission_type|htmlentities}">
+        <div class="col-xs-12 col-sm-8" style="margin-top: 8px;">
+            <input type="radio" name="row[commission_type]" value="10" {if $row.commission_type==10}checked{/if} /> 按金额&nbsp;&nbsp;&nbsp;&nbsp;
+            <input type="radio" name="row[commission_type]" value="20" {if $row.commission_type==20}checked{/if} /> 按百分比
         </div>
     </div>
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Commission_percent')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-commission_percent" data-rule="required" class="form-control" name="row[commission_percent]" type="number" value="{$row.commission_percent|htmlentities}">
-        </div>
-    </div>
-    <div class="form-group">
+    <div class="form-group" data-favisible="commission_type=10">
         <label class="control-label col-xs-12 col-sm-2">{:__('Commission_amount')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-commission_amount" data-rule="required" class="form-control" name="row[commission_amount]" type="number" value="{$row.commission_amount|htmlentities}">
+            <input id="c-commission_amount" class="form-control" name="row[commission_amount]" type="number" value="{$row.commission_amount|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group" data-favisible="commission_type=20">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Commission_percent')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-commission_percent" class="form-control" name="row[commission_percent]" type="number" value="{$row.commission_percent|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group" style="margin-bottom: 0;">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Settle_type')}:</label>
+        <div class="col-xs-12 col-sm-8" style="margin-top: 8px;">
+            <input id="c-settle_type-weixin" name="row[settle_type][]" type="checkbox" value="10" {if strpos($row.settle_type, '10')!==false}checked{/if} /> 微信支付&nbsp;&nbsp;&nbsp;&nbsp;
+            <input id="c-settle_type-zhifubao" name="row[settle_type][]" type="checkbox" value="20" {if strpos($row.settle_type, '20')!==false}checked{/if} /> 支付宝&nbsp;&nbsp;&nbsp;&nbsp;
+            <input id="c-settle_type-yinhang" name="row[settle_type][]" type="checkbox" value="30" {if strpos($row.settle_type, '30')!==false}checked{/if} /> 银行卡
         </div>
     </div>
     <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Settle_type')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-settle_type" data-rule="required" class="form-control" name="row[settle_type]" type="number" value="{$row.settle_type|htmlentities}">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8" style="font-size:12px;">
+            注：如使用微信支付，则需申请微信支付企业付款到零钱功能
         </div>
     </div>
     <div class="form-group">
@@ -42,10 +55,17 @@
             <input id="c-settle_money" data-rule="required" class="form-control" name="row[settle_money]" type="number" value="{$row.settle_money|htmlentities}">
         </div>
     </div>
-    <div class="form-group">
+    <div class="form-group" style="margin-bottom: 0;">
         <label class="control-label col-xs-12 col-sm-2">{:__('Settle_days')}:</label>
         <div class="col-xs-12 col-sm-8">
             <input id="c-settle_days" data-rule="required" class="form-control" name="row[settle_days]" type="number" value="{$row.settle_days|htmlentities}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8" style="font-size:12px;">
+            当订单完成n天后，分销佣金才会结算到分销商余额，若设置为0天 则订单完成时就结算<br>
+            注：建议佣金结算天数大于允许发起售后申请天数，如果用户申请退款退货 则不结算佣金
         </div>
     </div>
     <div class="form-group">
@@ -58,12 +78,6 @@
         <label class="control-label col-xs-12 col-sm-2">{:__('Qrcode')}:</label>
         <div class="col-xs-12 col-sm-8">
             <textarea id="c-qrcode" data-rule="required" class="form-control " rows="5" name="row[qrcode]" cols="50">{$row.qrcode|htmlentities}</textarea>
-        </div>
-    </div>
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-company_id" data-rule="required" data-source="company/index" class="form-control selectpage" name="row[company_id]" type="text" value="{$row.company_id|htmlentities}">
         </div>
     </div>
     <div class="form-group layer-footer">
