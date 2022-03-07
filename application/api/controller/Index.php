@@ -36,9 +36,13 @@ class Index extends Api
         }
         try {
             $return = $sockClient->boxcall($params);
-            var_dump($return['code']);
+            if($return['code']==1) {
+                $this->success($return['msg']);
+            } else {
+                $this->error($return['msg']);
+            }
         } catch (Exception $e) {
-            var_dump($e->getMessage());
+            $this->error($e->getMessage());
         }
     }
 
