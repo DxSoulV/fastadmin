@@ -28,9 +28,7 @@
         "ext-curl": "*",
         "ext-pdo": "*",
         "ext-bcmath": "*",
-        "txthinking/mailer": "^2.0",
-        "workerman/gateway-worker": "^3.0",
-        "workerman/mysql": "^1.0"
+        "txthinking/mailer": "^2.0"
     },
     "config": {
         "preferred-install": "dist"
