@@ -1,0 +1,12 @@
+<?php
+
+namespace app\admin\model\community;
+
+use think\Model;
+
+class Point extends Model
+{
+    // 表名
+    protected $name = 'community_point';
+    
+}
