@@ -31,7 +31,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {field: 'id', title: __('Id')},
                         {field: 'serial_no', title: __('Serial_no'), operate: 'LIKE'},
                         {field: 'mac', title: __('Mac'), operate: 'LIKE'},
-                        {field: 'device_mode', title: __('Device_mode'), operate:false, searchList: {10: '单机模式', 20: '主从模式'},
+                        {field: 'device_mode', title: __('Device_mode'), searchList: {10: '单机模式', 20: '主从模式'},
                             formatter: function (value) {
                                 if (value === 10) return '单机模式';
                                 if (value === 20) return '主从模式';
@@ -47,7 +47,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {field: 'company_id', title: __('Company_id')},
                         {field: 'is_delete', title: __('Is_delete'), formatter: Table.api.formatter.status,
                             custom: {1: 'success', 0: 'error'},
-                            searchList: {1: '已删除', 0: '未删除'}, operate:false},
+                            searchList: {1: '已删除', 0: '未删除'}},
                         {field: 'heartbeat.voltage', title: __('Heartbeat.voltage'), operate: false},
                         {field: 'heartbeat.port_num', title: __('Heartbeat.port_num'), operate: false},
                         {field: 'heartbeat.port_stat', title: __('Heartbeat.port_stat'), operate: false},
