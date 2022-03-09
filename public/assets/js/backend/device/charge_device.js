@@ -9,7 +9,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     add_url: 'device/charge_device/add',
                     edit_url: 'device/charge_device/edit',
                     del_url: 'device/charge_device/del',
-                    multi_url: 'device/charge_device/multi',
+                    // multi_url: 'device/charge_device/multi',
                     import_url: 'device/charge_device/import',
                     table: 'charge_device',
                 }
@@ -24,7 +24,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 sortName: 'id',
                 fixedColumns: true,
                 fixedRightNumber: 1,
-                commonSearch: false,
+                search: false,
                 columns: [
                     [
                         // {checkbox: true},
