@@ -22,17 +22,15 @@ class ChargeDevice extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\ChargeDevice;
-
+        $this->view->assign("deviceModeList", $this->model->getDeviceModeList());
+        $this->view->assign("isDeleteList", $this->model->getIsDeleteList());
     }
-
-
 
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
      * 因此在当前控制器中可不用编写增删改查的代码,除非需要自己控制这部分逻辑
      * 需要将application/admin/library/traits/Backend.php中对应的方法复制到当前控制器,然后进行修改
      */
-
 
     /**
      * 查看
@@ -49,23 +47,30 @@ class ChargeDevice extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id==0) {
+                $list = $this->model
                     ->with(['heartbeat','community','point','company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
+            } else {
+                if($this->is_admin) {
+                    $list = $this->model
+                        ->with(['heartbeat','community','point','company'])
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                } else {
 
+                }
+            }
             foreach ($list as $row) {
-                
                 $row->getRelation('heartbeat')->visible(['voltage','port_num','port_stat']);
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('point')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();

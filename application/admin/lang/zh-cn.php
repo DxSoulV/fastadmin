@@ -216,4 +216,8 @@ return [
     'User Module'                                           => '会员模块',
     'Register'                                              => '注册',
     'User Center'                                           => '会员中心',
+    // Business Common
+    'Community.name'                                        => '所在小区',
+    'Point.name'                                            => '所在充电点',
+    'Company.shortname'                                     => '所属企业'
 ];
