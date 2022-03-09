@@ -9,4 +9,5 @@ return [
     'Username must be 3 to 30 characters'       => '用户名只能由3-30位数字、字母、下划线组合',
     'Please input correct password'             => '密码长度必须在6-30位之间，不能包含空格',
     'Password must be 6 to 30 characters'       => '密码长度必须在6-30位之间，不能包含空格',
+    'Is_admin'                                  => '是否管理员',
 ];
