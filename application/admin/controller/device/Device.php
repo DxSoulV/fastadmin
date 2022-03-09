@@ -49,21 +49,26 @@ class Device extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id==0) {
+                $list = $this->model
                     ->with(['register','heartbeat'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
 
-            foreach ($list as $row) {
-                
-                $row->getRelation('register')->visible(['firmware_ver','logical_id','device_type','work_mode','power_firmware_ver']);
-				$row->getRelation('heartbeat')->visible(['voltage','port_num','port_stat','wireless_signal','env_temperature']);
+            } else {
+                $list = $this->model
+                    ->with(['register','heartbeat'])
+                    ->where("company_id", "eq", $this->company_id)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->paginate($limit);
             }
-
+            foreach ($list as $row) {
+                $row->getRelation('register')->visible(['firmware_ver','logical_id','device_type','work_mode','power_firmware_ver']);
+                $row->getRelation('heartbeat')->visible(['voltage','port_num','port_stat','wireless_signal','env_temperature']);
+            }
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();
