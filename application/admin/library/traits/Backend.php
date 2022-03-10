@@ -61,6 +61,7 @@ trait Backend
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             $company_id = Session::get("admin")['company_id'];
+            var_dump($this->model);
             if($company_id==0) {        // 系统管理员
                 if(strcmp($ref->getProperties()[0]->class, self::$company_model)==0 || in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
                     $list = $this->model
@@ -96,9 +97,9 @@ trait Backend
                 }
             }
             if(strcmp($ref->getProperties()[0]->class, "app\admin\model\Company")!=0 && !in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
-                foreach ($list as $row) {
-                    $row->getRelation('company')->visible(['name']);
-                }
+//                foreach ($list as $row) {
+//                    $row->getRelation('company')->visible(['name']);
+//                }
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);
