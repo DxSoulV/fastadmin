@@ -23,7 +23,7 @@
     <div class="form-group" data-favisible="partner_num>0">
         <label class="control-label col-xs-12 col-sm-2">{:__('First_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[first_partner_type]', $partnerTypeList)}
+            {:Form::select('row[first_partner_type]', $partnerTypeList), "20"}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>0 && first_partner_type==10">
@@ -47,7 +47,7 @@
     <div class="form-group" data-favisible="partner_num>1">
         <label class="control-label col-xs-12 col-sm-2">{:__('Second_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[second_partner_type]', $partnerTypeList)}
+            {:Form::select('row[second_partner_type]', $partnerTypeList), "20"}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>1 && first_partner_type==10">
@@ -71,7 +71,7 @@
     <div class="form-group" data-favisible="partner_num>2">
         <label class="control-label col-xs-12 col-sm-2">{:__('Third_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[third_partner_type]', $partnerTypeList)}
+            {:Form::select('row[third_partner_type]', $partnerTypeList), "20"}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>2 && first_partner_type==10">
@@ -95,7 +95,7 @@
     <div class="form-group" data-favisible="partner_num>3">
         <label class="control-label col-xs-12 col-sm-2">{:__('Fourth_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[fourth_partner_type]', $partnerTypeList)}
+            {:Form::select('row[fourth_partner_type]', $partnerTypeList), "20"}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>3 && first_partner_type==10">
@@ -119,7 +119,7 @@
     <div class="form-group" data-favisible="partner_num>4">
         <label class="control-label col-xs-12 col-sm-2">{:__('Fifth_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[fifth_partner_type]', $partnerTypeList)}
+            {:Form::select('row[fifth_partner_type]', $partnerTypeList), "20"}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>4 && first_partner_type==10">
