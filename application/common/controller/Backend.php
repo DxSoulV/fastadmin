@@ -650,4 +650,13 @@ class Backend extends Controller
         //刷新Token
         $this->request->token();
     }
+
+    public function searchList()
+    {
+        if($this->company_id==0) {
+            return $this->model->column('name', 'id');
+        } else {
+            return $this->model->where("company_id", "eq", $this->company_id)->column('name', 'id');
+        }
+    }
 }

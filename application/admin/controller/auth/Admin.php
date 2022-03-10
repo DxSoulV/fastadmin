@@ -295,8 +295,15 @@ class Admin extends Backend
         return parent::selectpage();
     }
 
+    /**
+     * search list
+     */
     public function searchList()
     {
-        return $this->model->column('nickname', 'id');
+        if($this->company_id==0) {
+            return $this->model->column('nickname', 'id');
+        } else {
+            return $this->model->where("company_id", "eq", $this->company_id)->column('nickname', 'id');
+        }
     }
 }
