@@ -4,7 +4,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-company_id" data-rule="required" data-source="company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+            <input id="c-company_id" data-rule="required" data-source="auth/company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
         </div>
     </div>
     {/if}
@@ -23,7 +23,7 @@
     <div class="form-group" data-favisible="partner_num>0">
         <label class="control-label col-xs-12 col-sm-2">{:__('First_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::select('row[first_partner_type]', $partnerTypeList, "20")}
+            {:Form::radios('row[first_partner_type]', $partnerTypeList, "20")}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>0&&first_partner_type==10">
