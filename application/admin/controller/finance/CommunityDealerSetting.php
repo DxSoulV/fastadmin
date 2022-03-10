@@ -50,14 +50,14 @@ class CommunityDealerSetting extends Backend
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id==0) {
                 $list = $this->model
-                    ->with(['company','community','admin','users'])
+                    ->with(['company','community','admin','admin_two','admin_three','admin_four','admin_five','users','users_two','users_three','users_four','users_five'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
             } else {
                 if($this->is_admin) {
                     $list = $this->model
-                        ->with(['company','community','admin','users'])
+                        ->with(['company','community','admin','admin_two','admin_three','admin_four','admin_five','users','users_two','users_three','users_four','users_five'])
                         ->where("company_id", "eq", $this->company_id)
                         ->where($where)
                         ->order($sort, $order)
@@ -71,6 +71,14 @@ class CommunityDealerSetting extends Backend
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('admin')->visible(['nickname']);
 				$row->getRelation('users')->visible(['phone','nickName']);
+                $row->getRelation('admin_two')->visible(['nickname']);
+                $row->getRelation('users_two')->visible(['phone','nickName']);
+                $row->getRelation('admin_three')->visible(['nickname']);
+                $row->getRelation('users_three')->visible(['phone','nickName']);
+                $row->getRelation('admin_four')->visible(['nickname']);
+                $row->getRelation('users_four')->visible(['phone','nickName']);
+                $row->getRelation('admin_five')->visible(['nickname']);
+                $row->getRelation('users_five')->visible(['phone','nickName']);
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);
