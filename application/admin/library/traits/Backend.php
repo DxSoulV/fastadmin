@@ -96,9 +96,9 @@ trait Backend
                 }
             }
             if(strcmp($ref->getProperties()[0]->class, "app\admin\model\Company")!=0 && !in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
-//                foreach ($list as $row) {
-//                    $row->getRelation('company')->visible(['name']);
-//                }
+                foreach ($list as $row) {
+                    $row->getRelation('company')->visible(['name']);
+                }
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);
