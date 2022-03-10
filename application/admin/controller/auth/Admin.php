@@ -294,4 +294,9 @@ class Admin extends Backend
         $this->dataLimitField = 'id';
         return parent::selectpage();
     }
+
+    public function searchList()
+    {
+        return $this->model->column('nickname', 'id');
+    }
 }

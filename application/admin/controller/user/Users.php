@@ -68,4 +68,8 @@ class Users extends Backend
 //        return $this->view->fetch();
 //    }
 
+    public function searchList()
+    {
+        return $this->model->column('nickname', 'id');
+    }
 }

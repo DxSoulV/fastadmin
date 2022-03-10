@@ -72,4 +72,9 @@ class Community extends Backend
         return $this->view->fetch();
     }
 
+    public function searchList()
+    {
+        return $this->model->column('name', 'id');
+    }
+
 }

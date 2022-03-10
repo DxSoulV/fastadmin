@@ -1,7 +1,32 @@
 define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefined, Backend, Table, Form) {
 
+    // 小区Id search list
+    const community_ids = function () {
+        return new Promise(resolve => {
+            $.getJSON('device/community/searchList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+    // 后台管理员search list
+    const admin_ids = function () {
+        return new Promise(resolve => {
+            $.getJSON('device/community/searchList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+    // 小程序用户search list
+    const users_ids = function () {
+        return new Promise(resolve => {
+            $.getJSON('device/community/searchList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+
     var Controller = {
-        index: function () {
+        index: async function () {
             // 初始化表格参数配置
             Table.api.init({
                 extend: {
@@ -21,20 +46,29 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             table.bootstrapTable({
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
+                search: false,
                 sortName: 'id',
+                fixedColumns: true,
+                fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'name', title: __('Name')},
-                        {field: 'community_ids', title: __('Community_ids')},
-                        {field: 'admin_ids', title: __('Admin_ids')},
-                        {field: 'users_ids', title: __('Users_ids')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'name', title: __('Name'), operate: 'LIKE'},
+                        {field: 'community_ids', title: __('Community_ids'),
+                            searchList: await community_ids(),
+                            formatter: Table.api.formatter.normal},
+                        {field: 'admin_ids', title: __('Admin_ids'),
+                            searchList: await admin_ids(),
+                            formatter: Table.api.formatter.normal},
+                        {field: 'users_ids', title: __('Users_ids'),
+                            searchList: await users_ids(),
+                            formatter: Table.api.formatter.normal},
                         {field: 'is_delete', title: __('Is_delete')},
-                        {field: 'company_id', title: __('Company_id')},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
+                        // {field: 'company_id', title: __('Company_id')},
                         {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'company.shortname', title: __('Company.shortname')},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]
