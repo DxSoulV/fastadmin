@@ -651,6 +651,11 @@ class Backend extends Controller
         $this->request->token();
     }
 
+    public function company()
+    {
+        return $this->belongsTo('Company', 'company_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
+
     public function searchList()
     {
         if($this->company_id==0) {
