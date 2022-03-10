@@ -1,0 +1,117 @@
+
+<style>
+    .form-commonsearch .form-group {
+        margin-left: 0;
+        margin-right: 0;
+        padding: 0;
+    }
+
+    form.form-commonsearch .control-label {
+        padding-right: 0;
+    }
+
+    .tdtitle {
+        margin-bottom: 5px;
+        font-weight: 600;
+    }
+
+    #channeltree {
+        margin-left: -6px;
+    }
+
+    #channelbar .panel-heading {
+        height: 55px;
+        line-height: 25px;
+        font-size: 14px;
+    }
+
+    @media (max-width: 1230px) {
+        .fixed-table-toolbar .search .form-control {
+            display: none;
+        }
+    }
+
+    @media (min-width: 1200px) {
+
+        #channelbar {
+            width: 20%;
+        }
+
+        #archivespanel {
+            width: 80%;
+        }
+    }
+
+    .archives-label span.label {
+        font-weight: normal;
+    }
+
+    .archives-title {
+        width: 400px;
+        overflow: hidden;
+        text-overflow: ellipsis;
+    }
+
+</style>
+<div class="row">
+    <div class="col-md-3 hidden-xs hidden-sm" id="channelbar" style="padding-right:0;">
+        <div class="panel panel-default panel-intro">
+            <div class="panel-heading">
+                <div class="panel-lead">
+                    <em>{:__('组织结构')}</em>
+                </div>
+            </div>
+            <div class="panel-body">
+                <span class="text-muted"><input type="checkbox" name="" id="checkall"/> <label for="checkall"><small>{:__('Check all')}</small></label></span>
+                <span class="text-muted"><input type="checkbox" name="" id="expandall" checked=""/> <label for="expandall"><small>{:__('Expand all')}</small></label></span>
+                <div id="departmenttree">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="col-xs-12 col-md-9" id="archivespanel">
+
+        <div class="panel panel-default panel-intro">
+            {:build_heading()}
+
+            <div class="panel-body">
+                <div id="myTabContent" class="tab-content">
+                    <div class="tab-pane fade active in" id="one">
+                        <div class="widget-body no-padding">
+                            <div id="toolbar" class="toolbar">
+                                {:build_toolbar('refresh,add,delete')}
+                            </div>
+                            <table id="table" class="table table-striped table-bordered table-hover"
+                                   data-operate-edit="{:$auth->check('department/admin/edit')}"
+                                   data-operate-del="{:$auth->check('department/admin/del')}"
+                                   width="100%">
+                            </table>
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script id="departmenttpl" type="text/html">
+    <div class="">
+        <div class="alert alert-warning-light ui-sortable-handle" style="cursor: move;">
+            <b>{:__('Warning')}</b><br>
+            {:__('Move tips')}
+        </div>
+        <!-- /.box-body -->
+        <div class="text-black">
+            <div class="row">
+                <div class="col-sm-12">
+                    <select name="channel" class="form-control">
+                        <option value="0">{:__('Please select channel')}</option>
+                        {$departmentOptions}
+                    </select>
+                </div>
+            </div>
+            <!-- /.row -->
+        </div>
+    </div>
+</script>

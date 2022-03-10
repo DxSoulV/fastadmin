@@ -1,0 +1,170 @@
+define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefined, Backend, Table, Form) {
+
+    var Controller = {
+        index: function () {
+            // 初始化表格参数配置
+            Table.api.init({
+                extend: {
+                    index_url: 'department/admin/index',
+                    add_url: 'department/admin/add',
+                    edit_url: 'department/admin/edit',
+                    del_url: 'department/admin/del',
+                    multi_url: 'department/admin/multi',
+                }
+            });
+
+            var table = $("#table");
+
+            //在表格内容渲染完成后回调的事件
+            table.on('post-body.bs.table', function (e, json) {
+
+            });
+
+            // 初始化表格
+            table.bootstrapTable({
+                url: $.fn.bootstrapTable.defaults.extend.index_url,
+                columns: [
+                    [
+                        {field: 'state', checkbox: true, },
+                        {field: 'id', title: 'ID'},
+
+                        {field: 'username', title: __('Username')},
+                        {field: 'nickname', title: __('Nickname')},
+                        {field: 'email', title: __('Email')},
+                        {
+                            field: 'department_id',
+                            title: __('部门'),
+                            visible: false,
+                            addclass: 'selectpage',
+                            extend: 'data-source="department/index/index" data-field="name"',
+                            operate: 'in',
+                            formatter: Table.api.formatter.search
+                        },
+                        {
+                            field: 'dadmin',
+                            title: __('部门'),
+                            formatter: function (value, row, index) {
+                                if (value.length == 0)
+                                    return '无' ;
+                                var department="";
+                                $.each(value,function(i,v){  //arrTmp数组数据
+                                    if (v.department){
+                                        department+=department?','+v.department.name:v.department.name;
+                                    }
+                                });
+                                return  Table.api.formatter.label(department);
+                            }
+                            , operate:false
+                        },
+
+                        {
+                            field: 'groups',
+                            title: __('Group'),
+                            formatter: function (value, row, index) {
+                                if (value.length == 0)
+                                    return '无' ;
+                                var groups_text="";
+                                $.each(value,function(i,v){  //arrTmp数组数据
+                                    if (v.get_group){
+                                        groups_text+=groups_text?','+v.get_group.name:v.get_group.name;
+                                    }
+                                });
+                                return  Table.api.formatter.label(groups_text,row,index);
+                            }
+                            , operate:false
+                        },
+
+                        {field: 'dadmin', title: __('负责人') , operate:false,
+                            formatter: function (value, row, index) {
+                                var str= '否';
+                                if (value.length == 0)
+                                    return str ;
+                                $.each(value,function(i,v){  //arrTmp数组数据
+                                    if (v.is_principal==1){
+                                        str='<span class="text-success">是</span>' ;
+                                    }
+                                });
+                                return str ;
+                            }
+                            },
+                        {field: 'status', title: __("Status"), searchList: {"normal":__('Normal'),"hidden":__('Hidden')}, formatter: Table.api.formatter.status},
+                        {field: 'logintime', title: __('登录时间'), formatter: Table.api.formatter.datetime, operate: 'RANGE', addclass: 'datetimerange', sortable: true},
+                        {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate,
+                            buttons: [
+                                {
+                                    name: 'record',
+                                    text: '负责人',
+                                    title: '设置为部门负责人',
+                                    icon: 'fa fa-street-view',
+                                    classname: 'btn btn-xs btn-danger btn-dialog',
+                                    url: 'department/admin/principal',
+                                },
+                            ],
+                            formatter: function (value, row, index) {
+                                return Table.api.formatter.operate.call(this, value, row, index);
+                            }}
+                    ]
+                ]
+            });
+
+            // 为表格绑定事件
+            Table.api.bindevent(table);
+
+            require(['jstree'], function () {
+                //全选和展开
+                $(document).on("click", "#checkall", function () {
+                    $("#departmenttree").jstree($(this).prop("checked") ? "check_all" : "uncheck_all");
+                });
+                $(document).on("click", "#expandall", function () {
+                    $("#departmenttree").jstree($(this).prop("checked") ? "open_all" : "close_all");
+                });
+                $('#departmenttree').on("changed.jstree", function (e, data) {
+                    console.log(data.selected.join(","));
+                    $(".commonsearch-table input[name=department_id]").val(data.selected.join(","));
+                    table.bootstrapTable('refresh', {});
+                    return false;
+                });
+                $('#departmenttree').jstree({
+                    "themes": {
+                        "stripes": true
+                    },
+                    "checkbox": {
+                        "keep_selected_style": false,
+                    },
+                    "types": {
+                        "channel": {
+                            "icon": false,
+                        },
+                        "list": {
+                            "icon": false,
+                        },
+                        "link": {
+                            "icon": false,
+                        },
+                        "disabled": {
+                            "check_node": false,
+                            "uncheck_node": false
+                        }
+                    },
+                    'plugins': ["types", "checkbox"],
+                    "core": {
+                        "multiple": true,
+                        'check_callback': true,
+                        "data": Config.departmentList
+                    }
+                });
+            });
+
+        },
+        add: function () {
+            Form.api.bindevent($("form[role=form]"));
+        },
+        principal:function(){
+            Form.api.bindevent($("form[role=form]"));
+        },
+        edit: function () {
+            Form.api.bindevent($("form[role=form]"));
+        }
+    };
+    return Controller;
+});
