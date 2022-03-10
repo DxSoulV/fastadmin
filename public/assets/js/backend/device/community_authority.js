@@ -11,7 +11,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
     // 后台管理员search list
     const admin_ids = function () {
         return new Promise(resolve => {
-            $.getJSON('device/community/searchList').done(res => {
+            $.getJSON('auth/admin/searchList').done(res => {
                 resolve(res)
             })
         })
@@ -19,7 +19,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
     // 小程序用户search list
     const users_ids = function () {
         return new Promise(resolve => {
-            $.getJSON('device/community/searchList').done(res => {
+            $.getJSON('user/users/searchList').done(res => {
                 resolve(res)
             })
         })
