@@ -37,7 +37,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'lat', title: __('Lat'), operate: false},
                         {field: 'port_num', title: __('Port_num'), operate: false},
                         {field: 'is_delete', title: __('Is_delete'), formatter: Table.api.formatter.status,
-                            custom: {1: 'success', 0: 'error'},
+                            custom: {1: 'warning', 0: 'success'},
                             searchList: {1: '已删除', 0: '未删除'}},
                         // {field: 'company_id', title: __('Company_id')},
                         {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},

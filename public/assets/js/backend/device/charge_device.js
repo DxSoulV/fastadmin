@@ -46,7 +46,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {field: 'community_point_id', title: __('Community_point_id')},
                         // {field: 'company_id', title: __('Company_id')},
                         {field: 'is_delete', title: __('Is_delete'), formatter: Table.api.formatter.status,
-                            custom: {1: 'locked', 0: 'normal'},
+                            custom: {1: 'warning', 0: 'success'},
                             searchList: {1: '已删除', 0: '未删除'}},
                         {field: 'heartbeat.voltage', title: __('Heartbeat.voltage'), operate: false},
                         {field: 'heartbeat.port_num', title: __('Heartbeat.port_num'), operate: false},

@@ -37,7 +37,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {field: 'admin_ids', title: __('Admin_ids')},
                         // {field: 'users_ids', title: __('Users_ids')},
                         {field: 'is_delete', title: __('Is_delete'), formatter: Table.api.formatter.status,
-                            custom: {1: 'locked', 0: 'normal'},
+                            custom: {1: 'warning', 0: 'success'},
                             searchList: {1: '已删除', 0: '未删除'}},
                         // {field: 'company_id', title: __('Company_id')},
                         {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},

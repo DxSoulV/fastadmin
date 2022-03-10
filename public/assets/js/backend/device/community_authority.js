@@ -65,7 +65,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                             searchList: await users_ids(),
                             formatter: Table.api.formatter.normal},
                         {field: 'is_delete', title: __('Is_delete'), formatter: Table.api.formatter.status,
-                            custom: {1: 'success', 0: 'error'},
+                            custom: {1: 'warning', 0: 'success'},
                             searchList: {1: '已删除', 0: '未删除'}},
                         {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
                         // {field: 'company_id', title: __('Company_id')},
