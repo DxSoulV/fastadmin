@@ -3,12 +3,12 @@
 namespace app\admin\model;
 
 use think\Model;
-
+use traits\model\SoftDelete;
 
 class Device extends Model
 {
 
-    
+    use SoftDelete;
 
     
 
@@ -21,7 +21,7 @@ class Device extends Model
     // 定义时间戳字段名
     protected $createTime = 'createtime';
     protected $updateTime = 'updatetime';
-    protected $deleteTime = false;
+    protected $deleteTime = 'deletetime';
 
     // 追加属性
     protected $append = [
@@ -37,14 +37,4 @@ class Device extends Model
 
 
 
-    public function register()
-    {
-        return $this->belongsTo('app\admin\model\device\Register', 'serial_no', 'serial_no', [], 'LEFT')->setEagerlyType(0);
-    }
-
-
-    public function heartbeat()
-    {
-        return $this->belongsTo('app\admin\model\device\Heartbeat', 'serial_no', 'serial_no', [], 'LEFT')->setEagerlyType(0);
-    }
 }

@@ -34,44 +34,4 @@ class Device extends Backend
      */
 
 
-    /**
-     * 查看
-     */
-    public function index()
-    {
-        //当前是否为关联查询
-        $this->relationSearch = true;
-        //设置过滤方法
-        $this->request->filter(['strip_tags', 'trim']);
-        if ($this->request->isAjax()) {
-            //如果发送的来源是Selectpage，则转发到Selectpage
-            if ($this->request->request('keyField')) {
-                return $this->selectpage();
-            }
-            list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-            if($this->company_id==0) {
-                $list = $this->model
-                    ->with(['register','heartbeat'])
-                    ->where($where)
-                    ->order($sort, $order)
-                    ->paginate($limit);
-
-            } else {
-                $list = $this->model
-                    ->with(['register','heartbeat'])
-                    ->where("company_id", "eq", $this->company_id)
-                    ->where($where)
-                    ->order($sort, $order)
-                    ->paginate($limit);
-            }
-            foreach ($list as $row) {
-                $row->getRelation('register')->visible(['firmware_ver','logical_id','device_type','work_mode','power_firmware_ver']);
-                $row->getRelation('heartbeat')->visible(['voltage','port_num','port_stat','wireless_signal','env_temperature']);
-            }
-            $result = array("total" => $list->total(), "rows" => $list->items());
-            return json($result);
-        }
-        return $this->view->fetch();
-    }
-
 }
