@@ -95,6 +95,7 @@ trait Backend
                         ->paginate($limit);
                 }
             }
+            var_dump($this->model->getLastSql());
             if(strcmp($ref->getProperties()[0]->class, "app\admin\model\Company")!=0 && !in_array($ref->getProperties()[0]->class, self::$no_company_model)) {
                 foreach ($list as $row) {
                     $row->getRelation('company')->visible(['name']);
