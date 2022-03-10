@@ -7,11 +7,6 @@ use think\Model;
 
 class CommunityDealerSetting extends Model
 {
-
-    
-
-    
-
     // 表名
     protected $name = 'community_dealer_setting';
     
@@ -25,35 +20,80 @@ class CommunityDealerSetting extends Model
 
     // 追加属性
     protected $append = [
-
+        'partner_num_text',
+        'first_partner_type_text',
+        'second_partner_type_text',
+        'third_partner_type_text',
+        'fourth_partner_type_text',
+        'fifth_partner_type_text'
     ];
-    
 
-    
+    public function getPartnerNumList()
+    {
+        return ['1' => __('1人'), '2' => __('2人'), '3' => __('3人'), '4' => __('4人'), '5' => __('5人')];
+    }
 
+    public function getPartnerNumTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['partner_num'];
+        $list = $this->getPartnerNumList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
+    public function getPartnerTypeList()
+    {
+        return ['10' => __('后台用户账号'), '20' => __('小程序用户账号')];
+    }
 
+    public function getFirstPartnerTypeTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['first_partner_type'];
+        $list = $this->getPartnerTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
+    public function getSecondPartnerTypeTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['second_partner_type'];
+        $list = $this->getPartnerTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
+    public function getThirdPartnerTypeTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['third_partner_type'];
+        $list = $this->getPartnerTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
+    public function getFourthPartnerTypeTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['fourth_partner_type'];
+        $list = $this->getPartnerTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
+
+    public function getFifthPartnerTypeTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['fifth_partner_type'];
+        $list = $this->getPartnerTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
     public function company()
     {
         return $this->belongsTo('Company', 'company_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-
     public function community()
     {
         return $this->belongsTo('Community', 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-
     public function admin()
     {
         return $this->belongsTo('Admin', 'first_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
-
 
     public function users()
     {

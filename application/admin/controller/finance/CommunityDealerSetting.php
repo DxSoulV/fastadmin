@@ -22,10 +22,9 @@ class CommunityDealerSetting extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CommunityDealerSetting;
-
+        $this->view->assign("partnerNumList", $this->model->getPartnerNumList());
+        $this->view->assign("partnerTypeList", $this->model->getPartnerTypeList());
     }
-
-
 
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
@@ -49,25 +48,34 @@ class CommunityDealerSetting extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id==0) {
+                $list = $this->model
                     ->with(['company','community','admin','users'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
-
+            } else {
+                if($this->is_admin) {
+                    $list = $this->model
+                        ->with(['company','community','admin','users'])
+                        ->where("company_id", "eq", $this->company_id)
+                        ->where($where)
+                        ->order($sort, $order)
+                        ->paginate($limit);
+                } else {
+                    // todo
+                }
+            }
             foreach ($list as $row) {
-                
                 $row->getRelation('company')->visible(['shortname']);
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('admin')->visible(['nickname']);
 				$row->getRelation('users')->visible(['phone','nickName']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
+        $this->view->assign("company_id", $this->company_id);
         return $this->view->fetch();
     }
 
