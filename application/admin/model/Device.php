@@ -27,14 +27,10 @@ class Device extends Model
     protected $append = [
 
     ];
-    
 
-    
-
-
-
-
-
-
+    public function company()
+    {
+        return $this->belongsTo('Company', 'company_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
 
 }
