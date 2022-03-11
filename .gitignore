@@ -17,6 +17,6 @@ node_modules
 .htaccess
 .well-known/
 404.html
-index.html
+/index.html
 public/.user.ini
 
