@@ -40,7 +40,7 @@ class Community extends CommunityModel
         // 获取门店列表数据
         $data = $this->where('deletetime is null')
             ->where('geostr', 'LIKE', '%'. $geostr .'%')
-            ->order(['create_time' => 'desc'])
+            ->order(['id' => 'desc'])
             ->select();
         // 根据距离排序
         if (!empty($longitude) && !empty($latitude)) {
