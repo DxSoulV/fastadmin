@@ -120,7 +120,7 @@ class UserCommunity extends UserCommunityModel
             return false;
         }
         // 验证是否已领取
-        $userCommunityIds = $this->getUserCommunityIds($user['user_id']);
+        $userCommunityIds = $this->getUserCommunityIds($user['id']);
         if (in_array($community['id'], $userCommunityIds)) {
             $this->error = '用户添加该小区为常用小区';
             return false;
