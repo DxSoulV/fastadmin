@@ -91,6 +91,19 @@ class UserCommunity extends UserCommunityModel
     }
 
     /**
+     * 移除常用小区
+     * @param $user
+     * @param $community_id
+     * @return bool|false|int
+     * @throws \think\exception\DbException
+     */
+    public function unassociate($user, $community_id)
+    {
+        // 删除
+        return $this->del($user, $community_id);
+    }
+
+    /**
      * 添加常用小区
      * @param $user
      * @param Coupon $community
@@ -98,13 +111,30 @@ class UserCommunity extends UserCommunityModel
      */
     private function add($user, $community)
     {
-        // 整理领取记录
+        // 新增记录
         $data = [
             'users_id' => $user['id'],
             'community_id' => $community['id'],
             'company_id' => self::$company_id
         ];
         return $this->save($data);
+    }
+
+    /**
+     * 删除常用小区
+     * @param $user
+     * @param Coupon $community
+     * @return bool
+     */
+    private function del($user, $community)
+    {
+        // 删除记录
+        $data = [
+            'users_id' => $user['id'],
+            'community_id' => $community['id'],
+            'company_id' => self::$company_id
+        ];
+        return $this->where($data)->delete();
     }
 
     /**
