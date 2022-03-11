@@ -2,7 +2,6 @@
 
 namespace app\api\model;
 
-use app\common\model\BaseModel;
 use app\common\model\Community as CommunityModel;
 
 /**
@@ -40,12 +39,9 @@ class Community extends CommunityModel
         $limit != false && $this->limit($limit);
         // 获取门店列表数据
         $data = $this->where('deletetime is null')
-            ->where("company_id", 'eq', parent::$company_id)
             ->where('geostr', 'LIKE', '%'. $geostr .'%')
             ->order(['id' => 'desc'])
             ->select();
-        var_dump($this->getLastSql());
-        var_dump($data);
         // 根据距离排序
         if (!empty($longitude) && !empty($latitude)) {
             return $this->sortByDistance($data, $longitude, $latitude);

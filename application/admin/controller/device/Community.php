@@ -110,6 +110,7 @@ class Community extends Backend
             $this->success();
         }
         $this->view->assign("row", $row);
+        $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }
 
