@@ -105,7 +105,10 @@ class Community extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
-            var_dump($params);
+            $result = $row->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
             $this->success();
         }
         $this->view->assign("row", $row);
