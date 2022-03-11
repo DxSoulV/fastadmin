@@ -46,7 +46,6 @@ class Community extends CommunityModel
         if (!empty($longitude) && !empty($latitude)) {
             return $this->sortByDistance($data, $longitude, $latitude);
         }
-        $data['sql'] = $this->getLastSql();
         return $data;
     }
 
