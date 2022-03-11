@@ -32,15 +32,16 @@ class Community extends Api
 
     /**
      * 常用小区列表
-     * @param string $data_type
+     * @param double $lng
+     * @param double $lat
      * @return array
      * @throws \think\db\exception\DataNotFoundException
      * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
-    public function lists()
+    public function lists($lng = 0, $lat = 0)
     {
-        $list = $this->model->getList($this->user['id']);
+        $list = $this->model->getList($this->user['id'], $lng, $lat);
         return $this->renderSuccess(compact('list'));
     }
 

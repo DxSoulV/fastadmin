@@ -2,7 +2,7 @@
 
 namespace app\api\model;
 
-use app\common\library\helper;
+use app\api\model\CommunityPoint as CommunityPointModel;
 use app\common\model\UserCommunity as UserCommunityModel;
 
 /**
@@ -14,15 +14,18 @@ class UserCommunity extends UserCommunityModel
 {
     /**
      * @param $user_id
-     * @return bool|\PDOStatement|string|\think\Collection
-     * @throws \think\db\exception\DataNotFoundException
-     * @throws \think\db\exception\ModelNotFoundException
+     * @param $lng
+     * @param $lat
+     * @return array|false|\PDOStatement|string|\think\Collection|void
      * @throws \think\exception\DbException
      */
-    public function getList($user_id)
+    public function getList($user_id, $lng, $lat)
     {
         $userCommunityIds = $this->getUserCommunityIds($user_id);
-        return Community::all($userCommunityIds);
+        $list = Community::all($userCommunityIds);
+        if($lng>0 && $lat>0) {
+            return Distance::sortByDistance($list, $lng, $lat);
+        }
     }
 
     /**
@@ -40,19 +43,17 @@ class UserCommunity extends UserCommunityModel
     /**
      * 获取最近的常用小区
      * @param $user_id
+     * @param $longitude
+     * @param $latitude
      * @return int|string
      * @throws \think\Exception
      */
     public function getNearest($user_id, $longitude, $latitude)
     {
-        $list = self::getList($user_id);
-        if(!empty($list)) {
-            $sortList = Distance::sortByDistance($list, $longitude, $latitude);
-            $nearest = $sortList[0];
-            $nearest['point_list'] = [];
-            return [$nearest];
-        }
-        return $list;
+        $list = self::getList($user_id, $longitude, $latitude);
+        $nearest = $list[0];
+        $nearest['point_list'] = (new CommunityPointModel)->getList($nearest['id']);
+        return [$nearest];
     }
 
     /**
