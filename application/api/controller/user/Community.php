@@ -1,0 +1,75 @@
+<?php
+
+namespace app\api\controller\user;
+
+use app\api\controller\Controller;
+use app\api\model\UserCommunity as UserCommunityModel;
+
+/**
+ * 用户常用小区
+ * Class Coupon
+ * @package app\api\controller
+ */
+class Community extends Api
+{
+    /* @var UserCommunityModel $model */
+    private $model;
+
+    /* @var \app\api\model\User $model */
+    private $user;
+
+    /**
+     * 构造方法
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     */
+    public function _initialize()
+    {
+        parent::_initialize();
+        $this->model = new UserCommunityModel;
+        $this->user = $this->getUser();
+    }
+
+    /**
+     * 常用小区列表
+     * @param string $data_type
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function lists()
+    {
+        $list = $this->model->getList($this->user['id']);
+        return $this->renderSuccess(compact('list'));
+    }
+
+    /**
+     * 最近常用小区
+     * @param string $data_type
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function nearest($lng, $lat)
+    {
+        $list = $this->model->getNearest($this->user['id'], $lng, $lat);
+        return $this->renderSuccess(compact('list'));
+    }
+
+    /**
+     * 领取优惠券
+     * @param $coupon_id
+     * @return array
+     * @throws \think\exception\DbException
+     */
+    public function receive($coupon_id)
+    {
+        if ($this->model->receive($this->user, $coupon_id)) {
+            return $this->renderSuccess([], '领取成功');
+        }
+        return $this->renderError($this->model->getError() ?: '添加失败');
+    }
+
+}
