@@ -60,19 +60,19 @@ class Community extends CommunityModel
     private function sortByDistance(&$data, $longitude, $latitude)
     {
         // 根据距离排序
-        $list = $data->isEmpty() ? [] : $data->toArray();
+        $list = $data;
         $sortArr = [];
-        foreach ($list as &$shop) {
+        foreach ($list as &$community) {
             // 计算距离
-            $distance = self::getDistance($longitude, $latitude, $shop['longitude'], $shop['latitude']);
+            $distance = self::getDistance($longitude, $latitude, $community['longitude'], $community['latitude']);
             // 排序列
             $sortArr[] = $distance;
-            $shop['distance'] = $distance;
+            $community['distance'] = $distance;
             if ($distance >= 1000) {
                 $distance = bcdiv($distance, 1000, 2);
-                $shop['distance_unit'] = $distance . 'km';
+                $community['distance_unit'] = $distance . 'km';
             } else
-                $shop['distance_unit'] = $distance . 'm';
+                $community['distance_unit'] = $distance . 'm';
         }
         // 根据距离排序
         array_multisort($sortArr, SORT_ASC, $list);
