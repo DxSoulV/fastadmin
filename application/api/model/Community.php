@@ -16,10 +16,9 @@ class Community extends CommunityModel
      * @var array
      */
     protected $hidden = [
-        'receive_num',
-        'is_delete',
-        'create_time',
-        'update_time',
+        'deletetime',
+        'createtime',
+        'updatetime',
     ];
 
     /**
@@ -38,7 +37,7 @@ class Community extends CommunityModel
         // 获取数量
         $limit != false && $this->limit($limit);
         // 获取门店列表数据
-        $data = $this->where('deletetime is null')
+        $data = $this->where('deletetime IS NULL')
             ->where('geostr', 'LIKE', '%'. $geostr .'%')
             ->order(['id' => 'desc'])
             ->select();
@@ -64,7 +63,7 @@ class Community extends CommunityModel
         $sortArr = [];
         foreach ($list as &$community) {
             // 计算距离
-            $distance = self::getDistance($longitude, $latitude, $community['longitude'], $community['latitude']);
+            $distance = self::getDistance($longitude, $latitude, $community['lng'], $community['lat']);
             // 排序列
             $sortArr[] = $distance;
             $community['distance'] = $distance;
