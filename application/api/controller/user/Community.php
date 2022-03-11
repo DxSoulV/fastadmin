@@ -58,8 +58,8 @@ class Community extends Api
         if($lng==0 || $lat==0) {
             $this->error("定位位置信息错误");
         }
-        $list = $this->model->nearest($this->user['id'], $lng, $lat);
-        return $this->renderSuccess();
+        $data = $this->model->nearest($this->user['id'], $lng, $lat);
+        return $this->renderSuccess($data);
     }
 
     /**
