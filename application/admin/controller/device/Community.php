@@ -3,6 +3,7 @@
 namespace app\admin\controller\device;
 
 use app\common\controller\Backend;
+use think\Cache;
 
 /**
  * 小区信息管理
@@ -69,6 +70,46 @@ class Community extends Backend
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);
         }
+        return $this->view->fetch();
+    }
+
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+
+
+    /**
+     * 编辑
+     */
+    public function edit($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            $this->success();
+        }
+        $this->view->assign("row", $row);
         return $this->view->fetch();
     }
 
