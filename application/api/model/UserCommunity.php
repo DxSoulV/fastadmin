@@ -106,7 +106,7 @@ class UserCommunity extends UserCommunityModel
     /**
      * 添加常用小区
      * @param $user
-     * @param Coupon $community
+     * @param Community $community
      * @return bool
      */
     private function add($user, $community)
@@ -123,15 +123,15 @@ class UserCommunity extends UserCommunityModel
     /**
      * 删除常用小区
      * @param $user
-     * @param Coupon $community
+     * @param $community_id
      * @return bool
      */
-    private function del($user, $community)
+    private function del($user, $community_id)
     {
         // 删除记录
         $data = [
             'users_id' => $user['id'],
-            'community_id' => $community['id'],
+            'community_id' => $community_id,
             'company_id' => self::$company_id
         ];
         return $this->where($data)->delete();
