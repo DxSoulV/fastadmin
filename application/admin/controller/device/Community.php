@@ -92,8 +92,6 @@ class Community extends Backend
         return $this->view->fetch();
     }
 
-
-
     /**
      * 编辑
      */
@@ -107,6 +105,7 @@ class Community extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            var_dump($params);
             $this->success();
         }
         $this->view->assign("row", $row);
