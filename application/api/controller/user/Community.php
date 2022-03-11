@@ -76,4 +76,18 @@ class Community extends Api
         return $this->error($this->model->getError() ?: '添加失败');
     }
 
+    /**
+     * 移除常用小区
+     * @param $community_id
+     * @return array
+     * @throws \think\exception\DbException
+     */
+    public function unassociate($community_id)
+    {
+        if ($this->model->unassociate($this->user, $community_id)) {
+            return $this->renderSuccess([], '移除成功');
+        }
+        return $this->error($this->model->getError() ?: '移除失败');
+    }
+
 }
