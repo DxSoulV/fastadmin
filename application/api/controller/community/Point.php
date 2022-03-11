@@ -1,8 +1,9 @@
 <?php
 
-namespace app\api\controller\sharp;
+namespace app\api\controller\community;
 
 use app\common\controller\Api;
+use app\api\model\CommunityPoint as CommunityPointModel;
 
 /**
  * 小区-充电点管理
@@ -18,9 +19,7 @@ class Point extends Api
      */
     public function lists($community_id)
     {
-        // 获取秒杀活动会场首页数据
-        $service = new ActiveService;
-        $list = $service->getGoodsListByActiveTimeId($community_id);
+        $list = (new CommunityPointModel)->getList($community_id);
         return $this->renderSuccess(compact('list'));
     }
 
