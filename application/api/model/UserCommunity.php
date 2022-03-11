@@ -22,12 +22,11 @@ class UserCommunity extends UserCommunityModel
     public function getList($user_id, $lng, $lat)
     {
         $userCommunityIds = $this->getUserCommunityIds($user_id);
-        var_dump($userCommunityIds);
         $list = Community::all($userCommunityIds);
-        var_dump($this->getLastSql());
         if($lng>0 && $lat>0) {
             return Distance::sortByDistance($list, $lng, $lat);
         }
+        return $list;
     }
 
     /**
