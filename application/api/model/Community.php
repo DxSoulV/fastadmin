@@ -16,6 +16,9 @@ class Community extends CommunityModel
      * @var array
      */
     protected $hidden = [
+        'geostr',
+        'admin_ids',
+        'users_ids',
         'deletetime',
         'createtime',
         'updatetime',
