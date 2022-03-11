@@ -97,7 +97,7 @@ class UserCommunity extends UserCommunityModel
         $data = [
             'users_id' => $user['id'],
             'community_id' => $community['id'],
-            'company_id' => self::$wxapp_id
+            'company_id' => self::$company_id
         ];
         return $this->save($data);
     }
