@@ -31,7 +31,7 @@ class Community extends Api
     public function lists($lng = '', $lat = '')
     {
         $model = new CommunityModel;
-        $list = $model->getList(true, $lng, $lat);
+        $list = $model->getList($lng, $lat);
         return $this->renderSuccess(compact('list'));
     }
 
