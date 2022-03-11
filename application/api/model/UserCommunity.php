@@ -19,7 +19,7 @@ class UserCommunity extends UserCommunityModel
      * @return array|false|\PDOStatement|string|\think\Collection|void
      * @throws \think\exception\DbException
      */
-    public function getList($user_id, $lng, $lat)
+    public function getList($user_id, $lng = 0, $lat = 0)
     {
         $userCommunityIds = $this->getUserCommunityIds($user_id);
         $list = Community::all($userCommunityIds);
@@ -44,14 +44,14 @@ class UserCommunity extends UserCommunityModel
     /**
      * 获取最近的常用小区
      * @param $user_id
-     * @param $longitude
-     * @param $latitude
+     * @param $lng
+     * @param $lat
      * @return int|string
      * @throws \think\Exception
      */
-    public function getNearest($user_id, $longitude, $latitude)
+    public function nearest($user_id, $lng, $lat)
     {
-        $list = self::getList($user_id, $longitude, $latitude);
+        $list = self::getList($user_id, $lng, $lat);
         $nearest = $list[0];
         $nearest['point_list'] = (new CommunityPointModel)->getList($nearest['id']);
         return [$nearest];

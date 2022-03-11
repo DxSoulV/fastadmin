@@ -2,6 +2,7 @@
 
 namespace app\api\controller\user;
 
+use app\api\model\CommunityPoint;
 use app\common\controller\Api;
 use app\api\model\UserCommunity as UserCommunityModel;
 
@@ -39,24 +40,25 @@ class Community extends Api
      * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
-    public function lists($lng = 0, $lat = 0)
+    public function lists()
     {
-        $list = $this->model->getList($this->user['id'], $lng, $lat);
+        $list = $this->model->getList($this->user['id']);
         return $this->renderSuccess(compact('list'));
     }
 
     /**
      * 最近常用小区
-     * @param string $data_type
+     * @param $lng
+     * @param $lat
      * @return array
-     * @throws \think\db\exception\DataNotFoundException
-     * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
-    public function nearest($lng, $lat)
+    public function nearest($lng = 0, $lat = 0)
     {
-        $list = $this->model->getNearest($this->user['id'], $lng, $lat);
-        return $this->renderSuccess(compact('list'));
+        if($lng==0 || $lat==0) {
+            $this->error("定位位置信息错误");
+        }
+        return $this->model->nearest($this->user['id'], $lng, $lat);
     }
 
     /**
