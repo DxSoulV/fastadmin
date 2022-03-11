@@ -42,6 +42,8 @@ class Community extends CommunityModel
             ->where('geostr', 'LIKE', '%'. $geostr .'%')
             ->order(['id' => 'desc'])
             ->select();
+        var_dump($this->getLastSql());
+        var_dump($data);
         // 根据距离排序
         if (!empty($longitude) && !empty($latitude)) {
             return $this->sortByDistance($data, $longitude, $latitude);
