@@ -3,6 +3,7 @@
 namespace app\admin\model;
 
 use think\Model;
+use traits\model\SoftDelete;
 
 class Command extends Model
 {
@@ -23,12 +24,10 @@ class Command extends Model
         'status_text'
     ];
 
-
     public function getStatusList()
     {
         return ['successed' => __('Successed'), 'failured' => __('Failured')];
     }
-
 
     public function getExecutetimeTextAttr($value, $data)
     {
@@ -54,6 +53,5 @@ class Command extends Model
     {
         return $value && !is_numeric($value) ? strtotime($value) : $value;
     }
-
 
 }

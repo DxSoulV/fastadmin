@@ -3,15 +3,12 @@
 namespace app\admin\model;
 
 use think\Model;
+use traits\model\SoftDelete;
 
 
 class CommunityAuthority extends Model
 {
-
-    
-
-    
-
+    use SoftDelete;
     // 表名
     protected $name = 'community_authority';
     
@@ -27,15 +24,6 @@ class CommunityAuthority extends Model
     protected $append = [
 
     ];
-    
-
-    
-
-
-
-
-
-
 
     public function company()
     {

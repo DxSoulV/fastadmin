@@ -3,14 +3,12 @@
 namespace app\admin\model;
 
 use think\Model;
+use traits\model\SoftDelete;
 
 
 class Company extends Model
 {
-
-    
-
-    
+    use SoftDelete;
 
     // 表名
     protected $name = 'company';
@@ -27,14 +25,5 @@ class Company extends Model
     protected $append = [
 
     ];
-    
-
-    
-
-
-
-
-
-
 
 }

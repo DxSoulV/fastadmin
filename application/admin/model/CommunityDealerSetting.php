@@ -3,10 +3,13 @@
 namespace app\admin\model;
 
 use think\Model;
+use traits\model\SoftDelete;
 
 
 class CommunityDealerSetting extends Model
 {
+    use SoftDelete;
+
     // 表名
     protected $name = 'community_dealer_setting';
     

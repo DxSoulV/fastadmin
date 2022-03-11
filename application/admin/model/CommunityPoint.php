@@ -3,14 +3,12 @@
 namespace app\admin\model;
 
 use think\Model;
+use traits\model\SoftDelete;
 
 
 class CommunityPoint extends Model
 {
-
-    
-
-    
+    use SoftDelete;
 
     // 表名
     protected $name = 'community_point';
@@ -27,21 +25,11 @@ class CommunityPoint extends Model
     protected $append = [
 
     ];
-    
-
-    
-
-
-
-
-
-
 
     public function community()
     {
         return $this->belongsTo('Community', 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
-
 
     public function company()
     {
