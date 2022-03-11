@@ -38,7 +38,7 @@ class Community extends CommunityModel
         // 获取数量
         $limit != false && $this->limit($limit);
         // 获取门店列表数据
-        $data = $this->where('deletetime', 'IS NOT', 'NULL')
+        $data = $this->where('deletetime is null')
             ->where('geostr', 'LIKE', '%'. $geostr .'%')
             ->order(['create_time' => 'desc'])
             ->select();
@@ -46,6 +46,7 @@ class Community extends CommunityModel
         if (!empty($longitude) && !empty($latitude)) {
             return $this->sortByDistance($data, $longitude, $latitude);
         }
+        $data['sql'] = $this->getLastSql();
         return $data;
     }
 
