@@ -59,7 +59,7 @@ class Community extends Api
             $this->error("定位位置信息错误");
         }
         $list = $this->model->nearest($this->user['id'], $lng, $lat);
-        return $this->renderSuccess(compact('list'));
+        return $this->renderSuccess();
     }
 
     /**
