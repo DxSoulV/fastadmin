@@ -12,6 +12,17 @@ use app\common\model\CommunityPoint as CommunityPointModel;
 class CommunityPoint extends CommunityPointModel
 {
     /**
+     * 隐藏字段
+     * @var array
+     */
+    protected $hidden = [
+        'company_id',
+        'deletetime',
+        'createtime',
+        'updatetime',
+    ];
+
+    /**
      * 获取小区充电点列表
      * @param $community_id
      * @return bool|\PDOStatement|string|\think\Collection

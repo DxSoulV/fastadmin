@@ -2,7 +2,7 @@
 
 namespace app\api\controller\user;
 
-use app\api\controller\Controller;
+use app\common\controller\Api;
 use app\api\model\UserCommunity as UserCommunityModel;
 
 /**
@@ -59,17 +59,17 @@ class Community extends Api
     }
 
     /**
-     * 领取优惠券
-     * @param $coupon_id
+     * 添加常用小区
+     * @param $community_id
      * @return array
      * @throws \think\exception\DbException
      */
-    public function receive($coupon_id)
+    public function associate($community_id)
     {
-        if ($this->model->receive($this->user, $coupon_id)) {
-            return $this->renderSuccess([], '领取成功');
+        if ($this->model->associate($this->user, $community_id)) {
+            return $this->renderSuccess([], '添加成功');
         }
-        return $this->renderError($this->model->getError() ?: '添加失败');
+        return $this->error($this->model->getError() ?: '添加失败');
     }
 
 }

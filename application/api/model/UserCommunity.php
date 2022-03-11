@@ -21,8 +21,8 @@ class UserCommunity extends UserCommunityModel
      */
     public function getList($user_id)
     {
-        return $this->where('users_id', '=', $user_id)
-            ->select();
+        $userCommunityIds = $this->getUserCommunityIds($user_id);
+        return Community::all($userCommunityIds);
     }
 
     /**
@@ -56,21 +56,31 @@ class UserCommunity extends UserCommunityModel
     }
 
     /**
+     * 获取用户常用小区ID集
+     * @param $user_id
+     * @return array
+     */
+    public function getUserCommunityIds($user_id)
+    {
+        return $this->where('users_id', '=', $user_id)->column('community_id');
+    }
+
+    /**
      * 添加常用小区
      * @param $user
      * @param $community_id
      * @return bool|false|int
      * @throws \think\exception\DbException
      */
-    public function receive($user, $community_id)
+    public function associate($user, $community_id)
     {
-        // 获取优惠券信息
+        // 获取小区信息
         $community = Community::detail($community_id);
-        // 验证优惠券是否可领取
-        if (!$this->checkReceive($user, $community)) {
+        // 验证优惠券是否可领取 checkAssociate
+        if (!$this->checkAssociate($user, $community)) {
             return false;
         }
-        // 添加领取记录
+        // 添加
         return $this->add($user, $community);
     }
 
@@ -82,62 +92,36 @@ class UserCommunity extends UserCommunityModel
      */
     private function add($user, $community)
     {
-        // 计算有效期
-        if ($community['expire_type'] == 10) {
-            $start_time = time();
-            $end_time = $start_time + ($community['expire_day'] * 86400);
-        } else {
-            $start_time = $community['start_time']['value'];
-            $end_time = $community['end_time']['value'];
-        }
         // 整理领取记录
         $data = [
-            'coupon_id' => $community['coupon_id'],
-            'name' => $community['name'],
-            'color' => $community['color']['value'],
-            'coupon_type' => $community['coupon_type']['value'],
-            'reduce_price' => $community['reduce_price'],
-            'discount' => $community->getData('discount'),
-            'min_price' => $community['min_price'],
-            'expire_type' => $community['expire_type'],
-            'expire_day' => $community['expire_day'],
-            'start_time' => $start_time,
-            'end_time' => $end_time,
-            'apply_range' => $community['apply_range'],
-            'user_id' => $user['user_id'],
-            'wxapp_id' => self::$wxapp_id
+            'users_id' => $user['id'],
+            'community_id' => $community['id'],
+            'company_id' => self::$wxapp_id
         ];
-        return $this->transaction(function () use ($data, $community) {
-            // 添加领取记录
-            $status = $this->save($data);
-            if ($status) {
-                // 更新优惠券领取数量
-                $community->setIncReceiveNum();
-            }
-            return $status;
-        });
+        return $this->save($data);
     }
 
     /**
-     * 验证优惠券是否可领取
+     * 验证小区是否可绑定
      * @param $user
-     * @param Coupon $coupon
+     * @param Community $community
      * @return bool
      */
-    private function checkReceive($user, $coupon)
+    private function checkAssociate($user, $community)
     {
-        if (!$coupon) {
-            $this->error = '优惠券不存在';
+        if (!$community) {
+            $this->error = '小区不存在';
             return false;
         }
-        if (!$coupon->checkReceive()) {
-            $this->error = $coupon->getError();
+        // 验证 用户所属企业 与 小区所属企业 是否一致
+        if ($user['company_id'] != $community['company_id']) {
+            $this->error = '用户与小区归属信息不匹配';
             return false;
         }
         // 验证是否已领取
-        $userCouponIds = $this->getUserCouponIds($user['user_id']);
-        if (in_array($coupon['coupon_id'], $userCouponIds)) {
-            $this->error = '该优惠券已领取';
+        $userCommunityIds = $this->getUserCommunityIds($user['user_id']);
+        if (in_array($community['id'], $userCommunityIds)) {
+            $this->error = '用户添加该小区为常用小区';
             return false;
         }
         return true;
