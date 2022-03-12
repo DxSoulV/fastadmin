@@ -155,7 +155,7 @@ trait Backend
                     if(!key_exists('company_id', $params) && $this->company_id>0) {
                         $hasCompanyIdColumn = true;
                         try {
-                            $this->model->getData('company_id');
+                            $this->model->getAttr('company_id');
                         } catch (InvalidArgumentException $e) {
                             $hasCompanyIdColumn = false;
                         }
