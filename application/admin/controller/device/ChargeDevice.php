@@ -11,6 +11,9 @@ use app\common\controller\Backend;
  */
 class ChargeDevice extends Backend
 {
+    const MASTER_SUFFIX = "_master";
+
+    const SLAVE_SUFFIX = "_slave";
 
     /**
      * ChargeDevice模型对象
@@ -84,7 +87,10 @@ class ChargeDevice extends Backend
         if ($this->request->isPost()) {
             $this->token();
             $params = $this->request->param("row/a");
-            $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            $params['master_qrcode_str'] = hash('sha256', $params['serial_no'] . self::MASTER_SUFFIX);
+            if($params['device_mode'] == 20) {
+                $params['slave_qrcode_str'] = hash('sha256', $params['serial_no'] . self::SLAVE_SUFFIX);
+            }
             // 如果表存在company_id字段，则自动加上company_id字段
             if(!key_exists('company_id', $params)) {
                 if($this->company_id>0) {

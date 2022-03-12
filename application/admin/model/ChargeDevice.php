@@ -21,8 +21,7 @@ class ChargeDevice extends Model
 
     // 追加属性
     protected $append = [
-        'device_mode_text',
-        'is_delete_text'
+        'device_mode_text'
     ];
 
     public function getDeviceModeList()
@@ -34,18 +33,6 @@ class ChargeDevice extends Model
     {
         $value = $value ? $value : $data['device_mode'];
         $list = $this->getDeviceModeList();
-        return isset($list[$value]) ? $list[$value] : '';
-    }
-
-    public function getIsDeleteList()
-    {
-        return ['0' => __('未删除'), '1' => __('已删除')];
-    }
-
-    public function getIsDeleteTextAttr($value, $data)
-    {
-        $value = $value ? $value : $data['is_delete'];
-        $list = $this->getIsDeleteList();
         return isset($list[$value]) ? $list[$value] : '';
     }
 
