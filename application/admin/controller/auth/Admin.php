@@ -232,6 +232,7 @@ class Admin extends Backend
         }
         $this->view->assign("row", $row);
         $this->view->assign("groupids", $groupids);
+        $this->view->assign("company_id", $this->company_id);
         return $this->view->fetch();
     }
 
