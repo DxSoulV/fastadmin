@@ -40,7 +40,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Is_admin')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:build_radios('row[is_admin]', ['normal'=>__('企业管理员'), 'hidden'=>__('非企业管理员')], $row['is_admin'])}
+            {:build_radios('row[is_admin]', ['1'=>__('企业管理员'), '0'=>__('非企业管理员')], $row['is_admin'])}
         </div>
     </div>
     {/if}
