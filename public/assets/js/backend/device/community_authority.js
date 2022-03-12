@@ -3,7 +3,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
     // 小区Id search list
     const community_ids = function () {
         return new Promise(resolve => {
-            $.getJSON('device/community/searchList').done(res => {
+            $.getJSON('community/community/searchList').done(res => {
                 resolve(res)
             })
         })

@@ -5,12 +5,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             // 初始化表格参数配置
             Table.api.init({
                 extend: {
-                    index_url: 'device/community/index' + location.search,
-                    add_url: 'device/community/add',
-                    edit_url: 'device/community/edit',
-                    del_url: 'device/community/del',
-                    multi_url: 'device/community/multi',
-                    import_url: 'device/community/import',
+                    index_url: 'community/community/index' + location.search,
+                    add_url: 'community/community/add',
+                    edit_url: 'community/community/edit',
+                    del_url: 'community/community/del',
+                    multi_url: 'community/community/multi',
+                    import_url: 'community/community/import',
                     table: 'community',
                 }
             });
