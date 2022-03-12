@@ -26,7 +26,6 @@ class ChargeDevice extends Backend
         parent::_initialize();
         $this->model = new \app\admin\model\ChargeDevice;
         $this->view->assign("deviceModeList", $this->model->getDeviceModeList());
-        $this->view->assign("isDeleteList", $this->model->getIsDeleteList());
     }
 
     /**
