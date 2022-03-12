@@ -82,6 +82,7 @@ class Community extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            $params['company_id'] = $this->company_id;
             $result = $this->model->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());
