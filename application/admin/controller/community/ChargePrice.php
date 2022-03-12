@@ -22,7 +22,7 @@ class ChargePrice extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CommunityChargePrice;
-
+        $this->communityModel = new \app\admin\model\Community;
     }
 
 
