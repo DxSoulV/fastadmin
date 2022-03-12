@@ -18,10 +18,16 @@ class ChargePoint extends Backend
      */
     protected $model = null;
 
+    /**
+     * @var \app\admin\model\Community
+     */
+    protected $communityModel = null;
+
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CommunityChargePoint;
+        $this->communityModel = new \app\admin\model\Community;
     }
 
 
@@ -69,6 +75,27 @@ class ChargePoint extends Backend
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);
         }
+        return $this->view->fetch();
+    }
+
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $community = $this->communityModel->where('id', 'eq', $params['community_id'])->column('company_id');
+            $this->success($community);
+            $params['company_id'] = $community['company_id'];
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }
 
