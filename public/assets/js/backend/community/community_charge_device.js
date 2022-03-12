@@ -22,30 +22,35 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
                 fixedColumns: true,
                 fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'serial_no', title: __('Serial_no')},
-                        {field: 'mac', title: __('Mac')},
-                        {field: 'device_mode', title: __('Device_mode')},
-                        {field: 'master_qrcode_str', title: __('Master_qrcode_str')},
-                        {field: 'slave_qrcode_str', title: __('Slave_qrcode_str')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'serial_no', title: __('Serial_no'), operate: 'LIKE'},
+                        {field: 'mac', title: __('Mac'), operate: 'LIKE'},
+                        {field: 'device_mode', title: __('Device_mode'), searchList: {10: '单机模式', 20: '主从模式'},
+                            formatter: function (value) {
+                                if (value === 10) return '单机模式';
+                                if (value === 20) return '主从模式';
+                            }},
+                        // {field: 'master_qrcode_str', title: __('Master_qrcode_str')},
+                        // {field: 'slave_qrcode_str', title: __('Slave_qrcode_str')},
+                        {field: 'heartbeat.port_num', title: __('Heartbeat.port_num'), operate: false},
+                        {field: 'heartbeat.port_stat', title: __('Heartbeat.port_stat'), operate: false},
+                        {field: 'heartbeat.voltage', title: __('Heartbeat.voltage'), operate: false},
                         {field: 'master_qrcode_image', title: __('Master_qrcode_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.image},
                         {field: 'slave_qrcode_image', title: __('Slave_qrcode_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.image},
-                        {field: 'community_id', title: __('Community_id')},
-                        {field: 'community_charge_point_id', title: __('Community_charge_point_id')},
-                        {field: 'company_id', title: __('Company_id')},
-                        {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'heartbeat.voltage', title: __('Heartbeat.voltage'), operate:'BETWEEN'},
-                        {field: 'heartbeat.port_num', title: __('Heartbeat.port_num')},
-                        {field: 'heartbeat.port_stat', title: __('Heartbeat.port_stat')},
-                        {field: 'community.name', title: __('Community.name')},
-                        {field: 'point.name', title: __('Point.name')},
-                        {field: 'company.shortname', title: __('Company.shortname')},
+                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
+                        {field: 'point.name', title: __('Point.name'), operate: 'LIKE'},
+                        // {field: 'community_id', title: __('Community_id')},
+                        // {field: 'community_charge_point_id', title: __('Community_charge_point_id')},
+                        // {field: 'company_id', title: __('Company_id')},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
+                        {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]
@@ -115,9 +120,27 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
 
         add: function () {
+            // community and community charge point 联动
+            $(document).on("change", "#c-community_id", function() {
+                if($("#c-community_charge_point_id").val()) {
+                    $("#c-community_charge_point_id").selectPageClear();
+                }
+            })
+            $("#c-community_charge_point_id").data("params", function (obj) {
+                return {custom: {community_id: $("#c-community_id").val()}};
+            });
             Controller.api.bindevent();
         },
         edit: function () {
+            // community and community charge point 联动
+            $(document).on("change", "#c-community_id", function() {
+                if($("#c-community_charge_point_id").val()) {
+                    $("#c-community_charge_point_id").selectPageClear();
+                }
+            })
+            $("#c-community_charge_point_id").data("params", function (obj) {
+                return {custom: {community_id: $("#c-community_id").val()}};
+            });
             Controller.api.bindevent();
         },
         api: {

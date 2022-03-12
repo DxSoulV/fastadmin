@@ -31,7 +31,9 @@ class CommunityChargePrice extends CommunityChargePriceModel
      */
     public static function detail($community_id)
     {
-        return self::get(compact('community_id'));
+        $data[] = "deletetime IS NULL";
+        $data['community_id'] = $community_id;
+        return self::get($data);
     }
 
 }
