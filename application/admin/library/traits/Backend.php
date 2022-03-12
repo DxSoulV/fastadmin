@@ -152,7 +152,7 @@ trait Backend
                         $this->model->validateFailException(true)->validate($validate);
                     }
                     // 如果表存在company_id字段，则自动加上company_id字段
-                    if(!key_exists('company_id', $params)) {
+                    if(!key_exists('company_id', $params) && $this->company_id>0) {
                         $hasCompanyIdColumn = true;
                         try {
                             $this->model->getData('company_id');
