@@ -87,6 +87,7 @@ class ChargePoint extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $community = $this->communityModel->where('id', 'eq', $params['community_id'])->column('company_id', 'company_id');
+            $this->error('test', null, $community);
             $params['company_id'] = $community['company_id'];
             $result = $this->model->save($params);
             if ($result === false) {
