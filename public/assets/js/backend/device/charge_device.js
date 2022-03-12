@@ -132,6 +132,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         }
                     };
                 });
+                console.log($("#c-community_charge_point_id").data("params").val())
             })
             Controller.api.bindevent();
         },
