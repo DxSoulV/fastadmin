@@ -7,10 +7,7 @@ use traits\model\SoftDelete;
 
 class CommunityChargePoint extends Model
 {
-
     use SoftDelete;
-
-    
 
     // 表名
     protected $name = 'community_charge_point';
