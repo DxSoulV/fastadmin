@@ -151,6 +151,16 @@ trait Backend
                         $validate = is_bool($this->modelValidate) ? ($this->modelSceneValidate ? $name . '.add' : $name) : $this->modelValidate;
                         $this->model->validateFailException(true)->validate($validate);
                     }
+                    // 如果表存在company_id字段，则自动加上company_id字段
+                    if(!key_exists('company_id', $params)) {
+                        $hasCompanyIdColumn = true;
+                        try {
+                            $this->model->getData('company_id');
+                        } catch (InvalidArgumentException $e) {
+                            $hasCompanyIdColumn = false;
+                        }
+                        if($hasCompanyIdColumn) $params['company_id'] = $this->company_id;
+                    }
                     $result = $this->model->allowField(true)->save($params);
                     Db::commit();
                 } catch (ValidateException $e) {
