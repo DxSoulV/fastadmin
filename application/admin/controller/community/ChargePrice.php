@@ -49,23 +49,46 @@ class ChargePrice extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
-                    ->with(['community','company'])
+            if($this->company_id==0) {
+                $list = $this->model
+                    ->with(['community', 'company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
-
+            } else {
+                $list = $this->model
+                    ->with(['community', 'company'])
+                    ->where("community_charge_price.company_id", "eq", $this->company_id)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->paginate($limit);
+            }
             foreach ($list as $row) {
-                
                 $row->getRelation('community')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
+        return $this->view->fetch();
+    }
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $company_ids = $this->communityModel->where('id', 'eq', $params['community_id'])->column('company_id');
+            $params['company_id'] = $company_ids[0];
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }
 
