@@ -18,6 +18,11 @@ class ChargePrice extends Backend
      */
     protected $model = null;
 
+    /**
+     * @var \app\admin\model\Community
+     */
+    protected $communityModel = null;
+
     public function _initialize()
     {
         parent::_initialize();

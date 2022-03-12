@@ -21,10 +21,16 @@ class ChargeDevice extends Backend
      */
     protected $model = null;
 
+    /**
+     * @var \app\admin\model\Community
+     */
+    protected $communityModel = null;
+
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\ChargeDevice;
+        $this->communityModel = new \app\admin\model\Community;
         $this->view->assign("deviceModeList", $this->model->getDeviceModeList());
     }
 
@@ -91,21 +97,8 @@ class ChargeDevice extends Backend
             $params['master_qrcode_str'] = hash('sha256', $params['serial_no'] . self::MASTER_SUFFIX);
             if($params['device_mode'] == 20)
                 $params['slave_qrcode_str'] = hash('sha256', $params['serial_no'] . self::SLAVE_SUFFIX);
-            // 如果表存在company_id字段，则自动加上company_id字段
-            if(!key_exists('company_id', $params)) {
-                if($this->company_id>0) {
-                    $hasCompanyIdColumn = true;
-                    try {
-                        $this->model->column('company_id');
-                    } catch (InvalidArgumentException $e) {
-                        $hasCompanyIdColumn = false;
-                    }
-                    if($hasCompanyIdColumn)
-                        $params['company_id'] = $this->company_id;
-                } else {
-                    $this->error("系统管理员添加必须指定企业");
-                }
-            }
+            $company_ids = $this->communityModel->where('id', 'eq', $params['community_id'])->column('company_id');
+            $params['company_id'] = $company_ids[0];
             $result = $this->model->save($params);
             if ($result === false)
                 $this->error($this->model->getError());
