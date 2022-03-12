@@ -2,14 +2,14 @@
 
 namespace app\api\model;
 
-use app\common\model\CommunityPoint as CommunityPointModel;
+use app\common\model\CommunityChargePoint as CommunityChargePointModel;
 
 /**
  * 小区充电点模型
- * Class CommunityPoint
+ * Class CommunityChargePoint
  * @package app\api\model
  */
-class CommunityPoint extends CommunityPointModel
+class CommunityChargePoint extends CommunityChargePointModel
 {
     /**
      * 隐藏字段

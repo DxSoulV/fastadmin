@@ -12,6 +12,6 @@ return [
     'Deletetime'        => '删除时间',
     'Createtime'        => '创建时间',
     'Updatetime'        => '更新时间',
-    'Community.name'    => '小区名称',
-    'Company.shortname' => '企业简称'
+    'Community.name'    => '所在小区',
+    'Company.shortname' => '所属企业'
 ];

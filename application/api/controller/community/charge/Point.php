@@ -1,9 +1,9 @@
 <?php
 
-namespace app\api\controller\community;
+namespace app\api\controller\community\charge;
 
 use app\common\controller\Api;
-use app\api\model\CommunityPoint as CommunityPointModel;
+use app\api\model\CommunityChargePoint as CommunityChargePointModel;
 
 /**
  * 小区-充电点管理
@@ -19,7 +19,7 @@ class Point extends Api
      */
     public function lists($community_id)
     {
-        $list = (new CommunityPointModel)->getList($community_id);
+        $list = (new CommunityChargePointModel)->getList($community_id);
         return $this->renderSuccess(compact('list'));
     }
 

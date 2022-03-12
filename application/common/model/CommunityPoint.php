@@ -2,16 +2,14 @@
 
 namespace app\common\model;
 
-use think\Hook;
-
 /**
  * 小区充电点模型
- * Class CommunityPoint
+ * Class CommunityChargePoint
  * @package app\common\model
  */
-class CommunityPoint extends BaseModel
+class CommunityChargePoint extends BaseModel
 {
-    protected $name = 'community_point';
+    protected $name = 'community_charge_point';
 
     /**
      * 追加字段
