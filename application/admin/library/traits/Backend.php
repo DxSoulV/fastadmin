@@ -152,14 +152,18 @@ trait Backend
                         $this->model->validateFailException(true)->validate($validate);
                     }
                     // 如果表存在company_id字段，则自动加上company_id字段
-                    if(!key_exists('company_id', $params) && $this->company_id>0) {
-                        $hasCompanyIdColumn = true;
-                        try {
-                            $this->model->column('company_id');
-                        } catch (InvalidArgumentException $e) {
-                            $hasCompanyIdColumn = false;
+                    if(!key_exists('company_id', $params)) {
+                        if($this->company_id>0) {
+                            $hasCompanyIdColumn = true;
+                            try {
+                                $this->model->column('company_id');
+                            } catch (InvalidArgumentException $e) {
+                                $hasCompanyIdColumn = false;
+                            }
+                            if($hasCompanyIdColumn) $params['company_id'] = $this->company_id;
+                        } else {
+                            $this->error("系统管理员添加必须指定企业");
                         }
-                        if($hasCompanyIdColumn) $params['company_id'] = $this->company_id;
                     }
                     $result = $this->model->allowField(true)->save($params);
                     Db::commit();

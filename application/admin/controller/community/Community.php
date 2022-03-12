@@ -82,7 +82,19 @@ class Community extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
-            $params['company_id'] = $this->company_id;
+            if(!key_exists('company_id', $params)) {
+                if($this->company_id>0) {
+                    $hasCompanyIdColumn = true;
+                    try {
+                        $this->model->column('company_id');
+                    } catch (InvalidArgumentException $e) {
+                        $hasCompanyIdColumn = false;
+                    }
+                    if($hasCompanyIdColumn) $params['company_id'] = $this->company_id;
+                } else {
+                    $this->error("系统管理员添加必须指定企业");
+                }
+            }
             $result = $this->model->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());
