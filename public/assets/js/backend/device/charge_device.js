@@ -125,7 +125,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             // community and community charge point 联动
             $(document).on("change", "#c-community_id", function() {
                 $("#c-community_charge_point_id_text").data("params", function (obj) {
-                    return {custom: {type: $("#c-community_id").val()}};
+                    return {custom: {community_id: $("#c-community_id").val()}};
                 });
             })
             Controller.api.bindevent();
