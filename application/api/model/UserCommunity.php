@@ -2,7 +2,7 @@
 
 namespace app\api\model;
 
-use app\api\model\CommunityPoint as CommunityPointModel;
+use app\api\model\CommunityChargePoint as CommunityChargePointModel;
 use app\common\model\UserCommunity as UserCommunityModel;
 
 /**
@@ -56,7 +56,7 @@ class UserCommunity extends UserCommunityModel
         $point_list = [];
         if(!empty($list)) {
             $detail = $list[0];
-            $point_list = (new CommunityPointModel)->getList($detail['id']);
+            $point_list = (new CommunityChargePointModel)->getList($detail['id']);
         }
         return compact('detail', 'point_list');
     }
