@@ -43,7 +43,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
                         {field: 'point.name', title: __('Point.name'), operate: 'LIKE'},
                         // {field: 'community_id', title: __('Community_id')},
-                        // {field: 'community_point_id', title: __('Community_point_id')},
+                        // {field: 'community_charge_point_id', title: __('Community_charge_point_id')},
                         // {field: 'company_id', title: __('Company_id')},
                         // {field: 'is_delete', title: __('Is_delete'), formatter: Table.api.formatter.status,
                         //     custom: {1: 'danger', 0: 'success'},

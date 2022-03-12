@@ -10,7 +10,7 @@ return [
     'Master_qrcode_image' => '主机二维码',
     'Slave_qrcode_image'  => '从机二维码',
     'Community_id'        => '所属小区Id',
-    'Community_point_id'  => '所属充电点Id',
+    'Community_charge_point_id'  => '所属充电点Id',
     'Company_id'          => '所属企业Id',
     'Is_delete'           => '是否删除',
     'Createtime'          => '创建时间',

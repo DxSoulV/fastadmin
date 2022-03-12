@@ -61,7 +61,7 @@ class ChargeDevice extends Model
 
     public function point()
     {
-        return $this->belongsTo('app\admin\model\community\Point', 'community_point_id', 'id', [], 'LEFT')->setEagerlyType(0);
+        return $this->belongsTo('app\admin\model\community\Point', 'community_charge_point_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
     public function company()
