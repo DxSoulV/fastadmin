@@ -37,7 +37,7 @@ class Community extends CommunityModel
      */
     public function getList($longitude = '', $latitude = '', $limit = false)
     {
-        $geostr = geohash_encode($latitude, $longitude, 7);
+        $geostr = geohash_encode($latitude, $longitude, 5);
         // 获取数量
         $limit != false && $this->limit($limit);
         // 获取门店列表数据
