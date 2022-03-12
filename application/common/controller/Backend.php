@@ -47,6 +47,12 @@ class Backend extends Controller
     protected $company_id = -1;
 
     /**
+     * 登录用户是否企业管理员
+     * @var int
+     */
+    protected $is_admin = 0;
+
+    /**
      * 权限控制类
      * @var Auth
      */
@@ -206,6 +212,7 @@ class Backend extends Controller
         // 根据登录账号显示公司名称
         if(Session::get("admin") && key_exists('company_id', Session::get("admin"))) {
             $this->company_id = Session::get("admin")['company_id'];
+            $this->is_admin = Session::get("admin")['is_admin'];
             if($this->company_id > 0) {
                 try {
                     $row = Db::name("company")->where(["id"=>intval($this->company_id)])->select();
