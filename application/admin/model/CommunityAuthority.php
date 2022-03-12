@@ -5,10 +5,13 @@ namespace app\admin\model;
 use think\Model;
 use traits\model\SoftDelete;
 
-
 class CommunityAuthority extends Model
 {
+
     use SoftDelete;
+
+    
+
     // 表名
     protected $name = 'community_authority';
     
@@ -18,12 +21,21 @@ class CommunityAuthority extends Model
     // 定义时间戳字段名
     protected $createTime = 'createtime';
     protected $updateTime = 'updatetime';
-    protected $deleteTime = false;
+    protected $deleteTime = 'deletetime';
 
     // 追加属性
     protected $append = [
 
     ];
+    
+
+    
+
+
+
+
+
+
 
     public function company()
     {
