@@ -30,6 +30,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'deletetime',
         'createtime',
         'updatetime',
+        'ports.serial_no',
     ];
 
     public function getDetail($serial_no)
