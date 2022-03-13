@@ -21,7 +21,7 @@ class Index extends Api
      */
     public function index()
     {
-        $this->success('请求成功');
+        echo "ec7fc04ea2f8c9fbd97feb9c1047b1cd";
     }
 
     public function socktest()
