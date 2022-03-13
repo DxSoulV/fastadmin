@@ -4,6 +4,7 @@ namespace app\common\model;
 
 use app\common\exception\BaseException;
 use think\Cache;
+use think\exception\PDOException;
 use think\Model;
 use think\Request;
 use think\Session;
@@ -142,7 +143,7 @@ class BaseModel extends Model
     {
         try {
             $query->column('company_id');
-        } catch (Exception $e) {
+        } catch (PDOException $e) {
             var_dump($e->getMessage());
             return false;
         }
