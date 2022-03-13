@@ -85,8 +85,7 @@ class ChargePrice extends Backend
         if ($this->request->isPost()) {
             $this->token();
             $params = $this->request->param("row/a");
-            $company_ids = $this->communityModel->where('id', 'eq', $params['community_id'])->column('company_id');
-            $params['company_id'] = $company_ids[0];
+            $params['company_id'] = $this->communityModel->getCompanyId($params['community_id']);
             $result = $this->model->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());

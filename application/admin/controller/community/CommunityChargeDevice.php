@@ -93,13 +93,15 @@ class CommunityChargeDevice extends Backend
         if ($this->request->isPost()) {
             $this->token();
             $params = $this->request->param("row/a");
-            if(empty($params['mac']))
+            if(empty($params['mac'])) {
                 $params['mac'] = $params['serial_no'];
+            }
             $params['master_qrcode_str'] = hash('sha256', $params['serial_no'] . self::MASTER_SUFFIX);
-            if($params['device_mode'] == 20)
-                $params['slave_qrcode_str'] = hash('sha256', $params['serial_no'] . self::SLAVE_SUFFIX);
-            $company_ids = $this->communityModel->where('id', 'eq', $params['community_id'])->column('company_id');
-            $params['company_id'] = $company_ids[0];
+            if($params['device_mode'] == 20) {
+                $params['slave_qrcode_base'] = hash('md5', $params['serial_no'] . self::SLAVE_SUFFIX);
+                $params['slave_qrcode_str'] = hash('sha256', $params['slave_qrcode_base']);
+            }
+            $params['company_id'] = $this->communityModel->getCompanyId($params['community_id']);
             $result = $this->model->save($params);
             if ($result === false)
                 $this->error($this->model->getError());

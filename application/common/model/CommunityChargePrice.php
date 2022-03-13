@@ -12,17 +12,16 @@ class CommunityChargePrice extends BaseModel
     protected $name = 'community_charge_price';
 
     /**
-     * 追加字段
-     * @var array
+     * 小区充电价格详情
+     * @param $community_id
+     * @return \app\api\model\CommunityChargePrice|null
+     * @throws \think\exception\DbException
      */
-    protected $append = [];
-
-    /**
-     * 模型初始化
-     */
-    public static function init()
+    public static function detail($community_id)
     {
-        parent::init();
+        $data[] = "deletetime IS NULL";
+        $data['community_id'] = $community_id;
+        return self::get($data);
     }
 
 }

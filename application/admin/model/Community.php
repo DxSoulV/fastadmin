@@ -30,4 +30,10 @@ class Community extends Model
     {
         return $this->belongsTo('Company', 'company_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
+
+    public function getCompanyId($community_id)
+    {
+        $company_ids = $this->where('id', 'eq', $community_id)->column('company_id');
+        return $company_ids[0];
+    }
 }

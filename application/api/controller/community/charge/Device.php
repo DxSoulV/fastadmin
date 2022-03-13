@@ -3,30 +3,39 @@
 namespace app\api\controller\community\charge;
 
 use app\common\controller\Api;
+use app\api\model\CommunityChargeDevice as CommunityChargeDeviceModel;
 
 /**
  * 小区-设备管理
  * Class Goods
- * @package app\api\controller\sharp
+ * @package app\api\controller\community\charge
  */
 class Device extends Api
 {
     /**
      * 获取设备详情
-     * @param $active_time_id
-     * @param $sharp_goods_id
+     * @param $serial_no
      * @return array
      * @throws \think\exception\DbException
      */
-    public function detail($active_time_id, $sharp_goods_id)
+    public function detail($serial_no)
     {
-        // 获取秒杀活动商品详情
-        $service = new ActiveService;
-        $data = $service->getyActiveGoodsDetail($active_time_id, $sharp_goods_id);
-        if ($data === false) {
-            return $this->renderError($service->getError());
-        }
-        return $this->renderSuccess($data);
+        $detail = (new CommunityChargeDeviceModel)->getDetail($serial_no);
+        return $this->renderSuccess(compact('detail'));
+    }
+
+    /**
+     * 获取设备详情 - 根据扫码qrcode获取
+     * @param $qrcode
+     * @return array
+     * @throws \think\exception\DbException
+     */
+    public function detailByQrcode($qrcode)
+    {
+        // 根据qrcode获取serial_no
+        $serial_no = $qrcode;
+        // 获取详情
+        $this->detail($serial_no);
     }
 
 }
