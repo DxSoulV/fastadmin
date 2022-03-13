@@ -3,7 +3,8 @@
 namespace app\api\model;
 
 use app\common\model\CommunityChargeDevice as CommunityChargeDeviceModel;
-use app\common\model\CommunityChargePrice as CommunityChargePriceModel;
+use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
+use app\api\model\ChargeDeviceHeartbeat as ChargeDeviceHeartbeatModel;
 
 /**
  * 小区充电点模型
@@ -18,21 +19,24 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
      */
     protected $hidden = [
         'id',
+        'device_mode',
+        'slave_qrcode_base',
+        'master_qrcode_str',
+        'slave_qrcode_str',
+        'master_qrcode_image',
+        'slave_qrcode_image',
+        'community_charge_point_id',
         'company_id',
         'deletetime',
         'createtime',
         'updatetime',
-        'price.id',
-        'price.company_id',
-        'price.deletetime',
-        'price.createtime',
-        'price.updatetime',
     ];
 
     public function getDetail($serial_no)
     {
         $detail = self::detail($serial_no);
-        $detail['price'] = CommunityChargePriceModel::detail($detail['community_id']);
+        $detail['price'] = (new CommunityChargePriceModel)->getDetail($detail['community_id']);
+        $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($serial_no);
         return $detail;
     }
 
