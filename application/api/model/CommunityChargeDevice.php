@@ -26,8 +26,6 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
     public function getDetail($serial_no)
     {
         $detail = self::detail($serial_no);
-        var_dump($this->getLastSql());
-        var_dump($detail);
         $detail['price'] = CommunityChargePriceModel::detail($detail['community_id']);
         return $detail;
     }
