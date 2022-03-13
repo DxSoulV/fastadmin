@@ -13,19 +13,14 @@ class CommunityChargeDevice extends BaseModel
 
     /**
      * 获取设备信息
-     * @param $where
+     * @param $serial_no
      * @return null|static
      * @throws \think\exception\DbException
      */
-    public static function detail($where, $with = [])
+    public static function detail($serial_no)
     {
-        $filter = ['deletetime IS NULL'];
-        if (is_array($where)) {
-            $filter = array_merge($filter, $where);
-        } else {
-            $filter['serial_no'] = $where;
-        }
-        var_dump($filter);
-        return static::get($filter, $with);
+        return static::get(function ($query) use ($serial_no) {
+            $query->where('deletetime IS NULL')->where('serial_no', 'eq', $serial_no);
+        });
     }
 }
