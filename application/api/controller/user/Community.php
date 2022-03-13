@@ -2,7 +2,6 @@
 
 namespace app\api\controller\user;
 
-use app\api\model\CommunityPoint;
 use app\common\controller\Api;
 use app\api\model\UserCommunity as UserCommunityModel;
 
