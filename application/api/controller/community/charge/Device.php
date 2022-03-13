@@ -20,7 +20,6 @@ class Device extends Api
      */
     public function detail($serial_no)
     {
-        var_dump($serial_no);
         $detail = (new CommunityChargeDeviceModel)->getDetail($serial_no);
         return $this->renderSuccess(compact('detail'));
     }
