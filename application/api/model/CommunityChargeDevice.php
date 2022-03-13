@@ -22,6 +22,11 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'deletetime',
         'createtime',
         'updatetime',
+        'price.id',
+        'price.company_id',
+        'price.deletetime',
+        'price.createtime',
+        'price.updatetime',
     ];
 
     public function getDetail($serial_no)
