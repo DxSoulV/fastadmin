@@ -144,7 +144,6 @@ class BaseModel extends Model
         try {
             $query->column('company_id');
         } catch (PDOException $e) {
-            var_dump($e->getMessage());
             return false;
         }
         return true;
