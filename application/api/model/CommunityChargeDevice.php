@@ -30,6 +30,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'deletetime',
         'createtime',
         'updatetime',
+        'price.community_id',
         'ports.serial_no',
     ];
 
