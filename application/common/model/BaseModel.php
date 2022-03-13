@@ -129,9 +129,24 @@ class BaseModel extends Model
      */
     protected function base($query)
     {
-        if (self::$company_id > 0) {
-            $query->where($query->getTable() . '.company_id', self::$company_id);
+        if (self::$company_id>0 && $this->hasCompanyIdColumn($query)) {
+            $query->where($query->getTable() . '.company_id', 'eq', self::$company_id);
         }
+    }
+
+    /**
+     * 判断表是否包含字段company_id
+     * @param \think\db\Query $query
+     */
+    protected function hasCompanyIdColumn($query)
+    {
+        try {
+            $query->column('company_id');
+        } catch (Exception $e) {
+            var_dump($e->getMessage());
+            return false;
+        }
+        return true;
     }
 
     /**
