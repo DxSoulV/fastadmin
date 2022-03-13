@@ -25,6 +25,7 @@ class CommunityChargeDevice extends BaseModel
         } else {
             $filter['serial_no'] = $where;
         }
+        var_dump($filter);
         return static::get($filter, $with);
     }
 }
