@@ -34,6 +34,7 @@ class Device extends Api
             header("Content-Disposition: attachment; filename=".$filename);        //================重点====================
             echo fread($fp, $filesize);
             fclose($fp);
+            exit();
         }
     }
 
