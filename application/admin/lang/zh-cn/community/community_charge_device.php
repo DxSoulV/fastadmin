@@ -15,9 +15,9 @@ return [
     'Deletetime'                => '删除时间',
     'Createtime'                => '创建时间',
     'Updatetime'                => '更新时间',
-    'Heartbeat.voltage'         => '电压',
-    'Heartbeat.port_num'        => '端口数量',
-    'Heartbeat.port_stat'       => '端口状态',
+    'ChargeHeartbeat.voltage'         => '电压',
+    'ChargeHeartbeat.port_num'        => '端口数量',
+    'ChargeHeartbeat.port_stat'       => '端口状态',
     'Community.name'            => '所在小区',
     'Point.name'                => '所在充电点',
     'Company.shortname'         => '所属企业'

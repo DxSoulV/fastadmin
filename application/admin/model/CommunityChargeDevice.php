@@ -39,7 +39,7 @@ class CommunityChargeDevice extends Model
 
     public function heartbeat()
     {
-        return $this->belongsTo('app\admin\model\device\Heartbeat', 'serial_no', 'serial_no', [], 'LEFT')->setEagerlyType(0);
+        return $this->belongsTo('app\admin\model\device\ChargeHeartbeat', 'serial_no', 'serial_no', [], 'LEFT')->setEagerlyType(0);
     }
 
     public function community()
