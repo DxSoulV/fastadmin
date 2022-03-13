@@ -20,7 +20,7 @@ class Price extends Api
      */
     public function detail($community_id)
     {
-        $detail = CommunityChargePriceModel::detail($community_id);
+        $detail = (new CommunityChargePriceModel)->getDetail($community_id);
         if(empty($detail)) $this->error("获取小区充电价格信息失败");
         return $this->renderSuccess($detail);
     }

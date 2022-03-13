@@ -23,4 +23,8 @@ class CommunityChargePrice extends CommunityChargePriceModel
         'updatetime',
     ];
 
+    public function getDetail($community_id)
+    {
+        return self::detail($community_id);
+    }
 }

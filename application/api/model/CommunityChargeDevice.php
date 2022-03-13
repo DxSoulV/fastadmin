@@ -17,6 +17,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
      * @var array
      */
     protected $hidden = [
+        'id',
         'company_id',
         'deletetime',
         'createtime',
