@@ -17,6 +17,7 @@ class Device extends Api
      */
     public function scan()
     {
+        var_dump($this->request->param());
         echo "ec7fc04ea2f8c9fbd97feb9c1047b1cd";
     }
 
