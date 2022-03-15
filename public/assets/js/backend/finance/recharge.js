@@ -110,6 +110,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             Controller.api.bindevent();
         },
         edit: function () {
+            $(document).on("change", "#c-amount", function() {
+                $("#c-powers").val($("#c-amount").val()/0.1)
+            })
             Controller.api.bindevent();
         },
         api: {
