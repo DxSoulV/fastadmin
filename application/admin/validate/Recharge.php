@@ -4,7 +4,7 @@ namespace app\admin\validate;
 
 use think\Validate;
 
-class ChargeDevice extends Validate
+class Recharge extends Validate
 {
     /**
      * 验证规则
