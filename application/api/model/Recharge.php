@@ -16,10 +16,11 @@ class Recharge extends RechargeModel
      * @var array
      */
     protected $hidden = [
-        'open_id',
-        'is_delete',
-        'create_time',
-        'update_time'
+        'id',
+        'company_id',
+        'deletetime',
+        'createtime',
+        'updatetime'
     ];
 
     /**

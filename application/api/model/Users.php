@@ -24,6 +24,7 @@ class Users extends UserModel
     protected $hidden = [
         'open_id',
         'is_delete',
+        'deletetime',
         'create_time',
         'update_time'
     ];
