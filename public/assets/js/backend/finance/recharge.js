@@ -22,17 +22,20 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
+                fixedColumns: true,
+                fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'amount', title: __('Amount')},
-                        {field: 'powers', title: __('Powers')},
-                        {field: 'donate_powers', title: __('Donate_powers')},
-                        {field: 'company_id', title: __('Company_id')},
-                        {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'company.shortname', title: __('Company.shortname')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'amount', title: __('Amount'), operate: false},
+                        {field: 'powers', title: __('Powers'), operate: false},
+                        {field: 'donate_powers', title: __('Donate_powers'), operate: false},
+                        // {field: 'company_id', title: __('Company_id')},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
+                        {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]
@@ -100,8 +103,10 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             // 为表格绑定事件
             Table.api.bindevent(table);
         },
-
         add: function () {
+            $(document).on("change", "#c-amount", function() {
+                $("#c-powers").val($("#c-amount").val()/0.1)
+            })
             Controller.api.bindevent();
         },
         edit: function () {

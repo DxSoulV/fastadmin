@@ -1,27 +1,29 @@
 <form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
 
+    {if $company_id == 0 }
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-company_id" data-rule="required" data-source="auth/company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+        </div>
+    </div>
+    {/if}
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Amount')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-amount" data-rule="required" class="form-control" name="row[amount]" type="number">
+            <input id="c-amount" data-rule="required|number" class="form-control" name="row[amount]" type="number">
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Powers')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-powers" data-rule="required" class="form-control" name="row[powers]" type="number">
+            <input id="c-powers" data-rule="required" class="form-control" name="row[powers]" type="number" readonly placeholder="充值电力数会根据 充值金额/计价单位(0.1元) 自动计算出来">
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Donate_powers')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-donate_powers" data-rule="required" class="form-control" name="row[donate_powers]" type="number">
-        </div>
-    </div>
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-company_id" data-rule="required" data-source="company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+            <input id="c-donate_powers" data-rule="number" class="form-control" name="row[donate_powers]" type="number" placeholder="根据充值金额设置是否赠送电力数，1电力=0.1元">
         </div>
     </div>
     <div class="form-group layer-footer">
