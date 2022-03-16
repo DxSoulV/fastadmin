@@ -267,6 +267,20 @@ INSERT INTO `fa_auth_rule` VALUES (81, 'file', 79, 'user/rule/del', 'Del', 'fa f
 INSERT INTO `fa_auth_rule` VALUES (82, 'file', 79, 'user/rule/add', 'Add', 'fa fa-circle-o', '', '', '', 0, NULL, '', '', '', 1491635035, 1491635035, 0, 'normal');
 INSERT INTO `fa_auth_rule` VALUES (83, 'file', 79, 'user/rule/edit', 'Edit', 'fa fa-circle-o', '', '', '', 0, NULL, '', '', '', 1491635035, 1491635035, 0, 'normal');
 INSERT INTO `fa_auth_rule` VALUES (84, 'file', 79, 'user/rule/multi', 'Multi', 'fa fa-circle-o', '', '', '', 0, NULL, '', '', '', 1491635035, 1491635035, 0, 'normal');
+INSERT INTO `fa_auth_rule` VALUES (85, 'file', 0,  'department', 'Organizational', 'fa fa-sitemap', '', '', '', '1', null, '','','', '1645779501', '1645781822', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (86, 'file', 85, 'department/admin', 'Employee', 'fa fa-users', '', '', '', '1', null, '', '','','1645779501', '1645779501', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (87, 'file', 86, 'department/admin/index', 'View', 'fa fa-users', '', '', '', '0', null, '','','', '1645779501', '1645867468', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (88, 'file', 86, 'department/admin/add', 'Add', 'fa fa-circle-o', '', '', '', '0', null, '','','', '1645779501', '1645867469', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (89, 'file', 86, 'department/admin/edit', 'Edit', 'fa fa-circle-o', '', '', '', '0', null, '','','', '1645779501', '1645867469', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (90, 'file', 86, 'department/admin/del', 'Del', 'fa fa-circle-o', '', '', '', '0', null, '','','', '1645779501', '1645867469', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (91, 'file', 86, 'department/admin/multi', 'Multi', 'fa fa-circle-o', '', '', '', '0', null, '','','', '1645779501', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (92, 'file', 85, 'department/index', 'Department list', 'fa fa-sliders', '', '', '', '1', null, '', '','','1645780539', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (93, 'file', 92, 'department/index/index', 'View', 'fa fa-circle-o', '', '', '', '0', null, '','','', '1645780539', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (94, 'file', 92, 'department/index/add', 'Add', 'fa fa-circle-o', '', '', '', '0', null, '', '','','1645780539', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (95, 'file', 92, 'department/index/edit', 'Edit', 'fa fa-circle-o', '', '', '', '0', null, '', '','','1645780539', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (96, 'file', 92, 'department/index/del', 'Del', 'fa fa-circle-o', '', '', '', '0', null, '', '','','1645780539', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (97, 'file', 92, 'department/index/multi', 'Multi', 'fa fa-circle-o', '', '', '', '0', null, '','','', '1645780539', '1645780539', '0', 'normal');
+INSERT INTO `fa_auth_rule` VALUES (98, 'file', 86, 'department/admin/principal', 'Principal set', 'fa fa-circle-o', '', '', '', '0', null, '', '','','1646898376', '1646898376', '0', 'normal');
 COMMIT;
 
 -- ----------------------------
@@ -602,3 +616,28 @@ CREATE TABLE `fa_version`  (
 ) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 COLLATE utf8mb4_unicode_ci COMMENT='版本表';
 
 SET FOREIGN_KEY_CHECKS = 1;
+
+CREATE TABLE `fa_department` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `name` varchar(30) DEFAULT NULL COMMENT '名称',
+  `parent_id` int(10) unsigned NOT NULL DEFAULT '0' COMMENT '父ID',
+  `weigh` int(11) DEFAULT '0' COMMENT '排序',
+  `create_time` varchar(20) DEFAULT NULL COMMENT '创建时间',
+  `update_time` int(10) DEFAULT NULL COMMENT '更新时间',
+  `status` enum('normal','hidden') NOT NULL DEFAULT 'normal' COMMENT '状态',
+  `organise_id` int(11) DEFAULT '0' COMMENT '组织id(最顶级)',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=COMPACT COMMENT='组织部门表';
+
+
+CREATE TABLE `fa_department_admin` (
+  `id` int(11) NOT NULL AUTO_INCREMENT,
+  `department_id` int(11) DEFAULT NULL COMMENT '部门id',
+  `organise_id` int(11) DEFAULT NULL COMMENT '组织id(最顶级)',
+  `admin_id` int(11) DEFAULT NULL COMMENT '成员id',
+  `create_time` int(11) NOT NULL COMMENT '加入时间',
+  `update_time` int(11) NOT NULL COMMENT '更新时间',
+  `is_principal` tinyint(1) DEFAULT NULL COMMENT '是否负责人',
+  `is_owner` tinyint(1) DEFAULT '0' COMMENT '拥有者',
+  PRIMARY KEY (`id`) USING BTREE
+) ENGINE=InnoDB AUTO_INCREMENT=1 DEFAULT CHARSET=utf8mb4 ROW_FORMAT=COMPACT COMMENT='组织部门-成员表';
