@@ -30,7 +30,8 @@
         "ext-bcmath": "*",
         "txthinking/mailer": "^2.0",
         "guzzlehttp/guzzle": "^7.4",
-        "phpoffice/phpspreadsheet": "^1.22"
+        "phpoffice/phpspreadsheet": "^1.22",
+        "myclabs/php-enum": "^1.8"
     },
     "config": {
         "preferred-install": "dist"
