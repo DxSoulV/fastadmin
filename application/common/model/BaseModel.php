@@ -133,6 +133,7 @@ class BaseModel extends Model
         if (self::$company_id>0 && $this->hasCompanyIdColumn($query)) {
             $query->where($query->getTable() . '.company_id', 'eq', self::$company_id);
         }
+        $query->where("deletetime IS NULL");
     }
 
     /**

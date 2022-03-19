@@ -19,7 +19,7 @@ class Recharge extends BaseModel
     public static function lists()
     {
         return static::all(function ($query) {
-            $query->where('deletetime IS NULL');
+//            $query->where('deletetime IS NULL');
         });
     }
 

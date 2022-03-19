@@ -20,7 +20,8 @@ class CommunityChargePrice extends BaseModel
     public static function detail($community_id)
     {
         return static::get(function ($query) use ($community_id) {
-            $query->where('deletetime IS NULL')->where(compact('community_id'));
+//            $query->where('deletetime IS NULL')->where(compact('community_id'));
+            $query->where(compact('community_id'));
         });
     }
 

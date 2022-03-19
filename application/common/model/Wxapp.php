@@ -22,7 +22,7 @@ class Wxapp extends BaseModel
      */
     public static function detail($where, $with = [])
     {
-        $filter = ['deletetime IS NULL'];
+        $filter = [];
         if (is_array($where)) {
             $filter = array_merge($filter, $where);
         } else {

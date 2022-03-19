@@ -33,7 +33,7 @@ class CommunityChargePoint extends CommunityChargePointModel
     public function getList($community_id)
     {
         return $this->where('community_id', '=', $community_id)
-            ->where('deletetime IS NULL')
+//            ->where('deletetime IS NULL')
             ->select();
     }
 

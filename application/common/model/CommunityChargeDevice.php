@@ -20,7 +20,7 @@ class CommunityChargeDevice extends BaseModel
     public static function detail($serial_no)
     {
         return static::get(function ($query) use ($serial_no) {
-            $query->where('deletetime IS NULL')->where(compact('serial_no'));
+            $query->where(compact('serial_no'));
         });
     }
 }

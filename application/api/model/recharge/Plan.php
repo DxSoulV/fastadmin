@@ -52,7 +52,8 @@ class Plan extends PlanModel
     public function getList()
     {
         // 获取列表数据
-        return $this->where('deletetime IS NULL')
+        return $this
+//            ->where('deletetime IS NULL')
             ->order(['amount' => 'desc'])
             ->select();
     }
@@ -65,7 +66,7 @@ class Plan extends PlanModel
     public function getMatchPlan($payPrice)
     {
         return (new static)->where('amount', '<=', $payPrice)
-            ->where('deletetime IS NULL')
+//            ->where('deletetime IS NULL')
             ->order(['amount' => 'desc'])
             ->find();
     }
