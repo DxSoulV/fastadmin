@@ -114,10 +114,14 @@ class BaseModel extends Model
         if(key_exists('app_id', $param)) {
             self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $param['app_id']]);
             $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
+            if(empty($wxapp_arr))
+                throw new BaseException(['msg' => '小程序信息不存在']);
             self::$company_id = $wxapp_arr['company_id'];
         } else if(key_exists('token', $param)) {
             $user_id = Cache::get($param['token']);
             $users = Users::detail($user_id);
+            if(empty($users))
+                throw new BaseException(['msg' => 'token过期或用户不存在']);
             self::$company_id = $users['company_id'];
         }
         if(self::$company_id == 0)

@@ -33,7 +33,7 @@ class PaySuccess extends Basics
         $this->model = OrderModel::getPayDetail($orderNo);
         $this->wxappId = $this->model['wxapp_id'];
         // 获取用户信息
-        $this->user = UserModel::detail($this->model['user_id']);
+        $this->user = UserModel::detail($this->model['users_id']);
     }
 
     /**

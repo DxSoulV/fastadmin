@@ -37,7 +37,7 @@ class Order extends OrderModel
     public function getList($userId)
     {
         // 获取列表数据
-        return $this->where('user_id', '=', $userId)
+        return $this->where('users_id', '=', $userId)
             ->where('pay_status', '=', PayStatusEnum::SUCCESS)
             ->order(['create_time' => 'desc'])
             ->paginate(15, false, [
