@@ -6,7 +6,7 @@ use app\common\model\Recharge as RechargeModel;
 
 /**
  * 充值模型类
- * Class Users
+ * Class Recharge
  * @package app\api\model
  */
 class Recharge extends RechargeModel
@@ -16,7 +16,6 @@ class Recharge extends RechargeModel
      * @var array
      */
     protected $hidden = [
-        'id',
         'company_id',
         'deletetime',
         'createtime',
@@ -25,9 +24,7 @@ class Recharge extends RechargeModel
 
     /**
      * 获取充值列表
-     * @return bool|\PDOStatement|string|\think\Collection
-     * @throws \think\db\exception\DataNotFoundException
-     * @throws \think\db\exception\ModelNotFoundException
+     * @return CommunityChargePrice|null
      * @throws \think\exception\DbException
      */
     public function getList()
