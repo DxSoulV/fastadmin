@@ -67,9 +67,9 @@ class Recharge extends Api
         // 构建微信支付
         $payment = PaymentService::wechat(
             $userInfo,
-//            $model['order_id'],
+            $model['id'],
             $model['order_no'],
-            $model['pay_price'],
+            $model['recharge_amount'],
             OrderTypeEnum::RECHARGE
         );
         // 充值状态提醒

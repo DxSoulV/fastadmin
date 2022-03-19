@@ -69,7 +69,7 @@ class Wxapp extends BaseModel
         if (count($where) > 1) {
             throw new BaseException(['msg' => '小程序Id Mapping条件超限']);
         }
-        $mapping_key = array_values($where)[0];
+        $mapping_key = array_keys($where)[0] . "_" . array_values($where)[0];
         if (!$id = self::$redis->hGet(RedisKey::AIRPLUS_HASH_WXAPP_FIELD_MAPPING_WXAPP_ID, $mapping_key)) {
             $data = self::detail($where);
             if (empty($data)) throw new BaseException(['msg' => '未找到小程序信息']);

@@ -54,12 +54,13 @@ class Payment
     )
     {
         // 统一下单API
-        $wxConfig = WxappModel::getWxappCache($user['wxapp_id']);
+        $wxapp_id = WxappModel::getMappingWxappId(['company_id' => $user['company_id']]);
+        $wxConfig = WxappModel::getWxappCache($wxapp_id);
         $WxPay = new WxPay($wxConfig);
         $payment = $WxPay->unifiedorder($orderNo, $user['open_id'], $payPrice, $orderType);
         // 记录prepay_id
         $model = new WxappPrepayIdModel;
-        $model->add($payment['prepay_id'], $orderId, $user['user_id'], $orderType);
+        $model->add($payment['prepay_id'], $orderId, $user['id'], $orderType);
         return $payment;
     }
 
