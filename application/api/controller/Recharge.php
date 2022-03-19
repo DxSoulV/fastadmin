@@ -62,7 +62,7 @@ class Recharge extends Api
         // 生成充值订单
         $model = new OrderModel;
         if (!$model->createOrder($userInfo, $plan_id, $customMoney)) {
-            return $this->renderError($model->getError() ?: '充值失败');
+            return $this->renderError($model->getError() ?: '充值提交失败');
         }
         // 构建微信支付
         $payment = PaymentService::wechat(
@@ -73,8 +73,7 @@ class Recharge extends Api
             OrderTypeEnum::RECHARGE
         );
         // 充值状态提醒
-        $message = ['success' => '充值成功', 'error' => '订单未支付'];
-        return $this->renderSuccess(compact('payment', 'message'), $message);
+        return $this->renderSuccess(compact('payment'), '充值提交成功');
     }
 
 }
