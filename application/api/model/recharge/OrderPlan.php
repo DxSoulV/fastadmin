@@ -20,7 +20,7 @@ class OrderPlan extends OrderPlanModel
     public function add($orderId, $data)
     {
         return $this->save([
-            'order_id' => $orderId,
+            'recharge_order_id' => $orderId,
             'recharge_plan_id' => $data['id'],
             'plan_name' => $data['name'],
             'amount' => $data['amount'],

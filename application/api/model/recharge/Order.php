@@ -92,7 +92,7 @@ class Order extends OrderModel
         // 记录订单套餐快照
         if (!empty($data['plan'])) {
             $PlanModel = new OrderPlanModel;
-            return $PlanModel->add($this['order_id'], $data['plan']);
+            return $PlanModel->add($this['id'], $data['plan']);
         }
         return true;
     }
