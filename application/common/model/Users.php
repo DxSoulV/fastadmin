@@ -63,7 +63,7 @@ class Users extends BaseModel
      */
     public static function detail($where, $with = [])
     {
-        $filter = ['is_delete' => 0];
+        $filter = [];
         if (is_array($where)) {
             $filter = array_merge($filter, $where);
         } else {
