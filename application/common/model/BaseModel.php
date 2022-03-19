@@ -119,9 +119,11 @@ class BaseModel extends Model
             self::$company_id = $wxapp_arr['company_id'];
         } else if(key_exists('token', $param)) {
             $user_id = Cache::get($param['token']);
+            if(empty($user_id))
+                throw new BaseException(['msg' => 'token过期', 'code'=>-1]);
             $users = Users::detail($user_id);
             if(empty($users))
-                throw new BaseException(['msg' => 'token过期或用户不存在']);
+                throw new BaseException(['msg' => '用户不存在']);
             self::$company_id = $users['company_id'];
         }
         if(self::$company_id == 0)
