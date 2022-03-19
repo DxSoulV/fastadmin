@@ -59,7 +59,7 @@ class Payment
         $payment = $WxPay->unifiedorder($orderNo, $user['open_id'], $payPrice, $orderType);
         // 记录prepay_id
         $model = new WxappPrepayIdModel;
-        $model->add($payment['prepay_id'], $orderId, $user['user_id'], $orderType);
+        $model->add($payment['prepay_id'], $orderId, $user['id'], $orderType);
         return $payment;
     }
 

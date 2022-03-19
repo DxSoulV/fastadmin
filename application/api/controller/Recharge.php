@@ -5,7 +5,6 @@ namespace app\api\controller;
 use app\api\model\Recharge as RechargeModel;
 use app\api\model\recharge\Order as OrderModel;
 use app\api\model\recharge\Plan as PlanModel;
-use app\api\model\Setting as SettingModel;
 use app\api\service\Payment as PaymentService;
 use app\common\controller\Api;
 use app\common\enum\OrderType as OrderTypeEnum;
@@ -50,25 +49,25 @@ class Recharge extends Api
 
     /**
      * 确认充值
-     * @param null $planId
+     * @param null $plan_id
      * @param int $customMoney
      * @return array
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      */
-    public function submit($planId = null, $customMoney = 0)
+    public function submit($plan_id = null, $customMoney = 0)
     {
         // 用户信息
         $userInfo = $this->getUser();
         // 生成充值订单
         $model = new OrderModel;
-        if (!$model->createOrder($userInfo, $planId, $customMoney)) {
+        if (!$model->createOrder($userInfo, $plan_id, $customMoney)) {
             return $this->renderError($model->getError() ?: '充值失败');
         }
         // 构建微信支付
         $payment = PaymentService::wechat(
             $userInfo,
-            $model['order_id'],
+//            $model['order_id'],
             $model['order_no'],
             $model['pay_price'],
             OrderTypeEnum::RECHARGE

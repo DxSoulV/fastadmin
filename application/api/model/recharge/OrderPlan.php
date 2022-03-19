@@ -21,11 +21,12 @@ class OrderPlan extends OrderPlanModel
     {
         return $this->save([
             'order_id' => $orderId,
-            'plan_id' => $data['plan_id'],
-            'plan_name' => $data['plan_name'],
-            'money' => $data['money'],
-            'gift_money' => $data['gift_money'],
-            'wxapp_id' => self::$wxapp_id
+            'recharge_plan_id' => $data['id'],
+            'plan_name' => $data['name'],
+            'amount' => $data['amount'],
+            'powers' => $data['powers'],
+            'donate_powers' => $data['donate_powers'],
+            'company_id' => self::$company_id
         ]);
     }
 

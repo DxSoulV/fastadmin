@@ -112,11 +112,11 @@ class Order extends OrderModel
         // 订单信息
         $data = [
             'order' => [
-                'user_id' => $user['user_id'],
+                'users_id' => $user['id'],
                 'order_no' => 'RC' . OrderService::createOrderNo(),
                 'recharge_type' => $rechargeType,
                 'gift_money' => 0.00,
-                'wxapp_id' => self::$wxapp_id,
+                'company_id' => self::$company_id,
             ],
             'plan' => []    // 订单套餐快照
         ];
@@ -128,8 +128,8 @@ class Order extends OrderModel
         if ($rechargeType == RechargeTypeEnum::PLAN) {
             $this->createDataByPlan($data, $planId);
         }
-        // 实际到账金额
-        $data['order']['actual_money'] = bcadd($data['order']['pay_price'], $data['order']['gift_money'], 2);
+        // 实际到账电力值
+        $data['order']['total_powers'] = $data['order']['recharge_powers'] + $data['order']['donate_powers'];
         return $data;
     }
 
@@ -149,9 +149,10 @@ class Order extends OrderModel
             throw new BaseException(['msg' => '充值套餐不存在']);
         }
         $order['plan'] = $planInfo;
-        $order['order']['plan_id'] = $planInfo['plan_id'];
-        $order['order']['gift_money'] = $planInfo['gift_money'];
-        $order['order']['pay_price'] = $planInfo['money'];
+        $order['order']['recharge_plan_id'] = $planInfo['id'];
+        $order['order']['recharge_amount'] = $planInfo['amount'];
+        $order['order']['recharge_powers'] = $planInfo['amount'] / 0.1;
+        $order['order']['donate_powers'] = $planInfo['donate_powers'];
         return true;
     }
 
@@ -164,7 +165,7 @@ class Order extends OrderModel
     private function createDataByCustom(&$order, $customMoney)
     {
         // 用户支付金额
-        $order['order']['pay_price'] = $customMoney;
+        $order['order']['recharge_amount'] = $customMoney;
         // 充值设置
         $setting = SettingModel::getItem('recharge');
         if ($setting['is_custom'] == false) {
