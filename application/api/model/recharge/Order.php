@@ -167,19 +167,19 @@ class Order extends OrderModel
         // 用户支付金额
         $order['order']['recharge_amount'] = $customMoney;
         // 充值设置
-        $setting = SettingModel::getItem('recharge');
-        if ($setting['is_custom'] == false) {
-            return true;
-        }
+//        $setting = SettingModel::getItem('recharge');
+//        if ($setting['is_custom'] == false) {
+//            return true;
+//        }
         // 根据自定义充值金额匹配满足的套餐
-        if ($setting['is_match_plan'] == true) {
+//        if ($setting['is_match_plan'] == true) {
             $matchPlanInfo = (new PlanModel)->getMatchPlan($customMoney);
             if (!empty($matchPlanInfo)) {
                 $order['plan'] = $matchPlanInfo;
                 $order['order']['plan_id'] = $matchPlanInfo['plan_id'];
                 $order['order']['gift_money'] = $matchPlanInfo['gift_money'];
             }
-        }
+//        }
         return true;
     }
 
