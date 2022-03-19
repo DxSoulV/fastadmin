@@ -115,7 +115,7 @@ class Order extends OrderModel
                 'users_id' => $user['id'],
                 'order_no' => 'RC' . OrderService::createOrderNo(),
                 'recharge_type' => $rechargeType,
-                'gift_money' => 0.00,
+                'donate_powers' => 0,
                 'company_id' => self::$company_id,
             ],
             'plan' => []    // 订单套餐快照
@@ -176,8 +176,8 @@ class Order extends OrderModel
             $matchPlanInfo = (new PlanModel)->getMatchPlan($customMoney);
             if (!empty($matchPlanInfo)) {
                 $order['plan'] = $matchPlanInfo;
-                $order['order']['plan_id'] = $matchPlanInfo['plan_id'];
-                $order['order']['gift_money'] = $matchPlanInfo['gift_money'];
+                $order['order']['recharge_plan_id'] = $matchPlanInfo['id'];
+                $order['order']['donate_powers'] = $matchPlanInfo['donate_powers'];
             }
 //        }
         return true;
