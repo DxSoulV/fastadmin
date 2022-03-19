@@ -4,6 +4,8 @@ namespace app\api\controller\user;
 
 use app\common\controller\Api;
 use app\api\model\UserCommunity as UserCommunityModel;
+use app\common\exception\BaseException;
+use think\Exception;
 
 /**
  * 用户常用小区
@@ -57,7 +59,13 @@ class Community extends Api
         if($lng==0 || $lat==0) {
             $this->error("定位位置信息错误");
         }
-        $data = $this->model->nearest($this->user['id'], $lng, $lat);
+        try {
+            $data = $this->model->nearest($this->user['id'], $lng, $lat);
+        } catch (Exception $e) {
+            return $this->error("exception: " . $e->getMessage());
+        } catch (BaseException $be) {
+            return $this->error("base exception: " . $be->getMessage());
+        }
         return $this->renderSuccess($data);
     }
 
