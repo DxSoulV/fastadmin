@@ -41,9 +41,7 @@ class Community extends CommunityModel
         // 获取数量
         $limit != false && $this->limit($limit);
         // 获取门店列表数据
-        $data = $this
-//            ->where('deletetime IS NULL')
-            ->where('geostr', 'LIKE', '%'. $geostr .'%')
+        $data = $this->where('geostr', 'LIKE', '%'. $geostr .'%')
             ->order(['id' => 'desc'])
             ->select();
         // 根据距离排序

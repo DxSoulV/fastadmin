@@ -54,7 +54,7 @@ class UserCommunity extends UserCommunityModel
     public function nearest($user_id, $lng, $lat)
     {
         $list = self::getList($user_id, $lng, $lat);
-        $detail = [];
+        $detail = null;
         $point_list = [];
         if(!empty($list)) {
             $detail = $list[0];
