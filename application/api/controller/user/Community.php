@@ -85,8 +85,11 @@ class Community extends Api
      */
     public function unassociate($community_id)
     {
-        if ($this->model->unassociate($this->user, $community_id)) {
+        $result = $this->model->unassociate($this->user, $community_id);
+        if ($result) {
             return $this->renderSuccess([], '移除成功');
+        } else if ($result === 0) {
+            return $this->error('常用小区不存在');
         }
         return $this->error($this->model->getError() ?: '移除失败');
     }
