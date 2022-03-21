@@ -1,6 +1,6 @@
 <?php
 
-namespace app\api\service\community\charge\order;
+namespace app\api\service\community\charge;
 
 use app\api\model\Order as OrderModel;
 
@@ -16,7 +16,7 @@ use app\common\exception\BaseException;
 
 /**
  * 订单结算台服务类
- * Class Checkout
+ * Class Order
  * @package app\api\service\community\charge\order
  */
 class Order
@@ -53,7 +53,7 @@ class Order
 
     /**
      * 构造函数
-     * Checkout constructor.
+     * Order constructor.
      */
     public function __construct()
     {
@@ -214,44 +214,6 @@ class Order
     }
 
     /**
-     * 计算订单商品最多可抵扣的积分数量
-     * @return bool
-     */
-    private function setOrderGoodsMaxPointsNum()
-    {
-        // 积分设置
-        $setting = SettingModel::getItem('points');
-        foreach ($this->goodsList as &$goods) {
-            // 商品不允许积分抵扣
-            if (!$goods['is_points_discount']) continue;
-            // 积分抵扣比例
-            $deductionRatio = helper::bcdiv($setting['discount']['max_money_ratio'], 100);
-            // 最多可抵扣的金额
-            $maxPointsMoney = helper::bcmul($goods['total_price'], $deductionRatio);
-            // 最多可抵扣的积分数量
-            $goods['max_points_num'] = helper::bcdiv($maxPointsMoney, $setting['discount']['discount_ratio'], 0);
-        }
-        return true;
-    }
-
-    /**
-     * 设置默认的商品积分抵扣信息
-     * @return bool
-     */
-    private function setDefaultGoodsPoints()
-    {
-        foreach ($this->goodsList as &$goods) {
-            // 最多可抵扣的积分数量
-            $goods['max_points_num'] = 0;
-            // 实际抵扣的积分数量
-            $goods['points_num'] = 0;
-            // 实际抵扣的金额
-            $goods['points_money'] = 0.00;
-        }
-        return true;
-    }
-
-    /**
      * 整理订单数据(结算台初始化)
      * @return array
      */
@@ -298,23 +260,6 @@ class Order
     }
 
     /**
-     * 当前用户可用的优惠券列表
-     * @param $orderTotalPrice
-     * @return mixed
-     * @throws \think\db\exception\DataNotFoundException
-     * @throws \think\db\exception\ModelNotFoundException
-     * @throws \think\exception\DbException
-     */
-    private function getUserCouponList($orderTotalPrice)
-    {
-        // 是否开启优惠券折扣
-        if (!$this->checkoutRule['is_coupon']) {
-            return [];
-        }
-        return UserCouponModel::getUserCouponList($this->user['user_id'], $orderTotalPrice);
-    }
-
-    /**
      * 验证订单商品的状态
      * @return bool
      */
@@ -351,34 +296,6 @@ class Order
     }
 
     /**
-     * 计算订单积分赠送数量
-     * @return bool
-     */
-    private function setOrderPointsBonus()
-    {
-        // 初始化商品积分赠送数量
-        foreach ($this->goodsList as &$goods) {
-            $goods['points_bonus'] = 0;
-        }
-        // 积分设置
-        $setting = SettingModel::getItem('points');
-        // 条件：后台开启开启购物送积分
-        if (!$setting['is_shopping_gift']) {
-            return false;
-        }
-        // 设置商品积分赠送数量
-        foreach ($this->goodsList as &$goods) {
-            // 积分赠送比例
-            $ratio = $setting['gift_ratio'] / 100;
-            // 计算抵扣积分数量
-            $goods['points_bonus'] = !$goods['is_points_gift'] ? 0 : helper::bcmul($goods['total_pay_price'], $ratio, 0);
-        }
-        //  订单积分赠送数量
-        $this->orderData['points_bonus'] = helper::getArrayColumnSum($this->goodsList, 'points_bonus');
-        return true;
-    }
-
-    /**
      * 计算订单商品的实际付款金额
      * @return bool
      */
@@ -394,137 +311,6 @@ class Order
             }
             $goods['total_pay_price'] = helper::number2($value);
         }
-        return true;
-    }
-
-    /**
-     * 设置订单商品会员折扣价
-     * @return bool
-     */
-    private function setOrderGoodsGradeMoney()
-    {
-        // 设置默认数据
-        helper::setDataAttribute($this->goodsList, [
-            // 标记参与会员折扣
-            'is_user_grade' => false,
-            // 会员等级抵扣的金额
-            'grade_ratio' => 0,
-            // 会员折扣的商品单价
-            'grade_goods_price' => 0.00,
-            // 会员折扣的总额差
-            'grade_total_money' => 0.00,
-        ], true);
-
-        // 是否开启会员等级折扣
-        if (!$this->checkoutRule['is_user_grade']) {
-            return false;
-        }
-        // 会员等级状态
-        if (!(
-            $this->user['grade_id'] > 0 && !empty($this->user['grade'])
-            && !$this->user['grade']['is_delete'] && $this->user['grade']['status']
-        )) {
-            return false;
-        }
-        // 计算抵扣金额
-        foreach ($this->goodsList as &$goods) {
-            // 判断商品是否参与会员折扣
-            if (!$goods['is_enable_grade']) {
-                continue;
-            }
-            // 商品单独设置了会员折扣
-            if ($goods['is_alone_grade'] && isset($goods['alone_grade_equity'][$this->user['grade_id']])) {
-                // 折扣比例
-                $discountRatio = helper::bcdiv($goods['alone_grade_equity'][$this->user['grade_id']], 10);
-            } else {
-                // 折扣比例
-                $discountRatio = helper::bcdiv($this->user['grade']['equity']['discount'], 10);
-            }
-            if ($discountRatio > 0) {
-                // 会员折扣后的商品总金额
-                $gradeTotalPrice = max(0.01, helper::bcmul($goods['total_price'], $discountRatio));
-                helper::setDataAttribute($goods, [
-                    'is_user_grade' => true,
-                    'grade_ratio' => $discountRatio,
-                    'grade_goods_price' => helper::number2(helper::bcmul($goods['goods_price'], $discountRatio), true),
-                    'grade_total_money' => helper::number2(helper::bcsub($goods['total_price'], $gradeTotalPrice)),
-                    'total_price' => $gradeTotalPrice,
-                ], false);
-            }
-        }
-        return true;
-    }
-
-    /**
-     * 设置订单优惠券抵扣信息
-     * @param array $couponList 当前用户可用的优惠券列表
-     * @param int $couponId 当前选择的优惠券id
-     * @return bool
-     * @throws BaseException
-     */
-    private function setOrderCouponMoney($couponList, $couponId)
-    {
-        // 设置默认数据：订单信息
-        helper::setDataAttribute($this->orderData, [
-            'coupon_id' => 0,       // 用户优惠券id
-            'coupon_money' => 0,    // 优惠券抵扣金额
-        ], false);
-        // 设置默认数据：订单商品列表
-        helper::setDataAttribute($this->goodsList, [
-            'coupon_money' => 0,    // 优惠券抵扣金额
-        ], true);
-        // 是否开启优惠券折扣
-        if (!$this->checkoutRule['is_coupon']) {
-            return false;
-        }
-        // 如果没有可用的优惠券，直接返回
-        if ($couponId <= 0 || empty($couponList)) {
-            return true;
-        }
-        // 获取优惠券信息
-        $couponInfo = helper::getArrayItemByColumn($couponList, 'user_coupon_id', $couponId);
-        if ($couponInfo == false) {
-            throw new BaseException(['msg' => '未找到优惠券信息']);
-        }
-        // 计算订单商品优惠券抵扣金额
-        $goodsListTemp = helper::getArrayColumns($this->goodsList, ['total_price']);
-        $CouponMoney = new GoodsDeductService;
-        $completed = $CouponMoney->setGoodsCouponMoney($goodsListTemp, $couponInfo['reduced_price']);
-        // 分配订单商品优惠券抵扣金额
-        foreach ($this->goodsList as $key => &$goods) {
-            $goods['coupon_money'] = $completed[$key]['coupon_money'] / 100;
-        }
-        // 记录订单优惠券信息
-        $this->orderData['coupon_id'] = $couponId;
-        $this->orderData['coupon_money'] = helper::number2($CouponMoney->getActualReducedMoney() / 100);
-        return true;
-    }
-
-    /**
-     * 订单配送-快递配送
-     * @return bool
-     * @throws \think\db\exception\DataNotFoundException
-     * @throws \think\db\exception\ModelNotFoundException
-     * @throws \think\exception\DbException
-     */
-    private function setOrderExpress()
-    {
-        // 设置默认数据：配送费用
-        helper::setDataAttribute($this->goodsList, [
-            'express_price' => 0,
-        ], true);
-        // 当前用户收货城市id
-        $cityId = $this->user['address_default'] ? $this->user['address_default']['city_id'] : null;
-        // 初始化配送服务类
-        $ExpressService = new ExpressService($cityId, $this->goodsList, OrderTypeEnum::MASTER);
-        // 验证商品是否在配送范围
-        if (!$isIntraRegion = $ExpressService->isIntraRegion()) {
-            $notInRuleGoodsName = $ExpressService->getNotInRuleGoodsName();
-            $this->setError("很抱歉，您的收货地址不在商品 [{$notInRuleGoodsName}] 的配送范围内");
-        }
-        // 订单总运费金额
-        $this->orderData['intra_region'] = $isIntraRegion;
-        $this->orderData['express_price'] = $ExpressService->getDeliveryFee();
         return true;
     }
 
@@ -658,134 +444,20 @@ class Order
         $isExistPointsDeduction = $this->isExistPointsDeduction($order);
         // 订单数据
         $data = [
-            'user_id' => $this->user['user_id'],
+            'users_id' => $this->user['id'],
             'order_no' => $this->model->orderNo(),
             'total_price' => $order['order_total_price'],
             'order_price' => $order['order_price'],
-            'coupon_id' => $order['coupon_id'],
-            'coupon_money' => $order['coupon_money'],
-            'points_money' => $isExistPointsDeduction ? $order['points_money'] : 0.00,
-            'points_num' => $isExistPointsDeduction ? $order['points_num'] : 0,
             'pay_price' => $order['order_pay_price'],
-            'delivery_type' => $order['delivery'],
             'pay_type' => $order['pay_type'],
             'buyer_remark' => trim($remark),
             'order_source' => $this->orderSource['source'],
             'order_source_id' => $this->orderSource['source_id'],
             'points_bonus' => $order['points_bonus'],
-            'wxapp_id' => $this->wxapp_id,
+            'company_id' => $this->company_id,
         ];
-        if ($order['delivery'] == DeliveryTypeEnum::EXPRESS) {
-            $data['express_price'] = $order['express_price'];
-        } elseif ($order['delivery'] == DeliveryTypeEnum::EXTRACT) {
-            $data['extract_shop_id'] = $order['extract_shop']['shop_id'];
-        }
         // 保存订单记录
         return $this->model->save($data);
-    }
-
-    /**
-     * 保存订单商品信息
-     * @param $order
-     * @return int
-     */
-    private function saveOrderGoods($order)
-    {
-        // 当前订单是否存在和使用积分抵扣
-        $isExistPointsDeduction = $this->isExistPointsDeduction($order);
-        // 订单商品列表
-        $goodsList = [];
-        foreach ($order['goods_list'] as $goods) {
-            /* @var GoodsModel $goods */
-            $item = [
-                'user_id' => $this->user['user_id'],
-                'wxapp_id' => $this->wxapp_id,
-                'goods_id' => $goods['goods_id'],
-                'goods_name' => $goods['goods_name'],
-                'image_id' => $goods['image'][0]['image_id'],
-                'deduct_stock_type' => $goods['deduct_stock_type'],
-                'spec_type' => $goods['spec_type'],
-                'spec_sku_id' => $goods['goods_sku']['spec_sku_id'],
-                'goods_sku_id' => $goods['goods_sku']['goods_sku_id'],
-                'goods_attr' => $goods['goods_sku']['goods_attr'],
-                'content' => $goods['content'],
-                'goods_no' => $goods['goods_sku']['goods_no'],
-                'goods_price' => $goods['goods_sku']['goods_price'],
-                'line_price' => $goods['goods_sku']['line_price'],
-                'goods_weight' => $goods['goods_sku']['goods_weight'],
-                'is_user_grade' => (int)$goods['is_user_grade'],
-                'grade_ratio' => $goods['grade_ratio'],
-                'grade_goods_price' => $goods['grade_goods_price'],
-                'grade_total_money' => $goods['grade_total_money'],
-                'coupon_money' => $goods['coupon_money'],
-                'points_money' => $isExistPointsDeduction ? $goods['points_money'] : 0.00,
-                'points_num' => $isExistPointsDeduction ? $goods['points_num'] : 0,
-                'points_bonus' => $goods['points_bonus'],
-                'total_num' => $goods['total_num'],
-                'total_price' => $goods['total_price'],
-                'total_pay_price' => $goods['total_pay_price'],
-                'is_ind_dealer' => $goods['is_ind_dealer'],
-                'dealer_money_type' => $goods['dealer_money_type'],
-                'first_money' => $goods['first_money'],
-                'second_money' => $goods['second_money'],
-                'third_money' => $goods['third_money'],
-            ];
-            // 记录订单商品来源id
-            $item['goods_source_id'] = isset($goods['goods_source_id']) ? $goods['goods_source_id'] : 0;
-            $goodsList[] = $item;
-        }
-        return $this->model->goods()->saveAll($goodsList);
-    }
-
-    /**
-     * 更新商品库存 (针对下单减库存的商品)
-     * @param $order
-     * @return mixed
-     */
-    private function updateGoodsStockNum($order)
-    {
-        return StockFactory::getFactory($this->model['order_source'])->updateGoodsStock($order['goods_list']);
-    }
-
-    /**
-     * 记录收货地址
-     * @param $address
-     * @return false|\think\Model
-     */
-    private function saveOrderAddress($address)
-    {
-        if ($address['region_id'] == 0 && !empty($address['district'])) {
-            $address['detail'] = $address['district'] . ' ' . $address['detail'];
-        }
-        return $this->model->address()->save([
-            'user_id' => $this->user['user_id'],
-            'wxapp_id' => $this->wxapp_id,
-            'name' => $address['name'],
-            'phone' => $address['phone'],
-            'province_id' => $address['province_id'],
-            'city_id' => $address['city_id'],
-            'region_id' => $address['region_id'],
-            'detail' => $address['detail'],
-        ]);
-    }
-
-    /**
-     * 保存上门自提联系人
-     * @param $linkman
-     * @param $phone
-     * @return false|\think\Model
-     */
-    private function saveOrderExtract($linkman, $phone)
-    {
-        // 记忆上门自提联系人(缓存)，用于下次自动填写
-        UserService::setLastExtract($this->model['user_id'], trim($linkman), trim($phone));
-        // 保存上门自提联系人(数据库)
-        return $this->model->extract()->save([
-            'linkman' => trim($linkman),
-            'phone' => trim($phone),
-            'user_id' => $this->model['user_id'],
-            'wxapp_id' => $this->wxapp_id,
-        ]);
     }
 
     /**

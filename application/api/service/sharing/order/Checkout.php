@@ -29,7 +29,7 @@ use app\common\exception\BaseException;
 
 /**
  * 订单结算台服务类
- * Class Checkout
+ * Class Order
  * @package app\api\service\order
  */
 class Checkout
@@ -94,7 +94,7 @@ class Checkout
 
     /**
      * 构造函数
-     * Checkout constructor.
+     * Order constructor.
      */
     public function __construct()
     {

@@ -19,7 +19,7 @@ abstract class Basics extends \app\api\service\Basics
 
     /**
      * 构造方法
-     * Checkout constructor.
+     * Order constructor.
      * @param UserModel $user
      * @param array $goodsList
      */

@@ -4,7 +4,7 @@ namespace app\api\service\order\source\checkout;
 
 /**
  * 订单结算台-普通商品扩展类
- * Class Checkout
+ * Class Order
  * @package app\api\service\master
  */
 class Master extends Basics
