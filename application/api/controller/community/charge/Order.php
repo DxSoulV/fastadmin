@@ -5,7 +5,7 @@ namespace app\api\controller\community\charge;
 use app\api\model\Cart as CartModel;
 use app\api\model\CommunityChargeOrder as OrderModel;
 use app\api\service\community\charge\Order as OrderServiceModel;
-use app\api\validate\order\Order as CheckoutValidate;
+use app\api\validate\community\charge\Order as OrderValidate;
 use app\common\controller\Api;
 
 /**
@@ -32,7 +32,7 @@ class Order extends Api
         // 用户信息
         $this->user = $this->getUser();
         // 验证类
-        $this->validate = new CheckoutValidate;
+        $this->validate = new OrderValidate;
     }
 
     /**
