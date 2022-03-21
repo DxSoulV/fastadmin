@@ -37,15 +37,6 @@ class Order
     protected $error;
 
     /**
-     * 订单来源
-     * @var array
-     */
-    private $orderSource = [
-        'source' => OrderSourceEnum::MASTER,
-        'source_id' => 0,
-    ];
-
-    /**
      * 订单结算数据
      * @var array
      */
