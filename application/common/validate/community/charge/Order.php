@@ -1,6 +1,6 @@
 <?php
 
-namespace app\api\validate\order;
+namespace app\api\validate\community\charge;
 
 use think\Validate;
 
