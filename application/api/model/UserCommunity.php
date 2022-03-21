@@ -22,6 +22,9 @@ class UserCommunity extends UserCommunityModel
     public function getList($user_id, $lng = 0, $lat = 0)
     {
         $userCommunityIds = $this->getUserCommunityIds($user_id);
+        var_dump($userCommunityIds);
+        if(empty($userCommunityIds))
+            return [];
         $list = Community::all($userCommunityIds);
         if($lng>0 && $lat>0) {
             return Distance::sortByDistance($list, $lng, $lat);
