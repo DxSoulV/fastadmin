@@ -37,6 +37,17 @@ class Order
     protected $error;
 
     /**
+     * 订单结算api参数
+     * @var array
+     */
+    private $param = [
+        'serial_no' => '',      // 设备序列号
+        'charge_port' => 0,     // 充电端口号
+        'charge_times' => 0,    // 充电时长
+        'community_id' => 0,    // 小区Id
+    ];
+
+    /**
      * 订单结算数据
      * @var array
      */
