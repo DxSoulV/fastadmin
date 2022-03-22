@@ -9,6 +9,7 @@ use app\api\model\CommunityChargeDevice as DeviceModel;
 use app\api\service\community\charge\Order as OrderServiceModel;
 use app\api\validate\community\charge\Order as OrderValidate;
 use app\common\controller\Api;
+use app\common\library\helper;
 
 /**
  * 订单控制器
@@ -66,6 +67,10 @@ class Order extends Api
         $orderInfo = $OrderService->onCheckout($this->user, $deviceDetail);
         if ($this->request->isGet()) {
             return $this->renderSuccess($orderInfo);
+        }
+        // 下单时，需要检查用户不需要付费
+        if(helper::bccomp($orderInfo['pay_price'], 0, 2) == -1) {
+            return $this->error("电力余额不足，请先充值", $orderInfo, -1);
         }
 //        // 订单结算提交
 //        if ($OrderService->hasError()) {
