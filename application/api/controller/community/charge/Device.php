@@ -21,7 +21,7 @@ class Device extends Api
     public function detail($serial_no)
     {
         $detail = (new CommunityChargeDeviceModel)->getDetail($serial_no);
-        if(empty($detail)) $this->error("获取设备详情失败");
+        if($detail === false) $this->error("获取设备详情失败");
         return $this->renderSuccess($detail);
     }
 
