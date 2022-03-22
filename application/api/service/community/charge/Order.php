@@ -123,7 +123,7 @@ class Order
         $this->setOrderPayPrice();
         // 返回订单数据
         return array_merge([
-            'goods_list' => array_values($this->goodsList),   // 商品信息
+            'device' => array_values($this->device),   // 设备信息
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
@@ -184,19 +184,19 @@ class Order
      */
     private function setOrderPriceInfo()
     {
-        // 订单商品的总金额(不含优惠券折扣)
+        // 订单价格信息
         $this->orderData['community_charge_price_id'] = $this->device['price']['id'];
         $this->orderData['charge_time_unit'] = $this->device['price']['time_unit'] * $this->device['price']['time_num'];
-        $this->orderData['charge_price_unit'] = bcmul($this->device['price']['price_unit'], $this->device['price']['price_num'], 2);
+        $this->orderData['charge_price_unit'] = helper::bcmul($this->device['price']['price_unit'], $this->device['price']['price_num']);
     }
 
     /**
-     * 设置订单的实际支付金额(含配送费)
+     * 设置订单的实际电力数
      */
     private function setOrderPayPrice()
     {
-        // 订单金额(含优惠折扣)
-        $this->orderData['power_num'] = helper::number2(helper::getArrayColumnSum($this->goodsList, 'total_pay_price'));
+        // 订单需要的电力数
+        $this->orderData['power_num'] = helper::bcdiv($this->orderData['charge_times'] * 6, 10);
     }
 
     /**
