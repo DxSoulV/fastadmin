@@ -115,7 +115,6 @@ class Order
         // 返回订单数据
         return array_merge([
             'goods_list' => array_values($this->goodsList),   // 商品信息
-            'order_total_num' => $orderTotalNum,        // 商品总数量
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
@@ -160,22 +159,6 @@ class Order
             return false;
         }
         return true;
-    }
-
-    /**
-     * 验证订单商品的状态
-     * @return bool
-     */
-    private function validateGoodsList()
-    {
-        $Checkout = CheckoutFactory::getFactory(
-            $this->user,
-            $this->goodsList,
-            $this->orderSource['source']
-        );
-        $status = $Checkout->validateGoodsList();
-        $status == false && $this->setError($Checkout->getError());
-        return $status;
     }
 
     /**
