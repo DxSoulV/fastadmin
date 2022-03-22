@@ -123,7 +123,7 @@ class Order
         $this->setOrderPayPrice();
         // 返回订单数据
         return array_merge([
-            'device' => array_values($this->device),   // 设备信息
+//            'device' => $this->device,   // 设备信息
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
