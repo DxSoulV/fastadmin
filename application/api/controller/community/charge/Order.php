@@ -57,7 +57,7 @@ class Order extends Api
         ]));
         // 表单验证
         if (!$this->validate->scene('communityCharge')->check($params)) {
-            return $this->renderError($this->validate->getError());
+            return $this->error($this->validate->getError());
         }
         // 获取价格信息
         $deviceModel = new DeviceModel;
@@ -70,11 +70,11 @@ class Order extends Api
 //        }
 //        // 订单结算提交
 //        if ($OrderService->hasError()) {
-//            return $this->renderError($OrderService->getError());
+//            return $this->error($OrderService->getError());
 //        }
 //        // 创建订单
 //        if (!$OrderService->createOrder($orderInfo)) {
-//            return $this->renderError($OrderService->getError() ?: '订单创建失败');
+//            return $this->error($OrderService->getError() ?: '订单创建失败');
 //        }
 //        // 返回结算信息
 //        return $this->renderSuccess([
