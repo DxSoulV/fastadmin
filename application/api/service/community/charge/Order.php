@@ -2,7 +2,7 @@
 
 namespace app\api\service\community\charge;
 
-use app\api\model\Order as OrderModel;
+use app\api\model\CommunityChargeOrder as OrderModel;
 
 use app\api\model\Users as UserModel;
 
@@ -24,14 +24,14 @@ class Order
     /* $model OrderModel 订单模型 */
     public $model;
 
-    // 当前小程序id
+    // 当前企业id
     private $company_id;
 
     /* @var UserModel $user 当前用户信息 */
     private $user;
 
-    // 订单结算商品列表
-    private $goodsList = [];
+    // 订单结算设备
+    private $device;
 
     // 错误信息
     protected $error;
@@ -73,28 +73,6 @@ class Order
     }
 
     /**
-     * 订单结算的规则
-     * @param $data
-     * @return $this
-     */
-    public function setCheckoutRule($data)
-    {
-        $this->checkoutRule = array_merge($this->checkoutRule, $data);
-        return $this;
-    }
-
-    /**
-     * 设置订单来源(普通订单、砍价订单、秒杀订单)
-     * @param $data
-     * @return $this
-     */
-    public function setOrderSource($data)
-    {
-        $this->orderSource = array_merge($this->orderSource, $data);
-        return $this;
-    }
-
-    /**
      * 订单确认-结算台
      * @param $user
      * @param $goodsList
@@ -105,10 +83,10 @@ class Order
      * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
-    public function onCheckout($user, $goodsList)
+    public function onCheckout($user, $device)
     {
         $this->user = $user;
-        $this->goodsList = $goodsList;
+        $this->device = $device;
         // 订单确认-立即购买
         return $this->checkout();
     }
@@ -128,80 +106,19 @@ class Order
         $this->orderData = $this->getOrderData();
         // 验证商品状态, 是否允许购买
         $this->validateGoodsList();
-        // 订单商品总数量
-        $orderTotalNum = helper::getArrayColumnSum($this->goodsList, 'total_num');
-        // 设置订单商品会员折扣价
-        $this->setOrderGoodsGradeMoney();
         // 设置订单商品总金额(不含优惠折扣)
         $this->setOrderTotalPrice();
-        // 计算可用积分抵扣
-        $this->setOrderPoints();
-        // 当前用户可用的优惠券列表
-        $couponList = $this->getUserCouponList($this->orderData['order_total_price']);
-        // 计算优惠券抵扣
-        $this->setOrderCouponMoney($couponList, $this->param['coupon_id']);
         // 计算订单商品的实际付款金额
         $this->setOrderGoodsPayPrice();
-        // 设置默认配送方式
-        !$this->param['delivery'] && $this->param['delivery'] = current(SettingModel::getItem('store')['delivery_type']);
-        // 处理配送方式
-        if ($this->param['delivery'] == DeliveryTypeEnum::EXPRESS) {
-            $this->setOrderExpress();
-        } elseif ($this->param['delivery'] == DeliveryTypeEnum::EXTRACT) {
-            $this->param['shop_id'] > 0 && $this->orderData['extract_shop'] = ShopModel::detail($this->param['shop_id']);
-        }
         // 计算订单最终金额
         $this->setOrderPayPrice();
-        // 计算订单积分赠送数量
-        $this->setOrderPointsBonus();
         // 返回订单数据
         return array_merge([
             'goods_list' => array_values($this->goodsList),   // 商品信息
             'order_total_num' => $orderTotalNum,        // 商品总数量
-            'coupon_list' => array_values($couponList), // 优惠券列表
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
-    }
-
-    /**
-     * 计算订单可用积分抵扣
-     * @return bool
-     */
-    private function setOrderPoints()
-    {
-        // 设置默认的商品积分抵扣信息
-        $this->setDefaultGoodsPoints();
-        // 积分设置
-        $setting = SettingModel::getItem('points');
-        // 条件：后台开启下单使用积分抵扣
-        if (!$setting['is_shopping_discount'] || !$this->checkoutRule['is_use_points']) {
-            return false;
-        }
-        // 条件：订单金额满足[?]元
-        if (helper::bccomp($setting['discount']['full_order_price'], $this->orderData['order_total_price']) === 1) {
-            return false;
-        }
-        // 计算订单商品最多可抵扣的积分数量
-        $this->setOrderGoodsMaxPointsNum();
-        // 订单最多可抵扣的积分总数量
-        $maxPointsNumCount = helper::getArrayColumnSum($this->goodsList, 'max_points_num');
-        // 实际可抵扣的积分数量
-        $actualPointsNum = min($maxPointsNumCount, $this->user['points']);
-        if ($actualPointsNum < 1) {
-            return false;
-        }
-        // 计算订单商品实际抵扣的积分数量和金额
-        $GoodsDeduct = new PointsDeductService($this->goodsList);
-        $GoodsDeduct->setGoodsPoints($maxPointsNumCount, $actualPointsNum);
-        // 积分抵扣总金额
-        $orderPointsMoney = helper::getArrayColumnSum($this->goodsList, 'points_money');
-        $this->orderData['points_money'] = helper::number2($orderPointsMoney);
-        // 积分抵扣总数量
-        $this->orderData['points_num'] = $actualPointsNum;
-        // 允许积分抵扣
-        $this->orderData['is_allow_points'] = true;
-        return true;
     }
 
     /**
@@ -210,44 +127,39 @@ class Order
      */
     private function getOrderData()
     {
-        // 系统支持的配送方式 (后台设置)
-        $deliveryType = SettingModel::getItem('store')['delivery_type'];
-        // 积分设置
-        $pointsSetting = SettingModel::getItem('points');
+        $time = time();
         return [
-            // 配送类型
-            'delivery' => $this->param['delivery'] > 0 ? $this->param['delivery'] : $deliveryType[0],
-            // 默认地址
-            'address' => $this->user['address_default'],
-            // 是否存在收货地址
-            'exist_address' => $this->user['address_id'] > 0,
-            // 配送费用
-            'express_price' => 0.00,
-            // 当前用户收货城市是否存在配送规则中
-            'intra_region' => true,
-            // 自提门店信息
-            'extract_shop' => [],
-            // 是否允许使用积分抵扣
-            'is_allow_points' => false,
-            // 是否使用积分抵扣
-            'is_use_points' => $this->param['is_use_points'],
-            // 积分抵扣金额
-            'points_money' => 0.00,
-            // 赠送的积分数量
-            'points_bonus' => 0,
+            // 设备信息
+            'serial_no' => $this->param['serial_no'],
             // 支付方式
-            'pay_type' => $this->param['pay_type'],
-            // 系统设置
-            'setting' => [
-                'delivery' => $deliveryType,     // 支持的配送方式
-                'points_name' => $pointsSetting['points_name'],      // 积分名称
-                'points_describe' => $pointsSetting['describe'],     // 积分说明
-            ],
-            // 记忆的自提联系方式
-            'last_extract' => UserService::getLastExtract($this->user['user_id']),
-            // todo: delete - 兼容处理
-            'deliverySetting' => $deliveryType,
+            'charge_port' => $this->param['charge_port'],
+            // 支付方式
+            'charge_times' => $this->param['charge_times'],
+            // 支付方式
+            'community_charge_price_id' => $this->param['price_id'],
+            // 时间
+            'createtime' => $time,
+            'updatetime' => $time,
         ];
+    }
+
+    /**
+     * 验证订单商品的状态
+     * @return bool
+     */
+    private function validateGoodsList()
+    {
+        // 判断设备是否可租
+        if (substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2) != "00") {
+            $this->error = "很抱歉，设备 [{$this->device['serial_no']}] 已下架";
+            return false;
+        }
+        // 设备是否和用户商户一致
+        if ($this->user['company_id'] != $this->device['company_id']) {
+            $this->error = "很抱歉，设备 [{$this->device['serial_no']}] 信息与用户信息不匹配";
+            return false;
+        }
+        return true;
     }
 
     /**

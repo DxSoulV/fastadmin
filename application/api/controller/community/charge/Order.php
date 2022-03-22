@@ -4,6 +4,8 @@ namespace app\api\controller\community\charge;
 
 use app\api\model\Cart as CartModel;
 use app\api\model\CommunityChargeOrder as OrderModel;
+use app\api\model\CommunityChargePrice as PriceModel;
+use app\api\model\CommunityChargeDevice as DeviceModel;
 use app\api\service\community\charge\Order as OrderServiceModel;
 use app\api\validate\community\charge\Order as OrderValidate;
 use app\common\controller\Api;
@@ -51,29 +53,34 @@ class Order extends Api
             'serial_no' => '',
             'charge_port' => 0,
             'charge_times' => 0,
+            'community_id' => 0,
         ]));
         // 表单验证
         if (!$this->validate->scene('communityCharge')->check($params)) {
             return $this->renderError($this->validate->getError());
         }
+        // 获取价格信息
+        $deviceModel = new DeviceModel;
+        $deviceDetail = $deviceModel->getDetail($params['serial_no']);
+        var_dump($deviceDetail);
         // 获取订单确认信息
-        $orderInfo = $OrderService->onCheckout($this->user);
-        if ($this->request->isGet()) {
-            return $this->renderSuccess($orderInfo);
-        }
-        // 订单结算提交
-        if ($OrderService->hasError()) {
-            return $this->renderError($OrderService->getError());
-        }
-        // 创建订单
-        if (!$OrderService->createOrder($orderInfo)) {
-            return $this->renderError($OrderService->getError() ?: '订单创建失败');
-        }
-        // 返回结算信息
-        return $this->renderSuccess([
-            'order_id' => $OrderService->model['id'],   // 订单id
-            'pay_type' => $params['pay_type'],  // 支付方式
-        ], ['success' => '支付成功', 'error' => '订单未支付']);
+//        $orderInfo = $OrderService->onCheckout($this->user, $deviceDetail);
+//        if ($this->request->isGet()) {
+//            return $this->renderSuccess($orderInfo);
+//        }
+//        // 订单结算提交
+//        if ($OrderService->hasError()) {
+//            return $this->renderError($OrderService->getError());
+//        }
+//        // 创建订单
+//        if (!$OrderService->createOrder($orderInfo)) {
+//            return $this->renderError($OrderService->getError() ?: '订单创建失败');
+//        }
+//        // 返回结算信息
+//        return $this->renderSuccess([
+//            'order_id' => $OrderService->model['id'],   // 订单id
+//            'pay_type' => $params['pay_type'],  // 支付方式
+//        ], ['success' => '支付成功', 'error' => '订单未支付']);
     }
 
     /**

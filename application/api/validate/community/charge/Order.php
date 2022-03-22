@@ -30,6 +30,13 @@ class Order extends Validate
             'require',
             'number',
             'gt' => 0
+        ],
+
+        // 小区id
+        'community_id' => [
+            'require',
+            'number',
+            'gt' => 0
         ]
 
     ];
@@ -39,7 +46,7 @@ class Order extends Validate
      * @var array
      */
     protected $scene = [
-        'communityCharge' => ['serial_no', 'charge_port', 'charge_times'],
+        'communityCharge' => ['serial_no', 'charge_port', 'charge_times', 'community_id'],
 //        'cart' => ['cart_ids'],
     ];
 
