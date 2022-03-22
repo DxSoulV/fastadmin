@@ -31,7 +31,7 @@ class Order
     private $user;
 
     // 订单结算设备
-    private $device;
+    private $device = null;
 
     // 错误信息
     protected $error;
@@ -157,14 +157,19 @@ class Order
      */
     private function validateGoodsList()
     {
+        // 判断设备是否存在
+        if ($this->device == null) {
+            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不存在";
+            return false;
+        }
         // 判断设备是否可租
         if (substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2) != "00") {
-            $this->error = "很抱歉，设备 [{$this->device['serial_no']}] 已下架";
+            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 已下架";
             return false;
         }
         // 设备是否和用户商户一致
         if ($this->user['company_id'] != $this->device['company_id']) {
-            $this->error = "很抱歉，设备 [{$this->device['serial_no']}] 信息与用户信息不匹配";
+            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 信息与用户信息不匹配";
             return false;
         }
         return true;
