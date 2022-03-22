@@ -196,10 +196,10 @@ class Order
     private function setOrderPayPrice()
     {
         // 订单需要的电力数
-        $this->orderData['power_num'] = $this->orderData['charge_times'] * (60 / $this->orderData['charge_time_unit']);
+        $this->orderData['power_num'] = helper::bcdiv($this->orderData['charge_times'] * 60, $this->device['price']['time_unit']);
         // 计算用户是否需要购买电力
         $powerNumberNeedBuy = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
-        $this->orderData['pay_price'] = helper::bcmul($powerNumberNeedBuy, $this->device['price']['price_unit']);
+        $this->orderData['pay_price'] = helper::bcmul(helper::bcdiv($powerNumberNeedBuy, $this->device['price']['time_unit']), $this->orderData['charge_price_unit']);
     }
 
     /**
