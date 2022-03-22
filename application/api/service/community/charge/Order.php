@@ -115,12 +115,10 @@ class Order
     {
         // 整理订单数据
         $this->orderData = $this->getOrderData();
-        // 验证商品状态, 是否允许购买
+        // 验证设备是否允许租用
         $this->validateGoodsList();
-        // 设置订单商品总金额(不含优惠折扣)
-        $this->setOrderTotalPrice();
-        // 计算订单商品的实际付款金额
-        $this->setOrderGoodsPayPrice();
+        // 设置订单商品价格
+        $this->setOrderPriceInfo();
         // 计算订单最终金额
         $this->setOrderPayPrice();
         // 返回订单数据
@@ -182,33 +180,23 @@ class Order
     }
 
     /**
+     * 设置订单的价格信息
+     */
+    private function setOrderPriceInfo()
+    {
+        // 订单商品的总金额(不含优惠券折扣)
+        $this->orderData['community_charge_price_id'] = $this->device['price']['id'];
+        $this->orderData['charge_time_unit'] = $this->device['price']['time_unit'] * $this->device['price']['time_num'];
+        $this->orderData['charge_price_unit'] = bcmul($this->device['price']['price_unit'], $this->device['price']['price_num'], 2);
+    }
+
+    /**
      * 设置订单的实际支付金额(含配送费)
      */
     private function setOrderPayPrice()
     {
         // 订单金额(含优惠折扣)
-        $this->orderData['order_price'] = helper::number2(helper::getArrayColumnSum($this->goodsList, 'total_pay_price'));
-        // 订单实付款金额(订单金额 + 运费)
-        $this->orderData['order_pay_price'] = helper::number2(helper::bcadd($this->orderData['order_price'], $this->orderData['express_price']));
-    }
-
-    /**
-     * 计算订单商品的实际付款金额
-     * @return bool
-     */
-    private function setOrderGoodsPayPrice()
-    {
-        // 商品总价 - 优惠抵扣
-        foreach ($this->goodsList as &$goods) {
-            // 减去优惠券抵扣金额
-            $value = helper::bcsub($goods['total_price'], $goods['coupon_money']);
-            // 减去积分抵扣金额
-            if ($this->orderData['is_allow_points'] && $this->orderData['is_use_points']) {
-                $value = helper::bcsub($value, $goods['points_money']);
-            }
-            $goods['total_pay_price'] = helper::number2($value);
-        }
-        return true;
+        $this->orderData['power_num'] = helper::number2(helper::getArrayColumnSum($this->goodsList, 'total_pay_price'));
     }
 
     /**
