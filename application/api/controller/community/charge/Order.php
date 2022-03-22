@@ -72,6 +72,7 @@ class Order extends Api
         if(helper::bccomp($orderInfo['pay_price'], 0, 2) == -1) {
             $this->error("电力余额不足，请先充值", $orderInfo, -1);
         }
+        return $this->renderSuccess($orderInfo);
 //        // 订单结算提交
 //        if ($OrderService->hasError()) {
 //            return $this->error($OrderService->getError());
