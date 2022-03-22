@@ -141,12 +141,12 @@ class Order
         return [
             // 设备信息
             'serial_no' => $this->param['serial_no'],
-            // 支付方式
+            // 充电端口
             'charge_port' => $this->param['charge_port'],
-            // 支付方式
+            // 充电时长
             'charge_times' => $this->param['charge_times'],
-            // 支付方式
-            'community_charge_price_id' => $this->param['price_id'],
+            // 小区Id
+            'community_id' => $this->param['community_id'],
             // 时间
             'createtime' => $time,
             'updatetime' => $time,
