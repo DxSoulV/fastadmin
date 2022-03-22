@@ -199,7 +199,7 @@ class Order
         $this->orderData['power_num'] = $this->orderData['charge_times'] * (60 / $this->orderData['charge_time_unit']);
         // 计算用户是否需要购买电力
         $powerNumberNeedBuy = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
-        $this->orderData['pay_price'] = helper::bcdiv($powerNumberNeedBuy, $this->device['price']['price_unit']);
+        $this->orderData['pay_price'] = helper::bcmul($powerNumberNeedBuy, $this->device['price']['price_unit']);
     }
 
     /**
