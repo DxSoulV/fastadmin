@@ -62,12 +62,11 @@ class Order extends Api
         // 获取价格信息
         $deviceModel = new DeviceModel;
         $deviceDetail = $deviceModel->getDetail($params['serial_no']);
-        var_dump($deviceDetail);
         // 获取订单确认信息
-//        $orderInfo = $OrderService->onCheckout($this->user, $deviceDetail);
-//        if ($this->request->isGet()) {
-//            return $this->renderSuccess($orderInfo);
-//        }
+        $orderInfo = $OrderService->onCheckout($this->user, $deviceDetail);
+        if ($this->request->isGet()) {
+            return $this->renderSuccess($orderInfo);
+        }
 //        // 订单结算提交
 //        if ($OrderService->hasError()) {
 //            return $this->error($OrderService->getError());
