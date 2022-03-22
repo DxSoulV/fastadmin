@@ -157,11 +157,6 @@ class Order
      */
     private function validateGoodsList()
     {
-        // 判断设备是否存在
-        if ($this->device == null) {
-            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不存在";
-            return false;
-        }
         // 判断设备是否可租
         if (substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2) != "00") {
             $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 已下架";
