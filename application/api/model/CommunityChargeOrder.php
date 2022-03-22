@@ -6,7 +6,7 @@ use app\api\model\Users as UserModel;
 use app\api\service\order\PaySuccess;
 use app\api\service\Payment as PaymentService;
 use app\api\service\order\source\Factory as OrderSourceFactory;
-use app\common\model\Order as OrderModel;
+use app\common\model\CommunityChargeOrder as OrderModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\Status as OrderStatusEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
