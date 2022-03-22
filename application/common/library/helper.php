@@ -61,7 +61,7 @@ class helper
     public static function number2($number, $isMinimum = false, $minimum = 0.01)
     {
         $isMinimum && $number = max($minimum, $number);
-        return sprintf('%.2f', $number);
+        return round(sprintf('%.2f', $number), 2);
     }
 
     public static function getArrayItemByColumn($array, $column, $value)
@@ -96,22 +96,22 @@ class helper
 
     public static function bcsub($leftOperand, $rightOperand, $scale = 2)
     {
-        return \bcsub($leftOperand, $rightOperand, $scale);
+        return round(\bcsub($leftOperand, $rightOperand, $scale), $scale);
     }
 
     public static function bcadd($leftOperand, $rightOperand, $scale = 2)
     {
-        return \bcadd($leftOperand, $rightOperand, $scale);
+        return round(\bcadd($leftOperand, $rightOperand, $scale), $scale);
     }
 
     public static function bcmul($leftOperand, $rightOperand, $scale = 2)
     {
-        return \bcmul($leftOperand, $rightOperand, $scale);
+        return round(\bcmul($leftOperand, $rightOperand, $scale), $scale);
     }
 
     public static function bcdiv($leftOperand, $rightOperand, $scale = 2)
     {
-        return \bcdiv($leftOperand, $rightOperand, $scale);
+        return round(\bcdiv($leftOperand, $rightOperand, $scale), $scale);
     }
 
     public static function bccomp($leftOperand, $rightOperand, $scale = 2)
