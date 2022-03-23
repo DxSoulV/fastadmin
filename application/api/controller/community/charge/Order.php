@@ -78,7 +78,7 @@ class Order extends Api
         }
         // 创建订单
         if (!$OrderService->createOrder($orderInfo)) {
-            return $this->error($OrderService->getError() ?: '订单创建失败', null, $OrderService->getErrorCode());
+            return $this->error($OrderService->getError() ?: '订单创建失败', $orderInfo, $OrderService->getErrorCode());
         }
 //        // 返回结算信息
 //        return $this->renderSuccess([
