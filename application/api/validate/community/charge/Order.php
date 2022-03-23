@@ -46,7 +46,7 @@ class Order extends Validate
      * @var array
      */
     protected $scene = [
-        'communityCharge' => ['serial_no', 'charge_port', 'charge_times', 'community_id'],
+        'communityCharge' => ['serial_no', 'charge_port', 'charge_times'],
 //        'cart' => ['cart_ids'],
     ];
 
