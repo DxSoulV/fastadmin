@@ -286,8 +286,8 @@ class Order
     private function validateOrderForm(&$order)
     {
         // 判断用户电力余额是否足够
-        if (helper::bccomp($order['pay_power_num'], 0) == 1) {
-            $this->error = '您的电力余额，请先充值电力';
+        if ($order['buy_power_num'] > 0) {
+            $this->error = '您的电力余额不足，请先充值电力';
             $this->errorCode = -1;
             return false;
         }
