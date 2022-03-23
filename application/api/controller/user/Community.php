@@ -72,7 +72,8 @@ class Community extends Api
     public function associate($community_id)
     {
         if ($this->model->associate($this->user, $community_id)) {
-            return $this->renderSuccess([], '添加成功');
+            $list = $this->model->getList($this->user['id']);
+            return $this->renderSuccess(compact('list'), '添加成功');
         }
         return $this->error($this->model->getError() ?: '添加失败');
     }
@@ -87,7 +88,8 @@ class Community extends Api
     {
         $result = $this->model->unassociate($this->user, $community_id);
         if ($result) {
-            return $this->renderSuccess([], '移除成功');
+            $list = $this->model->getList($this->user['id']);
+            return $this->renderSuccess(compact('list'), '移除成功');
         } else if ($result === 0) {
             return $this->error('常用小区不存在');
         }

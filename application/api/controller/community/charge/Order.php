@@ -80,16 +80,16 @@ class Order extends Api
         if(helper::bccomp($orderInfo['pay_price'], 0, 2) == 1) {
             $this->error("电力余额不足，请先充值", $orderInfo, -1);
         }
-        return $this->renderSuccess($orderInfo);
-//        // 创建订单
-//        if (!$OrderService->createOrder($orderInfo)) {
-//            return $this->error($OrderService->getError() ?: '订单创建失败');
-//        }
+        // 创建订单
+        if (!$OrderService->createOrder($orderInfo)) {
+            return $this->error($OrderService->getError() ?: '订单创建失败', null, $OrderService->getErrorCode());
+        }
 //        // 返回结算信息
 //        return $this->renderSuccess([
 //            'order_id' => $OrderService->model['id'],   // 订单id
 //            'pay_type' => $params['pay_type'],  // 支付方式
 //        ], ['success' => '支付成功', 'error' => '订单未支付']);
+        return $this->renderSuccess($orderInfo);
     }
 
     /**

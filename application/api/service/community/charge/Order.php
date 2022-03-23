@@ -33,6 +33,9 @@ class Order
     // 订单结算设备
     private $device = null;
 
+    // 错误代码
+    protected $errorCode = 0;
+
     // 错误信息
     protected $error;
 
@@ -195,11 +198,14 @@ class Order
      */
     private function setOrderPayPrice()
     {
-        // 订单需要的电力数
-        $this->orderData['power_num'] = $this->orderData['charge_times'] * 60 / $this->device['price']['time_unit'];
-        // 计算用户是否需要购买电力
+        // 计时数量
+        $chargeTimeNum = helper::bcdiv($this->orderData['charge_times'] * 60, $this->orderData['charge_time_unit']);
+        // 订单费用
+        $this->orderData['pay_price'] = helper::bcmul($chargeTimeNum, $this->orderData['charge_price_unit']);
+        // 订单电力
+        $this->orderData['power_num'] = ceil($this->orderData['pay_price'] / 0.1);
+        // 用户需要购买电力，如果0，则无需购买
         $this->orderData['pay_power_num'] = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
-        $this->orderData['pay_price'] = helper::bcmul(helper::bcdiv($this->orderData['pay_power_num'], $this->device['price']['time_num']), $this->orderData['charge_price_unit']);
     }
 
     /**
@@ -211,7 +217,7 @@ class Order
     public function createOrder($order)
     {
         // 表单验证
-        if (!$this->validateOrderForm($order, $this->param['linkman'], $this->param['phone'])) {
+        if (!$this->validateOrderForm($order)) {
             return false;
         }
         // 创建新的订单
@@ -249,13 +255,8 @@ class Order
         $this->saveOrderGoods($order);
         // 更新商品库存 (针对下单减库存的商品)
         $this->updateGoodsStockNum($order);
-        // 设置优惠券使用状态
-        UserCouponModel::setIsUse($this->param['coupon_id']);
         // 积分抵扣情况下扣除用户积分
-        if ($order['is_allow_points'] && $order['is_use_points'] && $order['points_num'] > 0) {
-            $describe = "用户消费：{$this->model['order_no']}";
-            $this->user->setIncPoints(-$order['points_num'], $describe);
-        }
+        $this->user->setIncPoints(-$order['points_num'], $describe);
         // 获取订单详情
         $detail = OrderModel::getUserOrderDetail($this->model['order_id'], $this->user['user_id']);
         // 记录分销商订单
@@ -282,30 +283,13 @@ class Order
      * @param string $phone 联系电话
      * @return bool
      */
-    private function validateOrderForm(&$order, $linkman, $phone)
+    private function validateOrderForm(&$order)
     {
-        if ($order['delivery'] == DeliveryTypeEnum::EXPRESS) {
-            if (empty($order['address'])) {
-                $this->error = '您还没有选择配送地址';
-                return false;
-            }
-        }
-        if ($order['delivery'] == DeliveryTypeEnum::EXTRACT) {
-            if (empty($order['extract_shop'])) {
-                $this->error = '您还没有选择自提门店';
-                return false;
-            }
-            if (empty($linkman) || empty($phone)) {
-                $this->error = '您还没有填写联系人和电话';
-                return false;
-            }
-        }
-        // 余额支付时判断用户余额是否足够
-        if ($order['pay_type'] == PayTypeEnum::BALANCE) {
-            if ($this->user['balance'] < $order['order_pay_price']) {
-                $this->error = '您的余额不足，无法使用余额支付';
-                return false;
-            }
+        // 判断用户电力余额是否足够
+        if (helper::bccomp($order['pay_power_num'], 0) == 1) {
+            $this->error = '您的电力余额，请先充值电力';
+            $this->errorCode = -1;
+            return false;
         }
         return true;
     }
@@ -364,6 +348,15 @@ class Order
     public function getError()
     {
         return $this->error ?: '';
+    }
+
+    /**
+     * 获取错误代码
+     * @return mixed
+     */
+    public function getErrorCode()
+    {
+        return $this->errorCode;
     }
 
     /**
