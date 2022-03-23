@@ -201,11 +201,11 @@ class Order
         // 计时数量
         $chargeTimeNum = helper::bcdiv($this->orderData['charge_times'] * 60, $this->orderData['charge_time_unit']);
         // 订单费用
-        $this->orderData['pay_price'] = helper::bcmul($chargeTimeNum, $this->orderData['charge_price_unit']);
+        $payPrice = helper::bcmul($chargeTimeNum, $this->orderData['charge_price_unit']);
         // 订单电力
-        $this->orderData['power_num'] = ceil($this->orderData['pay_price'] / 0.1);
+        $this->orderData['power_num'] = ceil($payPrice / 0.1);
         // 用户需要购买电力，如果0，则无需购买
-        $this->orderData['pay_power_num'] = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
+        $this->orderData['buy_power_num'] = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
     }
 
     /**
