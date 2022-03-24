@@ -8,7 +8,7 @@ use app\api\model\User as UserModel;
 use app\api\model\sharing\Order as OrderModel;
 use app\api\model\sharing\Goods as GoodsModel;
 use app\api\model\sharing\Active as ActiveModel;
-use app\api\model\user\BalanceLog as BalanceLogModel;
+use app\api\model\user\PowersLog as BalanceLogModel;
 use app\api\model\WxappPrepayId as WxappPrepayIdModel;
 
 use app\common\enum\user\balanceLog\Scene as SceneEnum;

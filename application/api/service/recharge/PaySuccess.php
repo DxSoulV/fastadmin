@@ -6,7 +6,7 @@ use app\api\service\Basics;
 use app\api\model\User as UserModel;
 use app\api\model\recharge\Order as OrderModel;
 use app\api\model\WxappPrepayId as WxappPrepayIdModel;
-use app\api\model\user\BalanceLog as BalanceLogModel;
+use app\api\model\user\PowersLog as BalanceLogModel;
 
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
