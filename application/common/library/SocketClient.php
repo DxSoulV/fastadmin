@@ -47,7 +47,7 @@ class SocketClient
      * 设置/获取服务端地址
      * @param array $address_array
      */
-    public static function config(array $address_array = [])
+    public function config(array $address_array = [])
     {
         if(!empty($address_array))
         {

@@ -15,6 +15,9 @@ class OrderType extends EnumBasics
     // 拼团订单
     const SHARING = 20;
 
+    // 充电
+    const CHARGE = 100;
+
     // 余额充值
     const RECHARGE = 100;
 

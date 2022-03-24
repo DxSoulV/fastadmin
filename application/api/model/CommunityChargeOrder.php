@@ -3,7 +3,7 @@
 namespace app\api\model;
 
 use app\api\model\Users as UserModel;
-use app\api\service\order\PaySuccess;
+use app\api\service\community\charge\PaySuccess;
 use app\api\service\Payment as PaymentService;
 use app\api\service\order\source\Factory as OrderSourceFactory;
 use app\common\model\CommunityChargeOrder as OrderModel;
@@ -302,11 +302,8 @@ class CommunityChargeOrder extends OrderModel
     public static function getUserOrderDetail($order_id, $user_id)
     {
         if (!$order = self::get([
-            'order_id' => $order_id,
-            'user_id' => $user_id,
-        ], [
-            'goods' => ['image', 'goods', 'refund'],
-            'address', 'express', 'extract_shop'
+            'id' => $order_id,
+            'users_id' => $user_id,
         ])
         ) {
             throw new BaseException(['msg' => '订单不存在']);

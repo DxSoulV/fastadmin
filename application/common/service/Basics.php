@@ -7,8 +7,11 @@ class Basics
     // 错误信息
     protected $error;
 
-    // 当前小程序id
-    protected $wxappId;
+    // 错误码
+    protected $errorCode = 0;
+
+    // 所属企业id
+    protected $companyId;
 
     /**
      * 获取错误信息
@@ -17,6 +20,15 @@ class Basics
     public function getError()
     {
         return $this->error;
+    }
+
+    /**
+     * 获取错误码
+     * @return mixed
+     */
+    public function getErrorCode()
+    {
+        return $this->errorCode;
     }
 
     /**

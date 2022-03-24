@@ -155,4 +155,44 @@ class Users extends BaseModel
         return $this->setInc('points', $points);
     }
 
+
+
+    /**
+     * 扣除用户的可用电力
+     * @param $powers
+     * @param $describe
+     * @return int|true
+     * @throws \think\Exception
+     */
+    public function setIncPowers($powers, $describe)
+    {
+        // 用户电力变动明细
+        PowersLogModel::add([
+            'users_id' => $this['users_id'],
+            'value' => $powers,
+            'describe' => $describe,
+        ]);
+        // 更新用户电力
+        return $this->setInc('powers', $powers);
+    }
+
+    /**
+     * 扣除用户的可用电力
+     * @param $powers
+     * @param $describe
+     * @return int|true
+     * @throws \think\Exception
+     */
+    public function setDecPowers($powers, $describe)
+    {
+        // 用户电力变动明细
+        PowersLogModel::add([
+            'users_id' => $this['id'],
+            'value' => -$powers,
+            'describe' => $describe,
+        ]);
+        // 更新用户电力
+        return $this->setDec('powers', $powers);
+    }
+
 }

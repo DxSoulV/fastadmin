@@ -54,7 +54,6 @@ class Order extends Api
             'serial_no' => '',
             'charge_port' => 0,
             'charge_times' => 0,
-            'community_id' => 0,
         ]));
         // 表单验证
         if (!$this->validate->scene('communityCharge')->check($params)) {

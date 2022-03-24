@@ -12,6 +12,7 @@ use app\api\service\Payment as PaymentService;
 use app\common\library\helper;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
+use app\common\enum\community\charge\OrderStatus as OrderStatusEnum;
 use app\common\exception\BaseException;
 
 /**
@@ -119,7 +120,7 @@ class Order
         // 整理订单数据
         $this->orderData = $this->getOrderData();
         // 验证设备是否允许租用
-        $this->validateGoodsList();
+        $this->validateDeviceStatus();
         // 设置订单商品价格
         $this->setOrderPriceInfo();
         // 计算订单最终金额
@@ -147,7 +148,9 @@ class Order
             // 充电时长
             'charge_times' => $this->param['charge_times'],
             // 小区Id
-            'community_id' => $this->param['community_id'],
+            'community_id' => $this->device['community_id'],
+            // 小区Id
+            'company_id' => $this->device['company_id'],
             // 时间
             'createtime' => $time,
             'updatetime' => $time,
@@ -155,14 +158,14 @@ class Order
     }
 
     /**
-     * 验证订单商品的状态
+     * 验证设备的状态
      * @return bool
      */
-    private function validateGoodsList()
+    private function validateDeviceStatus()
     {
         // 判断设备是否可租
         if (substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2) != "00") {
-            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 已下架";
+            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不可租";
             return false;
         }
         // 设备是否和用户商户一致
@@ -220,13 +223,14 @@ class Order
         if (!$this->validateOrderForm($order)) {
             return false;
         }
+//        $status = $this->model->transaction(function () use ($order) {
+//            // 创建订单事件
+//            return $this->createOrderEvent($order);
+//        });
         // 创建新的订单
-        $status = $this->model->transaction(function () use ($order) {
-            // 创建订单事件
-            return $this->createOrderEvent($order);
-        });
+        $status = $this->createOrderEvent($order);
         // 余额支付标记订单已支付
-        if ($status && $order['pay_type'] == PayTypeEnum::BALANCE) {
+        if ($status) {
             return $this->model->onPaymentByBalance($this->model['order_no']);
         }
         return $status;
@@ -243,26 +247,7 @@ class Order
     private function createOrderEvent($order)
     {
         // 新增订单记录
-        $status = $this->add($order, $this->param['remark']);
-        if ($order['delivery'] == DeliveryTypeEnum::EXPRESS) {
-            // 记录收货地址
-            $this->saveOrderAddress($order['address']);
-        } elseif ($order['delivery'] == DeliveryTypeEnum::EXTRACT) {
-            // 记录自提信息
-            $this->saveOrderExtract($this->param['linkman'], $this->param['phone']);
-        }
-        // 保存订单商品信息
-        $this->saveOrderGoods($order);
-        // 更新商品库存 (针对下单减库存的商品)
-        $this->updateGoodsStockNum($order);
-        // 积分抵扣情况下扣除用户积分
-        $this->user->setIncPoints(-$order['points_num'], $describe);
-        // 获取订单详情
-        $detail = OrderModel::getUserOrderDetail($this->model['order_id'], $this->user['user_id']);
-        // 记录分销商订单
-        $detail['referee_id'] = $this->getParam()['referee_id'];
-        $this->checkoutRule['is_dealer'] && DealerOrderModel::createOrder($detail);
-        return $status;
+        return $this->add($order);
     }
 
     /**
@@ -307,26 +292,27 @@ class Order
     /**
      * 新增订单记录
      * @param $order
-     * @param string $remark
      * @return false|int
      */
-    private function add($order, $remark = '')
+    private function add($order)
     {
-        // 当前订单是否存在和使用积分抵扣
-        $isExistPointsDeduction = $this->isExistPointsDeduction($order);
         // 订单数据
+        $time = time();
         $data = [
             'users_id' => $this->user['id'],
             'order_no' => $this->model->orderNo(),
-            'total_price' => $order['order_total_price'],
-            'order_price' => $order['order_price'],
-            'pay_price' => $order['order_pay_price'],
-            'pay_type' => $order['pay_type'],
-            'buyer_remark' => trim($remark),
-            'order_source' => $this->orderSource['source'],
-            'order_source_id' => $this->orderSource['source_id'],
-            'points_bonus' => $order['points_bonus'],
-            'company_id' => $this->company_id,
+            'serial_no' => $order['serial_no'],
+            'charge_port' => $order['charge_port'],
+            'charge_time_unit' => $order['charge_time_unit'],
+            'charge_price_unit' => $order['charge_price_unit'],
+            'charge_times' => $order['charge_times'],
+            'power_num' => $order['power_num'],
+            'step' => OrderStatusEnum::ORDER_SUBMITTED,
+            'community_charge_price_id' => $order['community_charge_price_id'],
+            'community_id' => $order['community_id'],
+            'company_id' => $order['company_id'],
+            'createtime' => $time,
+            'updatetime' => $time,
         ];
         // 保存订单记录
         return $this->model->save($data);
