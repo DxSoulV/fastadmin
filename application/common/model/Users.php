@@ -3,6 +3,7 @@
 namespace app\common\model;
 
 use app\common\model\user\PointsLog as PointsLogModel;
+use app\common\model\user\PowersLog as PowersLogModel;
 
 /**
  * 用户模型类
