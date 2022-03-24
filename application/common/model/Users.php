@@ -168,7 +168,7 @@ class Users extends BaseModel
     {
         // 用户电力变动明细
         PowersLogModel::add([
-            'users_id' => $this['users_id'],
+            'users_id' => $this['id'],
             'value' => $powers,
             'describe' => $describe,
         ]);
