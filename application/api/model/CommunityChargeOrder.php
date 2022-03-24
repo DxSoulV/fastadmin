@@ -42,7 +42,7 @@ class CommunityChargeOrder extends OrderModel
      */
     public static function getPayDetail($orderNo)
     {
-        return self::get(['order_no' => $orderNo, 'pay_status' => OrderStatus::ORDER_SUBMITTED, 'deletetime' => ['IS', 'NULL']]);
+        return self::get(['order_no' => $orderNo, 'pay_status' => OrderStatus::ORDER_SUBMITTED]);
     }
 
     /**
