@@ -6,6 +6,7 @@ use app\api\model\Users as UserModel;
 use app\api\service\community\charge\PaySuccess;
 use app\api\service\Payment as PaymentService;
 use app\api\service\order\source\Factory as OrderSourceFactory;
+use app\common\enum\community\charge\OrderStatus;
 use app\common\model\CommunityChargeOrder as OrderModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\Status as OrderStatusEnum;
@@ -41,7 +42,7 @@ class CommunityChargeOrder extends OrderModel
      */
     public static function getPayDetail($orderNo)
     {
-        return self::get(['order_no' => $orderNo, 'pay_status' => 10, 'is_delete' => 0], ['goods', 'user']);
+        return self::get(['order_no' => $orderNo, 'pay_status' => OrderStatus::ORDER_SUBMITTED, 'deletetime IS NULL']);
     }
 
     /**
