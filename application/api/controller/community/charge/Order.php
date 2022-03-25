@@ -79,12 +79,10 @@ class Order extends Api
         if (!$OrderService->createOrder($orderInfo)) {
             return $this->error($OrderService->getError() ?: '订单创建失败', $orderInfo, $OrderService->getErrorCode());
         }
-//        // 返回结算信息
-//        return $this->renderSuccess([
-//            'order_id' => $OrderService->model['id'],   // 订单id
-//            'pay_type' => $params['pay_type'],  // 支付方式
-//        ], ['success' => '支付成功', 'error' => '订单未支付']);
-        return $this->renderSuccess($orderInfo);
+        // 返回结算信息
+        return $this->renderSuccess([
+            'order_no' => $OrderService->model['order_no'],   // 订单号
+        ], '操作成功');
     }
 
     /**
