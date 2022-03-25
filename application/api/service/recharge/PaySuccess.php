@@ -31,7 +31,7 @@ class PaySuccess extends Basics
     {
         // 实例化订单模型
         $this->model = OrderModel::getPayDetail($orderNo);
-        $this->wxappId = $this->model['wxapp_id'];
+        $this->companyId = $this->model['company_id'];
         // 获取用户信息
         $this->user = UserModel::detail($this->model['users_id']);
     }

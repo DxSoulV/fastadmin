@@ -25,7 +25,7 @@ class Order extends OrderModel
      * @var array
      */
     protected $hidden = [
-        'wxapp_id',
+        'company_id',
     ];
 
     /**
@@ -109,14 +109,18 @@ class Order extends OrderModel
      */
     private function getOrderData($user, $rechargeType, $planId, $customMoney)
     {
+        $time = time();
         // 订单信息
         $data = [
             'order' => [
                 'users_id' => $user['id'],
                 'order_no' => 'RC' . OrderService::createOrderNo(),
                 'recharge_type' => $rechargeType,
+                'pay_status' => PayStatusEnum::PENDING,
                 'donate_powers' => 0,
                 'company_id' => self::$company_id,
+                'createtime' => $time,
+                'updatetime' => $time
             ],
             'plan' => []    // 订单套餐快照
         ];
