@@ -124,15 +124,14 @@ class WxPay extends WxBase
         // 记录日志
         $this->doLogs($xml);
         $this->doLogs($data);
+        // 小程序配置信息
+        $wxapp_id = WxappModel::getMappingWxappId(['app_id' => $data['appid']]);
+        $wxConfig = WxappModel::getWxappCache($wxapp_id);
         // 实例化订单模型
-
-        $model = $this->getOrderModel($data['out_trade_no'], $data['attach'], $data['appid']);
+        $model = $this->getOrderModel($data['out_trade_no'], $data['attach'], $wxConfig['company_id']);
         // 订单信息
         $order = $model->getOrderInfo();
         empty($order) && $this->returnCode(false, '订单不存在');
-        // 小程序配置信息
-        $wxapp_id = WxappModel::getMappingWxappId(['app_id' => $data['app_id']]);
-        $wxConfig = WxappModel::getWxappCache($wxapp_id);
         // 设置支付秘钥
         $this->config['apikey'] = $wxConfig['apikey'];
         // 保存微信服务器返回的签名sign
@@ -271,12 +270,12 @@ class WxPay extends WxBase
      * @param null $attach
      * @return mixed
      */
-    private function getOrderModel($orderNo, $attach = null, $app_id = "")
+    private function getOrderModel($orderNo, $attach = null, $company_id = "")
     {
         $attach = json_decode($attach, true);
         // 判断订单类型返回对应的订单模型
         $model = $this->modelClass[$attach['order_type']];
-        return new $model($orderNo, $app_id);
+        return new $model($orderNo, $company_id);
     }
 
     /**

@@ -29,13 +29,11 @@ class PaySuccess extends Basics
      * @param $orderNo
      * @throws \think\exception\DbException
      */
-    public function __construct($orderNo, $app_id = "")
+    public function __construct($orderNo, $company_id = "")
     {
         // 设置company id, 避免BaseModel无法获取company id报错
-        if(!empty($app_id)) {
-            Wxapp::getMappingWxappId(['app_id' => $app_id]);
-            $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
-            OrderModel::setCompanyId($wxapp_arr['company_id']);
+        if(!empty($company_id)) {
+            OrderModel::setCompanyId($company_id);
         }
         // 实例化订单模型
         $this->model = OrderModel::getPayDetail($orderNo);
