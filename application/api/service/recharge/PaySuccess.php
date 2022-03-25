@@ -3,7 +3,7 @@
 namespace app\api\service\recharge;
 
 use app\api\service\Basics;
-use app\api\model\User as UserModel;
+use app\api\model\Users as UserModel;
 use app\api\model\recharge\Order as OrderModel;
 use app\api\model\WxappPrepayId as WxappPrepayIdModel;
 use app\api\model\user\PowersLog as BalanceLogModel;
