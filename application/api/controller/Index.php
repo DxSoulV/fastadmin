@@ -28,7 +28,7 @@ class Index extends Api
     {
         $address_array = ["tcp://127.0.0.1:9898"];
         $sockClient = SocketClient::instance("socktest");
-        SocketClient::config($address_array);
+        $sockClient->config($address_array);
         $params = $this->request->param();
         if(empty($params)) {
             $params['command'] = "charge.start";
