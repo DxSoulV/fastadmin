@@ -17,7 +17,7 @@ use Redis;
  */
 class BaseModel extends Model
 {
-    public static $redis;
+    public static $redis = null;
     public static $wxapp_id;
     public static $company_id = 0;
     public static $base_url;
@@ -31,14 +31,22 @@ class BaseModel extends Model
     {
         parent::init();
         // 初始化redis
-        self::$redis = new Redis();
-        self::$redis -> pconnect("127.0.0.1");
+        self::redis_init();
         // 获取当前域名
         self::$base_url = base_url();
         // 后期静态绑定company_id
         self::bindCompanyId();
         // 后期静态绑定wxapp_id
 //        self::bindWxappId();
+    }
+
+    public static function redis_init()
+    {
+        // 初始化redis
+        if(self::$redis == null) {
+            self::$redis = new Redis();
+            self::$redis -> pconnect("127.0.0.1");
+        }
     }
 
     /**
