@@ -19,7 +19,7 @@ return [
 
     // 订单支付成功行为管理
     'community_charge_order_pay_success' => [
-        'app\\api\\behavior\\order\\PaySuccess'
+        'app\\api\\behavior\\community\\charge\\order\\PaySuccess'
     ],
 
 ];

@@ -102,7 +102,7 @@ class PaySuccess
     private function onChargeEvent()
     {
         // 给设备发送充电指令 todo: to be done
-        (new DeviceService)->charge($this->order, $this->orderType);
+//        (new DeviceService)->charge($this->order, $this->orderType);
     }
 
     /**
