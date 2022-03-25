@@ -26,13 +26,17 @@ class Index extends Api
 
     public function socktest()
     {
-        $address_array = ["tcp://127.0.0.1:8288"];
+        $address_array = ["tcp://127.0.0.1:9898"];
         $sockClient = SocketClient::instance("socktest");
         SocketClient::config($address_array);
         $params = $this->request->param();
         if(empty($params)) {
-            $params['command'] = "startpower";
-            $params['serialNo'] = "0002123123132131";
+            $params['command'] = "charge.start";
+            $params['serial_no'] = "3b37ab04";
+            $params['message_id'] = 96;
+            $params['order_no'] = "20220324102100562022032410210056";
+            $params['port_num'] = 2;
+            $params['charge_times'] = 2;
         }
         try {
             $return = $sockClient->boxcall($params);
