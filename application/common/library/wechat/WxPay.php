@@ -126,7 +126,7 @@ class WxPay extends WxBase
         $this->doLogs($data);
         // 实例化订单模型
 
-        $model = $this->getOrderModel($data['out_trade_no'], $data['attach'], $data['app_id']);
+        $model = $this->getOrderModel($data['out_trade_no'], $data['attach'], $data['appid']);
         // 订单信息
         $order = $model->getOrderInfo();
         empty($order) && $this->returnCode(false, '订单不存在');
