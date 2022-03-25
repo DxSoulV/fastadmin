@@ -111,6 +111,7 @@ class BaseModel extends Model
     {
         $request = Request::instance();
         $param = $request->param();
+        var_dump($param);
         if(key_exists('app_id', $param)) {
             self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $param['app_id']]);
             $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
