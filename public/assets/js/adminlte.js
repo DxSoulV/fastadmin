@@ -63,9 +63,9 @@ $.AdminLTE.options = {
     //choose to enable the plugin, make sure you load the script
     //before AdminLTE's app.js
     enableFastclick: false,
-    //Control Sidebar Tree views
+    //Device Sidebar Tree views
     enableControlTreeView: true,
-    //Control Sidebar Options
+    //Device Sidebar Options
     enableControlSidebar: true,
     controlSidebarOptions: {
         //Which button should trigger the open/close event

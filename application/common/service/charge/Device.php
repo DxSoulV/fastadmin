@@ -10,7 +10,7 @@ use app\common\model\Users as UserModel;
  * Class Complete
  * @package app\common\service\charge
  */
-class Control
+class Device
 {
     /* @var array $addressArray socket address */
     private $addressArray = ["tcp://127.0.0.1:8298"];
@@ -20,11 +20,11 @@ class Control
 
     /**
      * 构造方法
-     * Control constructor.
+     * Device constructor.
      */
     public function __construct()
     {
-        $this->socketClient = SocketClient::instance("ChargeControl");
+        $this->socketClient = SocketClient::instance("ChargeDeviceControl");
         $this->socketClient->config($this->addressArray);
     }
 
@@ -39,7 +39,12 @@ class Control
      */
     public function charge($order)
     {
+        $params['command'] = "charge.start";
         $params['serial_no'] = $order['serial_no'];
+        $params['message_id'] = 96;
+        $params['order_no'] = $order['serial_no'].$order['serial_no'];
+        $params['port_num'] = $order['port_num'];
+        $params['charge_times'] = $order['charge_times'];
         $return = $this->socketClient->boxcall($params);
         if($return['code']==1) {
             $this->success($return['msg']);

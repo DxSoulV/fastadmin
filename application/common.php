@@ -4,6 +4,7 @@
 
 use Symfony\Component\VarExporter\VarExporter;
 use think\exception\HttpResponseException;
+use think\Log;
 use think\Response;
 use think\Request;
 
@@ -433,21 +434,21 @@ if (!function_exists('check_cors_request')) {
             $domainArr = explode(',', config('fastadmin.cors_request_domain'));
             $domainArr[] = request()->host(true);
             if (in_array("*", $domainArr) || in_array($_SERVER['HTTP_ORIGIN'], $domainArr) || (isset($info['host']) && in_array($info['host'], $domainArr))) {
-                header("Access-Control-Allow-Origin: " . $_SERVER['HTTP_ORIGIN']);
+                header("Access-Device-Allow-Origin: " . $_SERVER['HTTP_ORIGIN']);
             } else {
                 $response = Response::create('跨域检测无效', 'html', 403);
                 throw new HttpResponseException($response);
             }
 
-            header('Access-Control-Allow-Credentials: true');
-            header('Access-Control-Max-Age: 86400');
+            header('Access-Device-Allow-Credentials: true');
+            header('Access-Device-Max-Age: 86400');
 
             if ($_SERVER['REQUEST_METHOD'] == 'OPTIONS') {
                 if (isset($_SERVER['HTTP_ACCESS_CONTROL_REQUEST_METHOD'])) {
-                    header("Access-Control-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
+                    header("Access-Device-Allow-Methods: GET, POST, PUT, DELETE, OPTIONS");
                 }
                 if (isset($_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS'])) {
-                    header("Access-Control-Allow-Headers: {$_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']}");
+                    header("Access-Device-Allow-Headers: {$_SERVER['HTTP_ACCESS_CONTROL_REQUEST_HEADERS']}");
                 }
                 $response = Response::create('', 'html');
                 throw new HttpResponseException($response);
@@ -604,5 +605,18 @@ if (!function_exists('base_url')) {
             $baseUrl = $request->scheme() . '://' . $request->host() . $subDir . ($subDir === '/' ? '' : '/');
         }
         return $baseUrl;
+    }
+}
+
+/**
+ * 写入日志 (使用tp自带驱动记录到runtime目录中)
+ * @param $value
+ * @param string $type
+ */
+if (!function_exists('log_write')) {
+    function log_write($value, $type = 'xeletric-info')
+    {
+        $msg = is_string($value) ? $value : var_export($value, true);
+        Log::record($msg, $type);
     }
 }

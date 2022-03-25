@@ -3,7 +3,7 @@
 namespace app\api\behavior\community\charge\order;
 
 use app\common\service\Message as MessageService;
-use app\common\service\community\charge\Control as ControlService;
+use app\common\service\charge\Device as DeviceService;
 use app\common\enum\OrderType as OrderTypeEnum;
 
 /**
@@ -40,22 +40,16 @@ class PaySuccess
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function run($order, $orderType = OrderTypeEnum::MASTER)
+    public function run($order, $orderType = OrderTypeEnum::CHARGE)
     {
         // 设置当前类的属性
         $this->setAttribute($order, $orderType);
         // 订单公共业务
         $this->onCommonEvent();
-        // 普通订单业务
-        if ($orderType == OrderTypeEnum::MASTER) {
-            $this->onMasterEvent();
-        }
         // 充电订单业务
         if ($orderType == OrderTypeEnum::CHARGE) {
             $this->onChargeEvent();
         }
-        // 订单来源回调业务
-//        $this->onSourceCallback();
         return true;
     }
 
@@ -80,18 +74,7 @@ class PaySuccess
     private function onCommonEvent()
     {
         // 发送消息通知 - todo: change to 订阅消息
-//        (new MessageService)->payment($this->order, $this->orderType);
-    }
-
-    /**
-     * 普通订单业务
-     * @throws \app\common\exception\BaseException
-     * @throws \think\exception\DbException
-     */
-    private function onMasterEvent()
-    {
-        // 同步好物圈
-        (new WowOrder($this->wxappId))->import([$this->order], true);
+        (new MessageService)->payment($this->order, $this->orderType);
     }
 
     /**
@@ -102,23 +85,9 @@ class PaySuccess
     private function onChargeEvent()
     {
         // 给设备发送充电指令 todo: to be done
-//        (new DeviceService)->charge($this->order, $this->orderType);
-    }
-
-    /**
-     * 订单来源回调业务
-     * @return bool
-     */
-    private function onSourceCallback()
-    {
-        if (!isset($this->order['order_source'])) {
-            return false;
-        }
-        if (!isset($this->sourceCallbackClass[$this->order['order_source']])) {
-            return false;
-        }
-        $class = $this->sourceCallbackClass[$this->order['order_source']];
-        return !is_null($class) ? (new $class)->onPaySuccess($this->order) : false;
+        (new DeviceService)->charge($this->order, $this->orderType);
+        // 发送指令执行消息通知 - todo: change to 订阅消息
+        (new MessageService)->payment($this->order, $this->orderType);
     }
 
 }

@@ -42,7 +42,7 @@ class Ajax extends Backend
         $header = ['Content-Type' => 'application/javascript'];
         if (!config('app_debug')) {
             $offset = 30 * 60 * 60 * 24; // 缓存一个月
-            $header['Cache-Control'] = 'public';
+            $header['Cache-Device'] = 'public';
             $header['Pragma'] = 'cache';
             $header['Expires'] = gmdate("D, d M Y H:i:s", time() + $offset) . " GMT";
         }
@@ -303,7 +303,7 @@ class Ajax extends Backend
         $data = build_suffix_image($suffix);
         $header = ['Content-Type' => 'image/svg+xml'];
         $offset = 30 * 60 * 60 * 24; // 缓存一个月
-        $header['Cache-Control'] = 'public';
+        $header['Cache-Device'] = 'public';
         $header['Pragma'] = 'cache';
         $header['Expires'] = gmdate("D, d M Y H:i:s", time() + $offset) . " GMT";
         $response = Response::create($data, '', 200, $header);
