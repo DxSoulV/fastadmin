@@ -25,11 +25,11 @@ class PaySuccess
      * 订单来源回调业务映射类
      * @var array
      */
-    protected $sourceCallbackClass = [
-        OrderSourceEnum::MASTER => 'app\api\service\master\order\PaySuccess',
-        OrderSourceEnum::BARGAIN => 'app\api\service\bargain\order\PaySuccess',
-        OrderSourceEnum::SHARP => 'app\api\service\sharp\order\PaySuccess',
-    ];
+//    protected $sourceCallbackClass = [
+//        OrderSourceEnum::MASTER => 'app\api\service\master\order\PaySuccess',
+//        OrderSourceEnum::BARGAIN => 'app\api\service\bargain\order\PaySuccess',
+//        OrderSourceEnum::SHARP => 'app\api\service\sharp\order\PaySuccess',
+//    ];
 
     /**
      * 执行入口
