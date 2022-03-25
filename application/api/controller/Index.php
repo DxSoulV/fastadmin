@@ -32,7 +32,7 @@ class Index extends Api
         $params = $this->request->param();
         if(empty($params)) {
             $params['command'] = "charge.start";
-            $params['serial_no'] = "3b37ab04";
+            $params['serial_no'] = "3B37AB04";
             $params['message_id'] = 96;
             $params['order_no'] = "20220324102100562022032410210056";
             $params['port_num'] = 2;
