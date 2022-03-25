@@ -125,7 +125,8 @@ class WxPay extends WxBase
         $this->doLogs($xml);
         $this->doLogs($data);
         // 实例化订单模型
-        $model = $this->getOrderModel($data['out_trade_no'], $data['attach']);
+
+        $model = $this->getOrderModel($data['out_trade_no'], $data['attach'], $data['app_id']);
         // 订单信息
         $order = $model->getOrderInfo();
         empty($order) && $this->returnCode(false, '订单不存在');
@@ -270,12 +271,12 @@ class WxPay extends WxBase
      * @param null $attach
      * @return mixed
      */
-    private function getOrderModel($orderNo, $attach = null)
+    private function getOrderModel($orderNo, $attach = null, $app_id = "")
     {
         $attach = json_decode($attach, true);
         // 判断订单类型返回对应的订单模型
         $model = $this->modelClass[$attach['order_type']];
-        return new $model($orderNo);
+        return new $model($orderNo, $app_id);
     }
 
     /**

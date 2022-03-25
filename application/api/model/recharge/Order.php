@@ -57,6 +57,17 @@ class Order extends OrderModel
     }
 
     /**
+     * 设置企业Id
+     * @param $company_id
+     * @return self|null
+     * @throws \think\exception\DbException
+     */
+    public static function setCompanyId($company_id)
+    {
+        self::$company_id = $company_id;
+    }
+
+    /**
      * 创建充值订单
      * @param \app\api\model\User $user 当前用户信息
      * @param int $planId 套餐id

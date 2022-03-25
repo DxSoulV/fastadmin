@@ -12,6 +12,8 @@ use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\enum\user\balanceLog\Scene as SceneEnum;
 use app\common\enum\recharge\order\PayStatus as PayStatusEnum;
+use app\common\exception\BaseException;
+use app\common\model\Wxapp;
 
 class PaySuccess extends Basics
 {
@@ -27,8 +29,14 @@ class PaySuccess extends Basics
      * @param $orderNo
      * @throws \think\exception\DbException
      */
-    public function __construct($orderNo)
+    public function __construct($orderNo, $app_id = "")
     {
+        // 设置company id, 避免BaseModel无法获取company id报错
+        if(!empty($app_id)) {
+            Wxapp::getMappingWxappId(['app_id' => $app_id]);
+            $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
+            OrderModel::setCompanyId($wxapp_arr['company_id']);
+        }
         // 实例化订单模型
         $this->model = OrderModel::getPayDetail($orderNo);
         $this->companyId = $this->model['company_id'];
