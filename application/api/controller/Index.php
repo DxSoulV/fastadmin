@@ -41,7 +41,7 @@ class Index extends Api
         try {
             $return = $sockClient->boxcall($params);
             if($return['code']==1) {
-                $this->success($return['msg']);
+                $this->success($return['msg'], $return['data']);
             } else {
                 $this->error($return['msg']);
             }
