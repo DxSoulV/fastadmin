@@ -91,6 +91,7 @@ class Order extends BaseModel
         var_dump($where);
         return static::get(function ($query) use ($where) {
             $query->where($where);
+            var_dump($query);
         });
     }
 
