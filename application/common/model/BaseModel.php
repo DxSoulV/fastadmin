@@ -19,7 +19,7 @@ class BaseModel extends Model
 {
     public static $redis = null;
     public static $wxapp_id;
-    public static $company_id = 0;
+    public static $company_id = 2;
     public static $base_url;
 
     protected $alias = '';
@@ -38,11 +38,6 @@ class BaseModel extends Model
         self::bindCompanyId();
         // 后期静态绑定wxapp_id
 //        self::bindWxappId();
-    }
-
-    public static function setCompanyId($company_id)
-    {
-        self::$company_id = $company_id;
     }
 
     public static function redis_init()
