@@ -53,7 +53,9 @@ class Order extends OrderModel
      */
     public static function getPayDetail($orderNo)
     {
-        return self::detail(['order_no' => $orderNo, 'pay_status' => PayStatusEnum::PENDING]);
+        $model = self::detail(['order_no' => $orderNo, 'pay_status' => PayStatusEnum::PENDING]);
+        var_dump((new self)->getLastSql());
+        return $model;
     }
 
     /**

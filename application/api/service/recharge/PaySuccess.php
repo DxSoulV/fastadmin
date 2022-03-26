@@ -6,14 +6,10 @@ use app\api\service\Basics;
 use app\api\model\Users as UserModel;
 use app\api\model\recharge\Order as OrderModel;
 use app\api\model\WxappPrepayId as WxappPrepayIdModel;
-use app\api\model\user\PowersLog as PowersLogModel;
 
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
-use app\common\enum\user\balanceLog\Scene as SceneEnum;
 use app\common\enum\recharge\order\PayStatus as PayStatusEnum;
-use app\common\exception\BaseException;
-use app\common\model\Wxapp;
 
 class PaySuccess extends Basics
 {
