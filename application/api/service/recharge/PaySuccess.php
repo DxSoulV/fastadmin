@@ -71,7 +71,7 @@ class PaySuccess extends Basics
             $this->user->setIncPowers($this->model['total_powers'], $describe);
             // 更新prepay_id记录
             if ($payType == PayTypeEnum::WECHAT) {
-                WxappPrepayIdModel::updatePayStatus($this->model['order_id'], OrderTypeEnum::RECHARGE);
+                WxappPrepayIdModel::updatePayStatus($this->model['id'], OrderTypeEnum::RECHARGE);
             }
             return true;
         });
