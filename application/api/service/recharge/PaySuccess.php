@@ -36,6 +36,7 @@ class PaySuccess extends Basics
             OrderModel::setCompanyId($company_id);
         }
         // 实例化订单模型
+        var_dump($orderNo);
         $this->model = OrderModel::getPayDetail($orderNo);
         $this->companyId = $this->model['company_id'];
         // 获取用户信息

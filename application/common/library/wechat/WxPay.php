@@ -124,7 +124,6 @@ class WxPay extends WxBase
         // 记录日志
         $this->doLogs($xml);
         $this->doLogs($data);
-        var_dump($data);
         // 小程序配置信息
         $wxapp_id = WxappModel::getMappingWxappId(['app_id' => $data['appid']]);
         $wxConfig = WxappModel::getWxappCache($wxapp_id);
