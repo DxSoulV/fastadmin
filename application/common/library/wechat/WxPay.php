@@ -2,6 +2,7 @@
 
 namespace app\common\library\wechat;
 
+use app\common\model\BaseModel;
 use app\common\model\Wxapp as WxappModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
@@ -127,8 +128,10 @@ class WxPay extends WxBase
         // 小程序配置信息
         $wxapp_id = WxappModel::getMappingWxappId(['app_id' => $data['appid']]);
         $wxConfig = WxappModel::getWxappCache($wxapp_id);
+        // 设置company id, 避免BaseModel无法获取company id报错
+        BaseModel::setCompanyId($wxConfig['company_id']);
         // 实例化订单模型
-        $model = $this->getOrderModel($data['out_trade_no'], $data['attach'], $wxConfig['company_id']);
+        $model = $this->getOrderModel($data['out_trade_no'], $data['attach']);
         // 订单信息
         $order = $model->getOrderInfo();
         empty($order) && $this->returnCode(false, '订单不存在');
@@ -270,12 +273,12 @@ class WxPay extends WxBase
      * @param null $attach
      * @return mixed
      */
-    private function getOrderModel($orderNo, $attach = null, $company_id = "")
+    private function getOrderModel($orderNo, $attach = null)
     {
         $attach = json_decode($attach, true);
         // 判断订单类型返回对应的订单模型
         $model = $this->modelClass[$attach['order_type']];
-        return new $model($orderNo, $company_id);
+        return new $model($orderNo);
     }
 
     /**

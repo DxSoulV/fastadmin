@@ -10,6 +10,7 @@ use app\api\model\WxappPrepayId as WxappPrepayIdModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\enum\recharge\order\PayStatus as PayStatusEnum;
+use app\common\model\BaseModel;
 
 class PaySuccess extends Basics
 {
@@ -25,12 +26,8 @@ class PaySuccess extends Basics
      * @param $orderNo
      * @throws \think\exception\DbException
      */
-    public function __construct($orderNo, $company_id = "")
+    public function __construct($orderNo)
     {
-        // 设置company id, 避免BaseModel无法获取company id报错
-        if(!empty($company_id)) {
-            BaseModel::setCompanyId($company_id);
-        }
         // 实例化订单模型
         $this->model = OrderModel::getPayDetail($orderNo);
         var_dump($this->model);
