@@ -70,10 +70,14 @@ class Order extends BaseModel
      */
     public static function detail($where)
     {
-        var_dump($where);
-        $model = static::get($where);
-        var_dump((new self)->getLastSql());
-        return $model;
+//        var_dump($where);
+//        $model = static::get($where);
+//        var_dump((new self)->getLastSql());
+//        return $model;
+
+        return static::get(function ($query) use ($where) {
+            $query->where(['order_no'=>$where['order_no']])->where(['pay_status'=>$where['pay_status']]);
+        });
     }
 
 }
