@@ -30,24 +30,6 @@ class Order extends BaseModel
     }
 
     /**
-     * 关联会员记录表
-     * @return \think\model\relation\BelongsTo
-     */
-    public function user()
-    {
-        return $this->belongsTo('app\common\model\User');
-    }
-
-    /**
-     * 关联订单套餐快照表
-     * @return \think\model\relation\HasOne
-     */
-    public function orderPlan()
-    {
-        return $this->hasOne('OrderPlan', 'order_id');
-    }
-
-    /**
      * 付款状态
      * @param $value
      * @return array
