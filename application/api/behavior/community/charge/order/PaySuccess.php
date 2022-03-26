@@ -74,7 +74,7 @@ class PaySuccess
     private function onCommonEvent()
     {
         // 发送消息通知 - todo: change to 订阅消息
-        (new MessageService)->payment($this->order, $this->orderType);
+//        (new MessageService)->payment($this->order, $this->orderType);
     }
 
     /**
@@ -84,10 +84,16 @@ class PaySuccess
      */
     private function onChargeEvent()
     {
-        // 给设备发送充电指令 todo: to be done
-        (new DeviceService)->charge($this->order, $this->orderType);
-        // 发送指令执行消息通知 - todo: change to 订阅消息
-        (new MessageService)->payment($this->order, $this->orderType);
+        // 给设备发送充电指令
+        $devieService = new DeviceService;
+        $messageService = new MessageService();
+        if($devieService->charge($this->order)) {
+            // 发送充电启动通知
+            (new MessageService)->chargeStart($this->order, $this->orderType);
+        } else {
+            // 发送充电异常通知
+            (new MessageService)->chargeException($this->order, $this->orderType);
+        }
     }
 
 }

@@ -223,10 +223,6 @@ class Order
         if (!$this->validateOrderForm($order)) {
             return false;
         }
-//        $status = $this->model->transaction(function () use ($order) {
-//            // 创建订单事件
-//            return $this->createOrderEvent($order);
-//        });
         // 创建新的订单
         $status = $this->createOrderEvent($order);
         // 余额支付标记订单已支付

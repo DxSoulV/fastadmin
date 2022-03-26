@@ -2,6 +2,7 @@
 
 namespace app\common\service;
 
+use app\common\library\wechat\WxSubMsg;
 use app\common\model\User as UserModel;
 use app\common\model\Wxapp as WxappModel;
 use app\common\model\Setting as SettingModel;
@@ -11,6 +12,7 @@ use app\common\service\wxapp\FormId as FormIdService;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\library\wechat\WxTplMsg;
 use app\common\library\sms\Driver as SmsDriver;
+use think\Request;
 
 /**
  * 消息通知服务
@@ -19,6 +21,100 @@ use app\common\library\sms\Driver as SmsDriver;
  */
 class Message
 {
+    private $env = "prod";
+
+    private $wechatSubTmpl = null;
+    /**
+     * 构造方法
+     * Device constructor.
+     */
+    public function __construct($company_id)
+    {
+        $domain = Request::instance()->domain();
+        if(strpos($domain, 'dev.')!==false) {
+            $this->env = 'dev';
+        } else if(strpos($domain, 'stage.')!==false) {
+            $this->env = 'stage';
+        }
+        $this->wechatSubTmpl = WechatSubscribeTemplateModel::get(['compnay_id'=>$company_id]);
+    }
+
+    /**
+     * 设备充电启动通知
+     * @param \think\Model $order
+     * @param int $orderType 订单类型 (10商城订单 20拼团订单)
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function chargeStart($order, $orderType = OrderTypeEnum::MASTER)
+    {
+        // 1. 微信订阅消息消息
+        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
+            return false;
+        }
+        // 页面链接
+        $urls = [
+            OrderTypeEnum::MASTER => 'pages/order/index',
+            OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
+        ];
+        // 发送订阅消息
+        $this->sendSubscribeMessage($order['company_id'], [
+            'touser' => $order['user']['open_id'],
+            'template_id' => $this->wechatSubTmpl['charge_start_template'],
+            'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
+            'data' => [
+                // 订单编号
+                'keyword1' => $order['order_no'],
+                // 支付时间
+                'keyword2' => date('Y-m-d H:i:s', $order['pay_time']),
+                // 订单金额
+                'keyword3' => $order['pay_price'],
+                // 商品名称
+                'keyword4' => $this->formatGoodsName($order['goods']),
+            ]
+        ]);
+    }
+
+    /**
+     * 设备充电异常通知
+     * @param \think\Model $order
+     * @param int $orderType 订单类型 (10商城订单 20拼团订单)
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function chargeException($order, $orderType = OrderTypeEnum::MASTER)
+    {
+        // 1. 微信订阅消息消息
+        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
+            return false;
+        }
+        // 页面链接
+        $urls = [
+            OrderTypeEnum::MASTER => 'pages/order/index',
+            OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
+        ];
+        // 发送订阅消息
+        $this->sendSubscribeMessage($order['company_id'], [
+            'touser' => $order['user']['open_id'],
+            'template_id' => $this->wechatSubTmpl['charge_exception_template'],
+            'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
+            'data' => [
+                // 订单编号
+                'keyword1' => $order['order_no'],
+                // 支付时间
+                'keyword2' => date('Y-m-d H:i:s', $order['pay_time']),
+                // 订单金额
+                'keyword3' => $order['pay_price'],
+                // 商品名称
+                'keyword4' => $this->formatGoodsName($order['goods']),
+            ]
+        ]);
+    }
+
     /**
      * 订单支付成功后通知
      * @param \think\Model $order
@@ -327,6 +423,23 @@ class Message
         $wxConfig = WxappModel::getWxappCache($wxappId);
         $WxTplMsg = new WxTplMsg($wxConfig['app_id'], $wxConfig['app_secret']);
         return $WxTplMsg->sendTemplateMessage($params);
+    }
+
+    /**
+     * 发送订阅消息
+     * @param $companyId
+     * @param $params
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     */
+    private function sendSubscribeMessage($companyId, $params)
+    {
+        // 微信模板消息
+        $wxappId = WxappModel::getMappingWxappId(['company_id'=>$companyId]);
+        $wxConfig = WxappModel::getWxappCache($wxappId);
+        $WxSubMsg = new WxSubMsg($wxConfig['app_id'], $wxConfig['app_secret']);
+        return $WxSubMsg->sendSubscribeMessage($params);
     }
 
     /**

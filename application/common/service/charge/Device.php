@@ -3,7 +3,6 @@
 namespace app\common\service\charge;
 
 use app\common\library\SocketClient;
-use app\common\model\Users as UserModel;
 
 /**
  * 已完成订单结算服务类
@@ -17,6 +16,8 @@ class Device
 
     /* @var SocketClient $socketClient */
     private $socketClient;
+
+    private $message;
 
     /**
      * 构造方法
@@ -37,7 +38,7 @@ class Device
      * @throws \think\exception\DbException
      * @throws \Exception
      */
-    public function charge($order)
+    public function charge($order): bool
     {
         $params['command'] = "charge.start";
         $params['serial_no'] = $order['serial_no'];
@@ -45,11 +46,22 @@ class Device
         $params['order_no'] = $order['serial_no'].$order['serial_no'];
         $params['port_num'] = $order['port_num'];
         $params['charge_times'] = $order['charge_times'];
-        $return = $this->socketClient->boxcall($params);
-        if($return['code']==1) {
-            $this->success($return['msg']);
-        } else {
-            $this->error($return['msg']);
+        try {
+            $return = $this->socketClient->boxcall($params);
+            if($return['code']==1) {
+                if($return['data']['result']=="00") {
+                    $this->message = "设备已开启充电";
+                } else {
+                    $this->message = "充电异常，错误码：" . $return['data']['result'];
+                    return false;
+                }
+            } else {
+                $this->message = "充电异常，错误码：" . $return['msg'];
+                return false;
+            }
+        } catch (Exception $e) {
+            $this->message = "充电异常，异常信息：" . $e->getMessage();
+            return false;
         }
         return true;
     }
