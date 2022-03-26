@@ -22,6 +22,7 @@ class WxappPrepayId extends WxappPrepayIdModel
      */
     public function add($prepayId, $orderId, $userId, $orderType = OrderTypeEnum::MASTER)
     {
+        $time = time();
         return $this->save([
             'prepay_id' => $prepayId,
             'order_id' => $orderId,
@@ -29,8 +30,10 @@ class WxappPrepayId extends WxappPrepayIdModel
             'users_id' => $userId,
             'can_use_times' => 0,
             'used_times' => 0,
-            'expiry_time' => time() + (7 * 86400),
+            'expiry_time' => $time + (7 * 86400),
             'company_id' => self::$company_id,
+            'createtime' => $time,
+            'updatetime' => $time
         ]);
     }
 

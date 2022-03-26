@@ -6,7 +6,7 @@ use app\api\service\Basics;
 use app\api\model\Users as UserModel;
 use app\api\model\recharge\Order as OrderModel;
 use app\api\model\WxappPrepayId as WxappPrepayIdModel;
-use app\api\model\user\PowersLog as BalanceLogModel;
+use app\api\model\user\PowersLog as PowersLogModel;
 
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
@@ -63,17 +63,12 @@ class PaySuccess extends Basics
             // 更新订单状态
             $this->model->save([
                 'pay_status' => PayStatusEnum::SUCCESS,
-                'pay_time' => time(),
-                'transaction_id' => $payData['transaction_id']
+                'tran_id' => $payData['transaction_id'],
+                'tran_time' => time()
             ]);
-            // 累积用户余额
-            $this->user->setInc('balance', $this->model['actual_money']);
-            // 用户余额变动明细
-            BalanceLogModel::add(SceneEnum::RECHARGE, [
-                'user_id' => $this->user['user_id'],
-                'money' => $this->model['actual_money'],
-                'wxapp_id' => $this->wxappId,
-            ], ['order_no' => $this->model['order_no']]);
+            // 累积用户余额并记录用户余额变动明细
+            $describe =  "用户充值：{$this->model['order_no']}";
+            $this->user->setIncPowers($this->model['total_powers'], $describe);
             // 更新prepay_id记录
             if ($payType == PayTypeEnum::WECHAT) {
                 WxappPrepayIdModel::updatePayStatus($this->model['order_id'], OrderTypeEnum::RECHARGE);
