@@ -40,6 +40,11 @@ class BaseModel extends Model
 //        self::bindWxappId();
     }
 
+    public static function setCompanyId($company_id)
+    {
+        self::$company_id = $company_id;
+    }
+
     public static function redis_init()
     {
         // 初始化redis

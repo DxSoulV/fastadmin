@@ -29,7 +29,7 @@ class PaySuccess extends Basics
     {
         // 设置company id, 避免BaseModel无法获取company id报错
         if(!empty($company_id)) {
-            OrderModel::setCompanyId($company_id);
+            BaseModel::setCompanyId($company_id);
         }
         // 实例化订单模型
         $this->model = OrderModel::getPayDetail($orderNo);
