@@ -58,14 +58,13 @@ class WxPay extends WxBase
             'body' => $order_no,
             'mch_id' => $this->config['mchid'],
             'nonce_str' => $nonceStr,
-            'notify_url' => base_url() . 'notice.php',  // 异步通知地址
+            'notify_url' => base_url() . 'api/notify/order',  // 异步通知地址
             'openid' => $openid,
             'out_trade_no' => $order_no,
             'spbill_create_ip' => \request()->ip(),
             'total_fee' => $totalFee * 100, // 价格:单位分
             'trade_type' => 'JSAPI',
         ];
-        var_dump($params);
         // 生成签名
         $params['sign'] = $this->makeSign($params);
         // 请求API
