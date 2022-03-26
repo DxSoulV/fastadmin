@@ -88,7 +88,10 @@ class Order extends BaseModel
      */
     public static function detail($where)
     {
-        return static::get($where);
+        var_dump($where);
+        $model = static::get($where);
+        var_dump((new self)->getLastSql());
+        return $model;
     }
 
 }

@@ -45,7 +45,7 @@ class Recharge extends Api
         return $this->renderSuccess(compact('list'));
     }
 
-    public function detial($order_no)
+    public function detail($order_no)
     {
         $model = $this->model->getPayDetail($order_no);
         return $this->renderSuccess(compact('model'));
