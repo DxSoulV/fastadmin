@@ -65,7 +65,6 @@ class WxPay extends WxBase
             'total_fee' => $totalFee * 100, // 价格:单位分
             'trade_type' => 'JSAPI',
         ];
-        var_dump($params);
         // 生成签名
         $params['sign'] = $this->makeSign($params);
         // 请求API
