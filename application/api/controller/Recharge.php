@@ -36,16 +36,6 @@ class Recharge extends Api
 //        $setting = SettingModel::getItem('recharge');
         return $this->renderSuccess(compact('userInfo', 'planList'));
     }
-    /**
-     * 充值列表
-     * @return array
-     * @throws \think\exception\DbException
-     */
-    public function lists()
-    {
-        $list = (new RechargeModel)->getList();
-        return $this->renderSuccess(compact('list'));
-    }
 
     /**
      * 确认充值
