@@ -3,7 +3,7 @@
 namespace app\api\controller\user;
 
 use app\common\controller\Api;
-use app\api\model\UserCommunity as UserCommunityModel;
+use app\api\model\recharge\Order as RechargeOrderModel;
 
 /**
  * 用户充值管理
@@ -12,10 +12,10 @@ use app\api\model\UserCommunity as UserCommunityModel;
  */
 class Recharge extends Api
 {
-    /* @var UserCommunityModel $model */
+    /* @var RechargeOrderModel $model */
     private $model;
 
-    /* @var \app\api\model\User $model */
+    /* @var \app\api\model\Users $model */
     private $user;
 
     /**
@@ -26,7 +26,7 @@ class Recharge extends Api
     public function _initialize()
     {
         parent::_initialize();
-        $this->model = new UserCommunityModel;
+        $this->model = new RechargeOrderModel;
         $this->user = $this->getUser();
     }
 
@@ -45,32 +45,10 @@ class Recharge extends Api
         return $this->renderSuccess(compact('list'));
     }
 
-    /**
-     * 用户充值
-     * @param $community_id
-     * @return array
-     * @throws \think\exception\DbException
-     */
-    public function associate($community_id)
+    public function detial($order_no)
     {
-        if ($this->model->associate($this->user, $community_id)) {
-            return $this->renderSuccess([], '添加成功');
-        }
-        return $this->error($this->model->getError() ?: '添加失败');
-    }
-
-    /**
-     * 移除常用小区
-     * @param $community_id
-     * @return array
-     * @throws \think\exception\DbException
-     */
-    public function unassociate($community_id)
-    {
-        if ($this->model->unassociate($this->user, $community_id)) {
-            return $this->renderSuccess([], '移除成功');
-        }
-        return $this->error($this->model->getError() ?: '移除失败');
+        $model = $this->model->getPayDetail($order_no);
+        return $this->renderSuccess(compact('model'));
     }
 
 }
