@@ -4,7 +4,6 @@ namespace app\api\model\recharge;
 
 use app\common\model\recharge\Order as OrderModel;
 
-use app\api\model\Setting as SettingModel;
 use app\api\model\recharge\Plan as PlanModel;
 use app\api\model\recharge\OrderPlan as OrderPlanModel;
 
@@ -66,7 +65,7 @@ class Order extends OrderModel
      */
     public static function setCompanyId($company_id)
     {
-        self::$company_id = $company_id;
+        parent::$company_id = $company_id;
     }
 
     /**

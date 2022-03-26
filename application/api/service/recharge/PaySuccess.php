@@ -28,11 +28,10 @@ class PaySuccess extends Basics
     public function __construct($orderNo, $company_id = "")
     {
         // 设置company id, 避免BaseModel无法获取company id报错
-//        if(!empty($company_id)) {
-//            OrderModel::setCompanyId($company_id);
-//        }
+        if(!empty($company_id)) {
+            OrderModel::setCompanyId($company_id);
+        }
         // 实例化订单模型
-        var_dump($orderNo);
         $this->model = OrderModel::getPayDetail($orderNo);
         var_dump($this->model);
         $this->companyId = $this->model['company_id'];
