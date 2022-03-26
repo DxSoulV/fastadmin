@@ -129,7 +129,7 @@ class WxPay extends WxBase
         $wxapp_id = WxappModel::getMappingWxappId(['app_id' => $data['appid']]);
         $wxConfig = WxappModel::getWxappCache($wxapp_id);
         // 设置company id, 避免BaseModel无法获取company id报错
-        BaseModel::$company_id = $wxConfig['company_id'];
+//        BaseModel::$company_id = $wxConfig['company_id'];
         // 实例化订单模型
         $model = $this->getOrderModel($data['out_trade_no'], $data['attach']);
         // 订单信息
