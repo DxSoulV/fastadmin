@@ -12,7 +12,7 @@ use app\common\library\SocketClient;
 class Device
 {
     /* @var array $addressArray socket address */
-    private $addressArray = ["tcp://127.0.0.1:8298"];
+    private $addressArray = ["tcp://127.0.0.1:9898"];
 
     /* @var SocketClient $socketClient */
     private $socketClient;
