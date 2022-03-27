@@ -77,7 +77,8 @@ class Message
                 'thing10' => '充电' . $order['charge_times'] . "小时",
                 // 备注
                 'thing12' => "充电开关已打开，请检查车辆是否在充电！",
-            ]
+            ],
+            'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
         ]);
     }
 
@@ -119,7 +120,8 @@ class Message
                 'time2' => date('Y-m-d H:i:s'),
                 // 温馨提示
                 'thing6' => '请联系在线客服或者线下物业进行处理',
-            ]
+            ],
+            'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
         ]);
     }
 
