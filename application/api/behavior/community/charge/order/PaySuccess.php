@@ -86,13 +86,14 @@ class PaySuccess
     {
         // 给设备发送充电指令
         $devieService = new DeviceService;
-        $messageService = new MessageService();
+        $messageService = new MessageService;
         if($devieService->charge($this->order)) {
             // 发送充电启动通知
-            (new MessageService)->chargeStart($this->order, $this->orderType);
+            $messageService->chargeStart($this->order, $this->orderType);
         } else {
             // 发送充电异常通知
-            (new MessageService)->chargeException($this->order, $this->orderType);
+            $this->order->exception = $devieService->getMessage();
+            $messageService->chargeException($this->order, $this->orderType);
         }
     }
 

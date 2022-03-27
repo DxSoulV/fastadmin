@@ -65,4 +65,13 @@ class Device
         }
         return true;
     }
+
+    /**
+     * 返回错误消息
+     * @return mixed
+     */
+    public function getMessage()
+    {
+        return $this->message;
+    }
 }

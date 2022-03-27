@@ -36,7 +36,7 @@ class Message
         } else if(strpos($domain, 'stage.')!==false) {
             $this->env = 'stage';
         }
-        $this->wechatSubTmpl = WechatSubscribeTemplateModel::get(['compnay_id'=>$company_id]);
+//        $this->wechatSubTmpl = WechatSubscribeTemplateModel::get(['company_id'=>$company_id]);
     }
 
     /**
@@ -51,9 +51,9 @@ class Message
     public function chargeStart($order, $orderType = OrderTypeEnum::MASTER)
     {
         // 1. 微信订阅消息消息
-        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
-            return false;
-        }
+//        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
+//            return false;
+//        }
         // 页面链接
         $urls = [
             OrderTypeEnum::MASTER => 'pages/order/index',
@@ -62,17 +62,20 @@ class Message
         // 发送订阅消息
         $this->sendSubscribeMessage($order['company_id'], [
             'touser' => $order['user']['open_id'],
-            'template_id' => $this->wechatSubTmpl['charge_start_template'],
+//            'template_id' => $this->wechatSubTmpl['charge_start_template'],
+            'template_id' => 'hdCJekQzVrvkypg-UvhkPFM3ATFb9vg0Y8Lgabui3n0',
             'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
             'data' => [
                 // 订单编号
-                'keyword1' => $order['order_no'],
-                // 支付时间
-                'keyword2' => date('Y-m-d H:i:s', $order['pay_time']),
-                // 订单金额
-                'keyword3' => $order['pay_price'],
-                // 商品名称
-                'keyword4' => $this->formatGoodsName($order['goods']),
+                'character_string1' => $order['order_no'],
+                // 设备编号
+                'character_string6' => $order['order_no'],
+                // 开始时间
+                'time4' => date('Y-m-d H:i:s', $order['createtime']),
+                // 订单内容
+                'thing10' => '充电' . $order['charge_times'] . "小时",
+                // 备注
+                'thing12' => "充电开关已打开，请检查车辆是否在充电！",
             ]
         ]);
     }
@@ -89,9 +92,9 @@ class Message
     public function chargeException($order, $orderType = OrderTypeEnum::MASTER)
     {
         // 1. 微信订阅消息消息
-        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
-            return false;
-        }
+//        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
+//            return false;
+//        }
         // 页面链接
         $urls = [
             OrderTypeEnum::MASTER => 'pages/order/index',
@@ -100,17 +103,20 @@ class Message
         // 发送订阅消息
         $this->sendSubscribeMessage($order['company_id'], [
             'touser' => $order['user']['open_id'],
-            'template_id' => $this->wechatSubTmpl['charge_exception_template'],
+//            'template_id' => $this->wechatSubTmpl['charge_exception_template'],
+            'template_id' => 'UMu5Hzc7JEO1qzX2SZaR7Zoe-OAzDMd0_hpgbcfnT40',
             'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
             'data' => [
                 // 订单编号
-                'keyword1' => $order['order_no'],
-                // 支付时间
-                'keyword2' => date('Y-m-d H:i:s', $order['pay_time']),
-                // 订单金额
-                'keyword3' => $order['pay_price'],
-                // 商品名称
-                'keyword4' => $this->formatGoodsName($order['goods']),
+                'character_string5' => $order['order_no'],
+                // 充电桩编号
+                'number1' => $order['serial_no'],
+                // 异常信息
+                'thing3' => $order['exception'],
+                // 异常时间
+                'time2' => date('Y-m-d H:i:s'),
+                // 温馨提示
+                'thing6' => '请联系在线客服或者线下物业进行处理',
             ]
         ]);
     }
