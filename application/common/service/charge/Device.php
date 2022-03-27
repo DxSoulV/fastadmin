@@ -44,7 +44,7 @@ class Device
         $params['serial_no'] = $order['serial_no'];
         $params['message_id'] = 96;
         $params['order_no'] = $order['serial_no'].$order['serial_no'];
-        $params['port_num'] = $order['port_num'];
+        $params['port_num'] = $order['charge_port'];
         $params['charge_times'] = $order['charge_times'];
         try {
             $return = $this->socketClient->boxcall($params);
