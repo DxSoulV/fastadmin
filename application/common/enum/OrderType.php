@@ -16,7 +16,7 @@ class OrderType extends EnumBasics
     const SHARING = 20;
 
     // 充电
-    const CHARGE = 100;
+    const CHARGE = 80;
 
     // 余额充值
     const RECHARGE = 100;

@@ -57,6 +57,7 @@ class Message
         // 页面链接
         $urls = [
             OrderTypeEnum::MASTER => 'pages/order/index',
+            OrderTypeEnum::CHARGE => 'pages/order/index',
             OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
         ];
         // 发送订阅消息
@@ -98,6 +99,7 @@ class Message
         // 页面链接
         $urls = [
             OrderTypeEnum::MASTER => 'pages/order/index',
+            OrderTypeEnum::CHARGE => 'pages/order/index',
             OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
         ];
         // 发送订阅消息
