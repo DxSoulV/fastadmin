@@ -43,7 +43,7 @@ class Device
         $params['command'] = "charge.start";
         $params['serial_no'] = $order['serial_no'];
         $params['message_id'] = 96;
-        $params['order_no'] = $order['serial_no'].$order['serial_no'];
+        $params['order_no'] = $order['order_no'].$order['order_no'];
         $params['port_num'] = $order['charge_port'];
         $params['charge_times'] = $order['charge_times'];
         try {

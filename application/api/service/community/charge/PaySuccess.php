@@ -68,6 +68,7 @@ class PaySuccess extends Basics
         $status = $this->updatePayStatus($payType, $payData);
         // 订单支付成功行为
         if ($status == true) {
+            $this->model['user'] = $this->user;
             Hook::listen('community_charge_order_pay_success', $this->model, OrderTypeEnum::CHARGE);
         }
         return $status;
