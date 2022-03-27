@@ -86,7 +86,7 @@ class PaySuccess
     {
         // 给设备发送充电指令
         $devieService = new DeviceService;
-        $messageService = new MessageService;
+        $messageService = new MessageService(this->order['company_id']);
         if($devieService->charge($this->order)) {
             // 发送充电启动通知
             $messageService->chargeStart($this->order, $this->orderType);
