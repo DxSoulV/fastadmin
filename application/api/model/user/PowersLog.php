@@ -31,7 +31,7 @@ class PowersLog extends PowersLogModel
     {
         // 获取列表数据
         return $this->where('users_id', '=', $userId)
-            ->order(['create_time' => 'desc'])
+            ->order(['createtime' => 'desc'])
             ->paginate(15, false, [
                 'query' => request()->request()
             ]);
