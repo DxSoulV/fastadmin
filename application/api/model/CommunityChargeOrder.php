@@ -163,64 +163,19 @@ class CommunityChargeOrder extends OrderModel
         switch ($type) {
             case 'all':
                 break;
-            case 'payment';
-                $filter['pay_status'] = PayStatusEnum::PENDING;
-                $filter['order_status'] = 10;
+            case 'paid';
+                $filter['order_status'] = OrderStatus::ORDER_PAID;
                 break;
-            case 'delivery';
-                $filter['pay_status'] = PayStatusEnum::SUCCESS;
-                $filter['delivery_status'] = 10;
-                $filter['order_status'] = 10;
-                break;
-            case 'received';
-                $filter['pay_status'] = PayStatusEnum::SUCCESS;
-                $filter['delivery_status'] = 20;
-                $filter['receipt_status'] = 10;
-                $filter['order_status'] = 10;
-                break;
-            case 'comment';
-                $filter['is_comment'] = 0;
-                $filter['order_status'] = 30;
+            case 'settled';
+                $filter['order_status'] = OrderStatus::ORDER_SETTLED;
                 break;
         }
-        return $this->with(['goods.image'])
-            ->where('user_id', '=', $user_id)
+        return $this->where('users_id', '=', $user_id)
             ->where($filter)
-            ->where('is_delete', '=', 0)
-            ->order(['create_time' => 'desc'])
+            ->order(['createtime' => 'desc'])
             ->paginate(15, false, [
                 'query' => \request()->request()
             ]);
-    }
-
-    /**
-     * 取消订单
-     * @param UserModel $user
-     * @return bool|mixed
-     */
-    public function cancel($user)
-    {
-        if ($this['delivery_status']['value'] == 20) {
-            $this->error = '已发货订单不可取消';
-            return false;
-        }
-        // 订单取消事件
-        return $this->transaction(function () use ($user) {
-            // 订单是否已支付
-            $isPay = $this['pay_status']['value'] == PayStatusEnum::SUCCESS;
-            // 未付款的订单
-            if ($isPay == false) {
-                // 回退商品库存
-                FactoryStock::getFactory($this['order_source'])->backGoodsStock($this['goods'], $isPay);
-                // 回退用户优惠券
-                $this['coupon_id'] > 0 && UserCouponModel::setIsUse($this['coupon_id'], false);
-                // 回退用户积分
-                $describe = "订单取消：{$this['order_no']}";
-                $this['points_num'] > 0 && $user->setIncPoints($this['points_num'], $describe);
-            }
-            // 更新订单状态
-            return $this->save(['order_status' => $isPay ? OrderStatusEnum::APPLY_CANCEL : OrderStatusEnum::CANCELLED]);
-        });
     }
 
     /**
@@ -272,23 +227,14 @@ class CommunityChargeOrder extends OrderModel
         switch ($type) {
             case 'all':
                 break;
-            case 'payment';
-                $filter['pay_status'] = PayStatusEnum::PENDING;
+            case 'paid';
+                $filter['order_status'] = OrderStatus::ORDER_PAID;
                 break;
-            case 'received';
-                $filter['pay_status'] = PayStatusEnum::SUCCESS;
-                $filter['delivery_status'] = 20;
-                $filter['receipt_status'] = 10;
-                break;
-            case 'comment';
-                $filter['order_status'] = 30;
-                $filter['is_comment'] = 0;
-                break;
+            case 'settled';
+                $filter['order_status'] = OrderStatus::ORDER_SETTLED;
         }
-        return $this->where('user_id', '=', $user['user_id'])
-            ->where('order_status', '<>', 20)
+        return $this->where('users_id', '=', $user['user_id'])
             ->where($filter)
-            ->where('is_delete', '=', 0)
             ->count();
     }
 
@@ -310,24 +256,6 @@ class CommunityChargeOrder extends OrderModel
             throw new BaseException(['msg' => '订单不存在']);
         }
         return $order;
-    }
-
-    /**
-     * 判断当前订单是否允许核销
-     * @param static $order
-     * @return bool
-     */
-    public function checkExtractOrder(&$order)
-    {
-        if (
-            $order['pay_status']['value'] == PayStatusEnum::SUCCESS
-            && $order['delivery_type']['value'] == DeliveryTypeEnum::EXTRACT
-            && $order['delivery_status']['value'] == 10
-        ) {
-            return true;
-        }
-        $this->setError('该订单不能被核销');
-        return false;
     }
 
     /**

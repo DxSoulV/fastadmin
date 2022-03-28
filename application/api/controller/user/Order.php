@@ -2,7 +2,7 @@
 
 namespace app\api\controller\user;
 
-use app\api\model\Order as OrderModel;
+use app\api\model\CommunityChargeOrder as OrderModel;
 use app\api\model\Setting as SettingModel;
 use app\common\controller\Api;
 use app\common\enum\OrderType as OrderTypeEnum;
@@ -39,7 +39,7 @@ class Order extends Api
     public function lists($dataType)
     {
         $model = new OrderModel;
-        $list = $model->getList($this->user['user_id'], $dataType);
+        $list = $model->getList($this->user['id'], $dataType);
         return $this->renderSuccess(compact('list'));
     }
 
