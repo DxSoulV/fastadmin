@@ -142,9 +142,7 @@ class CommunityChargeOrder extends OrderModel
                 $filter['step'] = OrderStatus::ORDER_SETTLED;
                 break;
         }
-        return $this->field("deletetime", true)->with(['points' => function($query) {
-                        return $query->field("name");
-                    }])
+        return $this->with(['points'])
             ->where('users_id', '=', $user_id)
             ->where($filter)
             ->order(['createtime' => 'desc'])
