@@ -123,9 +123,8 @@ class Order
         // 计算订单最终金额
         $this->setOrderPayPrice();
         // 返回订单数据
-        var_dump($list);
         return array_merge([
-            'exist_order' => $list,
+            'exist_order' => $list->data,
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
