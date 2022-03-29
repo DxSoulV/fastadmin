@@ -118,13 +118,14 @@ class Order
         $this->validateDeviceStatus();
         // 验证用户是否重复订单
         $this->validateUserOrder($list);
+        var_dump($list);
         // 设置订单商品价格
         $this->setOrderPriceInfo();
         // 计算订单最终金额
         $this->setOrderPayPrice();
         // 返回订单数据
         return array_merge([
-            'exist_order' => $list->data,
+            'exist_order' => $list,
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
