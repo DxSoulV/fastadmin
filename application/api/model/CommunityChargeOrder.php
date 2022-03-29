@@ -28,6 +28,9 @@ class CommunityChargeOrder extends OrderModel
      * @var array
      */
     protected $hidden = [
+        'id',
+        'users_id',
+        'community_charge_price_id',
         'company_id',
         'deletetime',
         'createtime',

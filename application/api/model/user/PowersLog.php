@@ -16,9 +16,11 @@ class PowersLog extends PowersLogModel
      * @var array
      */
     protected $hidden = [
+        'users_id',
+        'remark',
         'company_id',
         'deletetime',
-        'createtime',
+//        'createtime',
     ];
 
     /**
