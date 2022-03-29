@@ -40,6 +40,7 @@ class Order extends Api
     {
         $model = new OrderModel;
         $list = $model->getList($this->user['id'], $dataType);
+        var_dump($model->getLastSql());
         return $this->renderSuccess(compact('list'));
     }
 
