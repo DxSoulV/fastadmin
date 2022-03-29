@@ -12,6 +12,12 @@ use app\common\model\user\PowersLog as PowersLogModel;
  */
 class Users extends BaseModel
 {
+    // 开启自动写入时间戳字段
+    protected $autoWriteTimestamp = 'int';
+    // 定义时间戳字段名
+    protected $createTime = 'createtime';
+    protected $updateTime = 'updatetime';
+
     protected $name = 'users';
 
     // 性别

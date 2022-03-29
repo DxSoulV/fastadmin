@@ -2,16 +2,13 @@
 
 namespace app\api\model;
 
-use app\api\model\Users as UserModel;
 use app\api\service\community\charge\PaySuccess;
 use app\api\service\Payment as PaymentService;
 use app\api\service\order\source\Factory as OrderSourceFactory;
 use app\common\enum\community\charge\OrderStatus;
 use app\common\model\CommunityChargeOrder as OrderModel;
 use app\common\enum\OrderType as OrderTypeEnum;
-use app\common\enum\order\Status as OrderStatusEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
-use app\common\enum\order\PayStatus as PayStatusEnum;
 use app\common\service\order\Complete as OrderCompleteService;
 use app\common\exception\BaseException;
 use app\common\library\helper;

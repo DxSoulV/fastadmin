@@ -5,13 +5,8 @@ namespace app\api\service\community\charge;
 use app\api\model\CommunityChargeOrder as OrderModel;
 
 use app\api\model\Users as UserModel;
-
-use app\api\service\Users as UserService;
 use app\api\service\Payment as PaymentService;
-
 use app\common\library\helper;
-use app\common\enum\OrderType as OrderTypeEnum;
-use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\enum\community\charge\OrderStatus as OrderStatusEnum;
 use app\common\exception\BaseException;
 
@@ -293,7 +288,6 @@ class Order
     private function add($order)
     {
         // 订单数据
-        $time = time();
         $data = [
             'users_id' => $this->user['id'],
             'order_no' => $this->model->orderNo(),
@@ -307,8 +301,6 @@ class Order
             'community_charge_price_id' => $order['community_charge_price_id'],
             'community_id' => $order['community_id'],
             'company_id' => $order['company_id'],
-            'createtime' => $time,
-            'updatetime' => $time,
         ];
         // 保存订单记录
         return $this->model->save($data);

@@ -11,8 +11,13 @@ use app\common\model\BaseModel;
  */
 class PowersLog extends BaseModel
 {
-    protected $name = 'user_powers_log';
+    // 自动写入时间戳字段
+    protected $autoWriteTimestamp = 'int';
+    // 定义时间戳字段名
+    protected $createTime = 'createtime';
     protected $updateTime = false;
+    // 数据表
+    protected $name = 'user_powers_log';
 
     /**
      * 关联会员记录表
