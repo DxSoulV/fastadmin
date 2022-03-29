@@ -143,8 +143,8 @@ class CommunityChargeOrder extends OrderModel
                 break;
         }
         return $this->with(['points' => function($query) {
-                return $query->field("name");
-            }])->withField()
+                        return $query->field("name");
+                    }])
             ->where('users_id', '=', $user_id)
             ->where($filter)
             ->order(['createtime' => 'desc'])
