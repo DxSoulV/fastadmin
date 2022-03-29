@@ -164,10 +164,10 @@ class CommunityChargeOrder extends OrderModel
             case 'all':
                 break;
             case 'paid';
-                $filter['order_status'] = OrderStatus::ORDER_PAID;
+                $filter['step'] = OrderStatus::ORDER_PAID;
                 break;
             case 'settled';
-                $filter['order_status'] = OrderStatus::ORDER_SETTLED;
+                $filter['step'] = OrderStatus::ORDER_SETTLED;
                 break;
         }
         return $this->where('users_id', '=', $user_id)
@@ -228,10 +228,10 @@ class CommunityChargeOrder extends OrderModel
             case 'all':
                 break;
             case 'paid';
-                $filter['order_status'] = OrderStatus::ORDER_PAID;
+                $filter['step'] = OrderStatus::ORDER_PAID;
                 break;
             case 'settled';
-                $filter['order_status'] = OrderStatus::ORDER_SETTLED;
+                $filter['step'] = OrderStatus::ORDER_SETTLED;
         }
         return $this->where('users_id', '=', $user['user_id'])
             ->where($filter)
