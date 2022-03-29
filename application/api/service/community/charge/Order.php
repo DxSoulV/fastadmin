@@ -116,6 +116,8 @@ class Order
         $this->orderData = $this->getOrderData();
         // 验证设备是否允许租用
         $this->validateDeviceStatus();
+        // 验证用户是否重复订单
+        $this->validateUserOrder();
         // 设置订单商品价格
         $this->setOrderPriceInfo();
         // 计算订单最终金额
@@ -134,7 +136,6 @@ class Order
      */
     private function getOrderData()
     {
-        $time = time();
         return [
             // 设备信息
             'serial_no' => $this->param['serial_no'],
@@ -145,10 +146,7 @@ class Order
             // 小区Id
             'community_id' => $this->device['community_id'],
             // 小区Id
-            'company_id' => $this->device['company_id'],
-            // 时间
-            'createtime' => $time,
-            'updatetime' => $time,
+            'company_id' => $this->device['company_id']
         ];
     }
 
@@ -169,6 +167,18 @@ class Order
             return false;
         }
         return true;
+    }
+
+    /**
+     * 验证用户是否重复订单
+     * @return bool
+     */
+    private function validateUserOrder(&$list)
+    {
+        $list = (new OrderModel)->getList($this->model['user']['id'], 'paid');
+        $this->errorCode = -9;
+        $this->error = "您存在充电订单";
+        return false;
     }
 
     /**
