@@ -73,7 +73,7 @@ class Order extends Api
         }
         // 订单结算提交
         if ($OrderService->hasError()) {
-            return $this->error($OrderService->getError(), $orderInfo);
+            return $this->error($OrderService->getError(), $orderInfo, $OrderService->getErrorCode());
         }
         // 创建订单
         if (!$OrderService->createOrder($orderInfo)) {
