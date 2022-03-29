@@ -11,6 +11,12 @@ use app\common\model\user\PowersLog as PowersLogModel;
  */
 class PowersLog extends PowersLogModel
 {
+    // 自动写入时间戳字段
+    protected $autoWriteTimestamp = 'int';
+    // 定义时间戳字段名
+    protected $createTime = 'createtime';
+    protected $updateTime = 'updatetime';
+
     /**
      * 隐藏字段
      * @var array
