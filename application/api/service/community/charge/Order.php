@@ -125,7 +125,7 @@ class Order
         // 返回订单数据
         return array_merge([
 //            'device' => $this->device,   // 设备信息
-            'exist_order' => $list,
+            'exist_order' => $list['data'],
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
