@@ -124,7 +124,7 @@ class Order
         $this->setOrderPayPrice();
         // 返回订单数据
         return array_merge([
-            'exist_order' => collection($list)->toArray(),
+            'exist_order' => collection($list)->toArray()['item'],
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
