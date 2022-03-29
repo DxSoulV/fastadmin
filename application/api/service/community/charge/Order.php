@@ -175,7 +175,7 @@ class Order
      */
     private function validateUserOrder(&$list)
     {
-        $list = (new OrderModel)->getList($this->model['user']['id'], 'paid');
+        $list = (new OrderModel)->getList($this->user['id'], 'paid');
         $this->errorCode = -9;
         $this->error = "您存在充电订单";
         return false;
