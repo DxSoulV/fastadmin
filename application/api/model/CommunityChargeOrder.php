@@ -103,34 +103,6 @@ class CommunityChargeOrder extends OrderModel
     }
 
     /**
-     * 立即购买：获取订单商品列表
-     * @param $goodsId
-     * @param $goodsSkuId
-     * @param $goodsNum
-     * @return array
-     */
-    public function getOrderGoodsListByNow($goodsId, $goodsSkuId, $goodsNum)
-    {
-        // 商品详情
-        /* @var GoodsModel $goods */
-        $goods = GoodsModel::detail($goodsId);
-        // 商品sku信息
-        $goods['goods_sku'] = GoodsModel::getGoodsSku($goods, $goodsSkuId);
-        // 商品列表
-        $goodsList = [$goods->hidden(['category', 'content', 'image', 'sku'])];
-        foreach ($goodsList as &$item) {
-            // 商品单价
-            $item['goods_price'] = $item['goods_sku']['goods_price'];
-            // 商品购买数量
-            $item['total_num'] = $goodsNum;
-            $item['spec_sku_id'] = $item['goods_sku']['spec_sku_id'];
-            // 商品购买总金额
-            $item['total_price'] = helper::bcmul($item['goods_price'], $goodsNum);
-        }
-        return $goodsList;
-    }
-
-    /**
      * 余额支付标记订单已支付
      * @param $orderNo
      * @return bool
@@ -170,7 +142,8 @@ class CommunityChargeOrder extends OrderModel
                 $filter['step'] = OrderStatus::ORDER_SETTLED;
                 break;
         }
-        return $this->where('users_id', '=', $user_id)
+        return $this->with(['points'])
+            ->where('users_id', '=', $user_id)
             ->where($filter)
             ->order(['createtime' => 'desc'])
             ->paginate(15, false, [

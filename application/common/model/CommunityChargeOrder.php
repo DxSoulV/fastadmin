@@ -20,6 +20,16 @@ class CommunityChargeOrder extends BaseModel
     protected $name = 'community_charge_order';
 
     /**
+     * 订单商品列表
+     * @return \think\model\relation\belongsTo
+     */
+    public function points()
+    {
+        $module = self::getCalledModule() ?: 'common';
+        return $this->hasOne("app\\{$module}\\model\\CommunityChargePoint");
+    }
+
+    /**
      * 生成订单号
      * @return string
      */
