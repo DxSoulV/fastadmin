@@ -117,7 +117,7 @@ class Order
         // 验证设备是否允许租用
         $this->validateDeviceStatus();
         // 验证用户是否重复订单
-        $this->validateUserOrder();
+        $this->validateUserOrder($list);
         // 设置订单商品价格
         $this->setOrderPriceInfo();
         // 计算订单最终金额
@@ -175,7 +175,7 @@ class Order
      */
     private function validateUserOrder(&$list)
     {
-        $list = (new OrderModel)->getList($this->user['id'], 'paid');
+        $list = $this->model->getList($this->user['id'], 'paid');
         $this->errorCode = -9;
         $this->error = "您存在充电订单";
         return false;
