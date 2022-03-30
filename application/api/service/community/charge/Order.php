@@ -124,7 +124,7 @@ class Order
         $this->setOrderPayPrice();
         // 返回订单数据
         return array_merge([
-            'exist_order' => $list->toArray()['data'],
+            'exist_order' => $list,
             'has_error' => $this->hasError(),
             'error_msg' => $this->getError(),
         ], $this->orderData);
@@ -177,9 +177,12 @@ class Order
      */
     private function validateUserOrder(&$list)
     {
-        $list = $this->model->getList($this->user['id'], 'paid');
-        $this->errorCode = -9;
-        $this->error = "您存在充电订单";
+        $list = $this->model->getList($this->user['id'], 'paid')->toArray()['data'];
+        if(!empty($list)) {
+            $this->errorCode = -9;
+            $this->error = "您存在充电订单";
+            return true;
+        }
         return false;
     }
 
