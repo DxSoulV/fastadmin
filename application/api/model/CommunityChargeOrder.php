@@ -9,7 +9,7 @@ use app\common\enum\community\charge\OrderStatus;
 use app\common\model\CommunityChargeOrder as OrderModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
-use app\common\service\order\Complete as OrderCompleteService;
+use app\common\service\charge\Complete as OrderCompleteService;
 use app\common\exception\BaseException;
 
 /**
@@ -153,6 +153,35 @@ class CommunityChargeOrder extends OrderModel
             ]);
     }
 
+    public function settle($charge_time)
+    {
+        // 验证订单是否合法
+        // 条件1: 订单必须充电中
+        // 条件2: 订单必须未收货
+        if ($this['step'] != OrderStatus::ORDER_PAID) {
+            $this->error = '该订单不合法';
+            return false;
+        }
+        return $this->transaction(function () use ($charge_time) {
+            // 计算结算信息
+            $settlePowerNum = $this['power_num'];
+            if($this['charge_times'] > $charge_time) {
+                $settlePowerNum = 1231;
+            }
+            // 更新订单状态
+            $status = $this->save([
+                'step' => OrderStatus::ORDER_SETTLED,
+                'settle_charge_times' => $charge_time,
+                'settle_power_num' => $settlePowerNum,
+                'settle_time' => time(),
+            ]);
+            // 执行订单完成后的操作 - 分润
+            $OrderCompleteService = new OrderCompleteService(OrderTypeEnum::CHARGE);
+            $OrderCompleteService->complete([$this]);
+            return $status;
+        });
+    }
+
     /**
      * 确认收货
      * @return bool|mixed
@@ -226,6 +255,26 @@ class CommunityChargeOrder extends OrderModel
         if (!$order = self::get([
             'id' => $order_id,
             'users_id' => $user_id,
+        ])
+        ) {
+            throw new BaseException(['msg' => '订单不存在']);
+        }
+        return $order;
+    }
+
+    /**
+     * 订单详情
+     * @param $order_no
+     * @param null $user_id
+     * @return null|static
+     * @throws BaseException
+     * @throws \think\exception\DbException
+     */
+    public static function getUserOrderDetailByOrderNo($order_no, $user_id)
+    {
+        if (!$order = self::get([
+            'users_id' => $user_id,
+            'order_no' => $order_no,
         ])
         ) {
             throw new BaseException(['msg' => '订单不存在']);

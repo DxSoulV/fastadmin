@@ -93,52 +93,52 @@ class CommunityDealerSetting extends Model
         return $this->belongsTo('Community', 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminone()
+    public function admin()
     {
         return $this->belongsTo('Admin', 'first_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function admintwo()
+    public function admin_two()
     {
         return $this->belongsTo('Admin', 'second_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminthree()
+    public function admin_three()
     {
         return $this->belongsTo('Admin', 'third_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminfour()
+    public function admin_four()
     {
         return $this->belongsTo('Admin', 'fourth_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminfive()
+    public function admin_five()
     {
         return $this->belongsTo('Admin', 'fifth_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersone()
+    public function users()
     {
         return $this->belongsTo('Users', 'first_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function userstwo()
+    public function users_two()
     {
         return $this->belongsTo('Users', 'second_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersthree()
+    public function users_three()
     {
         return $this->belongsTo('Users', 'third_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersfour()
+    public function users_four()
     {
         return $this->belongsTo('Users', 'fourth_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersfive()
+    public function users_five()
     {
         return $this->belongsTo('Users', 'fifth_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }

@@ -13,6 +13,12 @@ use app\common\enum\recharge\order\PayStatus as PayStatusTypeEnum;
  */
 class Order extends BaseModel
 {
+    // 自动写入时间戳字段
+    protected $autoWriteTimestamp = 'int';
+    // 定义时间戳字段名
+    protected $createTime = 'createtime';
+    protected $updateTime = 'updatetime';
+    // 表
     protected $name = 'recharge_order';
 
     /**

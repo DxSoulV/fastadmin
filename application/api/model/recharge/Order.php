@@ -108,7 +108,6 @@ class Order extends OrderModel
      */
     private function getOrderData($user, $rechargeType, $planId, $customMoney)
     {
-        $time = time();
         // 订单信息
         $data = [
             'order' => [
@@ -117,9 +116,7 @@ class Order extends OrderModel
                 'recharge_type' => $rechargeType,
                 'pay_status' => PayStatusEnum::PENDING,
                 'donate_powers' => 0,
-                'company_id' => self::$company_id,
-                'createtime' => $time,
-                'updatetime' => $time
+                'company_id' => self::$company_id
             ],
             'plan' => []    // 订单套餐快照
         ];

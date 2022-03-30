@@ -124,7 +124,7 @@ class Users extends BaseModel
     public function onBatchIncExpendMoney($data)
     {
         foreach ($data as $userId => $expendMoney) {
-            $this->where(['user_id' => $userId])->setInc('expend_money', $expendMoney);
+            $this->where(['id' => $userId])->setInc('expend_money', $expendMoney);
         }
         return true;
     }
@@ -162,10 +162,8 @@ class Users extends BaseModel
         return $this->setInc('points', $points);
     }
 
-
-
     /**
-     * 扣除用户的可用电力
+     * 增加用户的可用电力
      * @param $powers
      * @param $describe
      * @return int|true

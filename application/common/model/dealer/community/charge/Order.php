@@ -1,7 +1,9 @@
 <?php
 
-namespace app\common\model\dealer;
+namespace app\common\model\dealer\community\charge;
 
+use app\api\model\CommunityDealerSetting;
+use app\common\enum\community\charge\OrderStatus;
 use think\Hook;
 use app\common\model\BaseModel;
 use app\common\enum\OrderType as OrderTypeEnum;
@@ -33,33 +35,6 @@ class Order extends BaseModel
     public function user()
     {
         return $this->belongsTo('app\common\model\User');
-    }
-
-    /**
-     * 一级分销商用户
-     * @return \think\model\relation\BelongsTo
-     */
-    public function dealerFirst()
-    {
-        return $this->belongsTo('User', 'first_user_id');
-    }
-
-    /**
-     * 二级分销商用户
-     * @return \think\model\relation\BelongsTo
-     */
-    public function dealerSecond()
-    {
-        return $this->belongsTo('User', 'second_user_id');
-    }
-
-    /**
-     * 三级分销商用户
-     * @return \think\model\relation\BelongsTo
-     */
-    public function dealerThird()
-    {
-        return $this->belongsTo('User', 'third_user_id');
     }
 
     /**
@@ -97,33 +72,25 @@ class Order extends BaseModel
     }
 
     /**
-     * 发放分销订单佣金
+     * 发放订单佣金
      * @param array|\think\Model $order 订单详情
-     * @param int $orderType 订单类型
      * @return bool|false|int
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public static function grantMoney($order, $orderType = OrderTypeEnum::MASTER)
+    public static function grantMoney($order)
     {
         // 订单是否已完成
-        if ($order['order_status']['value'] != 30) {
+        if ($order['step'] != OrderStatus::ORDER_PAID) {
             return false;
         }
-        // 佣金结算天数
-        $settleDays = Setting::getItem('settlement', $order['wxapp_id'])['settle_days'];
-        // 判断该订单是否满足结算时间 (订单完成时间 + 佣金结算时间) ≤ 当前时间
-        $deadlineTime = $order['receipt_time'] + ((int)$settleDays * 86400);
-        if ($settleDays > 0 && $deadlineTime > time()) {
-            return false;
-        }
-        // 分销订单详情
-        $model = self::getDetailByOrderId($order['order_id'], $orderType);
-        if (!$model || $model['is_settled'] == 1) {
+        // 获取订单分润设置
+        $setting = CommunityDealerSetting::detail($order['community_id']);
+        if($setting['partner_num']==0) {
             return false;
         }
         // 重新计算分销佣金
-        $capital = $model->getCapitalByOrder($order);
+        $capital = (new self)->getCapitalByOrder($order, $setting);
         // 如果分销累计下级佣金开启
         $settleBasic = Setting::getItem('basic');
         if($settleBasic['add_up']) {

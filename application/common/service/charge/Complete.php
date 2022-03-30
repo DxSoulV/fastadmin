@@ -3,11 +3,8 @@
 namespace app\common\service\charge;
 
 use app\common\library\helper;
-use app\common\model\User as UserModel;
-use app\common\model\Setting as SettingModel;
-use app\common\model\dealer\Order as DealerOrderModel;
-use app\common\model\user\PointsLog as PointsLogModel;
-use app\common\service\wechat\wow\Order as WowService;
+use app\common\model\Users as UserModel;
+use app\common\model\dealer\community\charge\Order as DealerOrderModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 
 /**
@@ -26,10 +23,11 @@ class Complete
      */
     private $orderModelClass = [
         OrderTypeEnum::MASTER => 'app\common\model\Order',
+        OrderTypeEnum::CHARGE => 'app\common\model\CommunityChargeOrder',
         OrderTypeEnum::SHARING => 'app\common\model\sharing\Order',
     ];
 
-    /* @var \app\common\model\Order $model */
+    /* @var \app\common\model\CommunityChargeOrder $model */
     private $model;
 
     /* @var UserModel $model */
@@ -43,13 +41,13 @@ class Complete
     public function __construct($orderType = OrderTypeEnum::MASTER)
     {
         $this->orderType = $orderType;
-        $this->model = $this->getOrderModel();
+//        $this->model = $this->getOrderModel();
         $this->UserModel = new UserModel;
     }
 
     /**
      * 初始化订单模型类
-     * @return \app\common\model\Order|mixed
+     * @return \app\common\model\CommunityChargeOrder|mixed
      */
     private function getOrderModel()
     {
@@ -60,27 +58,23 @@ class Complete
     /**
      * 执行订单完成后的操作
      * @param \think\Collection|array $orderList
-     * @param int $wxappId
      * @return bool
      * @throws \app\common\exception\BaseException
      * @throws \think\Exception
      * @throws \think\exception\DbException
      * @throws \Exception
      */
-    public function complete($orderList, $wxappId)
+    public function complete($orderList)
     {
         // 已完成订单结算
-        // 条件：后台订单流程设置 - 已完成订单设置0天不允许申请售后
-        if (SettingModel::getItem('trade', $wxappId)['order']['refund_days'] == 0) {
-            $this->settled($orderList);
-        }
-        // 发放分销商佣金
         foreach ($orderList as $order) {
+            // 发放分销商佣金
             DealerOrderModel::grantMoney($order, $this->orderType);
-        }
-        // 更新好物圈订单状态
-        if ($this->orderType == OrderTypeEnum::MASTER) {
-            (new WowService($wxappId))->update($orderList);
+            // 更新用户电力值，如果结算电力settle_power_num小于用户下单电力power_num
+            if($order['settle_power_num'] < $this['power_num']) {
+                $describe =  "充电结算返还：{$order['order_no']}";
+                $this->UserModel->setIncPowers($order['total_powers'], $describe);
+            }
         }
         return true;
     }
