@@ -57,7 +57,7 @@ class CommunityDealerSetting extends Backend
             } else {
                 if($this->is_admin) {
                     $list = $this->model
-                        ->with(['company','community','admin','admin_two','admin_three','admin_four','admin_five','users','users_two','users_three','users_four','users_five'])
+                        ->with(['company','community','admin','admintwo','adminthree','adminfour','adminfive','users','userstwo','usersthree','usersfour','usersfive'])
                         ->where("company_id", "eq", $this->company_id)
                         ->where($where)
                         ->order($sort, $order)
