@@ -144,6 +144,8 @@ class Order
             // 充电时长
             'charge_times' => $this->param['charge_times'],
             // 小区Id
+            'community_charge_point_id' => $this->device['community_charge_point_id'],
+            // 小区Id
             'community_id' => $this->device['community_id'],
             // 小区Id
             'company_id' => $this->device['company_id']
@@ -309,6 +311,7 @@ class Order
             'power_num' => $order['power_num'],
             'step' => OrderStatusEnum::ORDER_SUBMITTED,
             'community_charge_price_id' => $order['community_charge_price_id'],
+            'community_charge_point_id' => $order['community_charge_point_id'],
             'community_id' => $order['community_id'],
             'company_id' => $order['company_id'],
         ];
