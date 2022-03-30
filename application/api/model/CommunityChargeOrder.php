@@ -28,10 +28,13 @@ class CommunityChargeOrder extends OrderModel
         'id',
         'users_id',
         'community_charge_price_id',
+        'community_charge_point_id',
         'company_id',
         'deletetime',
         'createtime',
-        'updatetime'
+        'updatetime',
+        'point.id',
+        'point.community_id',
     ];
 
     /**
