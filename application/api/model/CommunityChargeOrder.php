@@ -11,7 +11,6 @@ use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\service\order\Complete as OrderCompleteService;
 use app\common\exception\BaseException;
-use app\common\library\helper;
 
 /**
  * 订单模型
@@ -145,7 +144,7 @@ class CommunityChargeOrder extends OrderModel
                 $filter['step'] = OrderStatus::ORDER_SETTLED;
                 break;
         }
-        return $this->with(['points'])
+        return $this->with(['point'])
             ->where('users_id', '=', $user_id)
             ->where($filter)
             ->order(['createtime' => 'desc'])

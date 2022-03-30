@@ -23,7 +23,7 @@ class CommunityChargeOrder extends BaseModel
      * 订单商品列表
      * @return \think\model\relation\belongsTo
      */
-    public function points()
+    public function point()
     {
         $module = self::getCalledModule() ?: 'common';
         return $this->belongsTo("app\\{$module}\\model\\CommunityChargePoint", 'community_charge_point_id', 'id', [], 'LEFT')->setEagerlyType(0);
