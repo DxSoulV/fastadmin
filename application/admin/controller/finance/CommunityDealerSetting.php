@@ -71,14 +71,14 @@ class CommunityDealerSetting extends Backend
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('admin')->visible(['nickname']);
 				$row->getRelation('users')->visible(['phone','nickName']);
-                $row->getRelation('adminTwo')->visible(['nickname']);
-                $row->getRelation('usersTwo')->visible(['phone','nickName']);
-                $row->getRelation('adminThree')->visible(['nickname']);
-                $row->getRelation('usersThree')->visible(['phone','nickName']);
-                $row->getRelation('adminFour')->visible(['nickname']);
-                $row->getRelation('usersFour')->visible(['phone','nickName']);
-                $row->getRelation('adminFive')->visible(['nickname']);
-                $row->getRelation('usersFive')->visible(['phone','nickName']);
+                $row->getRelation('admintwo')->visible(['nickname']);
+                $row->getRelation('userstwo')->visible(['phone','nickName']);
+                $row->getRelation('adminthree')->visible(['nickname']);
+                $row->getRelation('usersthree')->visible(['phone','nickName']);
+                $row->getRelation('adminfour')->visible(['nickname']);
+                $row->getRelation('usersfour')->visible(['phone','nickName']);
+                $row->getRelation('adminfive')->visible(['nickname']);
+                $row->getRelation('usersfive')->visible(['phone','nickName']);
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);

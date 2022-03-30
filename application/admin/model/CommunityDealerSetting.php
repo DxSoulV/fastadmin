@@ -98,22 +98,22 @@ class CommunityDealerSetting extends Model
         return $this->belongsTo('Admin', 'first_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminTwo()
+    public function admintwo()
     {
         return $this->belongsTo('Admin', 'second_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminThree()
+    public function adminthree()
     {
         return $this->belongsTo('Admin', 'third_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminFour()
+    public function adminfour()
     {
         return $this->belongsTo('Admin', 'fourth_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function adminFive()
+    public function adminfive()
     {
         return $this->belongsTo('Admin', 'fifth_partner_admin_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
@@ -123,22 +123,22 @@ class CommunityDealerSetting extends Model
         return $this->belongsTo('Users', 'first_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersTwo()
+    public function userstwo()
     {
         return $this->belongsTo('Users', 'second_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersThree()
+    public function usersthree()
     {
         return $this->belongsTo('Users', 'third_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersFour()
+    public function usersfour()
     {
         return $this->belongsTo('Users', 'fourth_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
-    public function usersFive()
+    public function usersfive()
     {
         return $this->belongsTo('Users', 'fifth_partner_users_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
