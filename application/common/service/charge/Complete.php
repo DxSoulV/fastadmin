@@ -69,7 +69,7 @@ class Complete
         // 已完成订单结算
         foreach ($orderList as $order) {
             // 发放分销商佣金
-            (new DealerOrderService)->grantMoney($order);
+            (new DealerOrderService)->grantMoney($order->toArray());
             // 更新用户电力值，如果结算电力settle_power_num小于用户下单电力power_num
             if($order['settle_power_num'] < $order['power_num']) {
                 $describe =  "充电结算返还：{$order['order_no']}";
