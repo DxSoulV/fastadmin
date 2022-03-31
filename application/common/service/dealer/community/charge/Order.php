@@ -31,7 +31,7 @@ class Order
     public function grantMoney($order)
     {
         // 订单是否已完成
-        if ($order['step'] != OrderStatus::ORDER_PAID) {
+        if ($order['step'] != OrderStatus::ORDER_SETTLED) {
             return false;
         }
         // 重新计算分销佣金

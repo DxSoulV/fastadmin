@@ -68,7 +68,6 @@ class Complete
     {
         // 已完成订单结算
         foreach ($orderList as $order) {
-            var_dump($order->toArray());
             // 发放分销商佣金
             (new DealerOrderService)->grantMoney($order);
             // 更新用户电力值，如果结算电力settle_power_num小于用户下单电力power_num
