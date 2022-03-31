@@ -17,6 +17,7 @@ class BalanceLog extends BaseModel
     // 定义时间戳字段名
     protected $createTime = 'createtime';
     protected $updateTime = false;
+    // 表
     protected $name = 'user_balance_log';
 
     /**

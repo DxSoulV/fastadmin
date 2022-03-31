@@ -14,7 +14,7 @@ use app\common\controller\Api;
 class Log extends Api
 {
     /**
-     * 电力账单明细列表
+     * 账单明细列表
      * @return array
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
