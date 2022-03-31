@@ -154,15 +154,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             Controller.api.bindevent();
         },
         edit: function () {
-            // company, community 联动
-            $(document).on("change", "#c-company_id", function() {
-                if($("#c-community_id").val()) {
-                    $("#c-community_id").selectPageClear();
-                }
-            })
-            $("#c-community_id").data("params", function () {
-                return {custom: {company_id: $("#c-company_id").val()}};
-            });
             Controller.api.bindevent();
         },
         api: {
