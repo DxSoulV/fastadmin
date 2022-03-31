@@ -58,7 +58,7 @@ class CommunityDealerSetting extends Backend
                 if($this->is_admin) {
                     $list = $this->model
                         ->with(['company','community','admin','admintwo','adminthree','adminfour','adminfive','users','userstwo','usersthree','usersfour','usersfive'])
-                        ->where("company_id", "eq", $this->company_id)
+                        ->where("community_dealer_setting.company_id", "eq", $this->company_id)
                         ->where($where)
                         ->order($sort, $order)
                         ->paginate($limit);
