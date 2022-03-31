@@ -31,7 +31,6 @@ class CommunityChargeOrder extends OrderModel
         'community_charge_point_id',
         'company_id',
         'deletetime',
-        'createtime',
         'updatetime',
         'point.id',
         'point.community_id',
