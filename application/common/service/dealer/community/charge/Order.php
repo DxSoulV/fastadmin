@@ -65,9 +65,8 @@ class Order
             'admin' => [],
         ];
         // 获取订单分润设置
-        var_dump($order);
         $setting = CommunityDealerSetting::detail($order['community_id']);
-        if($setting['partner_num']==0) {
+        if(emtpy($setting) || $setting['partner_num']==0) {
             return $capital;
         }
         // 分销订单佣金数据
