@@ -107,15 +107,33 @@ class Order extends Api
     }
 
     /**
-     * 充电订单结算
+     *
      * @param $order_id
      * @return array
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      */
-    public function settle($order_no, $charge_time)
+    public function settle($order_no, $serial_no, $charge_time)
+    {
+        $model = OrderModel::getOrderDetailByOrderNo($order_no, $serial_no);
+        if ($model->settle($charge_time)) {
+            return $this->renderSuccess();
+        }
+        return $this->renderError($model->getError());
+    }
+
+    /**
+     * 充电订单结算
+     * @param $order_no
+     * @param $charge_time
+     * @return array
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     */
+    public function complete($order_no)
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['user_id']);
+        $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
         if ($model->settle($charge_time)) {
             return $this->renderSuccess();
         }

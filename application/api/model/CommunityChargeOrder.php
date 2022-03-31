@@ -284,6 +284,26 @@ class CommunityChargeOrder extends OrderModel
     }
 
     /**
+     * 订单详情
+     * @param $order_no
+     * @param $serial_no
+     * @return null|static
+     * @throws BaseException
+     * @throws \think\exception\DbException
+     */
+    public static function getOrderDetailByOrderNo($order_no, $serial_no)
+    {
+        if (!$order = self::get([
+            'order_no' => $order_no,
+            'serial_no' => $serial_no
+        ])
+        ) {
+            throw new BaseException(['msg' => '订单不存在']);
+        }
+        return $order;
+    }
+
+    /**
      * 当前订单是否允许申请售后
      * @return bool
      */
