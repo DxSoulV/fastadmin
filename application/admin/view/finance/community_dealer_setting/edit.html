@@ -9,7 +9,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Partner_num')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[partner_num]', $partnerNumList, $row['device_mode'])}
+            {:Form::radios('row[partner_num]', $partnerNumList, $row['partner_num'])}
         </div>
     </div>
     <div class="form-group" data-favisible="partner_num>0">
