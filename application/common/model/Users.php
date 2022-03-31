@@ -138,8 +138,7 @@ class Users extends BaseModel
     public function onBatchIncBalance($data)
     {
         foreach ($data as $userId => $balance) {
-            $status = $this->where(['id' => $userId])->setInc('balance', $balance);
-            var_dump($status);
+            $this->where(['id' => $userId])->setInc('balance', $balance);
         }
         return true;
     }

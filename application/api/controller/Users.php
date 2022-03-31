@@ -86,18 +86,4 @@ class Users extends Api
         return $this->renderSuccess(compact('userInfo'));
     }
 
-    public function batchupdate()
-    {
-        $user = new UserModel;
-        $data = [
-            10005 => 0.2,
-            10003 => 0.3
-        ];
-        var_dump($user->find(['id' => 10001]));
-        foreach ($data as $userId => $balance) {
-            $status = $user->where(['id' => $userId])->setInc('balance', $balance);
-            var_dump($status);
-        };
-    }
-
 }
