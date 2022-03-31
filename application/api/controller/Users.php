@@ -90,7 +90,7 @@ class Users extends Api
     {
         $user = new UserModel;
         $data = [
-            10001 => 0.2,
+            10005 => 0.2,
             10003 => 0.3
         ];
         foreach ($data as $userId => $balance) {
