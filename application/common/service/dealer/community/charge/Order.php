@@ -80,7 +80,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             } else if($setting['first_partner_type'] == PartnerType::USER) {
                 $capital['user']['balance'][$setting['first_partner_users_id']] = $amount;
@@ -89,7 +89,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             }
         };
@@ -103,7 +103,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             } else if($setting['second_partner_type'] == PartnerType::USER) {
                 $capital['user']['balance'][$setting['second_partner_users_id']] = $amount;
@@ -112,7 +112,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             }
         };
@@ -126,7 +126,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             } else if($setting['third_partner_type'] == PartnerType::USER) {
                 $capital['user']['balance'][$setting['third_partner_users_id']] = $amount;
@@ -135,7 +135,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             }
         };
@@ -149,7 +149,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             } else if($setting['fourth_partner_type'] == PartnerType::USER) {
                 $capital['user']['balance'][$setting['fourth_partner_users_id']] = $amount;
@@ -158,7 +158,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             }
         };
@@ -172,7 +172,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             } else if($setting['fifth_partner_type'] == PartnerType::USER) {
                 $capital['user']['balance'][$setting['fifth_partner_users_id']] = $amount;
@@ -181,7 +181,7 @@ class Order
                     'scene' => SceneEnum::PROFIT,
                     'money' => $amount,
                     'describe' => vsprintf(SceneEnum::data()[SceneEnum::PROFIT]['describe'], $order['order_no']),
-                    'company_id' => $order['company_id']
+                    'company_id' => $setting['company_id']
                 ];
             }
         };
