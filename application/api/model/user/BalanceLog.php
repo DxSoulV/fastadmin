@@ -17,6 +17,7 @@ class BalanceLog extends BalanceLogModel
      */
     protected $hidden = [
         'users_id',
+        'scene',
         'remark',
         'company_id',
         'deletetime',
