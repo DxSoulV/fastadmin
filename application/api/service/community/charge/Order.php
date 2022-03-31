@@ -5,6 +5,7 @@ namespace app\api\service\community\charge;
 use app\api\model\CommunityChargeOrder as OrderModel;
 
 use app\api\model\Users as UserModel;
+use app\api\service\Common;
 use app\api\service\Payment as PaymentService;
 use app\common\library\helper;
 use app\common\enum\community\charge\OrderStatus as OrderStatusEnum;
@@ -211,12 +212,8 @@ class Order
      */
     private function setOrderPayPrice()
     {
-        // 计时数量
-        $chargeTimeNum = helper::bcdiv($this->orderData['charge_times'] * 60, $this->orderData['charge_time_unit']);
-        // 订单费用
-        $payPrice = helper::bcmul($chargeTimeNum, $this->orderData['charge_price_unit']);
         // 订单电力
-        $this->orderData['power_num'] = ceil($payPrice / 0.1);
+        $this->orderData['power_num'] = Common::powerNumCalc($this->orderData['charge_times'], $this->orderData['charge_time_unit'], $this->orderData['charge_price_unit']);
         // 用户需要购买电力，如果0，则无需购买
         $this->orderData['buy_power_num'] = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
     }

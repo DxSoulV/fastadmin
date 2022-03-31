@@ -2,6 +2,7 @@
 
 namespace app\api\model;
 
+use app\api\service\Common;
 use app\api\service\community\charge\PaySuccess;
 use app\api\service\Payment as PaymentService;
 use app\api\service\order\source\Factory as OrderSourceFactory;
@@ -166,7 +167,7 @@ class CommunityChargeOrder extends OrderModel
             // 计算结算信息
             $settlePowerNum = $this['power_num'];
             if($this['charge_times'] > $charge_time) {
-                $settlePowerNum = 1231;
+                $settlePowerNum = Common::powerNumCalc($charge_time, $this['charge_time_unit'], $this['charge_price_unit']);
             }
             // 更新订单状态
             $status = $this->save([
