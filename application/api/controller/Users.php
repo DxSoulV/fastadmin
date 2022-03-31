@@ -3,7 +3,11 @@
 namespace app\api\controller;
 
 use app\api\model\Users as UserModel;
+use app\api\service\Common;
 use app\common\controller\Api;
+use app\common\enum\community\charge\OrderStatus;
+use app\common\enum\OrderType as OrderTypeEnum;
+use app\common\service\charge\Complete as OrderCompleteService;
 use think\Exception;
 
 /**
@@ -80,6 +84,18 @@ class Users extends Api
             return $this->error($e->getMessage());
         }
         return $this->renderSuccess(compact('userInfo'));
+    }
+
+    public function batchupdate()
+    {
+        $data = [
+            10001 => 0.2,
+            10003 => 0.3
+        ];
+        foreach ($data as $userId => $balance) {
+            $status = $this->where(['id' => $userId])->setInc('balance', $balance);
+            var_dump($status);
+        };
     }
 
 }
