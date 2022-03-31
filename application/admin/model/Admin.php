@@ -31,4 +31,18 @@ class Admin extends Model
         return $encrypt($password . $salt);
     }
 
+    /**
+     * 累积用户分润金额 (批量)
+     * @param $data
+     * @return array|false
+     * @throws \Exception
+     */
+    public function onBatchIncBalance($data)
+    {
+        foreach ($data as $userId => $balance) {
+            $this->where(['id' => $userId])->setInc('balance', $balance);
+        }
+        return true;
+    }
+
 }

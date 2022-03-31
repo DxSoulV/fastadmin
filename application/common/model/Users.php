@@ -130,6 +130,20 @@ class Users extends BaseModel
     }
 
     /**
+     * 累积用户分润金额 (批量)
+     * @param $data
+     * @return array|false
+     * @throws \Exception
+     */
+    public function onBatchIncBalance($data)
+    {
+        foreach ($data as $userId => $balance) {
+            $this->where(['id' => $userId])->setInc('balance', $balance);
+        }
+        return true;
+    }
+
+    /**
      * 累积用户的可用积分数量 (批量)
      * @param $data
      * @return array|false
