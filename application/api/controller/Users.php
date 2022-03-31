@@ -94,7 +94,7 @@ class Users extends Api
             10003 => 0.3
         ];
         foreach ($data as $userId => $balance) {
-            $status = ($user->where(['id' => $userId])->setInc('balance', $balance);
+            $status = $user->where(['id' => $userId])->setInc('balance', $balance);
             var_dump($status);
         };
     }
