@@ -36,7 +36,7 @@
             <input id="c-first_partner_percent" data-rule="required" class="form-control" name="row[first_partner_percent]" type="number" value="{$row.first_partner_percent|htmlentities}">
         </div>
     </div>
-    <div class="form-group" data-favisible="partner_num>0">
+    <div class="form-group" data-favisible="partner_num>1">
         <label class="control-label col-xs-12 col-sm-2">{:__('Fifth_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
             {:Form::radios('row[second_partner_type]', $partnerTypeList, $row['second_partner_type'])}
@@ -60,7 +60,7 @@
             <input id="c-second_partner_percent" data-rule="required" class="form-control" name="row[second_partner_percent]" type="number" value="{$row.second_partner_percent|htmlentities}">
         </div>
     </div>
-    <div class="form-group" data-favisible="partner_num>0">
+    <div class="form-group" data-favisible="partner_num>2">
         <label class="control-label col-xs-12 col-sm-2">{:__('Fifth_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
             {:Form::radios('row[third_partner_type]', $partnerTypeList, $row['third_partner_type'])}
@@ -84,7 +84,7 @@
             <input id="c-third_partner_percent" data-rule="required" class="form-control" name="row[third_partner_percent]" type="number" value="{$row.third_partner_percent|htmlentities}">
         </div>
     </div>
-    <div class="form-group" data-favisible="partner_num>0">
+    <div class="form-group" data-favisible="partner_num>3">
         <label class="control-label col-xs-12 col-sm-2">{:__('Fifth_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
             {:Form::radios('row[fourth_partner_type]', $partnerTypeList, $row['fourth_partner_type'])}
@@ -108,7 +108,7 @@
             <input id="c-fourth_partner_percent" data-rule="required" class="form-control" name="row[fourth_partner_percent]" type="number" value="{$row.fourth_partner_percent|htmlentities}">
         </div>
     </div>
-    <div class="form-group" data-favisible="partner_num>0">
+    <div class="form-group" data-favisible="partner_num>4">
         <label class="control-label col-xs-12 col-sm-2">{:__('Fifth_partner_type')}:</label>
         <div class="col-xs-12 col-sm-8">
             {:Form::radios('row[fifth_partner_type]', $partnerTypeList, $row['fifth_partner_type'])}
