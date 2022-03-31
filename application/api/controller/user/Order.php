@@ -99,7 +99,7 @@ class Order extends Api
      */
     public function cancel($order_id)
     {
-        $model = OrderModel::getUserOrderDetail($order_id, $this->user['user_id']);
+        $model = OrderModel::getUserOrderDetail($order_id, $this->user['id']);
         if ($model->cancel($this->user)) {
             return $this->renderSuccess($model->getError() ?: '订单取消成功');
         }
@@ -132,7 +132,7 @@ class Order extends Api
      */
     public function complete($order_no)
     {
-        $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['user_id']);
+        $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
         $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
         if ($model->settle($charge_time)) {
             return $this->renderSuccess();
@@ -149,7 +149,7 @@ class Order extends Api
      */
     public function receipt($order_id)
     {
-        $model = OrderModel::getUserOrderDetail($order_id, $this->user['user_id']);
+        $model = OrderModel::getUserOrderDetail($order_id, $this->user['id']);
         if ($model->receipt()) {
             return $this->renderSuccess();
         }
