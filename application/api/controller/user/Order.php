@@ -133,6 +133,7 @@ class Order extends Api
     public function complete($order_no)
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
+        var_dump($model->toArray());
         $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
         if ($model->settle($charge_time)) {
             return $this->renderSuccess();
