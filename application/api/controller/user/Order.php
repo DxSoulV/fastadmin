@@ -103,7 +103,7 @@ class Order extends Api
         if ($model->cancel($this->user)) {
             return $this->renderSuccess($model->getError() ?: '订单取消成功');
         }
-        return $this->renderError($model->getError() ?: '订单取消失败');
+        return $this->error($model->getError() ?: '订单取消失败');
     }
 
     /**
@@ -119,7 +119,7 @@ class Order extends Api
         if ($model->settle($charge_time)) {
             return $this->renderSuccess();
         }
-        return $this->renderError($model->getError());
+        return $this->error($model->getError());
     }
 
     /**
@@ -137,7 +137,7 @@ class Order extends Api
         if ($model->settle($charge_time)) {
             return $this->renderSuccess();
         }
-        return $this->renderError($model->getError());
+        return $this->error($model->getError());
     }
 
     /**
