@@ -19,6 +19,12 @@ class Withdraw extends WithdrawModel
      * @var array
      */
     protected $hidden = [
+        'users_id',
+        'alipay_account',
+        'bank_card',
+        'audit_time',
+        'company_id',
+        'deletetime',
         'updatetime',
     ];
 
