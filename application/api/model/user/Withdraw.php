@@ -49,14 +49,16 @@ class Withdraw extends WithdrawModel
     {
         // 数据验证
         $this->validation($user, $data);
-        // 新增申请记录
-        $this->save(array_merge($data, [
-            'users_id' => $user['id'],
-            'apply_status' => 10,
-            'company_id' => self::$company_id,
-        ]));
-        // 冻结用户资金
-        $user->freezeBalance($data['money']);
+        return $this->transaction(function () use ($user, $data) {
+            // 新增申请记录
+            $this->save(array_merge($data, [
+                'users_id' => $user['id'],
+                'apply_status' => 10,
+                'company_id' => self::$company_id,
+            ]));
+            // 冻结用户资金
+            $user->freezeBalance($data['money']);
+        });
         return true;
     }
 
