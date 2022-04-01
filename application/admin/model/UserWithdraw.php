@@ -7,10 +7,7 @@ use traits\model\SoftDelete;
 
 class UserWithdraw extends Model
 {
-
     use SoftDelete;
-
-    
 
     // 表名
     protected $name = 'user_withdraw';
@@ -20,18 +17,15 @@ class UserWithdraw extends Model
 
     // 定义时间戳字段名
     protected $createTime = 'createtime';
-    protected $updateTime = 'updatetime';
+    protected $updateTime = false;
     protected $deleteTime = 'deletetime';
 
     // 追加属性
     protected $append = [
-        'audit_time_text'
+        'audit_time_text',
+        'pay_type_text',
+        'apply_status_text'
     ];
-    
-
-    
-
-
 
     public function getAuditTimeTextAttr($value, $data)
     {
@@ -44,12 +38,42 @@ class UserWithdraw extends Model
         return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
     }
 
+    public function getPayTypeTextAttr($value, $data)
+    {
+        $value = $value ? : $data['pay_type'];
+        $list = $this->getPayTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
+
+    /**
+     * @param \app\common\model\user\Withdraw $model
+     * @return mixed
+     */
+    public function getPayTypeList($model)
+    {
+        return $model->payType;
+    }
+
+    public function getApplyStatusTextAttr($value, $data)
+    {
+        $value = $value ? : $data[''];
+        $list = $this->getApplyStatusList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
+
+    /**
+     * @param \app\common\model\user\Withdraw $model
+     * @return mixed
+     */
+    public function getApplyStatusList($model)
+    {
+        return $model->applyStatus;
+    }
 
     public function users()
     {
         return $this->belongsTo('Users', 'id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
-
 
     public function company()
     {

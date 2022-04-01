@@ -29,7 +29,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     [
                         // {checkbox: true},
                         // {field: 'id', title: __('Id')},
-                        {field: 'community.name', title: __('Community.name')},
+                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
                         {field: 'time_unit', title: __('Time_unit'), operate: false},
                         {field: 'time_num', title: __('Time_num'), operate: false},
                         {field: 'price_unit', title: __('Price_unit'), operate: false},
@@ -38,7 +38,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {field: 'company_id', title: __('Company_id')},
                         {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'company.shortname', title: __('Company.shortname')},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]

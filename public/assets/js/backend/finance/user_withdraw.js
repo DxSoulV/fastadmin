@@ -1,7 +1,24 @@
 define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefined, Backend, Table, Form) {
 
+    // 支付方式
+    const payTypeList = function () {
+        return new Promise(resolve => {
+            $.getJSON('finance/UserWithdraw/payTypeList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+    // 审核状态
+    const applyStatusList = function () {
+        return new Promise(resolve => {
+            $.getJSON('finance/UserWithdraw/applyStatusList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+
     var Controller = {
-        index: function () {
+        index: async function () {
             // 初始化表格参数配置
             Table.api.init({
                 extend: {
@@ -22,29 +39,30 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
                 fixedColumns: true,
                 fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'users_id', title: __('Users_id')},
-                        {field: 'money', title: __('Money'), operate:'BETWEEN'},
-                        {field: 'pay_type', title: __('Pay_type')},
-                        {field: 'alipay_name', title: __('Alipay_name')},
-                        {field: 'alipay_account', title: __('Alipay_account')},
-                        {field: 'bank_name', title: __('Bank_name')},
-                        {field: 'bank_account', title: __('Bank_account')},
-                        {field: 'bank_card', title: __('Bank_card')},
-                        {field: 'apply_status', title: __('Apply_status')},
-                        {field: 'audit_time', title: __('Audit_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'reject_reason', title: __('Reject_reason'), operate: 'LIKE'},
-                        {field: 'company_id', title: __('Company_id')},
-                        {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'users.phone', title: __('Users.phone')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        // {field: 'users_id', title: __('Users_id')},
+                        {field: 'users.phone', title: __('Users.phone'), operate: 'LIKE'},
                         {field: 'users.nickName', title: __('Users.nickname'), operate: 'LIKE'},
-                        {field: 'company.shortname', title: __('Company.shortname')},
+                        {field: 'money', title: __('Money'), operate: false},
+                        {field: 'pay_type', title: __('Pay_type'), searchList: await payTypeList(), formatter: Table.api.formatter.normal},
+                        {field: 'alipay_name', title: __('Alipay_name'), operate: false},
+                        {field: 'alipay_account', title: __('Alipay_account'), operate: false},
+                        {field: 'bank_name', title: __('Bank_name'), operate: false},
+                        {field: 'bank_account', title: __('Bank_account'), operate: false},
+                        {field: 'bank_card', title: __('Bank_card'), operate: false},
+                        {field: 'apply_status', title: __('Apply_status'), searchList: await applyStatusList(), formatter: Table.api.formatter.normal},
+                        {field: 'audit_time', title: __('Audit_time'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'reject_reason', title: __('Reject_reason'), operate: false},
+                        // {field: 'company_id', title: __('Company_id')},
+                        {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        // {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: false},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]

@@ -30,7 +30,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {checkbox: true},
                         // {field: 'id', title: __('Id')},
                         {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
-                        {field: 'partner_num', title: __('Partner_num')},
+                        {field: 'partner_num', title: __('Partner_num'), operate:false},
                         {field: 'first_partner_type_text', title: __('First_partner_type'), operate:false, formatter: Table.api.formatter.label},
                         // {field: 'first_partner_admin_id', title: __('First_partner_admin_id')},
                         // {field: 'first_partner_users_id', title: __('First_partner_users_id')},

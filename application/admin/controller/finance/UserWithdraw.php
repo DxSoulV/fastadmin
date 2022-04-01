@@ -22,10 +22,10 @@ class UserWithdraw extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\UserWithdraw;
-
+        $this->withdrawModel = new \app\common\model\user\Withdraw;
+        $this->view->assign("payTypeList", $this->model->getPayTypeList($this->withdrawModel));
+        $this->view->assign("applyStatusList", $this->model->getApplyStatusList($this->withdrawModel));
     }
-
-
 
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
@@ -49,24 +49,46 @@ class UserWithdraw extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id==0) {
+                $list = $this->model
                     ->with(['users','company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
-
+            } else {
+                $list = $this->model
+                    ->with(['users','company'])
+                    ->where('user_withdraw.company_id', 'eq', $this->company_id)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->paginate($limit);
+            }
             foreach ($list as $row) {
-                
                 $row->getRelation('users')->visible(['phone','nickName']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();
+    }
+
+    /**
+     * 提现方式
+     * @return mixed
+     */
+    public function payTypeList()
+    {
+        return $this->model->getPayTypeList();
+    }
+
+    /**
+     * 审核状态
+     * @return mixed
+     */
+    public function applyStatusList()
+    {
+        return $this->model->getApplyStatusList();
     }
 
 }
