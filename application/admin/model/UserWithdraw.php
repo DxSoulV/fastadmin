@@ -2,6 +2,7 @@
 
 namespace app\admin\model;
 
+use app\common\model\dealer\Withdraw;
 use think\Model;
 use traits\model\SoftDelete;
 
@@ -49,9 +50,9 @@ class UserWithdraw extends Model
      * @param \app\common\model\user\Withdraw $model
      * @return mixed
      */
-    public function getPayTypeList($model)
+    public function getPayTypeList()
     {
-        return $model->payType;
+        return (new Withdraw)->payType;
     }
 
     public function getApplyStatusTextAttr($value, $data)
@@ -65,9 +66,9 @@ class UserWithdraw extends Model
      * @param \app\common\model\user\Withdraw $model
      * @return mixed
      */
-    public function getApplyStatusList($model)
+    public function getApplyStatusList()
     {
-        return $model->applyStatus;
+        return (new Withdraw)->applyStatus;
     }
 
     public function users()

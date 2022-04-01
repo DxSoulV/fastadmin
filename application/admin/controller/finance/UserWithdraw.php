@@ -3,7 +3,6 @@
 namespace app\admin\controller\finance;
 
 use app\common\controller\Backend;
-use app\common\model\user\Withdraw;
 
 /**
  * 用户提现明细管理
@@ -29,9 +28,8 @@ class UserWithdraw extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\UserWithdraw;
-        $this->withdrawModel = new Withdraw;
-        $this->view->assign("payTypeList", $this->model->getPayTypeList($this->withdrawModel));
-        $this->view->assign("applyStatusList", $this->model->getApplyStatusList($this->withdrawModel));
+        $this->view->assign("payTypeList", $this->model->getPayTypeList());
+        $this->view->assign("applyStatusList", $this->model->getApplyStatusList());
     }
 
     /**
@@ -86,7 +84,7 @@ class UserWithdraw extends Backend
      */
     public function payTypeList()
     {
-        return $this->model->getPayTypeList($this->withdrawModel);
+        return $this->model->getPayTypeList();
     }
 
     /**
@@ -95,7 +93,7 @@ class UserWithdraw extends Backend
      */
     public function applyStatusList()
     {
-        return $this->model->getApplyStatusList($this->withdrawModel);
+        return $this->model->getApplyStatusList();
     }
 
 }
