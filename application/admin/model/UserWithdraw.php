@@ -57,7 +57,7 @@ class UserWithdraw extends Model
 
     public function getApplyStatusTextAttr($value, $data)
     {
-        $value = $value ? : $data[''];
+        $value = $value ? : $data['apply_status'];
         $list = $this->getApplyStatusList();
         return isset($list[$value]) ? $list[$value] : '';
     }
