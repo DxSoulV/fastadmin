@@ -4,6 +4,7 @@ namespace app\api\model\user;
 
 use app\common\exception\BaseException;
 use app\common\model\user\Withdraw as WithdrawModel;
+use app\common\model\Users;
 
 /**
  * 提现明细模型

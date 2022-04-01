@@ -2,6 +2,7 @@
 
 namespace app\api\model;
 
+use app\common\library\helper;
 use think\Cache;
 use app\common\exception\BaseException;
 use app\common\library\RedisKey;
@@ -113,7 +114,7 @@ class Users extends UserModel
     public function freezeBalance($money)
     {
         return $this->save([
-            'balance' => $this['balance'] - $money,
+            'balance' => helper::bcsub($this['balance'], $money),
             'freeze_balance' => $this['freeze_balance'] + $money,
         ]);
     }
