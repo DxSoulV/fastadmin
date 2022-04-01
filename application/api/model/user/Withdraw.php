@@ -52,15 +52,15 @@ class Withdraw extends WithdrawModel
         $this->validation($user, $data);
         return $this->transaction(function () use ($user, $data) {
             // 新增申请记录
-            $this->save(array_merge($data, [
+            $status = $this->save(array_merge($data, [
                 'users_id' => $user['id'],
                 'apply_status' => 10,
                 'company_id' => self::$company_id,
             ]));
             // 冻结用户资金
             $user->freezeBalance($data['money']);
+            return $status;
         });
-        return true;
     }
 
     /**
