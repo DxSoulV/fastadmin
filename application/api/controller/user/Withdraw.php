@@ -54,7 +54,7 @@ class Withdraw extends Api
         $model = new WithdrawModel;
         return $this->renderSuccess([
             // 提现明细列表
-            'list' => $model->getList($this->user['users_id'], (int)$status),
+            'list' => $model->getList($this->user['id'], (int)$status),
         ]);
     }
 

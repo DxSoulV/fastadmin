@@ -19,7 +19,7 @@ class Withdraw extends WithdrawModel
      * @var array
      */
     protected $hidden = [
-        'update_time',
+        'updatetime',
     ];
 
     /**
