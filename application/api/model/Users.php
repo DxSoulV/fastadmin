@@ -106,6 +106,19 @@ class Users extends UserModel
     }
 
     /**
+     * 资金冻结
+     * @param $money
+     * @return false|int
+     */
+    public function freezeBalance($money)
+    {
+        return $this->save([
+            'balance' => $this['balance'] - $money,
+            'freeze_balance' => $this['freeze_balance'] + $money,
+        ]);
+    }
+
+    /**
      * 生成用户认证的token
      * @param $openid
      * @return string
