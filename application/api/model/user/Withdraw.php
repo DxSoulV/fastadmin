@@ -42,6 +42,7 @@ class Withdraw extends WithdrawModel
             var_dump($apply_status);
             $this->where('apply_status', '=', $apply_status);
         }
+        var_dump(\request()->request());
         return $this->order(['createtime' => 'desc'])
             ->paginate(15, false, [
                 'query' => \request()->request()
