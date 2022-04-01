@@ -86,7 +86,6 @@ class UserWithdraw extends Backend
      */
     public function payTypeList()
     {
-        var_dump($this->withdrawModel);
         return $this->model->getPayTypeList($this->withdrawModel);
     }
 
