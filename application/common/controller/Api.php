@@ -383,7 +383,7 @@ class Api
      * @param string|array $msg
      * @return array
      */
-    protected function renderSuccess($data = [], $msg = 'success')
+    protected function renderSuccess($data = null, $msg = 'success')
     {
         return $this->success($msg, $data);
     }
