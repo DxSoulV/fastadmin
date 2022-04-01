@@ -35,7 +35,9 @@ class Withdraw extends Api
      */
     public function submit($data)
     {
+        var_dump($data);
         $formData = json_decode(htmlspecialchars_decode($data), true);
+        var_dump($formData);
         $model = new WithdrawModel;
         if ($model->submit($this->user, $formData)) {
             return $this->renderSuccess([], '申请提现成功');
