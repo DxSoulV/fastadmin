@@ -6,9 +6,9 @@ use app\common\exception\BaseException;
 use app\common\model\user\Withdraw as WithdrawModel;
 
 /**
- * 分销商提现明细模型
+ * 提现明细模型
  * Class Withdraw
- * @package app\api\model\dealer
+ * @package app\api\model\user
  */
 class Withdraw extends WithdrawModel
 {
@@ -40,7 +40,7 @@ class Withdraw extends WithdrawModel
 
     /**
      * 提交申请
-     * @param User $dealer
+     * @param Users $user
      * @param $data
      * @return false|int
      * @throws BaseException

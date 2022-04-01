@@ -41,15 +41,6 @@ class Withdraw extends BaseModel
     ];
 
     /**
-     * 关联分销商用户表
-     * @return \think\model\relation\BelongsTo
-     */
-    public function user()
-    {
-        return $this->belongsTo('User');
-    }
-
-    /**
      * 提现详情
      * @param $id
      * @return Apply|static
