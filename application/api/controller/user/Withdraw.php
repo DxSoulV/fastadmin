@@ -44,7 +44,7 @@ class Withdraw extends Api
     }
 
     /**
-     * 分销商提现明细
+     * 提现明细
      * @param int $status
      * @return array
      * @throws \think\exception\DbException
@@ -54,9 +54,7 @@ class Withdraw extends Api
         $model = new WithdrawModel;
         return $this->renderSuccess([
             // 提现明细列表
-            'list' => $model->getList($this->user['user_id'], (int)$status),
-            // 页面文字
-            'words' => $this->setting['words']['values'],
+            'list' => $model->getList($this->user['users_id'], (int)$status),
         ]);
     }
 
