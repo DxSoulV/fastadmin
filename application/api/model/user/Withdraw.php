@@ -37,15 +37,14 @@ class Withdraw extends WithdrawModel
      */
     public function getList($user_id, $apply_status = -1)
     {
-        $this->where('users_id', '=', $user_id);
-        if($apply_status > -1) {
-            var_dump($apply_status);
-            $this->where('apply_status', '=', $apply_status);
-        }
-        var_dump(\request()->request());
+        $where = [
+            'users_id' => $user_id,
+            'page' => \request()->request()['page']
+        ];
+        $apply_status > -1 && $where['apply_status'] = $apply_status;
         return $this->order(['createtime' => 'desc'])
             ->paginate(15, false, [
-                'query' => \request()->request()
+                'query' => $where
             ]);
     }
 
