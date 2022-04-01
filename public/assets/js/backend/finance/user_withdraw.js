@@ -3,7 +3,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
     // 支付方式
     const payTypeList = function () {
         return new Promise(resolve => {
-            $.getJSON('finance/UserWithdraw/payTypeList').done(res => {
+            $.getJSON('finance/user_withdraw/payTypeList').done(res => {
                 resolve(res)
             })
         })
@@ -11,7 +11,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
     // 审核状态
     const applyStatusList = function () {
         return new Promise(resolve => {
-            $.getJSON('finance/UserWithdraw/applyStatusList').done(res => {
+            $.getJSON('finance/user_withdraw/applyStatusList').done(res => {
                 resolve(res)
             })
         })
