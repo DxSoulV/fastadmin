@@ -81,6 +81,7 @@ class Withdraw extends WithdrawModel
         if ($data['money'] < 1) {
             throw new BaseException(['msg' => '最低提现金额为' . self::MIN_MONEY]);
         }
+        var_dump((new WithdrawModel)->payType);
         if (!in_array($data['pay_type'], (new WithdrawModel)->payType)) {
             throw new BaseException(['msg' => '提现方式不正确']);
         }
