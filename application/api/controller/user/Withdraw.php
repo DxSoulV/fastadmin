@@ -51,6 +51,7 @@ class Withdraw extends Api
      */
     public function lists($status = -1)
     {
+        var_dump($status);
         $model = new WithdrawModel;
         return $this->renderSuccess([
             // 提现明细列表
