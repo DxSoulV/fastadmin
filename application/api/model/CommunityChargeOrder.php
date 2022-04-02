@@ -153,7 +153,12 @@ class CommunityChargeOrder extends OrderModel
             ]);
     }
 
-    public function settle($charge_time)
+    /**
+     * @param Users $user
+     * @param $charge_time
+     * @return false|mixed
+     */
+    public function settle($user, $charge_time)
     {
         // 验证订单是否合法
         // 条件1: 订单必须充电中
@@ -162,7 +167,7 @@ class CommunityChargeOrder extends OrderModel
             $this->error = '该订单不合法';
             return false;
         }
-        return $this->transaction(function () use ($charge_time) {
+        return $this->transaction(function () use ($user, $charge_time) {
             // 计算结算信息
             $settlePowerNum = $this['power_num'];
             if($this['charge_times'] > $charge_time) {
@@ -177,7 +182,7 @@ class CommunityChargeOrder extends OrderModel
             ]);
             // 执行订单完成后的操作 - 分润
             $OrderCompleteService = new OrderCompleteService(OrderTypeEnum::CHARGE);
-            $OrderCompleteService->complete([$this]);
+            $OrderCompleteService->complete([$this], $user);
             return $status;
         });
     }

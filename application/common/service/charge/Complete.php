@@ -2,6 +2,7 @@
 
 namespace app\common\service\charge;
 
+use app\api\model\Users;
 use app\common\library\helper;
 use app\api\model\Users as UserModel;
 use app\common\service\dealer\community\charge\Order as DealerOrderService;
@@ -57,14 +58,13 @@ class Complete
 
     /**
      * 执行订单完成后的操作
-     * @param \think\Collection|array $orderList
+     * @param $orderList
+     * @param Users $user
      * @return bool
-     * @throws \app\common\exception\BaseException
      * @throws \think\Exception
      * @throws \think\exception\DbException
-     * @throws \Exception
      */
-    public function complete($orderList)
+    public function complete($orderList, $user)
     {
         // 已完成订单结算
         foreach ($orderList as $order) {
@@ -73,7 +73,7 @@ class Complete
             // 更新用户电力值，如果结算电力settle_power_num小于用户下单电力power_num
             if($order['settle_power_num'] < $order['power_num']) {
                 $describe =  "充电结算返还：{$order['order_no']}";
-                $this->UserModel->setIncPowers(($order['power_num'] - $order['settle_power_num']), $describe);
+                $user->setIncPowers(($order['power_num'] - $order['settle_power_num']), $describe);
             }
         }
         return true;

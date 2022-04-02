@@ -134,7 +134,7 @@ class Order extends Api
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
         $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
-        if ($model->settle($charge_time)) {
+        if ($model->settle($this->user, $charge_time)) {
             return $this->renderSuccess();
         }
         return $this->error($model->getError());
