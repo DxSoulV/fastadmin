@@ -65,7 +65,7 @@ trait Backend
                 ->order($sort, $order)
                 ->paginate($limit);
 
-            $result = array("total" => $list->total(), "rows" => $list->items());
+            $result = ['total' => $list->total(), 'rows' => $list->items()];
 
             return json($result);
         }
@@ -91,7 +91,7 @@ trait Backend
                 ->order($sort, $order)
                 ->paginate($limit);
 
-            $result = array("total" => $list->total(), "rows" => $list->items());
+            $result = ['total' => $list->total(), 'rows' => $list->items()];
 
             return json($result);
         }
@@ -107,7 +107,7 @@ trait Backend
     public function add(): string
     {
         if ($this->request->isPost()) {
-            $params = $this->request->post("row/a");
+            $params = $this->request->post('row/a');
             if (empty($params)) {
                 $this->error(__('Parameter %s can not be empty', ''));
             }
@@ -119,7 +119,7 @@ trait Backend
             try {
                 //是否采用模型验证
                 if ($this->modelValidate) {
-                    $name = str_replace("\\model\\", "\\validate\\", get_class($this->model));
+                    $name = str_replace('\\model\\', '\\validate\\', get_class($this->model));
                     $validate = is_bool($this->modelValidate) ? ($this->modelSceneValidate ? $name . '.add' : $name) : $this->modelValidate;
                     $this->model->validateFailException(true)->validate($validate);
                 }
@@ -159,7 +159,7 @@ trait Backend
             }
         }
         if ($this->request->isPost()) {
-            $params = $this->request->post("row/a");
+            $params = $this->request->post('row/a');
             if (empty($params)) {
                 $this->error(__('Parameter %s can not be empty', ''));
             }
@@ -168,7 +168,7 @@ trait Backend
             try {
                 //是否采用模型验证
                 if ($this->modelValidate) {
-                    $name = str_replace("\\model\\", "\\validate\\", get_class($this->model));
+                    $name = str_replace('\\model\\', '\\validate\\', get_class($this->model));
                     $validate = is_bool($this->modelValidate) ? ($this->modelSceneValidate ? $name . '.edit' : $name) : $this->modelValidate;
                     $row->validateFailException(true)->validate($validate);
                 }
@@ -183,7 +183,7 @@ trait Backend
             }
             $this->success();
         }
-        $this->view->assign("row", $row);
+        $this->view->assign('row', $row);
         return $this->view->fetch();
     }
 
@@ -199,9 +199,9 @@ trait Backend
     public function del($ids = ''): void
     {
         if (!$this->request->isPost()) {
-            $this->error(__("Invalid parameters"));
+            $this->error(__('Invalid parameters'));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post('ids');
         if (empty($ids)) {
             $this->error(__('Parameter %s can not be empty', 'ids'));
         }
@@ -238,17 +238,18 @@ trait Backend
     public function destroy($ids = ''): void
     {
         if (!$this->request->isPost()) {
-            $this->error(__("Invalid parameters"));
+            $this->error(__('Invalid parameters'));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post('ids');
+        if (empty($ids)) {
+            $this->error(__('Parameter %s can not be empty', 'ids'));
+        }
         $pk = $this->model->getPk();
         $adminIds = $this->getDataLimitAdminIds();
         if (is_array($adminIds)) {
             $this->model->where($this->dataLimitField, 'in', $adminIds);
         }
-        if ($ids) {
-            $this->model->where($pk, 'in', $ids);
-        }
+        $this->model->where($pk, 'in', $ids);
         $count = 0;
         Db::startTrans();
         try {
@@ -261,12 +262,10 @@ trait Backend
             Db::rollback();
             $this->error($e->getMessage());
         }
-        if ($count) {
-            $this->success();
-        } else {
+        if (0 === $count) {
             $this->error(__('No rows were deleted'));
         }
-        $this->error(__('Parameter %s can not be empty', 'ids'));
+        $this->success();
     }
 
     /**
@@ -278,9 +277,9 @@ trait Backend
     public function restore($ids = ''): void
     {
         if (!$this->request->isPost()) {
-            $this->error(__("Invalid parameters"));
+            $this->error(__('Invalid parameters'));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post('ids');
         $pk = $this->model->getPk();
         $adminIds = $this->getDataLimitAdminIds();
         if (is_array($adminIds)) {
@@ -316,13 +315,13 @@ trait Backend
     public function multi($ids = ''): void
     {
         if (!$this->request->isPost()) {
-            $this->error(__("Invalid parameters"));
+            $this->error(__('Invalid parameters'));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post('ids');
         if (empty($ids) && false === $this->request->has('params')) {
             $this->error(__('Parameter %s can not be empty', 'ids'));
         }
-        parse_str($this->request->post("params"), $values);
+        parse_str($this->request->post('params'), $values);
         $values = $this->auth->isSuperAdmin() ? $values : array_intersect_key($values, array_flip(is_array($this->multiFields) ? $this->multiFields : explode(',', $this->multiFields)));
         if (empty($values)) {
             $this->error(__('You have no permission'));
@@ -374,7 +373,7 @@ trait Backend
         if ($ext === 'csv') {
             $file = fopen($filePath, 'r');
             $filePath = tempnam(sys_get_temp_dir(), 'import_csv');
-            $fp = fopen($filePath, "w");
+            $fp = fopen($filePath, 'w');
             $n = 0;
             while ($line = fgets($file)) {
                 $line = rtrim($line, "\n\r\0");
