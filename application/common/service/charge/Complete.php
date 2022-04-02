@@ -3,7 +3,7 @@
 namespace app\common\service\charge;
 
 use app\common\library\helper;
-use app\common\model\Users as UserModel;
+use app\api\model\Users as UserModel;
 use app\common\service\dealer\community\charge\Order as DealerOrderService;
 use app\common\enum\OrderType as OrderTypeEnum;
 
