@@ -23,7 +23,9 @@ class Common
     public static function powerNumCalc($chargeTime, $chargeTimeUnit, $chargePriceUnit)
     {
         // 计时数量
-        $chargeTimeNum = helper::bcdiv($chargeTime, $chargeTimeUnit);
+        $modNum = $chargeTime % $chargeTimeUnit;
+        $chargeTimeNum = floor($chargeTime / $chargeTimeUnit);
+        if($modNum > 0) $chargeTimeNum += 1;
         // 订单费用
         $payPrice = helper::bcmul($chargeTimeNum, $chargePriceUnit);
         // 订单电力
