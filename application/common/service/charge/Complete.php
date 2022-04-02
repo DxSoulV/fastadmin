@@ -73,7 +73,7 @@ class Complete
             // 更新用户电力值，如果结算电力settle_power_num小于用户下单电力power_num
             if($order['settle_power_num'] < $order['power_num']) {
                 $describe =  "充电结算返还：{$order['order_no']}";
-                $this->UserModel->setIncPowers($order['total_powers'], $describe);
+                $this->UserModel->setIncPowers(($order['power_num'] - $order['settle_power_num']), $describe);
             }
         }
         return true;
