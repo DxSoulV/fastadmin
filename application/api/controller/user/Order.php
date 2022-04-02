@@ -116,7 +116,7 @@ class Order extends Api
     public function settle($order_no, $serial_no, $charge_time)
     {
         $model = OrderModel::getOrderDetailByOrderNo($order_no, $serial_no);
-        if ($model->settle($charge_time)) {
+        if ($model->settle($this->user, $charge_time)) {
             return $this->renderSuccess();
         }
         return $this->error($model->getError());
@@ -135,7 +135,7 @@ class Order extends Api
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
         $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
         if ($model->settle($this->user, $charge_time)) {
-            return $this->renderSuccess();
+            return $this->renderSuccess(compact('charge_time'));
         }
         return $this->error($model->getError());
     }
