@@ -2,6 +2,8 @@
 
 namespace app\common\enum\charge;
 
+use app\common\enum\EnumBasics;
+
 /**
  * 充电桩端口状态枚举类
  * Class PortStatus
