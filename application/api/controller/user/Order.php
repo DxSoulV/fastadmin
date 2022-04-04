@@ -139,15 +139,15 @@ class Order extends Api
         $order = $model->toArray();
         // 给设备发结束充电指令
         $deviceService = new DeviceService;
-        if($deviceService->stop($order)) {
+//        if($deviceService->stop($order)) {
             $charge_time = ceil((time() - $order['createtime']) / 60);
             if ($model->settle($this->user, $charge_time)) {
                 return $this->renderSuccess(compact('charge_time'));
             }
             return $this->error($model->getError());
-        } else {
-            return $this->error($deviceService->getMessage());
-        }
+//        } else {
+//            return $this->error($deviceService->getMessage());
+//        }
     }
 
     /**

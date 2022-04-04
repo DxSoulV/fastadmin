@@ -17,7 +17,7 @@ class SocketClient
      * 发送数据和接收数据的超时时间  单位S
      * @var integer
      */
-    const TIME_OUT = 5;
+    const TIME_OUT = 10;
 
     /**
      * socket instance
