@@ -39,16 +39,14 @@ class CommunityChargeOrder extends BaseModel
     }
 
     /**
-     * 小区充电价格详情
-     * @param $community_id
-     * @return \app\api\model\CommunityChargePrice|null
+     * 订单详情
+     * @param $order_no
+     * @return void
      * @throws \think\exception\DbException
      */
-    public static function detail($community_id)
+    public static function detail($order_no)
     {
-        return static::get(function ($query) use ($community_id) {
-            $query->where(compact('community_id'));
-        });
+        static::get(compact('order_no'));
     }
 
 }
