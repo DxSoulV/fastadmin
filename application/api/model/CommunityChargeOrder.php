@@ -2,6 +2,7 @@
 
 namespace app\api\model;
 
+use app\api\controller\user\device\Order;
 use app\api\service\Common;
 use app\api\service\community\charge\PaySuccess;
 use app\api\service\Payment as PaymentService;
@@ -136,6 +137,9 @@ class CommunityChargeOrder extends OrderModel
         // 订单数据类型
         switch ($type) {
             case 'all':
+                break;
+            case 'pend':
+                $filter['step'] = ['exp', 'IN (' . implode(",", [OrderStatus::ORDER_SUBMITTED, OrderStatus::ORDER_PAID]) . ")"];
                 break;
             case 'paid';
                 $filter['step'] = OrderStatus::ORDER_PAID;
