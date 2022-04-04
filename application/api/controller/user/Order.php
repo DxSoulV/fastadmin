@@ -136,10 +136,11 @@ class Order extends Api
     public function complete($order_no)
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
+        $order = $model->toArray();
         // 给设备发结束充电指令
         $deviceService = new DeviceService;
-        if($deviceService->stop($this->order)) {
-            $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
+        if($deviceService->stop($order)) {
+            $charge_time = ceil((time() - $order['createtime']) / 60);
             if ($model->settle($this->user, $charge_time)) {
                 return $this->renderSuccess(compact('charge_time'));
             }
