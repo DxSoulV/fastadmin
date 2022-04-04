@@ -54,7 +54,7 @@ class Device
                 if(in_array($return['data']['result'], ["00", "02"])) {
                     $this->message = "设备已开启充电";
                 } else if($return['data']['result'] == "01") {
-                    $this->message = "请将充电插头插入充电桩端口：" . $params['port_num'];
+                    $this->message = "请将充电插头插入充电桩端口：" . $params['port_num'] . " 后重新点击开始充电";
                     return false;
                 } else {
                     $this->message = "充电失败，错误原因：" . ChargeStatus::data()[$return['data']['result']]['describe'];
