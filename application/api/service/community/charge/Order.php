@@ -7,9 +7,12 @@ use app\api\model\CommunityChargeOrder as OrderModel;
 use app\api\model\Users as UserModel;
 use app\api\service\Common;
 use app\api\service\Payment as PaymentService;
+use app\common\enum\charge\PortStatus;
 use app\common\library\helper;
 use app\common\enum\community\charge\OrderStatus as OrderStatusEnum;
 use app\common\exception\BaseException;
+use app\common\service\charge\Device as DeviceService;
+use app\common\service\Message as MessageService;
 
 /**
  * 订单结算台服务类
@@ -161,9 +164,12 @@ class Order
     {
         // 判断设备是否可租
         $portStat = substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2);
-        if (!in_array($portStat,["00","02"])) {
-            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不可租";
+        if ($portStat == "02") {
+//            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不可租";
+            $this->error = "请先将车辆充电插头";
             return false;
+        } else if ($portStat != "00") {
+            $this->error = "很抱歉，端口不可租，原因：" . PortStatus::data()[$portStat]['describe'];
         }
         // 设备是否和用户商户一致
         if ($this->user['company_id'] != $this->device['company_id']) {
@@ -233,9 +239,16 @@ class Order
         }
         // 创建新的订单
         $status = $this->createOrderEvent($order);
-        // 余额支付标记订单已支付
         if ($status) {
-            return $this->model->onPaymentByBalance($this->model['order_no']);
+            // 给设备发送充电指令
+            $deviceService = new DeviceService;
+            if($deviceService->charge($this->order)) {
+                // 余额支付标记订单已支付
+                return $this->model->onPaymentByBalance($this->model['order_no']);
+            } else {
+                $this->error = $deviceService->getMessage();
+                return false;
+            }
         }
         return $status;
     }

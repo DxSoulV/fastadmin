@@ -2,6 +2,7 @@
 
 namespace app\common\service\charge;
 
+use app\common\enum\charge\PortStatus;
 use app\common\library\SocketClient;
 
 /**
@@ -48,12 +49,15 @@ class Device
         $params['charge_times'] = $order['charge_times'];
         try {
             $return = $this->socketClient->boxcall($params);
-            if($return['code']==1) {
-                if($return['data']['result']=="00") {
-                    $this->message = "设备已开启充电";
-                } else {
-                    $this->message = "充电异常，错误码：" . $return['data']['result'];
+            if($return['code'] == 1) {
+                if($return['data']['result'] == "02") {
+                    $this->message = "请将充电插头插入充电桩端口：" . $params['port_num'];
                     return false;
+                } else if($return['data']['result'] != "00") {
+                    $this->message = "充电失败，错误原因：" . PortStatus::data()[$return['data']['result']]['describe'];
+                    return false;
+                } else {
+                    $this->message = "设备已开启充电";
                 }
             } else {
                 $this->message = "充电异常，错误消息：" . $return['msg'];

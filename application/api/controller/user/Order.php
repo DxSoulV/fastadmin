@@ -124,7 +124,7 @@ class Order extends Api
         // 给设备发结束充电指令
         $deviceService = new DeviceService;
         if($deviceService->stop($order)) {
-            $charge_time = ceil((time() - $order['createtime']) / 60);
+            $charge_time = ceil((time() - $order['start_time']) / 60);
             if ($model->settle($this->user, $charge_time)) {
                 return $this->renderSuccess(compact('charge_time'));
             }

@@ -108,10 +108,12 @@ class PaySuccess extends Basics
      */
     private function updateOrderInfo($payType, $payData)
     {
+        $time = time();
         // 整理订单信息
         $order = [
             'step' => OrderStatusEnum::ORDER_PAID,
-            'updatetime' => time()
+            'start_time' => $time,
+            'updatetime' => $time
         ];
         if ($payType == PayTypeEnum::WECHAT) {
             $order['transaction_id'] = $payData['transaction_id'];
