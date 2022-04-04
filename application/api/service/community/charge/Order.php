@@ -160,7 +160,8 @@ class Order
     private function validateDeviceStatus()
     {
         // 判断设备是否可租
-        if (substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2) != "00") {
+        $portStat = substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2);
+        if (!in_array($portStat,["00","02"])) {
             $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不可租";
             return false;
         }
