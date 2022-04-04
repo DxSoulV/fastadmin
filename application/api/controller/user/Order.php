@@ -7,6 +7,8 @@ use app\api\model\Setting as SettingModel;
 use app\common\controller\Api;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
+use app\common\service\charge\Device as DeviceService;
+use app\common\service\Message as MessageService;
 use app\common\service\qrcode\Extract as ExtractQRcode;
 
 /**
@@ -129,15 +131,22 @@ class Order extends Api
      * @return array
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
+     * @throws \think\Exception
      */
     public function complete($order_no)
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
-        $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
-        if ($model->settle($this->user, $charge_time)) {
-            return $this->renderSuccess(compact('charge_time'));
+        // 给设备发结束充电指令
+        $deviceService = new DeviceService;
+        if($deviceService->stop($this->order)) {
+            $charge_time = ceil((time() - $model->toArray()['createtime']) / 60);
+            if ($model->settle($this->user, $charge_time)) {
+                return $this->renderSuccess(compact('charge_time'));
+            }
+            return $this->error($model->getError());
+        } else {
+            return $this->error($deviceService->getMessage());
         }
-        return $this->error($model->getError());
     }
 
     /**

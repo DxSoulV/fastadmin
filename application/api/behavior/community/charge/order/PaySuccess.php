@@ -81,18 +81,19 @@ class PaySuccess
      * 充电订单业务
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
+     * @throws \think\Exception
      */
     private function onChargeEvent()
     {
         // 给设备发送充电指令
-        $devieService = new DeviceService;
+        $deviceService = new DeviceService;
         $messageService = new MessageService($this->order['company_id']);
-        if($devieService->charge($this->order)) {
+        if($deviceService->charge($this->order)) {
             // 发送充电启动通知
             $messageService->chargeStart($this->order, $this->orderType);
         } else {
             // 发送充电异常通知
-            $this->order->exception = $devieService->getMessage();
+            $this->order->exception = $deviceService->getMessage();
             $messageService->chargeException($this->order, $this->orderType);
         }
     }

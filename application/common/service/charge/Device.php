@@ -30,7 +30,7 @@ class Device
     }
 
     /**
-     * 执行充电订单指令下发操作
+     * 执行充电订单开始指令下发操作
      * @param \think\Collection|array $order
      * @return bool
      * @throws \app\common\exception\BaseException
@@ -56,11 +56,46 @@ class Device
                     return false;
                 }
             } else {
-                $this->message = "充电异常，错误码：" . $return['msg'];
+                $this->message = "充电异常，错误消息：" . $return['msg'];
                 return false;
             }
         } catch (Exception $e) {
             $this->message = "充电异常，异常信息：" . $e->getMessage();
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * 执行充电订单结束指令下发操作
+     * @param \think\Collection|array $order
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     * @throws \Exception
+     */
+    public function stop($order): bool
+    {
+        $params['command'] = "charge.stop";
+        $params['serial_no'] = $order['serial_no'];
+        $params['message_id'] = 96;
+        $params['port_num'] = $order['charge_port'];
+        try {
+            $return = $this->socketClient->boxcall($params);
+            if($return['code']==1) {
+                if($return['data']['result']=="00") {
+                    $this->message = "结束充电成功";
+                } else {
+                    $this->message = "结束充电异常，错误码：" . $return['data']['result'];
+                    return false;
+                }
+            } else {
+                $this->message = "结束充电异常，错误消息：" . $return['msg'];
+                return false;
+            }
+        } catch (Exception $e) {
+            $this->message = "结束充电异常，异常信息：" . $e->getMessage();
             return false;
         }
         return true;
