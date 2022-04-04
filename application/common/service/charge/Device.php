@@ -44,7 +44,7 @@ class Device
         $params['serial_no'] = $order['serial_no'];
         $params['message_id'] = 96;
         $params['order_no'] = $order['order_no'].$order['order_no'];
-        $params['port_num'] = $order['charge_port'];
+        $params['port_num'] = $order['charge_port'] - 1;        // 设备端口是从0开始计算
         $params['charge_times'] = $order['charge_times'];
         try {
             $return = $this->socketClient->boxcall($params);
@@ -80,7 +80,7 @@ class Device
         $params['command'] = "charge.stop";
         $params['serial_no'] = $order['serial_no'];
         $params['message_id'] = 96;
-        $params['port_num'] = $order['charge_port'];
+        $params['port_num'] = $order['charge_port'] - 1;    // 设备端口是从0开始计算
         try {
             $return = $this->socketClient->boxcall($params);
             if($return['code']==1) {
