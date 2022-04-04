@@ -88,7 +88,7 @@ class Device
         try {
             $return = $this->socketClient->boxcall($params);
             if($return['code']==1) {
-                if($return['data']['result']=="00") {
+                if(in_array($return['data']['result'], ["00", "02"])) {
                     $this->message = "结束充电成功";
                 } else {
                     $this->message = "结束充电异常，错误码：" . $return['data']['result'];
