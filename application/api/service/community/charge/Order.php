@@ -242,7 +242,7 @@ class Order
         if ($status) {
             // 给设备发送充电指令
             $deviceService = new DeviceService;
-            if($deviceService->charge($this->order)) {
+            if($deviceService->charge($order)) {
                 // 余额支付标记订单已支付
                 return $this->model->onPaymentByBalance($this->model['order_no']);
             } else {
