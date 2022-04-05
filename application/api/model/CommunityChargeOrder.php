@@ -167,7 +167,7 @@ class CommunityChargeOrder extends OrderModel
         // 验证订单是否合法
         // 条件1: 订单必须充电中
         // 条件2: 订单必须未收货
-        if ($this['step'] != OrderStatus::ORDER_PAID) {
+        if ($this['step'] != OrderStatus::ORDER_CHARGING) {
             $this->error = '该订单不合法';
             return false;
         }
@@ -187,37 +187,6 @@ class CommunityChargeOrder extends OrderModel
             // 执行订单完成后的操作 - 分润
             $OrderCompleteService = new OrderCompleteService(OrderTypeEnum::CHARGE);
             $OrderCompleteService->complete([$this], $user);
-            return $status;
-        });
-    }
-
-    /**
-     * 确认收货
-     * @return bool|mixed
-     */
-    public function receipt()
-    {
-        // 验证订单是否合法
-        // 条件1: 订单必须已发货
-        // 条件2: 订单必须未收货
-        if ($this['delivery_status']['value'] != 20 || $this['receipt_status']['value'] != 10) {
-            $this->error = '该订单不合法';
-            return false;
-        }
-        return $this->transaction(function () {
-            // 更新订单状态
-            $status = $this->save([
-                'receipt_status' => 20,
-                'receipt_time' => time(),
-                'order_status' => 30
-            ]);
-//            // 获取已完成的订单
-//            $completed = self::detail($this['order_id'], [
-//                'user', 'address', 'goods', 'express',    // 用于好物圈
-//            ]);
-            // 执行订单完成后的操作
-            $OrderCompleteService = new OrderCompleteService(OrderTypeEnum::MASTER);
-            $OrderCompleteService->complete([$this], static::$wxapp_id);
             return $status;
         });
     }
