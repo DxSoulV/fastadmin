@@ -5,6 +5,7 @@ namespace app\api\controller\user;
 use app\api\model\CommunityChargeOrder as OrderModel;
 use app\api\model\Setting as SettingModel;
 use app\common\controller\Api;
+use app\common\enum\community\charge\OrderStatus;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\service\charge\Device as DeviceService;
@@ -106,6 +107,38 @@ class Order extends Api
             return $this->renderSuccess($model->getError() ?: '订单取消成功');
         }
         return $this->error($model->getError() ?: '订单取消失败');
+    }
+
+    /**
+     * 开始充电
+     * @param $order_no
+     * @return array|void
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function charge($order_no)
+    {
+        $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
+        // 检查订单状态
+        if($model['step'] != OrderStatus::ORDER_PAID) {
+            return $this->error("订单状态已变更", $model->toArray());
+        }
+        // 给设备发送充电指令
+        $deviceService = new DeviceService;
+        if($deviceService->charge($model)) {
+            // 更新订单状态
+            $save['step'] = OrderStatus::ORDER_CHARGING;
+            $save['start_time'] = time();
+            $status = $model->save($save);
+            if($status) {
+                return $this->renderSuccess($model->toArray());
+            } else {
+                return $this->error("充电启动成功，订单状态更新失败：" . $model->getError());
+            }
+        } else {
+            return $this->error($deviceService->getMessage());
+        }
     }
 
     /**

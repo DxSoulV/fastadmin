@@ -10,6 +10,7 @@ use app\api\service\community\charge\Order as OrderServiceModel;
 use app\api\validate\community\charge\Order as OrderValidate;
 use app\common\controller\Api;
 use app\common\library\helper;
+use app\common\service\charge\Device as DeviceService;
 
 /**
  * 订单控制器

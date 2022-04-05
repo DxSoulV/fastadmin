@@ -2,6 +2,7 @@
 
 namespace app\api\behavior\community\charge\order;
 
+use app\common\enum\community\charge\OrderStatus;
 use app\common\service\Message as MessageService;
 use app\common\service\charge\Device as DeviceService;
 use app\common\enum\OrderType as OrderTypeEnum;
@@ -89,6 +90,10 @@ class PaySuccess
         $deviceService = new DeviceService;
         $messageService = new MessageService($this->order['company_id']);
         if($deviceService->charge($this->order)) {
+            // 更新订单状态
+            $save['step'] = OrderStatus::ORDER_CHARGING;
+            $save['start_time'] = time();
+            $this->order->save($save);
             // 发送充电启动通知
             $messageService->chargeStart($this->order, $this->orderType);
         } else {

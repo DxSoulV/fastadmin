@@ -15,6 +15,8 @@ class OrderStatus extends EnumBasics
 
     const ORDER_PAID = 6900;
 
+    const ORDER_CHARGING = 7900;
+
     const ORDER_SETTLED = 9000;
 
 }
