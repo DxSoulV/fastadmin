@@ -35,6 +35,7 @@ class Order extends Api
     public function settle($order_no, $serial_no, $charge_time)
     {
         $model = OrderModel::getOrderDetailByOrderNo($order_no, $serial_no);
+        var_dump($model);
         if ($model->settle(Users::detail($model['users_id']), $charge_time)) {
             return $this->renderSuccess();
         }
