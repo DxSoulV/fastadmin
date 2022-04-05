@@ -17,6 +17,9 @@ class PaySuccess
     // 订单信息
     private $order;
 
+    // 用户信息
+    private $user;
+
     // 订单类型
     private $orderType;
 
@@ -41,10 +44,10 @@ class PaySuccess
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function run($order, $orderType = OrderTypeEnum::CHARGE)
+    public function run($order, $user, $orderType = OrderTypeEnum::CHARGE)
     {
         // 设置当前类的属性
-        $this->setAttribute($order, $orderType);
+        $this->setAttribute($order, $user, $orderType);
         // 订单公共业务
         $this->onCommonEvent();
         // 充电订单业务
@@ -57,11 +60,13 @@ class PaySuccess
     /**
      * 设置当前类的属性
      * @param $order
+     * @param $user
      * @param int $orderType
      */
-    private function setAttribute($order, $orderType = OrderTypeEnum::MASTER)
+    private function setAttribute($order, $user, $orderType = OrderTypeEnum::MASTER)
     {
         $this->order = $order;
+        $this->user = $user;
         $this->companyId = $this->order['company_id'];
         $this->orderType = $orderType;
     }
@@ -95,11 +100,11 @@ class PaySuccess
             $save['start_time'] = time();
             $this->order->save($save);
             // 发送充电启动通知
-            $messageService->chargeStart($this->order, $this->orderType);
+            $messageService->chargeStart($this->order, $this->user, $this->orderType);
         } else {
             // 发送充电异常通知
             $this->order->exception = $deviceService->getMessage();
-            $messageService->chargeException($this->order, $this->orderType);
+            $messageService->chargeException($this->order, $this->user, $this->orderType);
         }
     }
 

@@ -48,7 +48,7 @@ class Message
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function chargeStart($order, $orderType = OrderTypeEnum::MASTER)
+    public function chargeStart($order, $user, $orderType = OrderTypeEnum::MASTER)
     {
         // 1. 微信订阅消息消息
 //        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
@@ -62,7 +62,7 @@ class Message
         ];
         // 发送订阅消息
         $this->sendSubscribeMessage($order['company_id'], [
-            'touser' => $order['user']['open_id'],
+            'touser' => $user['open_id'],
 //            'template_id' => $this->wechatSubTmpl['charge_start_template'],
             'template_id' => 'hdCJekQzVrvkypg-UvhkPFM3ATFb9vg0Y8Lgabui3n0',
             'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
@@ -85,13 +85,14 @@ class Message
     /**
      * 设备充电异常通知
      * @param \think\Model $order
+     * @param \think\Model $user
      * @param int $orderType 订单类型 (10商城订单 20拼团订单)
      * @return bool
      * @throws \app\common\exception\BaseException
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function chargeException($order, $orderType = OrderTypeEnum::MASTER)
+    public function chargeException($order, $user, $orderType = OrderTypeEnum::MASTER)
     {
         // 1. 微信订阅消息消息
 //        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
@@ -105,7 +106,7 @@ class Message
         ];
         // 发送订阅消息
         $this->sendSubscribeMessage($order['company_id'], [
-            'touser' => $order['user']['open_id'],
+            'touser' => $user['open_id'],
 //            'template_id' => $this->wechatSubTmpl['charge_exception_template'],
             'template_id' => 'UMu5Hzc7JEO1qzX2SZaR7Zoe-OAzDMd0_hpgbcfnT40',
             'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
