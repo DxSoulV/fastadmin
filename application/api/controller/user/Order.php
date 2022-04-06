@@ -122,7 +122,7 @@ class Order extends Api
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
         // 检查订单状态
         if($model['step'] != OrderStatus::ORDER_PAID) {
-            return $this->error("订单状态已变更", $model->toArray());
+            return $this->error("订单状态已变更", $model->toArray(), -9);
         }
         // 给设备发送充电指令
         $deviceService = new DeviceService;
@@ -153,13 +153,16 @@ class Order extends Api
     public function complete($order_no)
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
-        $order = $model->toArray();
+        // 检查订单状态
+        if($model['step'] != OrderStatus::ORDER_CHARGING) {
+            return $this->error("订单状态已变更", $model->toArray(), -9);
+        }
         // 给设备发结束充电指令
         $deviceService = new DeviceService;
-        if($deviceService->stop($order)) {
-            $charge_time = ceil((time() - $order['start_time']) / 60);
+        if($deviceService->stop($model)) {
+            $charge_time = ceil((time() - $model['start_time']) / 60);
             if ($model->settle($this->user, $charge_time)) {
-                return $this->renderSuccess(compact('charge_time'));
+                return $this->renderSuccess();
             }
             return $this->error($model->getError());
         } else {
