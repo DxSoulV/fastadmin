@@ -154,5 +154,31 @@ class Department extends Model
 
     }
 
+    /**
+     * 获取上级
+     */
+    public static function getParentId($id, $withself = false){
+        static $tree;
+        if (!$tree) {
+            $tree = \fast\Tree::instance();
+            $tree->init(collection(self::allDepartment())->toArray(), 'parent_id');
+        }
+        $parentId = $tree->getParent($id, $withself);
+        return $parentId;
+    }
+
+    /**
+     * 获取所有上级
+     */
+    public static function getParentIds($id, $withself = false){
+        static $tree;
+        if (!$tree) {
+            $tree = \fast\Tree::instance();
+            $tree->init(collection(self::allDepartment())->toArray(), 'parent_id');
+        }
+        $parentIds = $tree->getParents($id, $withself);
+        return $parentIds;
+    }
+
 
 }

@@ -26,15 +26,35 @@ class Admin extends Model
     }
 
     /**
-     * 获取管理者的部门ids
+     * 获取指定部门的员工
      * @param $admin_id
-     * @param string $type
+     * @param bool $is_principal 是否取负责部门
      * @return array|bool|string
      */
-    public function getDepartmentIds($admin_id, $type = "self")
+    public static function getDepartmentAdminIds($departmentids)
     {
-        return $this->where('admin_id', $admin_id)->column('department_id');
+        //获取当前部门负责人
+        $AdminIds = Db::name('department_admin')
+            ->alias('da')
+            ->join('__'.strtoupper('department').'__ d', 'da.department_id = d.id')
+            ->where('da.department_id','in',$departmentids)
+            ->where('d.status','normal')
+            ->column('da.admin_id');
+        return $AdminIds;
     }
+    /**
+     * 获取员工者的部门ids
+     * @param $admin_id
+     * @param bool $is_principal 是否取负责部门
+     * @return array|bool|string
+     */
+    public static function getDepartmentIds($admin_id, $is_principal = false)
+    {
+        $model=new self();
+        if ($is_principal)$model->where('is_principal', 1);
+        return $model->where('admin_id', $admin_id)->column('department_id');
+    }
+
 
     /**
      * 获取负责的部门IDs
@@ -57,7 +77,7 @@ class Admin extends Model
         if (self::isSuperAdmin($admin_id)) {
             $childrenAdminIds = \app\admin\model\department\AuthAdmin::column('id');
         }else{
-            $departmentIds = self::getChildrenDepartmentIds($admin_id);
+            $departmentIds = self::getChildrenDepartmentIds($admin_id,true);
             $authDepartmentList = self::field('admin_id,department_id')
                 ->where('department_id', 'in', $departmentIds)
                 ->select();
@@ -95,7 +115,7 @@ class Admin extends Model
     public static function getChildrenDepartmentIds($admin_id,$withself = false)
     {
         //取出当前负责人所有部门
-        $departments =self::getDepartments($admin_id);
+        $departments =self::getDepartments($admin_id,1);
         $departmenIds = [];
         foreach ($departments as $k => $v) {
             $departmenIds[] = $v['id'];
@@ -129,13 +149,14 @@ class Admin extends Model
 
 
     /**
-     * 根据用户id获取部门组,返回值为数组
+     * 根据用户id获取部门,返回值为数组
      * @param  int $admin_id admin_id
+     * @param  int $admin_id $is_principal 是否只取负责的部分
      * @return array       用户所属的部门 array(
      *                  array('admin_id'=>'员工id','department_id'=>'部门id','name'=>'部门名称'),
      *                  ...)
      */
-    public static function getDepartments($admin_id)
+    public static function getDepartments($admin_id,$is_principal=0)
     {
         static $departments = [];
         if (isset($departments[$admin_id])) {
@@ -147,10 +168,58 @@ class Admin extends Model
             ->alias('da')
             ->join('__'.strtoupper('department').'__ d', 'da.department_id = d.id', 'LEFT')
             ->field('da.admin_id,da.department_id,d.id,d.parent_id,d.name')
-            ->where("da.admin_id='{$admin_id}' and is_principal=1 and d.status='normal'")
+            ->where("da.admin_id='{$admin_id}' ".($is_principal?"and is_principal=1":'')." and d.status='normal'")
             ->select();
         $departments[$admin_id] = $user_departments ?: [];
         return $departments[$admin_id];
+    }
+
+
+    /**
+     * 获取上级负责人
+     * @param bool $parent 如果当前部门没负责人，是否逐级寻找？
+     * @return array
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public static function getParentAdminIds($uid,$parent=true )
+    {
+        $principalIds = [];
+        $departmentIds = self::getDepartmentIds($uid);//获取当前用户的所有部门ID，
+        if ($departmentIds){
+            $principalIds=self::getDprincipalIds($departmentIds,$parent);
+        }
+        return $principalIds;
+    }
+
+    /**
+     * 获取部门的负责人
+     * @param $departmentIds 部门IDs
+     * @param bool $parent 如果当前部门没负责人，是否逐级寻找？
+     * @return array|bool|string
+     */
+    public static function getDprincipalIds($departmentIds,$parent=true ){
+        //获取当前部门负责人
+        $principalIds = Db::name('department_admin')
+            ->alias('da')
+            ->join('__'.strtoupper('department').'__ d', 'da.department_id = d.id')
+            ->where('da.department_id','in',$departmentIds)
+            ->where('is_principal',1)
+            ->where('d.status','normal')
+            ->column('da.admin_id');
+        if ($principalIds){
+            return $principalIds;//如果存在就直接返回
+        }
+        $newDepartmentIds=[];
+        foreach ($departmentIds as $k=>$v){
+            $newDepartmentId=Department::getParentId($v);
+        }
+        if ($newDepartmentId){
+            return self::getDprincipalIds($newDepartmentIds,$parent);
+        }
+        return [];
+
     }
 
 }
