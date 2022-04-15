@@ -19,7 +19,7 @@ class BaseModel extends Model
 {
     public static $redis = null;
     public static $wxapp_id;
-    public static $company_id = 2;
+    public static $company_id = 0;
     public static $base_url;
 
     protected $alias = '';
@@ -119,9 +119,7 @@ class BaseModel extends Model
     {
         $request = Request::instance();
         $param = $request->param();
-        if(self::$company_id > 0) {
-            // do nothing
-        } else if(key_exists('app_id', $param)) {
+        if(key_exists('app_id', $param)) {
             self::$wxapp_id = Wxapp::getMappingWxappId(['app_id' => $param['app_id']]);
             $wxapp_arr = Wxapp::getWxappCache(self::$wxapp_id);
             if(empty($wxapp_arr))
