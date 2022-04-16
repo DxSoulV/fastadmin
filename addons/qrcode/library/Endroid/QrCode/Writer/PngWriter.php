@@ -104,13 +104,13 @@ class PngWriter extends AbstractWriter
     private function addLogo($sourceImage, string $logoPath, int $logoWidth = null, int $logoHeight = null)
     {
         $mimeType = $this->getMimeType($logoPath);
-        $logoImage = imagecreatefromstring(strval(file_get_contents($logoPath)));
-//        $logoImage = imagecreatefromstring(strval(file_get_contents($logoPath, false, stream_context_create([
-//            "ssl" => [
-//                "verify_peer" => false,
-//                "verify_peer_name" => false
-//            ]
-//        ]))));
+//        $logoImage = @imagecreatefromstring(strval(file_get_contents($logoPath)));
+        $logoImage = @imagecreatefromstring(strval(file_get_contents($logoPath, false, stream_context_create([
+            "ssl" => [
+                "verify_peer" => false,
+                "verify_peer_name" => false
+            ]
+        ]))));
 
         if ('image/svg+xml' === $mimeType && (null === $logoHeight || null === $logoWidth)) {
             throw new MissingLogoHeightException('SVG Logos require an explicit height set via setLogoSize($width, $height)');
