@@ -84,7 +84,12 @@ class SvgWriter extends AbstractWriter
     private function addLogo(SimpleXMLElement $svg, int $imageWidth, int $imageHeight, string $logoPath, int $logoWidth = null, int $logoHeight = null): void
     {
         $mimeType = $this->getMimeType($logoPath);
-        $imageData = file_get_contents($logoPath);
+        $imageData = file_get_contents($logoPath, false, stream_context_create([
+            "ssl" => [
+                "verify_peer" => false,
+                "verify_peer_name" => false
+            ]
+        ]));
 
         if (!is_string($imageData)) {
             throw new GenerateImageException('Unable to read image data: check your logo path');
