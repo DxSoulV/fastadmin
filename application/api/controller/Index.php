@@ -21,7 +21,12 @@ class Index extends Api
      */
     public function index()
     {
-        echo file_get_contents("https://dev.saas.air-plus.cn/qrcode/build?text=http%3A%2F%2Fwww.example.com&label=%E7%A4%BA%E4%BE%8B%E6%96%87%E5%AD%97&logo=0&labelalignment=center&foreground=%23000000&background=%23ffffff&size=300&padding=10&logosize=50&labelfontsize=14&errorcorrection=medium");
+        echo file_get_contents("https://dev.saas.air-plus.cn/qrcode/build?text=http%3A%2F%2Fwww.example.com&label=%E7%A4%BA%E4%BE%8B%E6%96%87%E5%AD%97&logo=0&labelalignment=center&foreground=%23000000&background=%23ffffff&size=300&padding=10&logosize=50&labelfontsize=14&errorcorrection=medium", false, stream_context_create([
+            "ssl" => [
+                "verify_peer" => false,
+                "verify_peer_name" => false
+            ]
+        ]));
     }
 
     public function socktest()
