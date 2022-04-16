@@ -2,9 +2,6 @@
 
 namespace app\common\service\qrcode;
 
-use app\common\library\Qrcode;
-use app\common\model\Company;
-
 /**
  * 二维码服务基类
  * Class Base

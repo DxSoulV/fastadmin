@@ -22,7 +22,7 @@ class Index extends Api
     public function index()
     {
         $file = "https://dev.saas.air-plus.cn/qrcode/build?text=http%3A%2F%2Fwww.example.com&label=%E7%A4%BA%E4%BE%8B%E6%96%87%E5%AD%97&logo=0&labelalignment=center&foreground=%23000000&background=%23ffffff&size=300&padding=10&logosize=50&labelfontsize=14&errorcorrection=medium";
-        $file = "https://dev.saas.air-plus.cn\qrcode\build?text=https%3A%2F%2Fdev.saas.air-plus.cnapi%2Fqrcode.lidingtong.scan%2Fscan%2Ftype%3Dmaster%26code%3D5d2a0f746b5ce1061cca8b799e4df33f43fef3e7fac972852e7f64fdfbe40e20&label=master_3b37ab04&labelalignment=center&logo=1&logopath=/uploads/20220308/972d2e0debd5d2efe69d645516568adc.jpg&logosize=45&foreground=%23000000&background=%23ffffff&size=270&padding=9&labelfontsize=14&errorcorrection=quartile";
+        $file = "https://dev.saas.air-plus.cn/qrcode/build?text=https%3A%2F%2Fdev.saas.air-plus.cnapi%2Fqrcode.lidingtong.scan%2Fscan%2Ftype%3Dmaster%26code%3D5d2a0f746b5ce1061cca8b799e4df33f43fef3e7fac972852e7f64fdfbe40e20&label=master_3b37ab04&labelalignment=center&logo=1&logopath=/uploads/20220308/972d2e0debd5d2efe69d645516568adc.jpg&logosize=45&foreground=%23000000&background=%23ffffff&size=270&padding=9&labelfontsize=14&errorcorrection=quartile";
         echo file_get_contents($file, false, stream_context_create([
             "ssl" => [
                 "verify_peer" => false,
