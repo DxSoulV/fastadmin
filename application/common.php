@@ -613,7 +613,7 @@ if (!function_exists('base_url')) {
  * @return string
  */
 if (!function_exists('base_domain')) {
-    function base_domain($is_ds)
+    function base_domain()
     {
         static $baseDomain = '';
         if (empty($baseDomain)) {
