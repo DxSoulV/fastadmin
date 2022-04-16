@@ -2,8 +2,8 @@
 
 namespace app\common\service\qrcode;
 
-use app\common\library\wechat\Qrcode;
-use app\common\model\Wxapp as WxappModel;
+use app\common\library\Qrcode;
+use app\common\model\Company;
 
 /**
  * 二维码服务基类
@@ -13,36 +13,24 @@ use app\common\model\Wxapp as WxappModel;
 class Base
 {
     /**
-     * 构造方法
-     * Base constructor.
-     */
-    public function __construct()
-    {
-    }
-
-    /**
      * 保存二维码到文件
      * @param $company_id
      * @param $serial_no
+     * @param $content
      * @return string
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      */
-    protected function saveQrcode($company_id, $serial_no)
+    protected function saveQrcode($company_id, $filename, $content)
     {
         // 文件目录
-        $dirPath = RUNTIME_PATH . 'qrcode' . '/' . $company_id;
+        $dirPath = ROOT_PATH . 'public/images/qrcode/' . $company_id;
         !is_dir($dirPath) && mkdir($dirPath, 0755, true);
         // 文件名称
-        $fileName = $serial_no . '.png';
+        $fileName = $filename . '.png';
         // 文件路径
         $savePath = "{$dirPath}/{$fileName}";
         if (file_exists($savePath)) return $savePath;
-        // 小程序配置信息
-        $wxConfig = WxappModel::getWxappCache($company_id);
-        // 请求api获取小程序码
-        $Qrcode = new Qrcode($wxConfig['app_id'], $wxConfig['app_secret']);
-        $content = $Qrcode->getQrcode($scene, $page);
         // 保存到文件
         file_put_contents($savePath, $content);
         return $savePath;

@@ -3,6 +3,8 @@
 namespace app\admin\controller\community;
 
 use app\common\controller\Backend;
+use app\common\service\qrcode\ChargeDevice;
+use think\Exception;
 
 /**
  * 小区充电桩管理
@@ -117,7 +119,20 @@ class CommunityChargeDevice extends Backend
         if (!$row) {
             $this->error(__('No Results were found'));
         }
-        $this->success(ROOT_PATH);
+        try {
+            $chargeDeviceService = new ChargeDevice($row['company_id']);
+            $save['master_qrcode_image'] = $chargeDeviceService->generateQrcode($row);
+            if($row['device_mode'] == 20) {
+                $save['master_qrcode_image'] = $chargeDeviceService->generateQrcode($row, true);
+            }
+            $result = $row->save($save);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        } catch (Exception $e) {
+            $this->error($e->getMessage());
+        }
     }
 
     public function import() {
