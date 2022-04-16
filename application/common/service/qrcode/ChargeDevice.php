@@ -50,7 +50,7 @@ class ChargeDevice extends Base
         // 初始化二维码类
         $Qrcode = new Qrcode($param);
         // 生成二维码
-        $filename = $type . "_" . $device['serial_no'];
+        $filename = $type . "-" . $device['serial_no'];
         $qrcode = $Qrcode->getQrcode($content, $filename);
         // 保存二维码
         return $this->saveQrcode($device['company_id'], $filename, $qrcode);
