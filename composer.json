@@ -31,7 +31,8 @@
         "txthinking/mailer": "^2.0",
         "guzzlehttp/guzzle": "^7.4",
         "phpoffice/phpspreadsheet": "^1.22",
-        "myclabs/php-enum": "^1.8"
+        "myclabs/php-enum": "^1.8",
+        "ext-gd": "*"
     },
     "config": {
         "preferred-install": "dist"
