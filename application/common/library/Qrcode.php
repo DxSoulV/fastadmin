@@ -55,7 +55,8 @@ class Qrcode
      */
     public function getQrcode($content, $label = "")
     {
-        $filename = base_url() . "\qrcode\build?text={$content}&label={$label}&labelalignment=center&logo={$this->logo}&logopath={$this->logopath}&logosize={$this->logosize}&foreground=#000000&background=#ffffff&size={$this->size}&padding={$this->padding}&labelfontsize={$this->lablefontsize}&errorcorrection={$this->errorcorrection}";
+        $filename = base_domain() . "\qrcode\build?text={$content}&label={$label}&labelalignment=center&logo={$this->logo}&logopath={$this->logopath}&logosize={$this->logosize}&foreground=#000000&background=#ffffff&size={$this->size}&padding={$this->padding}&labelfontsize={$this->lablefontsize}&errorcorrection={$this->errorcorrection}";
+        return $filename;
         return file_get_contents($filename, false, stream_context_create([
             "ssl" => [
                 "verify_peer" => false,

@@ -609,6 +609,22 @@ if (!function_exists('base_url')) {
 }
 
 /**
+ * 获取当前域名
+ * @return string
+ */
+if (!function_exists('base_domain')) {
+    function base_domain()
+    {
+        static $baseDomain = '';
+        if (empty($baseDomain)) {
+            $request = Request::instance();
+            $baseDomain = $request->scheme() . '://' . $request->host();
+        }
+        return $baseDomain;
+    }
+}
+
+/**
  * 写入日志 (使用tp自带驱动记录到runtime目录中)
  * @param $value
  * @param string $type

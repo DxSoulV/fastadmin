@@ -47,7 +47,6 @@ class ChargeDevice extends Base
             }
         }
         $content = $this->getQrcodeContent($this->company['clientId'], $type, $code);
-        return $content;
         // 初始化二维码类
         $Qrcode = new Qrcode($param);
         // 生成二维码
@@ -68,6 +67,6 @@ class ChargeDevice extends Base
      */
     private function getQrcodeContent($clientId, $type, $code)
     {
-        return base_url() . "api/qrcode." . $clientId . ".scan/scan/type=" . $type . "&code=" . $code;
+        return base_domain() . "api/qrcode." . $clientId . ".scan/scan/type=" . $type . "&code=" . $code;
     }
 }
