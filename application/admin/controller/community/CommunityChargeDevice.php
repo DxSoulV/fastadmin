@@ -111,6 +111,11 @@ class CommunityChargeDevice extends Backend
         return $this->view->fetch();
     }
 
+    public function qrcode()
+    {
+
+    }
+
     public function import() {
         return parent::import();
     }
