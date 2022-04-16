@@ -21,26 +21,25 @@ class Base
     }
 
     /**
-     * 保存小程序码到文件
-     * @param $wxapp_id
-     * @param $scene
-     * @param null $page
+     * 保存二维码到文件
+     * @param $company_id
+     * @param $serial_no
      * @return string
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      */
-    protected function saveQrcode($wxapp_id, $scene, $page = null)
+    protected function saveQrcode($company_id, $serial_no)
     {
         // 文件目录
-        $dirPath = RUNTIME_PATH . 'image' . '/' . $wxapp_id;
+        $dirPath = RUNTIME_PATH . 'qrcode' . '/' . $company_id;
         !is_dir($dirPath) && mkdir($dirPath, 0755, true);
         // 文件名称
-        $fileName = 'qrcode_' . md5($wxapp_id . $scene . $page) . '.png';
+        $fileName = $serial_no . '.png';
         // 文件路径
         $savePath = "{$dirPath}/{$fileName}";
         if (file_exists($savePath)) return $savePath;
         // 小程序配置信息
-        $wxConfig = WxappModel::getWxappCache($wxapp_id);
+        $wxConfig = WxappModel::getWxappCache($company_id);
         // 请求api获取小程序码
         $Qrcode = new Qrcode($wxConfig['app_id'], $wxConfig['app_secret']);
         $content = $Qrcode->getQrcode($scene, $page);

@@ -111,9 +111,23 @@ class CommunityChargeDevice extends Backend
         return $this->view->fetch();
     }
 
-    public function qrcode()
+    public function qrcode($ids = null)
     {
-
+        return RUNTIME_PATH;
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            $result = $row->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
     }
 
     public function import() {
