@@ -46,7 +46,7 @@ class Index extends Api
             ]
         ]));
         var_dump($content);
-        echo imagecreatefromstring(strval($content));
+        echo @imagecreatefromstring(strval($content));
     }
 
     public function socktest()
