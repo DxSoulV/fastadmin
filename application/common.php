@@ -618,7 +618,7 @@ if (!function_exists('base_domain')) {
         static $baseDomain = '';
         if (empty($baseDomain)) {
             $request = Request::instance();
-            $baseDomain = $request->scheme() . '://' . $request->host();
+            $baseDomain = $request->scheme() . '://' . $request->host() . "/";
         }
         return $baseDomain;
     }
