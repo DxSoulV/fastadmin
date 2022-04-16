@@ -45,7 +45,8 @@ class Index extends Api
                 "verify_peer_name" => false
             ]
         ]));
-        echo imagecreatefromstring($content);
+        var_dump($content);
+        echo imagecreatefromstring(strval($content));
     }
 
     public function socktest()
