@@ -39,12 +39,13 @@ class Index extends Api
     {
         $file = "https://dev.saas.air-plus.cn/uploads/20220218/972d2e0debd5d2efe69d645516568adc.jpg";
         $file = "https://dev.saas.air-plus.cn/assets/img/qrcode.png";
-        echo file_get_contents($file, false, stream_context_create([
+        $content = file_get_contents($file, false, stream_context_create([
             "ssl" => [
                 "verify_peer" => false,
                 "verify_peer_name" => false
             ]
         ]));
+        echo imagecreatefromstring($content);
     }
 
     public function socktest()
