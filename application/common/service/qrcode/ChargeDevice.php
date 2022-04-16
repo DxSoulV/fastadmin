@@ -30,7 +30,7 @@ class ChargeDevice extends Base
     {
         $param = [];
         // 设置logo
-        if(!empty($this->company['logo_image'])) $param['logopath'] = $this->company['logo_image'];
+        if(!empty($this->company['logo_image'])) $param['logopath'] = trim(base_domain(), DS) . $this->company['logo_image'];
         // 设置type及code
         if($slave) {
             $type = "slave";

@@ -35,7 +35,7 @@ class Qrcode
     {
         if(key_exists("logopath", $param) && !empty("logopath")) {
             $this->logo = 1;
-            $this->logopath = $param['logopath'];
+            $this->logopath = urlencode($param['logopath']);
         }
         if(key_exists("size", $param)) {
             $percent = $param['size'] / $this->size;

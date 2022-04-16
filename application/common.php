@@ -613,12 +613,12 @@ if (!function_exists('base_url')) {
  * @return string
  */
 if (!function_exists('base_domain')) {
-    function base_domain()
+    function base_domain($is_ds)
     {
         static $baseDomain = '';
         if (empty($baseDomain)) {
             $request = Request::instance();
-            $baseDomain = $request->scheme() . '://' . $request->host() . "/";
+            $baseDomain = $request->scheme() . '://' . $request->host() . DS;
         }
         return $baseDomain;
     }
