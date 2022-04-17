@@ -62,7 +62,7 @@ class Order extends Api
         }
         // 获取价格信息
         $deviceModel = new DeviceModel;
-        $deviceDetail = $deviceModel->getDetail($params['serial_no']);
+        $deviceDetail = $deviceModel->getDetail(['serial_no'=>$params['serial_no']]);
         // 判断设备是否存在
         if ($deviceDetail == null) {
             return $this->error("很抱歉，设备 [{$params['serial_no']}] 不存在");
