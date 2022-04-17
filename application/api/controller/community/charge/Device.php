@@ -31,7 +31,7 @@ class Device extends Api
      * @return array
      * @throws \think\exception\DbException
      */
-    public function detailByQrcode($qrcode, $type, $clientId)
+    public function detailByQrcode($qrcode, $type, $client_id)
     {
         if($type=="master") {
             $detail = (new CommunityChargeDeviceModel)->getDetail(['master_qrcode_str'=>$qrcode]);
