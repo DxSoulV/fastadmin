@@ -20,7 +20,7 @@ class Device extends Api
      */
     public function detail($serial_no)
     {
-        $detail = (new CommunityChargeDeviceModel)->getDetail($serial_no);
+        $detail = (new CommunityChargeDeviceModel)->getDetail(['serial_no'=>$serial_no]);
         if($detail === null) $this->error("获取设备详情失败");
         return $this->renderSuccess($detail);
     }
@@ -31,12 +31,17 @@ class Device extends Api
      * @return array
      * @throws \think\exception\DbException
      */
-    public function detailByQrcode($qrcode)
+    public function detailByQrcode($qrcode, $type, $clientId)
     {
-        // 根据qrcode获取serial_no
-        $serial_no = $qrcode;
-        // 获取详情
-        $this->detail($serial_no);
+        if($type=="master") {
+            $detail = (new CommunityChargeDeviceModel)->getDetail(['master_qrcode_str'=>$qrcode]);
+        } else if($type=="slave") {
+            $detail = (new CommunityChargeDeviceModel)->getDetail(['slave_qrcode_str'=>$qrcode]);
+        } else {
+            $this->error("设备类型不支持");
+        }
+        if($detail === null) $this->error("获取设备详情失败");
+        return $this->renderSuccess($detail);
     }
 
 }

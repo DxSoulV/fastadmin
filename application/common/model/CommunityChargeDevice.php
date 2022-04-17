@@ -23,10 +23,21 @@ class CommunityChargeDevice extends BaseModel
      * @return null|static
      * @throws \think\exception\DbException
      */
-    public static function detail($serial_no)
+//    public static function detail($serial_no)
+//    {
+//        return static::get(function ($query) use ($serial_no) {
+//            $query->where(compact('serial_no'));
+//        });
+//    }
+
+    /**
+     * 获取设备信息
+     * @param $data
+     * @return null|static
+     * @throws \think\exception\DbException
+     */
+    public static function detail($data)
     {
-        return static::get(function ($query) use ($serial_no) {
-            $query->where(compact('serial_no'));
-        });
+        return static::get($data);
     }
 }

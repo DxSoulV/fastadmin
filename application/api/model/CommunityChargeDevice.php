@@ -34,12 +34,12 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'ports.serial_no',
     ];
 
-    public function getDetail($serial_no)
+    public function getDetail($where)
     {
-        $detail = self::detail($serial_no);
+        $detail = self::detail($where);
         if(empty($detail)) return null;
         $detail['price'] = (new CommunityChargePriceModel)->getDetail($detail['community_id']);
-        $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($serial_no);
+        $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
         return $detail;
     }
 
