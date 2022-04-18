@@ -46,7 +46,7 @@ class CommunityChargeOrder extends BaseModel
      */
     public static function detail($order_no)
     {
-        static::get(compact('order_no'));
+        return static::get(compact('order_no'));
     }
 
 }
