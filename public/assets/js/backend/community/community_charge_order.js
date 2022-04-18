@@ -26,29 +26,36 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'order_no', title: __('Order_no')},
-                        {field: 'serial_no', title: __('Serial_no')},
-                        {field: 'charge_port', title: __('Charge_port')},
-                        {field: 'charge_time_unit', title: __('Charge_time_unit')},
-                        {field: 'charge_price_unit', title: __('Charge_price_unit'), operate:'BETWEEN'},
-                        {field: 'charge_times', title: __('Charge_times')},
-                        {field: 'power_num', title: __('Power_num')},
-                        {field: 'settle_charge_times', title: __('Settle_charge_times')},
-                        {field: 'settle_power_num', title: __('Settle_power_num')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'order_no', title: __('Order_no'), operate: 'LIKE'},
+                        {field: 'step', title: __('Step'), searchList: {3900: '订单已提交', 6900: '已支付待充电', 7900: '充电中', 9000: '已结算'},
+                            formatter: function (value) {
+                                if (value === 3900) return '订单已提交';
+                                if (value === 6900) return '已支付待充电';
+                                if (value === 7900) return '充电中';
+                                if (value === 9000) return '已结算';
+                            }},
+                        {field: 'users.phone', title: __('Users.phone'), operate: 'LIKE'},
+                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
+                        {field: 'point.name', title: __('Point.name'), operate: 'LIKE'},
+                        {field: 'serial_no', title: __('Serial_no'), operate: 'LIKE'},
+                        {field: 'charge_port', title: __('Charge_port'), operate: false},
+                        {field: 'charge_time_unit', title: __('Charge_time_unit'), operate: false},
+                        {field: 'charge_price_unit', title: __('Charge_price_unit'), operate: false},
+                        {field: 'charge_times', title: __('Charge_times'), operate: false},
+                        {field: 'power_num', title: __('Power_num'), operate: false},
+                        {field: 'settle_charge_times', title: __('Settle_charge_times'), operate: false},
+                        {field: 'settle_power_num', title: __('Settle_power_num'), operate: false},
                         {field: 'start_time', title: __('Start_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'settle_time', title: __('Settle_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'step', title: __('Step')},
-                        {field: 'users_id', title: __('Users_id')},
-                        {field: 'community_charge_price_id', title: __('Community_charge_price_id')},
-                        {field: 'community_charge_point_id', title: __('Community_charge_point_id')},
-                        {field: 'community_id', title: __('Community_id')},
-                        {field: 'company_id', title: __('Company_id')},
+                        // {field: 'users_id', title: __('Users_id')},
+                        // {field: 'community_charge_price_id', title: __('Community_charge_price_id')},
+                        // {field: 'community_charge_point_id', title: __('Community_charge_point_id')},
+                        // {field: 'community_id', title: __('Community_id')},
+                        // {field: 'company_id', title: __('Company_id')},
                         {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'community.name', title: __('Community.name')},
-                        {field: 'point.name', title: __('Point.name')},
+                        // {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]

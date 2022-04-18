@@ -23,5 +23,6 @@ return [
     'Createtime'                => '创建时间',
     'Updatetime'                => '更新时间',
     'Community.name'            => '小区名称',
-    'Point.name'                => '充电点名称'
+    'Point.name'                => '充电点名称',
+    'Users.phone'                => '用户手机'
 ];
