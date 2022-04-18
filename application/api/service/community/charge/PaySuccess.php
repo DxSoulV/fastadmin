@@ -130,8 +130,6 @@ class PaySuccess extends Basics
     {
         // 余额支付
         if ($payType == PayTypeEnum::BALANCE) {
-            // 更新用户余额
-            $this->user->setDec('powers', $this->model['power_num']);
             // 扣除用户电力
             $describe = "用户消费：{$this->model['order_no']}";
             $this->user->setDecPowers($this->model['power_num'], $describe);
