@@ -5,6 +5,7 @@ namespace app\api\model;
 use app\common\model\CommunityChargeDevice as CommunityChargeDeviceModel;
 use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
 use app\api\model\ChargeDeviceHeartbeat as ChargeDeviceHeartbeatModel;
+use think\Exception;
 
 /**
  * 小区充电点模型
@@ -34,12 +35,18 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'ports.serial_no',
     ];
 
+    /**
+     * @throws \think\exception\DbException
+     * @throws Exception
+     */
     public function getDetail($where)
     {
         $detail = self::detail($where);
         if(empty($detail)) return null;
         $detail['price'] = (new CommunityChargePriceModel)->getDetail($detail['community_id']);
+        if(empty($detail['price'])) throw new Exception("设备价格未设置");
         $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
+        if(empty($detail['ports'])) throw new Exception("设备未上电激活");
         return $detail;
     }
 
