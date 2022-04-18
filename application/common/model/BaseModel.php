@@ -136,8 +136,9 @@ class BaseModel extends Model
             self::$company_id = $users['company_id'];
         } else if(key_exists('order_no', $param)) {
             $order = CommunityChargeOrder::detail($param['order_no']);
+            var_dump($order);
             if(empty($order))
-                throw new BaseException(['msg' => "订单 {$param['order_no']} 不存订"]);
+                throw new BaseException(['msg' => "订单 {$param['order_no']} 不存在"]);
             self::$company_id = $order['company_id'];
         }
         if(self::$company_id == 0)
