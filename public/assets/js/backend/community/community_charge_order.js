@@ -37,7 +37,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                 if (value === 9000) return '已结算';
                             }},
                         {field: 'users.phone', title: __('Users.phone'), operate: 'LIKE'},
-                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
                         {field: 'point.name', title: __('Point.name'), operate: 'LIKE'},
                         {field: 'serial_no', title: __('Serial_no'), operate: 'LIKE'},
                         {field: 'charge_port', title: __('Charge_port'), operate: false},
@@ -49,6 +48,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'settle_power_num', title: __('Settle_power_num'), operate: false},
                         {field: 'start_time', title: __('Start_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'settle_time', title: __('Settle_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
                         // {field: 'users_id', title: __('Users_id')},
                         // {field: 'community_charge_price_id', title: __('Community_charge_price_id')},
                         // {field: 'community_charge_point_id', title: __('Community_charge_point_id')},
