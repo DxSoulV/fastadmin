@@ -44,7 +44,7 @@ class CommunityChargeDevice extends Model
 
     public function getEnvList()
     {
-        return ['' => __('请选择'), '10' => __('开发环境'), '20' => __('测试环境'), '30' => __('生产环境')];
+        return ['' => __('请选择'), '10' => __('开发环境'), '20' => __('测试环境'), '30' => __('生产环境'), '40' => __('第三方服务器')];
     }
 
     public function heartbeat()

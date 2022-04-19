@@ -163,6 +163,12 @@ class CommunityChargeDevice extends Backend
                         case 20:
                             $params['ip'] = "stage." . $params['ip'];
                             break;
+                        case 30:
+                        case 40:
+                            // do nothing
+                            break;
+                        default:
+                            $this->error("环境不支持");
                     }
                     // 给设备下发指令
                     if($this->deviceService->changeip($params)) {
