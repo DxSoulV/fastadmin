@@ -120,6 +120,7 @@ class CommunityDealerSetting extends Backend
         }
         if ($this->request->isPost()) {
             $this->token();
+            $params = $this->request->param("row/a");
             $totalPercent = $this->calcTotalPercentOrFormatParams($params, true);
             if(bccomp($totalPercent, 100, 2) == 1) {
                 $this->error("分润比例不能超过100%");
