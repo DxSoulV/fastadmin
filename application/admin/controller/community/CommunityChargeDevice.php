@@ -166,7 +166,7 @@ class CommunityChargeDevice extends Backend
                     break;
             }
         }
-        $row['ip'] = base_domain();
+        $row['ip'] = str_replace("https://dev.", str_replace("https://stage.", trim(base_domain(), "/")));
         $this->view->assign("row", $row);
         return $this->view->fetch();
     }

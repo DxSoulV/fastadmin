@@ -12,13 +12,13 @@
             {:Form::radios('row[set_type]', $setTypeList)}
         </div>
     </div>
-    <div class="form-group" data-favisible="set_type=='change.ip'">
+    <div class="form-group" data-favisible="set_type==10">
         <label class="control-label col-xs-12 col-sm-2">{:__('Env')}:</label>
         <div class="col-xs-12 col-sm-8">
             {:Form::radios('row[env]', $envList)}
         </div>
     </div>
-    <div class="form-group" data-favisible="set_type=='change.ip'">
+    <div class="form-group" data-favisible="set_type==10">
         <label class="control-label col-xs-12 col-sm-2">{:__('Ip')}:</label>
         <div class="col-xs-12 col-sm-8">
             <input id="c-ip" class="form-control" name="row[ip]" type="text" value="{$row.ip|htmlentities}">
