@@ -154,16 +154,27 @@ class CommunityChargeDevice extends Backend
         }
         if ($this->request->isPost()) {
             $params = $this->request->param("row/a");
-            switch ($params['type']) {
-                case "change.ip":
-                    // 给设备发结束充电指令
-                    $deviceService = new DeviceService;
+            switch ($params['set_type']) {
+                case 10:
+                    switch ($params['env']) {
+                        case 10:
+                            $params['ip'] = "dev." . $params['ip'];
+                            break;
+                        case 20:
+                            $params['ip'] = "stage." . $params['ip'];
+                            break;
+                    }
+                    // 给设备下发指令
                     if($this->deviceService->changeip($params)) {
                         $this->success();
                     } else {
-                        $this->error($deviceService->getMessage());
+                        $this->error($this->deviceService->getMessage());
                     }
-                    break;
+                case 20:
+                case 30:
+                    $this->error("暂未实现该设置");
+                default:
+                    $this->error("不支持的设置");
             }
         }
         $row['ip'] = str_replace("https://dev.", "", str_replace("https://stage.", "", trim(base_domain(), "/")));
