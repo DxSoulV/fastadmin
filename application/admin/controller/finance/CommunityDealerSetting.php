@@ -122,7 +122,6 @@ class CommunityDealerSetting extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $totalPercent = $this->calcTotalPercentOrFormatParams($params, true);
-            var_dump($totalPercent);
             if(bccomp($totalPercent, 100, 2) == 1) {
                 $this->error("分润比例不能超过100%");
             }
@@ -186,7 +185,6 @@ class CommunityDealerSetting extends Backend
                     $params['fifth_partner_admin_id'] = 0;
                     $params['fifth_partner_users_id'] = 0;
                     $params['fifth_partner_percent'] = 0;
-                    return $params;
                 }
                 return intval($params['first_partner_percent'] + $params['second_partner_percent']);
             case 3:
@@ -201,7 +199,6 @@ class CommunityDealerSetting extends Backend
                     $params['fifth_partner_admin_id'] = 0;
                     $params['fifth_partner_users_id'] = 0;
                     $params['fifth_partner_percent'] = 0;
-                    return $params;
                 }
                 return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent']);
             case 4:
