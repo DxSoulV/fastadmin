@@ -174,7 +174,7 @@ class CommunityChargeDevice extends Backend
                     }
                     // 给设备下发指令
                     if($this->deviceService->changeip($params)) {
-                        $this->success();
+                        $this->success($this->deviceService->getMessage());
                     } else {
                         $this->error($this->deviceService->getMessage());
                     }
