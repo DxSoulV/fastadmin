@@ -107,6 +107,41 @@ class Device
     }
 
     /**
+     * 执行修改ip
+     * @param \think\Collection|array $order
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     * @throws \Exception
+     */
+    public function changeip($order): bool
+    {
+        $params['command'] = "change.ip";
+        $params['serial_no'] = $order['serial_no'];
+        $params['message_id'] = 96;
+        $params['port_num'] = $order['charge_port'] - 1;    // 设备端口是从0开始计算
+        try {
+            $return = $this->socketClient->boxcall($params);
+            if($return['code']==1) {
+                if(in_array($return['data']['result'], ["00", "02"])) {
+                    $this->message = "结束充电成功";
+                } else {
+                    $this->message = "结束充电异常，错误码：" . $return['data']['result'];
+                    return false;
+                }
+            } else {
+                $this->message = "结束充电异常，错误消息：" . $return['msg'];
+                return false;
+            }
+        } catch (Exception $e) {
+            $this->message = "结束充电异常，异常信息：" . $e->getMessage();
+            return false;
+        }
+        return true;
+    }
+
+    /**
      * 返回错误消息
      * @return mixed
      */

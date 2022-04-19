@@ -71,6 +71,19 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                         return false;
                                     }
                                 },
+                                {
+                                    name: 'setting',
+                                    text: __('设备设置'),
+                                    title: __('设备设置'),
+                                    classname: 'btn btn-xs btn-success btn-magic btn-dialog',
+                                    icon: 'fa fa-right',
+                                    url: 'community/community_charge_device/setting',
+                                    callback: function(data) {
+                                        // 成功则刷新列表
+                                        // table.bootstrapTable('refresh', {});
+                                        Layer.alert("接收到回传数据：" + JSON.stringify(data), {title: "回传数据"});
+                                    },
+                                },
                             ], events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]
@@ -177,6 +190,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             $("#c-community_charge_point_id").data("params", function (obj) {
                 return {custom: {community_id: $("#c-community_id").val()}};
             });
+            Controller.api.bindevent();
+        },
+        setting: function () {
             Controller.api.bindevent();
         },
         api: {

@@ -137,6 +137,23 @@ class CommunityChargeDevice extends Backend
         }
     }
 
+    public function setting($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $params = $this->request->param("row/a");
+            switch ($params['type']) {
+                case "change.ip":
+                    break;
+            }
+        }
+        $this->view->assign("row", $row);
+        return $this->view->fetch();
+    }
+
     public function import() {
         return parent::import();
     }
