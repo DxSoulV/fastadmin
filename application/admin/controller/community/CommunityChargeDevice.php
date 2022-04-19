@@ -157,15 +157,17 @@ class CommunityChargeDevice extends Backend
             switch ($params['set_type']) {
                 case 10:
                     switch ($params['env']) {
-                        case 10:
+                        case 10:        // dev
                             $params['ip'] = "dev." . $params['ip'];
                             break;
-                        case 20:
+                        case 20:        // stage
                             $params['ip'] = "stage." . $params['ip'];
                             break;
-                        case 30:
-                        case 40:
+                        case 30:        // prod
                             // do nothing
+                            break;
+                        case 40:        // third server domain
+                            $params['ip'] = $params['third_ip'];
                             break;
                         default:
                             $this->error("环境不支持");

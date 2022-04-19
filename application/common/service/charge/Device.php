@@ -120,7 +120,6 @@ class Device
         $params['command'] = "change.ip";
         $params['serial_no'] = $data['serial_no'];
         $params['message_id'] = 96;
-        $params['port'] = $data['port'];
         $params['ip'] = $data['ip'];
         try {
             $return = $this->socketClient->boxcall($params);
