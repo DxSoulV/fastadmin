@@ -87,4 +87,128 @@ class CommunityDealerSetting extends Backend
         return $this->view->fetch();
     }
 
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $totalPercent = $this->calcTotalPercentOrFormatParams($params);
+            if(bccomp($totalPercent, 100, 2) == 1) {
+                $this->error("分润比例不能超过100%");
+            }
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+    /**
+     * 编辑
+     */
+    public function edit($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $totalPercent = $this->calcTotalPercentOrFormatParams($params, true);
+            if(bccomp($totalPercent, 100, 2) == 1) {
+                $this->error("分润比例不能超过100%");
+            }
+            $result = $row->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign("row", $row);
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+    private function calcTotalPercentOrFormatParams(&$params, $format = false)
+    {
+        switch ($params['partner_num']) {
+            case 1:
+                if($format) {
+                    // 第二个分润设置
+                    $params['second_partner_type'] = 0;
+                    $params['second_partner_admin_id'] = 0;
+                    $params['second_partner_users_id'] = 0;
+                    $params['second_partner_percent'] = 0;
+                    // 第三个分润设置
+                    $params['third_partner_type'] = 0;
+                    $params['third_partner_admin_id'] = 0;
+                    $params['third_partner_users_id'] = 0;
+                    $params['third_partner_percent'] = 0;
+                    // 第四个分润设置
+                    $params['fourth_partner_type'] = 0;
+                    $params['fourth_partner_admin_id'] = 0;
+                    $params['fourth_partner_users_id'] = 0;
+                    $params['fourth_partner_percent'] = 0;
+                    // 第五个分润设置
+                    $params['fifth_partner_type'] = 0;
+                    $params['fifth_partner_admin_id'] = 0;
+                    $params['fifth_partner_users_id'] = 0;
+                    $params['fifth_partner_percent'] = 0;
+                }
+                return intval($params['first_partner_percent']);
+            case 2:
+                if($format) {
+                    // 第三个分润设置
+                    $params['third_partner_type'] = 0;
+                    $params['third_partner_admin_id'] = 0;
+                    $params['third_partner_users_id'] = 0;
+                    $params['third_partner_percent'] = 0;
+                    // 第四个分润设置
+                    $params['fourth_partner_type'] = 0;
+                    $params['fourth_partner_admin_id'] = 0;
+                    $params['fourth_partner_users_id'] = 0;
+                    $params['fourth_partner_percent'] = 0;
+                    // 第五个分润设置
+                    $params['fifth_partner_type'] = 0;
+                    $params['fifth_partner_admin_id'] = 0;
+                    $params['fifth_partner_users_id'] = 0;
+                    $params['fifth_partner_percent'] = 0;
+                    return $params;
+                }
+                return intval($params['first_partner_percent'] + $params['second_partner_percent']);
+            case 3:
+                if($format) {
+                    // 第四个分润设置
+                    $params['fourth_partner_type'] = 0;
+                    $params['fourth_partner_admin_id'] = 0;
+                    $params['fourth_partner_users_id'] = 0;
+                    $params['fourth_partner_percent'] = 0;
+                    // 第五个分润设置
+                    $params['fifth_partner_type'] = 0;
+                    $params['fifth_partner_admin_id'] = 0;
+                    $params['fifth_partner_users_id'] = 0;
+                    $params['fifth_partner_percent'] = 0;
+                    return $params;
+                }
+                return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent']);
+            case 4:
+                if($format) {
+                    // 第五个分润设置
+                    $params['fifth_partner_type'] = 0;
+                    $params['fifth_partner_admin_id'] = 0;
+                    $params['fifth_partner_users_id'] = 0;
+                    $params['fifth_partner_percent'] = 0;
+                }
+                return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent'] + $params['fourth_partner_percent']);
+            case 5:
+                return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent'] + $params['fourth_partner_percent'] + $params['fifth_partner_type']);
+        }
+    }
+
 }
