@@ -75,6 +75,31 @@ class Index extends Api
         }
     }
 
+    public function changeip()
+    {
+        $address_array = ["tcp://127.0.0.1:9898"];
+        $sockClient = SocketClient::instance("socktest");
+        $sockClient->config($address_array);
+        $params = $this->request->param();
+        if(empty($params)) {
+            $params['command'] = "change.ip";
+            $params['serial_no'] = "3b37ab04";
+            $params['message_id'] = 96;
+            $params['port'] = 9899;
+            $params['ip'] = "saas.air-plus.cn";
+        }
+        try {
+            $return = $sockClient->boxcall($params);
+            if($return['code']==1) {
+                $this->success($return['msg'], $return['data']);
+            } else {
+                $this->error($return['msg']);
+            }
+        } catch (Exception $e) {
+            $this->error($e->getMessage());
+        }
+    }
+
     public function redistest()
     {
         $redis = new Redis();
