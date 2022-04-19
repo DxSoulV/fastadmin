@@ -1,6 +1,6 @@
 <form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
     {:token()}
-    <input id="c-company_id" data-source="auth/company/index" class="form-control selectpage" type="hidden" value="">
+    <input id="c-company_id" data-source="auth/company/index" class="form-control selectpage" type="hidden" value="{$row.company_id|htmlentities}">
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Serial_no')}:</label>
         <div class="col-xs-12 col-sm-8">
