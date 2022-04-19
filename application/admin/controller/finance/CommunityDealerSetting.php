@@ -122,6 +122,7 @@ class CommunityDealerSetting extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $totalPercent = $this->calcTotalPercentOrFormatParams($params, true);
+            var_dump($totalPercent);
             if(bccomp($totalPercent, 100, 2) == 1) {
                 $this->error("分润比例不能超过100%");
             }
@@ -136,6 +137,11 @@ class CommunityDealerSetting extends Backend
         return $this->view->fetch();
     }
 
+    /**
+     * @param $params
+     * @param $format
+     * @return int|void
+     */
     private function calcTotalPercentOrFormatParams(&$params, $format = false)
     {
         switch ($params['partner_num']) {
