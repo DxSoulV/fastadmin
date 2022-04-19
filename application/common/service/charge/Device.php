@@ -125,17 +125,17 @@ class Device
             $return = $this->socketClient->boxcall($params);
             if($return['code']==1) {
                 if($return['data']['result'] == "00") {
-                    $this->message = "修改成功";
+                    $this->message = "修改IP成功";
                 } else {
-                    $this->message = "修改发生异常，错误码：" . $return['data']['result'];
+                    $this->message = "修改IP异常，错误码：" . $return['data']['result'];
                     return false;
                 }
             } else {
-                $this->message = "结束充电异常，错误消息：" . $return['msg'];
+                $this->message = "修改IP异常，错误消息：" . $return['msg'];
                 return false;
             }
         } catch (Exception $e) {
-            $this->message = "结束充电异常，异常信息：" . $e->getMessage();
+            $this->message = "修改IP异常，异常信息：" . $e->getMessage();
             return false;
         }
         return true;
