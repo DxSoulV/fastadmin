@@ -1,12 +1,12 @@
 <form id="edit-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
     {:token()}
 <!--    <input id="c-company_id" class="form-control" type="hidden" value="{$row.company_id|htmlentities}">-->
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-company_id" data-rule="required" data-source="auth/company/index" class="form-control selectpage" name="row[company_id]" type="text" value="{$row.company_id|htmlentities}" readonly>
-        </div>
-    </div>
+<!--    <div class="form-group">-->
+<!--        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>-->
+<!--        <div class="col-xs-12 col-sm-8">-->
+<!--            <input id="c-company_id" data-rule="required" data-source="auth/company/index" class="form-control selectpage" name="row[company_id]" type="text" value="{$row.company_id|htmlentities}" readonly>-->
+<!--        </div>-->
+<!--    </div>-->
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Serial_no')}:</label>
         <div class="col-xs-12 col-sm-8">
@@ -36,7 +36,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Community_charge_point_id')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-community_chargepoint_id" data-rule="required" data-source="community/charge_point/index" class="form-control selectpage" name="row[community_charge_point_id]" type="text" value="{$row.community_charge_point_id|htmlentities}">
+            <input id="c-community_charge_point_id" data-rule="required" data-source="community/charge_point/index" class="form-control selectpage" name="row[community_charge_point_id]" type="text" value="{$row.community_charge_point_id|htmlentities}">
         </div>
     </div>
     <div class="form-group layer-footer">
