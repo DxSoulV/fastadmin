@@ -7,7 +7,7 @@ use app\common\enum\charge\PortStatus;
 use app\common\library\SocketClient;
 
 /**
- * 已完成订单结算服务类
+ * 设备指令下方服务类
  * Class Complete
  * @package app\common\service\charge
  */
@@ -108,26 +108,27 @@ class Device
 
     /**
      * 执行修改ip
-     * @param \think\Collection|array $order
+     * @param \think\Collection|array $data
      * @return bool
      * @throws \app\common\exception\BaseException
      * @throws \think\Exception
      * @throws \think\exception\DbException
      * @throws \Exception
      */
-    public function changeip($order): bool
+    public function changeip($data): bool
     {
         $params['command'] = "change.ip";
-        $params['serial_no'] = $order['serial_no'];
+        $params['serial_no'] = $data['serial_no'];
         $params['message_id'] = 96;
-        $params['port_num'] = $order['charge_port'] - 1;    // 设备端口是从0开始计算
+        $params['port'] = $data['port'];
+        $params['ip'] = $data['ip'];
         try {
             $return = $this->socketClient->boxcall($params);
             if($return['code']==1) {
-                if(in_array($return['data']['result'], ["00", "02"])) {
-                    $this->message = "结束充电成功";
+                if($return['data']['result'] == "00") {
+                    $this->message = "修改成功";
                 } else {
-                    $this->message = "结束充电异常，错误码：" . $return['data']['result'];
+                    $this->message = "修改发生异常，错误码：" . $return['data']['result'];
                     return false;
                 }
             } else {

@@ -3,6 +3,7 @@
 namespace app\admin\controller\community;
 
 use app\common\controller\Backend;
+use app\common\service\charge\Device as DeviceService;
 use app\common\service\qrcode\ChargeDevice;
 use think\Exception;
 
@@ -28,12 +29,20 @@ class CommunityChargeDevice extends Backend
      */
     protected $communityModel = null;
 
+    /**
+     * @var \app\common\service\charge\Device
+     */
+    protected $deviceService = null;
+
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CommunityChargeDevice;
         $this->communityModel = new \app\admin\model\Community;
+        $this->deviceService = new DeviceService;
         $this->view->assign("deviceModeList", $this->model->getDeviceModeList());
+        $this->view->assign("setTypeList", $this->model->getSetTypeList());
+        $this->view->assign("envList", $this->model->getEnvList());
     }
 
     /**
@@ -147,9 +156,17 @@ class CommunityChargeDevice extends Backend
             $params = $this->request->param("row/a");
             switch ($params['type']) {
                 case "change.ip":
+                    // 给设备发结束充电指令
+                    $deviceService = new DeviceService;
+                    if($this->deviceService->changeip($params)) {
+                        $this->success();
+                    } else {
+                        $this->error($deviceService->getMessage());
+                    }
                     break;
             }
         }
+        $row['ip'] = base_domain();
         $this->view->assign("row", $row);
         return $this->view->fetch();
     }

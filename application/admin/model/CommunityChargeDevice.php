@@ -37,6 +37,16 @@ class CommunityChargeDevice extends Model
         return isset($list[$value]) ? $list[$value] : '';
     }
 
+    public function getSetTypeList()
+    {
+        return ['change.ip' => __('修改设备IP域名'), 'para1.set' => __('设备参数设置1'), 'para2.set' => __('设备参数设置2')];
+    }
+
+    public function getEnvList()
+    {
+        return ['dev' => __('开发环境'), 'stage' => __('测试环境'), 'prod' => __('生产环境')];
+    }
+
     public function heartbeat()
     {
         return $this->belongsTo('app\admin\model\device\ChargeHeartbeat', 'serial_no', 'serial_no', [], 'LEFT')->setEagerlyType(0);

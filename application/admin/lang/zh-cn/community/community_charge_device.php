@@ -20,5 +20,7 @@ return [
     'ChargeHeartbeat.port_stat'       => '端口状态',
     'Community.name'            => '所在小区',
     'Point.name'                => '所在充电点',
-    'Company.shortname'         => '所属企业'
+    'Company.shortname'         => '所属企业',
+    'Set_type'                  => '设置类型',
+    'Env'                       => '环境'
 ];
