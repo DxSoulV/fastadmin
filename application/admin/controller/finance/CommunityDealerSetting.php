@@ -208,7 +208,7 @@ class CommunityDealerSetting extends Backend
                 }
                 return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent'] + $params['fourth_partner_percent']);
             case 5:
-                return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent'] + $params['fourth_partner_percent'] + $params['fifth_partner_type']);
+                return intval($params['first_partner_percent'] + $params['second_partner_percent'] + $params['third_partner_percent'] + $params['fourth_partner_percent'] + $params['fourth_partner_percent']);
         }
     }
 
