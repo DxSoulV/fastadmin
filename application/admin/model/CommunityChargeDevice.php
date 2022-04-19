@@ -39,12 +39,12 @@ class CommunityChargeDevice extends Model
 
     public function getSetTypeList()
     {
-        return ['10' => __('修改设备IP域名'), '20' => __('设备参数设置1'), '30' => __('设备参数设置2')];
+        return ['' => __('请选择'), '10' => __('修改设备IP域名'), '20' => __('设备参数设置1'), '30' => __('设备参数设置2')];
     }
 
     public function getEnvList()
     {
-        return ['10' => __('开发环境'), '20' => __('测试环境'), '30' => __('生产环境')];
+        return ['' => __('请选择'), '10' => __('开发环境'), '20' => __('测试环境'), '30' => __('生产环境')];
     }
 
     public function heartbeat()
