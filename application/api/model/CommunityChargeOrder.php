@@ -139,7 +139,7 @@ class CommunityChargeOrder extends OrderModel
             case 'all':
             default:
                 break;
-            case 'pend':
+            case 'pending':
                 $filter['step'] = ['IN', implode(",", [OrderStatus::ORDER_SUBMITTED, OrderStatus::ORDER_PAID, OrderStatus::ORDER_CHARGING])];
                 break;
             case 'paid';
