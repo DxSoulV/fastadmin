@@ -185,7 +185,7 @@ class Order
      */
     private function validateUserOrder(&$list)
     {
-        $list = $this->model->getList($this->user['id'], 'pend')->toArray()['data'];
+        $list = $this->model->getList($this->user['id'], 'pending')->toArray()['data'];
         if(!empty($list)) {
             $this->errorCode = -9;
             $this->error = "您存在充电订单";
