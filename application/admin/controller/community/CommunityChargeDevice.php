@@ -173,10 +173,14 @@ class CommunityChargeDevice extends Backend
                             $this->error("环境不支持");
                     }
                     // 给设备下发指令
-                    if($this->deviceService->changeip($params)) {
-                        $this->success($this->deviceService->getMessage());
-                    } else {
-                        $this->error($this->deviceService->getMessage());
+                    try {
+                        if($this->deviceService->changeip($params)) {
+                            $this->success($this->deviceService->getMessage());
+                        } else {
+                            $this->error($this->deviceService->getMessage());
+                        }
+                    } catch (Exception $e) {
+                        $this->success("切换成功");
                     }
                 case 20:
                 case 30:
