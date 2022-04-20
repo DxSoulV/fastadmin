@@ -3,16 +3,21 @@
 namespace app\api\model;
 
 use app\api\controller\user\device\Order;
+use app\api\model\User as UserModel;
+use app\api\model\UserCoupon as UserCouponModel;
 use app\api\service\Common;
 use app\api\service\community\charge\PaySuccess;
 use app\api\service\Payment as PaymentService;
 use app\api\service\order\source\Factory as OrderSourceFactory;
 use app\common\enum\community\charge\OrderStatus;
+use app\common\enum\order\PayStatus as PayStatusEnum;
+use app\common\enum\order\Status as OrderStatusEnum;
 use app\common\model\CommunityChargeOrder as OrderModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 use app\common\service\charge\Complete as OrderCompleteService;
 use app\common\exception\BaseException;
+use app\common\service\goods\source\Factory as FactoryStock;
 
 /**
  * 订单模型
@@ -189,6 +194,39 @@ class CommunityChargeOrder extends OrderModel
             $OrderCompleteService = new OrderCompleteService(OrderTypeEnum::CHARGE);
             $OrderCompleteService->complete([$this], $user);
             return $status;
+        });
+    }
+
+    /**
+     * 取消订单
+     * @param UserModel $user
+     * @return bool|mixed
+     */
+    public function cancel($user)
+    {
+        if ($this['step'] == OrderStatus::ORDER_CHARGING) {
+            $this->error = '充电中订单不可取消';
+            return false;
+        } else if($this['step'] == OrderStatus::ORDER_SETTLED) {
+            $this->error = '已结算订单不可取消';
+            return false;
+        }
+        // 订单取消事件
+        return $this->transaction(function () use ($user) {
+            // 订单是否已支付
+            $isPay = $this['pay_status']['value'] == PayStatusEnum::SUCCESS;
+            // 未付款的订单
+            if ($isPay == false) {
+                // 回退商品库存
+                FactoryStock::getFactory($this['order_source'])->backGoodsStock($this['goods'], $isPay);
+                // 回退用户优惠券
+                $this['coupon_id'] > 0 && UserCouponModel::setIsUse($this['coupon_id'], false);
+                // 回退用户积分
+                $describe = "订单取消：{$this['order_no']}";
+                $this['points_num'] > 0 && $user->setIncPoints($this['points_num'], $describe);
+            }
+            // 更新订单状态
+            return $this->save(['order_status' => $isPay ? OrderStatusEnum::APPLY_CANCEL : OrderStatusEnum::CANCELLED]);
         });
     }
 

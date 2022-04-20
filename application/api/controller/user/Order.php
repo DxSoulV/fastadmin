@@ -69,40 +69,20 @@ class Order extends Api
     }
 
     /**
-     * 获取物流信息
-     * @param $order_id
-     * @return array
-     * @throws \app\common\exception\BaseException
-     * @throws \think\exception\DbException
-     */
-    public function express($order_id)
-    {
-        // 订单信息
-        $order = OrderModel::getUserOrderDetail($order_id, $this->user['user_id']);
-        if (!$order['express_no']) {
-            return $this->renderError('没有物流信息');
-        }
-        // 获取物流信息
-        /* @var \app\store\model\Express $model */
-        $model = $order['express'];
-        $express = $model->dynamic($model['express_name'], $model['express_code'], $order['express_no']);
-        if ($express === false) {
-            return $this->renderError($model->getError());
-        }
-        return $this->renderSuccess(compact('express'));
-    }
-
-    /**
      * 取消订单
-     * @param $order_id
+     * @param $order_no
      * @return array
      * @throws \Exception
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      */
-    public function cancel($order_id)
+    public function cancel($order_no)
     {
-        $model = OrderModel::getUserOrderDetail($order_id, $this->user['id']);
+        $model = OrderModel::getUserOrderDetail($order_no, $this->user['id']);
+        // 检查订单状态
+        if(!in_array($model['step'], [OrderStatus::ORDER_PAID, OrderStatus::ORDER_SUBMITTED])) {
+            return $this->error("未开始充电的订单才可取消");
+        }
         if ($model->cancel($this->user)) {
             return $this->renderSuccess($model->getError() ?: '订单取消成功');
         }
@@ -168,75 +148,6 @@ class Order extends Api
         } else {
             return $this->error($deviceService->getMessage());
         }
-    }
-
-    /**
-     * 确认收货
-     * @param $order_id
-     * @return array
-     * @throws \app\common\exception\BaseException
-     * @throws \think\exception\DbException
-     */
-    public function receipt($order_id)
-    {
-        $model = OrderModel::getUserOrderDetail($order_id, $this->user['id']);
-        if ($model->receipt()) {
-            return $this->renderSuccess();
-        }
-        return $this->renderError($model->getError());
-    }
-
-    /**
-     * 立即支付
-     * @param int $order_id 订单id
-     * @param int $payType 支付方式
-     * @return array
-     * @throws \app\common\exception\BaseException
-     * @throws \think\Exception
-     * @throws \think\exception\DbException
-     */
-    public function pay($order_id, $payType = PayTypeEnum::WECHAT)
-    {
-        // 获取订单详情
-        $model = OrderModel::getUserOrderDetail($order_id, $this->user['user_id']);
-        // 订单支付事件
-        if (!$model->onPay($payType)) {
-            return $this->renderError($model->getError() ?: '订单支付失败');
-        }
-        // 构建微信支付请求
-        $payment = $model->onOrderPayment($this->user, $model, $payType);
-        // 支付状态提醒
-        return $this->renderSuccess([
-            'order_id' => $model['order_id'],   // 订单id
-            'pay_type' => $payType,             // 支付方式
-            'payment' => $payment               // 微信支付参数
-        ], ['success' => '支付成功', 'error' => '订单未支付']);
-    }
-
-    /**
-     * 获取订单核销二维码
-     * @param $order_id
-     * @return array
-     * @throws \app\common\exception\BaseException
-     * @throws \think\exception\DbException
-     */
-    public function extractQrcode($order_id)
-    {
-        // 订单详情
-        $order = OrderModel::getUserOrderDetail($order_id, $this->user['user_id']);
-        // 判断是否为待核销订单
-        if (!$order->checkExtractOrder($order)) {
-            return $this->renderError($order->getError());
-        }
-        $Qrcode = new ExtractQRcode(
-            $this->wxapp_id,
-            $this->user,
-            $order_id,
-            OrderTypeEnum::MASTER
-        );
-        return $this->renderSuccess([
-            'qrcode' => $Qrcode->getImage(),
-        ]);
     }
 
 }
