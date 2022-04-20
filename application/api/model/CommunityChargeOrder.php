@@ -137,6 +137,7 @@ class CommunityChargeOrder extends OrderModel
         // 订单数据类型
         switch ($type) {
             case 'all':
+            default:
                 break;
             case 'pend':
                 $filter['step'] = ['IN', implode(",", [OrderStatus::ORDER_SUBMITTED, OrderStatus::ORDER_PAID, OrderStatus::ORDER_CHARGING])];
