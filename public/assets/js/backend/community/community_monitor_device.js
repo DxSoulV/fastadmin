@@ -22,6 +22,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
+                fixedColumns: true,
+                fixedRightNumber: 1,
                 columns: [
                     [
                         // {checkbox: true},
