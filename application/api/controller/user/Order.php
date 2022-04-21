@@ -78,7 +78,7 @@ class Order extends Api
      */
     public function cancel($order_no)
     {
-        $model = OrderModel::getUserOrderDetail($order_no, $this->user['id']);
+        $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
         if ($model->cancel($this->user)) {
             return $this->renderSuccess($model->getError() ?: '订单取消成功');
         }
