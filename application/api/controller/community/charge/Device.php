@@ -30,17 +30,19 @@ class Device extends Api
      * @param $qrcode
      * @return array
      * @throws \think\exception\DbException
+     * @throws \think\Exception
      */
     public function detailByQrcode($qrcode, $type, $client_id)
     {
+        $communityChargeDeviceModel = new CommunityChargeDeviceModel;
         if($type=="master") {
-            $detail = (new CommunityChargeDeviceModel)->getDetail(['master_qrcode_str'=>$qrcode]);
+            $detail = $communityChargeDeviceModel->getDetail(['master_qrcode_str'=>$qrcode]);
         } else if($type=="slave") {
-            $detail = (new CommunityChargeDeviceModel)->getDetail(['slave_qrcode_str'=>$qrcode]);
+            $detail = $communityChargeDeviceModel->getDetail(['slave_qrcode_str'=>$qrcode]);
         } else {
             $this->error("设备类型不支持");
         }
-        if($detail === null) $this->error("获取设备详情失败");
+        if($detail === null) $this->error($communityChargeDeviceModel->getError());
         return $this->renderSuccess($detail);
     }
 

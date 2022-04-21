@@ -42,11 +42,20 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
     public function getDetail($where)
     {
         $detail = self::detail($where);
-        if(empty($detail)) return null;
+        if(empty($detail)) {
+            $this->error = "设备不存在";
+            return null;
+        }
         $detail['price'] = (new CommunityChargePriceModel)->getDetail($detail['community_id']);
-        if(empty($detail['price'])) throw new Exception("设备价格未设置");
+        if(empty($detail['price'])) {
+            $this->error = "设备价格未设置";
+            return null;
+        }
         $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
-        if(empty($detail['ports'])) throw new Exception("设备未上电激活");
+        if(empty($detail['ports'])) {
+            $this->error = "设备未上电激活";
+            return null;
+        }
         return $detail;
     }
 
