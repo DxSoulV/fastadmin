@@ -26,17 +26,17 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'name', title: __('Name')},
-                        {field: 'address', title: __('Address')},
-                        {field: 'lng', title: __('Lng'), operate:'BETWEEN'},
-                        {field: 'lat', title: __('Lat'), operate:'BETWEEN'},
-                        {field: 'community_id', title: __('Community_id')},
-                        {field: 'company_id', title: __('Company_id')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'name', title: __('Name'), operate: 'LIKE'},
+                        {field: 'address', title: __('Address'), operate: 'LIKE'},
+                        {field: 'lng', title: __('Lng'), operate: false},
+                        {field: 'lat', title: __('Lat'), operate: false},
+                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
+                        // {field: 'community_id', title: __('Community_id')},
+                        // {field: 'company_id', title: __('Company_id')},
                         {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'community.name', title: __('Community.name')},
                         {field: 'company.shortname', title: __('Company.shortname')},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]

@@ -24,15 +24,21 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 sortName: 'id',
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'serial_no', title: __('Serial_no')},
-                        {field: 'version', title: __('Version')},
-                        {field: 'community_id', title: __('Community_id')},
-                        {field: 'company_id', title: __('Company_id')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'serial_no', title: __('Serial_no'), operate: 'LIKE'},
+                        {field: 'version', title: __('Version'), operate: false},
+                        {field: 'work_mode', title: __('Work_mode'), searchList: {10: '小区门禁模式', 20: '入梯监控模式'},
+                            formatter: function (value) {
+                                if (value === 10) return '小区门禁模式';
+                                if (value === 20) return '入梯监控模式';
+                            }},
+                        {field: 'point.name', title: __('Point.name'), operate: 'LIKE'},
+                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
+                        // {field: 'community_id', title: __('Community_id')},
+                        // {field: 'company_id', title: __('Company_id')},
                         {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'community.name', title: __('Community.name')},
                         {field: 'company.shortname', title: __('Company.shortname')},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]

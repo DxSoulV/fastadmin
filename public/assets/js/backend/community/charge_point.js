@@ -40,7 +40,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         //     custom: {1: 'danger', 0: 'success'},
                         //     searchList: {1: '已删除', 0: '未删除'}},
                         // {field: 'company_id', title: __('Company_id')},
-                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
+                        {field: 'company.shortname', title: __('Company.shortname')},
                         {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
