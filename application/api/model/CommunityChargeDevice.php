@@ -24,6 +24,8 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'slave_qrcode_base',
         'master_qrcode_str',
         'slave_qrcode_str',
+        'master_qrcode_path',
+        'slave_qrcode_path',
         'master_qrcode_image',
         'slave_qrcode_image',
         'community_charge_point_id',
