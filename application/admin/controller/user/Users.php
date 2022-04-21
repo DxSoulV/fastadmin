@@ -72,4 +72,16 @@ class Users extends Backend
         return $this->view->fetch();
     }
 
+    /**
+     * search list
+     */
+    public function searchList()
+    {
+        if($this->company_id==0) {
+            return $this->model->column('nickname', 'id');
+        } else {
+            return $this->model->where("company_id", "eq", $this->company_id)->column('nickname', 'id');
+        }
+    }
+
 }
