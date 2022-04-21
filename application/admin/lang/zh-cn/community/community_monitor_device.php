@@ -4,7 +4,7 @@ return [
     'Id'                => '设备Id',
     'Serial_no'         => '设备序列号',
     'Version'           => '版本号',
-    'Work_mod'          => '工作模式',
+    'Work_mode'         => '工作模式',
     'Community_id'      => '所属社区Id',
     'Company_id'        => '所属企业Id',
     'Deletetime'        => '删除时间',
