@@ -11,6 +11,8 @@ use app\common\enum\EnumBasics;
  */
 class OrderStatus extends EnumBasics
 {
+    const ORDER_CANCELED = -9;
+
     const ORDER_SUBMITTED = 3900;
 
     const ORDER_PAID = 6900;

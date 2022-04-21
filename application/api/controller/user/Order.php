@@ -79,10 +79,6 @@ class Order extends Api
     public function cancel($order_no)
     {
         $model = OrderModel::getUserOrderDetail($order_no, $this->user['id']);
-        // 检查订单状态
-        if(!in_array($model['step'], [OrderStatus::ORDER_PAID, OrderStatus::ORDER_SUBMITTED])) {
-            return $this->error("未开始充电的订单才可取消");
-        }
         if ($model->cancel($this->user)) {
             return $this->renderSuccess($model->getError() ?: '订单取消成功');
         }
