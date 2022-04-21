@@ -33,6 +33,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'updatetime',
         'price.community_id',
         'ports.serial_no',
+        'ports.deletetime',
     ];
 
     /**
@@ -56,6 +57,8 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             $this->error = "设备未上电激活";
             return null;
         }
+        $detail['ports'] = str_replace("02", "00", $detail['ports']);   // 有充电器但未充电（用户未启动充电）
+        $detail['ports'] = str_replace("03", "00", $detail['ports']);   // 有充电器但未充电（已充满电）
         return $detail;
     }
 
