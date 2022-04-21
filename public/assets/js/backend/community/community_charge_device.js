@@ -151,45 +151,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             // 为表格绑定事件
             Table.api.bindevent(table);
         },
-
         add: function () {
-            // company, community and community charge point 联动
-            $(document).on("change", "#c-company_id", function() {
-                if($("#c-community_id").val()) {
-                    $("#c-community_id").selectPageClear();
-                }
-            })
-            $(document).on("change", "#c-community_id", function() {
-                if($("#c-community_charge_point_id").val()) {
-                    $("#c-community_charge_point_id").selectPageClear();
-                }
-            })
-            $("#c-community_id").data("params", function (obj) {
-                return {custom: {company_id: $("#c-company_id").val()}};
-            });
-            $("#c-community_charge_point_id").data("params", function (obj) {
-                return {custom: {community_id: $("#c-community_id").val()}};
-            });
+            Controller.api.ccprelation();
             Controller.api.bindevent();
         },
         edit: function () {
-            // company, community and community charge point 联动
-            $(document).on("change", "#c-company_id", function() {
-                if($("#c-community_id").val()) {
-                    $("#c-community_id").selectPageClear();
-                }
-            })
-            $(document).on("change", "#c-community_id", function() {
-                if($("#c-community_charge_point_id").val()) {
-                    $("#c-community_charge_point_id").selectPageClear();
-                }
-            })
-            $("#c-community_id").data("params", function (obj) {
-                return {custom: {company_id: $("#c-company_id").val()}};
-            });
-            $("#c-community_charge_point_id").data("params", function (obj) {
-                return {custom: {community_id: $("#c-community_id").val()}};
-            });
+            Controller.api.ccprelation();
             Controller.api.bindevent();
         },
         setting: function () {
@@ -198,6 +165,25 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         api: {
             bindevent: function () {
                 Form.api.bindevent($("form[role=form]"));
+            },
+            ccprelation: function() {
+                // company, community and community charge point 联动
+                $(document).on("change", "#c-company_id", function() {
+                    if($("#c-community_id").val()) {
+                        $("#c-community_id").selectPageClear();
+                    }
+                })
+                $(document).on("change", "#c-community_id", function() {
+                    if($("#c-community_charge_point_id").val()) {
+                        $("#c-community_charge_point_id").selectPageClear();
+                    }
+                })
+                $("#c-community_id").data("params", function (obj) {
+                    return {custom: {company_id: $("#c-company_id").val()}};
+                });
+                $("#c-community_charge_point_id").data("params", function (obj) {
+                    return {custom: {community_id: $("#c-community_id").val()}};
+                });
             }
         }
     };

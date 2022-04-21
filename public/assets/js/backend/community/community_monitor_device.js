@@ -97,20 +97,39 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     ]
                 ]
             });
-
             // 为表格绑定事件
             Table.api.bindevent(table);
         },
-
         add: function () {
+            Controller.api.ccprelation();
             Controller.api.bindevent();
         },
         edit: function () {
+            Controller.api.ccprelation();
             Controller.api.bindevent();
         },
         api: {
             bindevent: function () {
                 Form.api.bindevent($("form[role=form]"));
+            },
+            ccprelation: function() {
+                // company, community and community monitor point 联动
+                $(document).on("change", "#c-company_id", function() {
+                    if($("#c-community_id").val()) {
+                        $("#c-community_id").selectPageClear();
+                    }
+                })
+                $(document).on("change", "#c-community_id", function() {
+                    if($("#c-community_monitor_point_id").val()) {
+                        $("#c-community_monitor_point_id").selectPageClear();
+                    }
+                })
+                $("#c-community_id").data("params", function (obj) {
+                    return {custom: {company_id: $("#c-company_id").val()}};
+                });
+                $("#c-community_monitor_point_id").data("params", function (obj) {
+                    return {custom: {community_id: $("#c-community_id").val()}};
+                });
             }
         }
     };
