@@ -56,7 +56,7 @@ class CommunityTask extends Backend
             } else {
                 $list = $this->model
                     ->with(['community','company'])
-                    ->where('company_id', 'eq', $this->company_id)
+                    ->where('community_task.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
