@@ -12,12 +12,12 @@ class CommunityTask extends BaseModel
     // 自动写入时间戳字段
     protected $autoWriteTimestamp = 'int';
     // 自动写入时间戳字段
-    protected $dateFormat = 'YYYY-MM-DD h:i:s';
+    protected $dateFormat = 'Y-m-d h:i:s';
     // 定义时间戳字段名
     protected $endTime = 'end_time';
     protected $deleteTime = 'deletetime';
     protected $createTime = 'createtime';
-    protected $updatetime = false;
+    protected $updateTime = 'end_time';
     // 表
     protected $name = 'community_task';
 }
