@@ -18,14 +18,13 @@ class Users extends Backend
      */
     protected $model = null;
 
+    protected $selectpageFields = "nickname,phone";
+
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\Users;
-
     }
-
-
 
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
