@@ -1,39 +1,47 @@
 <form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
 
+    {if $company_id==0}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-company_id" data-rule="required" data-source="auth/company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+        </div>
+    </div>
+    {/if}
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Community_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-community_id" data-rule="required" data-source="community/community/index" class="form-control selectpage" name="row[community_id]" type="text" value="">
+        </div>
+    </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Type')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-type" data-rule="required" class="form-control" name="row[type]" type="number">
+            {:Form::selects('row[type]', $typeList, ['data-rule'=>'required'])}
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Task_title')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-task_title" data-rule="required" class="form-control" name="row[task_title]" type="text">
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Task_desc')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <textarea id="c-task_desc" data-rule="required" class="form-control " rows="5" name="row[task_desc]" cols="50"></textarea>
+            <textarea id="c-task_desc" data-rule="required" class="form-control " rows="8" name="row[task_desc]" cols="80"></textarea>
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('End_time')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-end_time" data-rule="required" class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[end_time]" type="text" value="{:date('Y-m-d H:i:s')}">
+            <input id="c-end_time" data-rule="required" class="form-control datetimepicker" data-date-format="YYYY-MM-DD" data-date-use-strict="true" name="row[end_time]" type="text" value="">
         </div>
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Users_ids')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-users_ids" data-rule="required" data-source="users/index" data-multiple="true" class="form-control selectpage" name="row[users_ids]" type="text" value="">
-        </div>
-    </div>
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Community_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-community_id" data-rule="required" data-source="community/index" class="form-control selectpage" name="row[community_id]" type="text" value="">
-        </div>
-    </div>
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-company_id" data-rule="required" data-source="company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+            <input id="c-users_ids" data-rule="required" data-format-item="{nickname} - {phone}" data-source="user/users/index" data-multiple="true" class="form-control selectpage" name="row[users_ids]" type="text" value="">
         </div>
     </div>
     <div class="form-group layer-footer">

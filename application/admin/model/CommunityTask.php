@@ -7,10 +7,7 @@ use traits\model\SoftDelete;
 
 class CommunityTask extends Model
 {
-
     use SoftDelete;
-
-    
 
     // 表名
     protected $name = 'community_task';
@@ -25,13 +22,21 @@ class CommunityTask extends Model
 
     // 追加属性
     protected $append = [
-        'end_time_text'
+        'end_time_text',
+        'type_text'
     ];
-    
 
-    
+    public function getTypeList()
+    {
+        return ['10' => __('入梯监控施工'), '20' => __('充电桩施工')];
+    }
 
-
+    public function getTypeTextAttr($value, $data)
+    {
+        $value = $value ? $value : $data['type'];
+        $list = $this->getTypeList();
+        return isset($list[$value]) ? $list[$value] : '';
+    }
 
     public function getEndTimeTextAttr($value, $data)
     {
@@ -44,12 +49,10 @@ class CommunityTask extends Model
         return $value === '' ? null : ($value && !is_numeric($value) ? strtotime($value) : $value);
     }
 
-
     public function community()
     {
         return $this->belongsTo('Community', 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
-
 
     public function company()
     {

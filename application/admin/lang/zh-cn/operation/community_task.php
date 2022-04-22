@@ -3,7 +3,8 @@
 return [
     'Id'                => '任务Id',
     'Type'              => '任务类型',
-    'Task_desc'         => '任务说明',
+    'Task_title'        => '任务标题',
+    'Task_desc'         => '任务细节说明',
     'End_time'          => '任务有效期',
     'Users_ids'         => '施工人员',
     'Community_id'      => '所属小区',

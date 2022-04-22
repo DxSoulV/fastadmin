@@ -18,14 +18,17 @@ class CommunityTask extends Backend
      */
     protected $model = null;
 
+    /**
+     * @var string
+     */
+    protected $selectpageFields = "nickname,phone";
+
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CommunityTask;
-
+        $this->view->assign("typeList", $this->model->getTypeList());
     }
-
-
 
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
@@ -49,24 +52,36 @@ class CommunityTask extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id == 0) {
+                $list = $this->model
                     ->with(['community','company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
-
+            } else {
+                $list = $this->model
+                    ->with(['community','company'])
+                    ->where('company_id', 'eq', $this->company_id)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->paginate($limit);
+            }
             foreach ($list as $row) {
-                
                 $row->getRelation('community')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();
+    }
+
+    /**
+     * search list
+     */
+    public function getTypeList()
+    {
+        return $this->model->getTypeList();
     }
 
 }

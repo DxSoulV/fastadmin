@@ -1,7 +1,25 @@
 define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefined, Backend, Table, Form) {
 
+    // 施工类型list
+    const type_list = function () {
+        return new Promise(resolve => {
+            $.getJSON('community/community_task/getTypeList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+
+    // 小程序用户search list
+    const users_ids = function () {
+        return new Promise(resolve => {
+            $.getJSON('user/users/searchList').done(res => {
+                resolve(res)
+            })
+        })
+    }
+
     var Controller = {
-        index: function () {
+        index: async function () {
             // 初始化表格参数配置
             Table.api.init({
                 extend: {
@@ -22,18 +40,25 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
+                fixedColumns: true,
+                fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'type', title: __('Type')},
-                        {field: 'end_time', title: __('End_time'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'users_ids', title: __('Users_ids')},
-                        {field: 'community_id', title: __('Community_id')},
-                        {field: 'company_id', title: __('Company_id')},
+                        // {checkbox: true},
+                        // {field: 'id', title: __('Id')},
+                        {field: 'type', title: __('Type'), searchList: await type_list(),
+                            formatter: Table.api.formatter.label,
+                            custom:{"":"info"}},
+                        {field: 'users_ids', title: __('Users_ids'), searchList: await users_ids(),
+                            formatter: Table.api.formatter.label,
+                            custom:{"":"info"}},
+                        {field: 'community.name', title: __('Community.name'), operate:'LIKE'},
+                        {field: 'end_time', title: __('End_time'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        // {field: 'community_id', title: __('Community_id')},
+                        // {field: 'company_id', title: __('Company_id')},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
                         {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'community.name', title: __('Community.name')},
-                        {field: 'company.shortname', title: __('Company.shortname')},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]

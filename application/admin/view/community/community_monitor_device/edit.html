@@ -10,7 +10,7 @@
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('Work_mode')}:</label>
         <div class="col-xs-12 col-sm-8">
-            {:Form::radios('row[work_mode]', $workModeList, $row['work_mode'])}
+            {:Form::radios('row[work_mode]', $workModeList, ['data-rule'=>'required'], $row['work_mode'])}
         </div>
     </div>
     <div class="form-group">
