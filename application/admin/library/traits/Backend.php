@@ -219,6 +219,7 @@ trait Backend
         }
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a");
+            var_dump($params);
             if ($params) {
                 $params = $this->preExcludeFields($params);
                 $result = false;
