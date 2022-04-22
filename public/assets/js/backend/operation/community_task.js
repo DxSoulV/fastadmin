@@ -3,7 +3,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
     // 施工类型list
     const type_list = function () {
         return new Promise(resolve => {
-            $.getJSON('community/community_task/getTypeList').done(res => {
+            $.getJSON('operation/community_task/getTypeList').done(res => {
                 resolve(res)
             })
         })
