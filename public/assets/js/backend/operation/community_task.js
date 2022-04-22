@@ -50,6 +50,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'type', title: __('Type'), searchList: await type_list(),
                             formatter: Table.api.formatter.label,
                             custom:{"":"info"}},
+                        {field: 'task_title', title: __('Task_title'), operate:'LIKE'},
+                        {field: 'task_desc', title: __('Task_desc'), operate: false},
                         {field: 'users_ids', title: __('Users_ids'), searchList: await users_ids(),
                             formatter: Table.api.formatter.label,
                             custom:{"":"info"}},
