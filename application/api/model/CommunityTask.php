@@ -1,0 +1,50 @@
+<?php
+
+namespace app\api\model;
+
+use app\common\model\CommunityTask as CommunityTaskModel;
+
+/**
+ * 小区施工任务模型
+ * Class CommunityTask
+ * @package app\api\model
+ */
+class CommunityTask extends CommunityTaskModel
+{
+    /**
+     * 隐藏字段
+     * @var array
+     */
+    protected $hidden = [
+        'company_id',
+        'deletetime',
+        'createtime',
+    ];
+
+    /**
+     * 获取施工任务列表
+     * @param $user_id
+     * @return bool|\PDOStatement|string|\think\Collection
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function getList($user_id)
+    {
+        $where = sprintf("users_ids = %d OR users_ids LIKE '%s' OR users_ids LIKE '%s' OR users_ids LIKE '%s'", $user_id, "%" . $user_id . ",", "," . $user_id . "%", "%," . $user_id . ",%");
+        return $this->where($where)->select();
+    }
+
+    /**
+     * 获取施工任务数量
+     * @param $user_id
+     * @return int|string
+     * @throws \think\Exception
+     */
+    public function getCount($user_id)
+    {
+        $where = sprintf("users_ids = %d OR users_ids LIKE '%s' OR users_ids LIKE '%s' OR users_ids LIKE '%s'", $user_id, "%" . $user_id . ",", "," . $user_id . "%", "%," . $user_id . ",%");
+        return $this->where($where)->count();
+    }
+
+}
