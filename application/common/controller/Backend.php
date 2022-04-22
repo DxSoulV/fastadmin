@@ -612,8 +612,6 @@ class Backend extends Controller
             $datalist = $this->model->where($where)
                 ->page($page, $pagesize)
                 ->select();
-            var_dump($this->selectpageFields);
-            var_dump($datalist);
             foreach ($datalist as $index => $item) {
                 unset($item['password'], $item['salt']);
                 if ($this->selectpageFields == '*') {
