@@ -18,11 +18,6 @@ class CommunityTask extends Backend
      */
     protected $model = null;
 
-    /**
-     * @var string
-     */
-    protected $selectpageFields = "nickName,phone";
-
     public function _initialize()
     {
         parent::_initialize();
