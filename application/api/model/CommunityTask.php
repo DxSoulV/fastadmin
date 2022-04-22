@@ -18,8 +18,8 @@ class CommunityTask extends CommunityTaskModel
     protected $hidden = [
         'company_id',
         'users_ids',
-        'deletetime',
-        'createtime',
+//        'deletetime',
+//        'createtime',
     ];
 
     /**
