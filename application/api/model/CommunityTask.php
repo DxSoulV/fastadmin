@@ -31,8 +31,7 @@ class CommunityTask extends CommunityTaskModel
      */
     public function getList($user_id)
     {
-        $where = sprintf("users_ids = %d OR users_ids LIKE '%s' OR users_ids LIKE '%s' OR users_ids LIKE '%s'", $user_id, "%" . $user_id . ",", "," . $user_id . "%", "%," . $user_id . ",%");
-        var_dump($where);
+        $where = sprintf("users_ids = %d OR users_ids LIKE '%s' OR users_ids LIKE '%s' OR users_ids LIKE '%s'", $user_id, "%" . $user_id . ",%", "%," . $user_id . "%", "%," . $user_id . ",%");
         return $this->where($where)
             ->where('end_time', 'egt', time())
             ->select();
@@ -46,7 +45,7 @@ class CommunityTask extends CommunityTaskModel
      */
     public function getCount($user_id)
     {
-        $where = sprintf("users_ids = %d OR users_ids LIKE '%s' OR users_ids LIKE '%s' OR users_ids LIKE '%s'", $user_id, "%" . $user_id . ",", "," . $user_id . "%", "%," . $user_id . ",%");
+        $where = sprintf("users_ids = %d OR users_ids LIKE '%s' OR users_ids LIKE '%s' OR users_ids LIKE '%s'", $user_id, "%" . $user_id . ",%", "%," . $user_id . "%", "%," . $user_id . ",%");
         return $this->where($where)
             ->where('end_time', 'egt', time())
             ->count();
