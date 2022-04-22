@@ -18,7 +18,7 @@ class Users extends Backend
      */
     protected $model = null;
 
-    protected $selectpageFields = "nickName,phone";
+    protected $selectpageFields = "id,nickName,phone";
 
     public function _initialize()
     {
