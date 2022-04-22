@@ -136,6 +136,9 @@ trait Backend
     {
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a");
+            foreach ($params as $key=>$param) {
+                if(is_array($param)) $params[$key] = implode(",", $param);
+            }
             if ($params) {
                 $params = $this->preExcludeFields($params);
 
@@ -219,6 +222,9 @@ trait Backend
         }
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a");
+            foreach ($params as $key=>$param) {
+                if(is_array($param)) $params[$key] = implode(",", $param);
+            }
             var_dump($params);
             if ($params) {
                 $params = $this->preExcludeFields($params);
