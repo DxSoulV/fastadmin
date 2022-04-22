@@ -146,8 +146,14 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     if($("#c-community_id").val()) {
                         $("#c-community_id").selectPageClear();
                     }
+                    if($("#c-users_ids").val()) {
+                        $("#c-users_ids").selectPageClear();
+                    }
                 })
                 $("#c-community_id").data("params", function (obj) {
+                    return {custom: {company_id: $("#c-company_id").val()}};
+                });
+                $("#c-users_ids").data("params", function (obj) {
                     return {custom: {company_id: $("#c-company_id").val()}};
                 });
             }
