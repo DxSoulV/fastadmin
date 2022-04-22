@@ -21,7 +21,7 @@ class CommunityTask extends Backend
     /**
      * @var string
      */
-    protected $selectpageFields = "nickname,phone";
+    protected $selectpageFields = "nickName,phone";
 
     public function _initialize()
     {
