@@ -11,7 +11,7 @@
         <label class="control-label col-xs-12 col-sm-2">{:__('Type')}:</label>
         <div class="col-xs-12 col-sm-8">
             <div class="col-xs-12 col-sm-8">
-                {:Form::selects('row[type][]', $typeList, $row['type'], ['data-rule'=>'required'])}
+                {:Form::selectpickers('row[type][]', $typeList, $row['type'], ['data-rule'=>'required'])}
             </div>
         </div>
     </div>
