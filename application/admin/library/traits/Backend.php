@@ -141,7 +141,6 @@ trait Backend
             }
             if ($params) {
                 $params = $this->preExcludeFields($params);
-
                 if ($this->dataLimit && $this->dataLimitFieldAutoFill) {
                     $params[$this->dataLimitField] = $this->auth->id;
                 }
@@ -222,11 +221,9 @@ trait Backend
         }
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a");
-            var_dump($params);
             foreach ($params as $key=>$param) {
                 if(is_array($param)) $params[$key] = implode(",", $param);
             }
-            var_dump($params);
             if ($params) {
                 $params = $this->preExcludeFields($params);
                 $result = false;
