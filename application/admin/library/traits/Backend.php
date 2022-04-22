@@ -225,7 +225,6 @@ trait Backend
             foreach ($params as $key=>$param) {
                 if(is_array($param)) $params[$key] = implode(",", $param);
             }
-            var_dump($params);
             if ($params) {
                 $params = $this->preExcludeFields($params);
                 $result = false;
