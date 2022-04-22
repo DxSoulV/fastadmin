@@ -18,4 +18,14 @@ class CommunityTask extends BaseModel
     protected $updateTime = 'end_time';
     // 表
     protected $name = 'community_task';
+
+    /**
+     * 施工任务关联小区
+     * @return \think\model\relation\belongsTo
+     */
+    public function community()
+    {
+        $module = self::getCalledModule() ?: 'common';
+        return $this->belongsTo("app\\{$module}\\model\\Community", 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
 }
