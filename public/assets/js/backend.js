@@ -17,8 +17,8 @@ define(['fast', 'template', 'moment'], function (Fast, Template, Moment) {
                         $color = colorArr[(!isNaN($nums) ? $nums : $nums.length) % $colorNums];
                         $class = 'label';
                     }
-                    //必须nums大于0才显示
-                    badgeList[$url] = $nums > 0 ? '<small class="' + $class + ' pull-right bg-' + $color + '">' + $nums + '</small>' : '';
+                    //必须nums大于0或非空字符串才显示
+                    badgeList[$url] = (isNaN($nums) || $nums > 0) ? '<small class="' + $class + ' pull-right bg-' + $color + '">' + $nums + '</small>' : '';
                 });
                 $.each(badgeList, function (k, v) {
                     var anchor = top.window.$("li a[addtabs][url='" + k + "']");
