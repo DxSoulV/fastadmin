@@ -19,7 +19,7 @@ use think\Hook;
  */
 class Images extends Api
 {
-    protected $noNeedLogin = ['init'];
+    protected $noNeedLogin = '*';
     protected $noNeedRight = '*';
 
     /**
