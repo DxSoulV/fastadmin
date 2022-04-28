@@ -1,20 +1,20 @@
 <?php
 
-namespace app\api\controller\balance;
+namespace app\api\controller\community\task;
 
 use app\api\controller\Controller;
-use app\api\model\user\BalanceLog as BalanceLogModel;
+use app\api\model\task\TasksLog as TasksLogModel;
 use app\common\controller\Api;
 
 /**
  * 余额账单明细
  * Class Log
- * @package app\api\controller\balance
+ * @package app\api\controller\community\task
  */
 class Log extends Api
 {
     /**
-     * 账单明细列表
+     * 任务日子列表
      * @return array
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
@@ -22,7 +22,7 @@ class Log extends Api
     public function lists()
     {
         $user = $this->getUser();
-        $list = (new BalanceLogModel)->getList($user['id']);
+        $list = (new TasksLogModel)->getList($user['id']);
         return $this->renderSuccess(compact('list'));
     }
 
