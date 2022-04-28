@@ -3,13 +3,11 @@
 namespace app\api\service\community\charge;
 
 use app\common\enum\community\charge\OrderStatus as OrderStatusEnum;
-use app\common\model\user\PowersLog;
 use think\Hook;
 use app\api\service\Basics;
 use app\api\model\Users as UserModel;
 use app\api\model\CommunityChargeOrder as OrderModel;
 use app\api\model\WxappPrepayId as WxappPrepayIdModel;
-use app\api\model\user\PowersLog as BalanceLogModel;
 use app\common\enum\OrderType as OrderTypeEnum;
 use app\common\enum\order\PayType as PayTypeEnum;
 
