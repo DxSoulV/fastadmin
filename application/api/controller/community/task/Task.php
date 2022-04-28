@@ -26,6 +26,7 @@ class Task extends Api
         // 用户信息
         $this->user = $this->getUser();
     }
+
     /**
      * 施工任务列表
      * @return array

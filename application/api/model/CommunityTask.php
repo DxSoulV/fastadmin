@@ -55,4 +55,15 @@ class CommunityTask extends CommunityTaskModel
             ->count();
     }
 
+    /**
+     * 施工任务详情
+     * @param $task_id
+     * @return CommunityTask|null
+     * @throws \think\exception\DbException
+     */
+    public function getDetail($task_id)
+    {
+        return self::detail($task_id);
+    }
+
 }

@@ -2,6 +2,7 @@
 
 namespace app\api\model;
 
+use app\api\model\task\TasksLog as TasksLogModel;
 use app\common\model\CommunityChargePoint as CommunityChargePointModel;
 
 /**
@@ -46,6 +47,35 @@ class CommunityChargePoint extends CommunityChargePointModel
     {
         return $this->where('community_id', '=', $community_id)
             ->count();
+    }
+
+    /**
+     * 施工新增充电点
+     * @param $user
+     * @param $task
+     * @param $data
+     * @return false|mixed
+     */
+    public function add($user, $task, $data)
+    {
+        // 验证参数是否合法
+        if (empty($task)) {
+            $this->error = '施工任务不存在';
+            return false;
+        }
+        if(!in_array(20, explode($task['type'])) || !in_array($this->user['id'], explode($task['users_ids']))) {
+            $this->error = "无施工权限";
+        }
+        return $this->transaction(function () use ($user, $data) {
+            // 插入数据
+            $status = $this->save($data);
+            // 记录施工任务日志
+            TasksLogModel::add([
+                'users_id' => $user['id'],
+                'describe' => "施工新建充电点：" . json_encode($data, JSON_UNESCAPED_UNICODE)
+            ]);
+            return $status;
+        });
     }
 
 }

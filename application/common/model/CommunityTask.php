@@ -28,4 +28,15 @@ class CommunityTask extends BaseModel
         $module = self::getCalledModule() ?: 'common';
         return $this->belongsTo("app\\{$module}\\model\\Community", 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
+
+    /**
+     * 详情
+     * @param $task_id
+     * @return \app\api\model\CommunityTask|null
+     * @throws \think\exception\DbException
+     */
+    public static function detail($task_id)
+    {
+        return static::get($task_id);
+    }
 }
