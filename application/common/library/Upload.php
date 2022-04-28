@@ -184,6 +184,7 @@ class Upload
         $filename = xss_clean(strip_tags(htmlspecialchars($filename)));
         $md5 = $md5 ? $md5 : md5_file($this->fileInfo['tmp_name']);
         $replaceArr = [
+            '{community}'     => date("Y"),
             '{year}'     => date("Y"),
             '{mon}'      => date("m"),
             '{day}'      => date("d"),
@@ -415,6 +416,37 @@ class Upload
 
         \think\Hook::listen("upload_after", $attachment);
         return $attachment;
+    }
+
+    /**
+     * 普通上传
+     * @return string
+     * @throws UploadException
+     */
+    public function uploadWithoutAttachment($savekey = null)
+    {
+        if (empty($this->file)) {
+            throw new UploadException(__('No file upload or server upload limit exceeded'));
+        }
+
+        $this->checkSize();
+        $this->checkExecutable();
+        $this->checkMimetype();
+        $this->checkImage();
+
+        $savekey = $savekey ? $savekey : $this->getSavekey();
+        $savekey = '/' . ltrim($savekey, '/');
+        $uploadDir = substr($savekey, 0, strripos($savekey, '/') + 1);
+        $fileName = substr($savekey, strripos($savekey, '/') + 1);
+
+        $destDir = ROOT_PATH . 'public' . str_replace('/', DS, $uploadDir);
+        //如果是合并文件
+        $file = $this->file->move($destDir, $fileName);
+        if (!$file) {
+            // 上传失败获取错误信息
+            throw new UploadException($this->file->getError());
+        }
+        return $uploadDir . $fileName;
     }
 
     /**
