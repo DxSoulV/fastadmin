@@ -43,7 +43,7 @@ class Images extends Api
         $file = $this->request->file('file');
         try {
             $upload = new Upload($file);
-            $url = $upload->uploadWithoutAttachment($saveKey);
+            $url = $upload->uploadWithoutAttachment($upload->getSavekey($saveKey));
         } catch (UploadException $e) {
             $this->error($e->getMessage());
         }
