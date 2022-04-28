@@ -63,7 +63,7 @@ class CommunityChargePoint extends CommunityChargePointModel
             $this->error = '施工任务不存在';
             return false;
         }
-        if(!in_array(20, explode(",", $task['type'])) || !in_array($this->user['id'], explode(",", $task['users_ids']))) {
+        if(!in_array(20, explode(",", $task['type'])) || !in_array($user['id'], explode(",", $task['users_ids']))) {
             $this->error = "无施工权限";
         }
         return $this->transaction(function () use ($user, $data) {
