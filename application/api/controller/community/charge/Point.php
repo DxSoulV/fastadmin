@@ -9,8 +9,8 @@ use app\api\model\CommunityTask as CommunityTaskModel;
 
 /**
  * 小区-充电点管理
- * Class Goods
- * @package app\api\controller\sharp
+ * Class Point
+ * @package app\api\controller\community\charge
  */
 class Point extends Api
 {

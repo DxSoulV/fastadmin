@@ -1,0 +1,100 @@
+<?php
+
+namespace app\api\controller\community\monitor;
+
+use app\api\model\CommunityChargePoint as CommunityChargePointModel;
+use app\api\model\CommunityTask as CommunityTaskModel;
+use app\common\controller\Api;
+use app\api\model\CommunityChargeDevice as CommunityChargeDeviceModel;
+
+/**
+ * 小区-监控设备管理
+ * Class Device
+ * @package app\api\controller\community\monitor
+ */
+class Device extends Api
+{
+    /* @var CommunityMonitorDeviceModel $model */
+    private $model;
+
+    /* @var \app\api\model\Users $model */
+    private $user;
+
+    /**
+     * 构造方法
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     */
+    public function _initialize()
+    {
+        parent::_initialize();
+        $this->model = new CommunityChargeDeviceModel;
+        $this->user = $this->getUser();
+    }
+
+    /**
+     * 获取设备详情
+     * @param $serial_no
+     * @return array
+     * @throws \think\exception\DbException
+     */
+    public function detail($serial_no)
+    {
+        $detail = (new CommunityChargeDeviceModel)->getDetail(['serial_no'=>$serial_no]);
+        if($detail === null) $this->error("获取设备详情失败");
+        return $this->renderSuccess($detail);
+    }
+
+    /**
+     * 获取设备详情 - 根据扫码qrcode获取
+     * @param $qrcode
+     * @param $client_id
+     * @return array
+     * @throws \think\exception\DbException
+     * @throws \think\Exception
+     */
+    public function detailByQrcode($qrcode, $client_id)
+    {
+        $communityChargeDeviceModel = new CommunityChargeDeviceModel;
+        $detail = $communityChargeDeviceModel->getDetail(['master_qrcode_str'=>$qrcode]);
+        if($detail === null) {
+            $detail = $communityChargeDeviceModel->getDetail(['slave_qrcode_str'=>$qrcode]);
+        }
+        if($detail === null) $this->error($communityChargeDeviceModel->getError());
+        return $this->renderSuccess($detail);
+    }
+
+    /**
+     * @param $task_id
+     * @param $point_id
+     * @param $serial_no
+     * @return array|void
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function add($task_id, $point_id, $serial_no)
+    {
+        $task = (new CommunityTaskModel)->getDetail($task_id);
+        $point = (new CommunityChargePointModel)->getDetail($point_id);
+        $device_mode = substr($serial_no, 6, 2) == "04" ? 10 : 20;
+        $slave_qrcode_str = "";
+        if($device_mode == 20) {
+            $slave_qrcode_str = $serial_no;
+        }
+        $result = $this->model->add($this->user, $task, $point, [
+            'serial_no' => $serial_no,
+            'mac' => $serial_no,
+            'device_mode' => $device_mode,
+            'master_qrcode_str' => $serial_no,
+            'slave_qrcode_str' => $slave_qrcode_str,
+            'community_charge_point_id' => $point_id,
+            'community_id' => $task['community_id'],
+            'company_id' => $task['company_id']
+        ]);
+        if ($result) {
+            return $this->renderSuccess();
+        }
+        return $this->error($this->model->getError());
+    }
+
+}
