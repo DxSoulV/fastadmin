@@ -107,10 +107,9 @@ class CommunityChargeDevice extends Backend
             if(empty($params['mac'])) {
                 $params['mac'] = $params['serial_no'];
             }
-            $params['master_qrcode_str'] = hash('sha256', $params['serial_no'] . self::MASTER_SUFFIX);
+            $params['master_qrcode_str'] = $params['serial_no'];
             if($params['device_mode'] == 20) {
-                $params['slave_qrcode_base'] = hash('md5', $params['serial_no'] . self::SLAVE_SUFFIX);
-                $params['slave_qrcode_str'] = hash('sha256', $params['slave_qrcode_base']);
+                $params['slave_qrcode_str'] = $params['serial_no'];
             }
             $params['company_id'] = $this->communityModel->getCompanyId($params['community_id']);
             $result = $this->model->save($params);
