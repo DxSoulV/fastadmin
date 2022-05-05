@@ -2,9 +2,12 @@
 
 namespace app\api\model;
 
+use app\api\model\ChargeDeviceHeartbeat as ChargeDeviceHeartbeatModel;
+use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
 use app\api\model\task\TasksLog as TasksLogModel;
 use app\common\enum\TaskType;
 use app\common\model\CommunityChargePoint as CommunityChargePointModel;
+use think\Exception;
 
 /**
  * 小区充电点模型
@@ -48,6 +51,20 @@ class CommunityChargePoint extends CommunityChargePointModel
     {
         return $this->where('community_id', '=', $community_id)
             ->count();
+    }
+
+    /**
+     * @throws \think\exception\DbException
+     * @throws Exception
+     */
+    public function getDetail($where)
+    {
+        $detail = self::detail($where);
+        if(empty($detail)) {
+            $this->error = "充电点不存在";
+            return null;
+        }
+        return $detail;
     }
 
     /**

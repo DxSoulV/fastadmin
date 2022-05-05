@@ -2,6 +2,8 @@
 
 namespace app\api\model;
 
+use app\api\model\task\TasksLog as TasksLogModel;
+use app\common\enum\TaskType;
 use app\common\model\CommunityChargeDevice as CommunityChargeDeviceModel;
 use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
 use app\api\model\ChargeDeviceHeartbeat as ChargeDeviceHeartbeatModel;
@@ -62,6 +64,45 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
         $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
         return $detail;
+    }
+
+    /**
+     * 施工新增充电桩
+     * @param $user
+     * @param $task
+     * @param $point
+     * @param $data
+     * @return false|mixed
+     */
+    public function add($user, $task, $point, $data)
+    {
+        // 验证参数是否合法
+        if (empty($task)) {
+            $this->error = '施工任务不存在';
+            return false;
+        }
+        if (empty($point)) {
+            $this->error = '充电点不存在';
+            return false;
+        }
+        if($task['community_id'] != $point['community_id']) {
+            $this->error = '施工权限和充电点不一致';
+            return false;
+        }
+        if(!in_array(20, explode(",", $task['type'])) || !in_array($user['id'], explode(",", $task['users_ids']))) {
+            $this->error = "无施工权限";
+        }
+        return $this->transaction(function () use ($user, $data) {
+            // 插入数据
+            $status = $this->save($data);
+            // 记录施工任务日志
+            TasksLogModel::add([
+                'users_id' => $user['id'],
+                'type' => TaskType::CREATE_CHARGE_DEVICE,
+                'describe' => json_encode($data, JSON_UNESCAPED_UNICODE)
+            ]);
+            return $status;
+        });
     }
 
 }

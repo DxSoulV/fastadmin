@@ -16,4 +16,15 @@ class CommunityChargePoint extends BaseModel
     protected $updateTime = 'updatetime';
     // 表
     protected $name = 'community_charge_point';
+
+    /**
+     * 充电点详情
+     * @param $data
+     * @return \app\api\model\CommunityChargePoint|null
+     * @throws \think\exception\DbException
+     */
+    public static function detail($data)
+    {
+        return static::get($data);
+    }
 }

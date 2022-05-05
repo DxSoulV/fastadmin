@@ -69,22 +69,4 @@ class Point extends Api
         return $this->renderSuccess(compact('list'));
     }
 
-    /**
-     * 获取活动商品详情
-     * @param $active_time_id
-     * @param $sharp_goods_id
-     * @return array
-     * @throws \think\exception\DbException
-     */
-    public function detail($active_time_id, $sharp_goods_id)
-    {
-        // 获取秒杀活动商品详情
-        $service = new ActiveService;
-        $data = $service->getyActiveGoodsDetail($active_time_id, $sharp_goods_id);
-        if ($data === false) {
-            return $this->renderError($service->getError());
-        }
-        return $this->renderSuccess($data);
-    }
-
 }
