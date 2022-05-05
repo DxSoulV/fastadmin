@@ -130,10 +130,10 @@ class CommunityChargeDevice extends Backend
         try {
             $chargeDeviceService = new ChargeDevice($row['company_id']);
             $save['master_qrcode_path'] = $chargeDeviceService->generateQrcode($row);
-            $save['master_qrcode_image'] = str_replace(ROOT_PATH."public", "", $save['master_qrcode_path']);
+            $save['master_qrcode_image'] = str_replace(ROOT_PATH . "public", "", $save['master_qrcode_path']);
             if($row['device_mode'] == 20) {
                 $save['slave_qrcode_path'] = $chargeDeviceService->generateQrcode($row, true);
-                $save['slave_qrcode_image'] = str_replace(ROOT_PATH."public", "", $save['slave_qrcode_path']);
+                $save['slave_qrcode_image'] = str_replace(ROOT_PATH . "public", "", $save['slave_qrcode_path']);
             }
             $result = $row->save($save);
             if ($result === false) {
