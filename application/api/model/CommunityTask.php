@@ -21,7 +21,7 @@ class CommunityTask extends CommunityTaskModel
         'users_ids',
         'deletetime',
         'createtime',
-        'community.id',
+//        'community.id',
     ];
 
     /**
