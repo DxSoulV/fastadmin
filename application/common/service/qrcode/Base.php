@@ -27,7 +27,6 @@ class Base
         $fileName = $filename . '.png';
         // 文件路径
         $savePath = "{$dirPath}/{$fileName}";
-        if (file_exists($savePath)) return $savePath;
         // 保存到文件
         file_put_contents($savePath, $content);
         return $savePath;
