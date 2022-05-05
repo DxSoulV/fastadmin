@@ -28,7 +28,7 @@ class Point extends Api
     public function _initialize()
     {
         parent::_initialize();
-        $this->model = new CommunityChargePointModel;
+        $this->model = new CommunityMonitorPointModel;
         $this->user = $this->getUser();
     }
 
@@ -65,7 +65,7 @@ class Point extends Api
      */
     public function lists($community_id)
     {
-        $list = (new CommunityChargePointModel)->getList($community_id);
+        $list = (new CommunityMonitorPointModel)->getList($community_id);
         return $this->renderSuccess(compact('list'));
     }
 
