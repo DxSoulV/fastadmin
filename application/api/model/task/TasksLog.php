@@ -24,19 +24,30 @@ class TasksLog extends TasksLogModel
     ];
 
     /**
-     * 获取账单明细列表
+     * 获取日志列表
      * @param $userId
+     * @param $type
      * @return \think\Paginator
      * @throws \think\exception\DbException
      */
-    public function getList($userId)
+    public function getList($userId, $type)
     {
         // 获取列表数据
-        return $this->where('users_id', '=', $userId)
-            ->order(['createtime' => 'desc'])
-            ->paginate(15, false, [
-                'query' => request()->request()
-            ]);
+        if($type > 0) {
+            return $this->where('users_id', '=', $userId)
+                ->where('type', '=', $type)
+                ->order(['createtime' => 'desc'])
+                ->paginate(15, false, [
+                    'query' => request()->request()
+                ]);
+        } else {
+            return $this->where('users_id', '=', $userId)
+                ->order(['createtime' => 'desc'])
+                ->paginate(15, false, [
+                    'query' => request()->request()
+                ]);
+        }
+
     }
 
 }

@@ -3,6 +3,7 @@
 namespace app\api\model;
 
 use app\api\model\task\TasksLog as TasksLogModel;
+use app\common\enum\TaskType;
 use app\common\model\CommunityChargePoint as CommunityChargePointModel;
 
 /**
@@ -70,9 +71,11 @@ class CommunityChargePoint extends CommunityChargePointModel
             // 插入数据
             $status = $this->save($data);
             // 记录施工任务日志
+            $data['point_id'] = $status;
             TasksLogModel::add([
                 'users_id' => $user['id'],
-                'describe' => "施工新建充电点：" . json_encode($data, JSON_UNESCAPED_UNICODE)
+                'type' => TaskType::CREATE_CHARGE_POINT,
+                'describe' => json_encode($data, JSON_UNESCAPED_UNICODE)
             ]);
             return $status;
         });

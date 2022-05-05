@@ -19,10 +19,10 @@ class Log extends Api
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      */
-    public function lists()
+    public function lists($type = 0)
     {
         $user = $this->getUser();
-        $list = (new TasksLogModel)->getList($user['id']);
+        $list = (new TasksLogModel)->getList($user['id'], $type);
         return $this->renderSuccess(compact('list'));
     }
 
