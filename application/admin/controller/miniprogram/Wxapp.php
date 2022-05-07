@@ -49,24 +49,20 @@ class Wxapp extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-            if($this->company_id==0) {
-                $list = $this->model
+
+            $list = $this->model
                     ->with(['company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
-            } else {
-                $list = $this->model
-                    ->with(['company'])
-                    ->where("company_id", "eq", $this->company_id)
-                    ->where($where)
-                    ->order($sort, $order)
-                    ->paginate($limit);
-            }
+
             foreach ($list as $row) {
+                
                 $row->getRelation('company')->visible(['shortname']);
             }
+
             $result = array("total" => $list->total(), "rows" => $list->items());
+
             return json($result);
         }
         return $this->view->fetch();

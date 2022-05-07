@@ -3,12 +3,12 @@
 namespace app\admin\model;
 
 use think\Model;
-
+use traits\model\SoftDelete;
 
 class Wxapp extends Model
 {
 
-    
+    use SoftDelete;
 
     
 
@@ -21,7 +21,7 @@ class Wxapp extends Model
     // 定义时间戳字段名
     protected $createTime = false;
     protected $updateTime = false;
-    protected $deleteTime = false;
+    protected $deleteTime = 'deletetime';
 
     // 追加属性
     protected $append = [

@@ -1,17 +1,9 @@
 <form id="add-form" class="form-horizontal" role="form" data-toggle="validator" method="POST" action="">
-    {:token()}
-    {if $company_id==0}
-    <div class="form-group">
-        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
-        <div class="col-xs-12 col-sm-8">
-            <input id="c-company_id" data-rule="required" data-source="auth/company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
-        </div>
-    </div>
-    {/if}
+
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2">{:__('App_id')}:</label>
         <div class="col-xs-12 col-sm-8">
-            <input id="c-app_id" data-rule="required" class="form-control" name="row[app_id]" type="text" value="">
+            <input id="c-app_id" data-rule="required" data-source="app/index" class="form-control selectpage" name="row[app_id]" type="text" value="">
         </div>
     </div>
     <div class="form-group">
@@ -54,6 +46,24 @@
         <label class="control-label col-xs-12 col-sm-2">{:__('Key_pem')}:</label>
         <div class="col-xs-12 col-sm-8">
             <textarea id="c-key_pem" class="form-control " rows="5" name="row[key_pem]" cols="50"></textarea>
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Company_id')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-company_id" data-rule="required" data-source="company/index" class="form-control selectpage" name="row[company_id]" type="text" value="">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Create_time')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-create_time" data-rule="required" min="0" class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[create_time]" type="text" value="{:date('Y-m-d H:i:s')}">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Update_time')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-update_time" data-rule="required" min="0" class="form-control datetimepicker" data-date-format="YYYY-MM-DD HH:mm:ss" data-use-current="true" name="row[update_time]" type="text" value="{:date('Y-m-d H:i:s')}">
         </div>
     </div>
     <div class="form-group layer-footer">
