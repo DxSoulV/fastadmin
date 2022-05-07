@@ -28,7 +28,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 columns: [
                     [
                         // {checkbox: true},
-                        {field: 'id', title: __('Id')},
+                        {field: 'id', title: __('Id'), operate: false},
                         {field: 'charge_start_template', title: __('Charge_start_template'), operate: false},
                         {field: 'charge_exception_template', title: __('Charge_exception_template'), operate: false},
                         {field: 'charge_complete_template', title: __('Charge_complete_template'), operate: false},
