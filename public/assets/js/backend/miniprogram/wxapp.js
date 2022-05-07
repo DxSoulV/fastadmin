@@ -22,11 +22,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
                 fixedColumns: true,
                 fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
+                        // {checkbox: true},
                         {field: 'id', title: __('Id')},
                         {field: 'app_id', title: __('App_id'), operate: 'LIKE'},
                         {field: 'app_secret', title: __('App_secret'), operate: 'LIKE'},
