@@ -20,6 +20,8 @@ class WxSubMsg extends WxBase
         // 微信接口url
         $accessToken = $this->getAccessToken();
         $url = "https://api.weixin.qq.com/cgi-bin/message/subscribe/send?access_token={$accessToken}";
+        // 构建请求
+        $params['data'] = $this->createData($params['data']);
         $result = $this->post($url, $this->jsonEncode($params));
         // 记录日志
         $this->doLogs(['describe' => '发送订阅消息', 'url' => $url, 'params' => $params, 'result' => $result]);
