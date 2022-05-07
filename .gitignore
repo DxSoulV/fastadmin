@@ -19,4 +19,4 @@ node_modules
 404.html
 /index.html
 public/.user.ini
-
+/public/images/*
