@@ -109,8 +109,9 @@ class Message
             'data' => [
                 // 订单编号
                 'character_string5' => $order['order_no'],
-                // 充电桩编号
-                'number1' => $order['serial_no'],
+                // 充电桩编号 - todo
+//                'number1' => $order['serial_no'],
+                'number1' => $order['order_no'],
                 // 异常信息
                 'thing3' => $order['exception'],
                 // 异常时间
