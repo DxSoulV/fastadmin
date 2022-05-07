@@ -6,6 +6,7 @@ use app\common\enum\community\charge\OrderStatus;
 use app\common\service\Message as MessageService;
 use app\common\service\charge\Device as DeviceService;
 use app\common\enum\OrderType as OrderTypeEnum;
+use think\Model;
 
 /**
  * 订单支付成功后扩展类

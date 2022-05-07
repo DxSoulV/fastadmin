@@ -41,6 +41,7 @@ class Message
     public function __construct($company_id)
     {
         $domain = Request::instance()->domain();
+        log_write("the domain in message is: " . $domain);
         if(strpos($domain, 'dev.')!==false) {
             $this->env = 'dev';
         } else if(strpos($domain, 'stage.')!==false) {
