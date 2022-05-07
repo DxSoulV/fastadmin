@@ -80,7 +80,7 @@ class Order extends Api
     {
         $model = OrderModel::getUserOrderDetailByOrderNo($order_no, $this->user['id']);
         if ($model->cancel($this->user)) {
-            return $this->renderSuccess($model->getError() ?: '订单取消成功');
+            return $this->renderSuccess(null,$model->getError() ?: '订单取消成功');
         }
         return $this->error($model->getError() ?: '订单取消失败');
     }
