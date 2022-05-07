@@ -138,6 +138,8 @@ class Order extends Api
         if($deviceService->stop($model)) {
             $charge_time = ceil((time() - $model['start_time']) / 60);
             if ($model->settle($this->user, $charge_time)) {
+                $messageService = new MessageService($model['company_id']);
+                $messageService->chargeComplete($model, $this->user);
                 return $this->renderSuccess();
             }
             return $this->error($model->getError());

@@ -5,6 +5,7 @@ namespace app\common\service;
 use app\common\library\wechat\WxSubMsg;
 use app\common\model\User as UserModel;
 use app\common\model\Wxapp as WxappModel;
+use app\common\model\WechatSubscribeTemplate as WechatSubscribeTemplateModel;
 use app\common\model\Setting as SettingModel;
 use app\common\model\dealer\Setting as DealerSettingModel;
 use app\common\model\sharing\Setting as SharingSettingModel;
@@ -24,9 +25,18 @@ class Message
     private $env = "prod";
 
     private $wechatSubTmpl = null;
+
+    // 页面链接
+    private $urls = [
+        OrderTypeEnum::MASTER => 'pages/order/index',
+        OrderTypeEnum::CHARGE => 'pages/order/index',
+        OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
+    ];
+
     /**
      * 构造方法
      * Device constructor.
+     * @throws \think\exception\DbException
      */
     public function __construct($company_id)
     {
@@ -36,7 +46,7 @@ class Message
         } else if(strpos($domain, 'stage.')!==false) {
             $this->env = 'stage';
         }
-//        $this->wechatSubTmpl = WechatSubscribeTemplateModel::get(['company_id'=>$company_id]);
+        $this->wechatSubTmpl = WechatSubscribeTemplateModel::get(['company_id'=>$company_id]);
     }
 
     /**
@@ -51,32 +61,25 @@ class Message
     public function chargeStart($order, $user, $orderType = OrderTypeEnum::MASTER)
     {
         // 1. 微信订阅消息消息
-//        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
-//            return false;
-//        }
-        // 页面链接
-        $urls = [
-            OrderTypeEnum::MASTER => 'pages/order/index',
-            OrderTypeEnum::CHARGE => 'pages/order/index',
-            OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
-        ];
+        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_start_template'])) {
+            return false;
+        }
         // 发送订阅消息
         $this->sendSubscribeMessage($order['company_id'], [
             'touser' => $user['open_id'],
-//            'template_id' => $this->wechatSubTmpl['charge_start_template'],
-            'template_id' => 'hdCJekQzVrvkypg-UvhkPFM3ATFb9vg0Y8Lgabui3n0',
-            'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
+            'template_id' => $this->wechatSubTmpl['charge_start_template'],
+            'page' => $this->urls[$orderType] . '?order_no=' . $order['order_no'],
             'data' => [
                 // 订单编号
                 'character_string1' => $order['order_no'],
                 // 设备编号
-                'character_string6' => $order['order_no'],
+                'character_string6' => $order['serial_no'],
                 // 开始时间
                 'time4' => date('Y-m-d H:i:s', $order['createtime']),
                 // 订单内容
                 'thing10' => '充电' . $order['charge_times'] . "小时",
                 // 备注
-                'thing12' => "充电开关已打开，请检查车辆是否在充电！",
+                'thing12' => "已启动充电，请检查车辆是否在充电！",
             ],
             'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
         ]);
@@ -95,21 +98,14 @@ class Message
     public function chargeException($order, $user, $orderType = OrderTypeEnum::MASTER)
     {
         // 1. 微信订阅消息消息
-//        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_template'])) {
-//            return false;
-//        }
-        // 页面链接
-        $urls = [
-            OrderTypeEnum::MASTER => 'pages/order/index',
-            OrderTypeEnum::CHARGE => 'pages/order/index',
-            OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
-        ];
+        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_exception_template'])) {
+            return false;
+        }
         // 发送订阅消息
         $this->sendSubscribeMessage($order['company_id'], [
             'touser' => $user['open_id'],
-//            'template_id' => $this->wechatSubTmpl['charge_exception_template'],
-            'template_id' => 'UMu5Hzc7JEO1qzX2SZaR7Zoe-OAzDMd0_hpgbcfnT40',
-            'page' => $urls[$orderType] . '?order_no=' . $order['order_no'],
+            'template_id' => $this->wechatSubTmpl['charge_exception_template'],
+            'page' => $this->urls[$orderType] . '?order_no=' . $order['order_no'],
             'data' => [
                 // 订单编号
                 'character_string5' => $order['order_no'],
@@ -121,6 +117,80 @@ class Message
                 'time2' => date('Y-m-d H:i:s'),
                 // 温馨提示
                 'thing6' => '请联系在线客服或者线下物业进行处理',
+            ],
+            'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
+        ]);
+    }
+
+    /**
+     * 设备充电结算通知
+     * @param \think\Model $order
+     * @param \think\Model $user
+     * @param int $orderType
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function chargeComplete($order, $user, $orderType = OrderTypeEnum::CHARGE)
+    {
+        // 1. 微信订阅消息消息
+        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['charge_complete_template'])) {
+            return false;
+        }
+        // 发送订阅消息
+        $this->sendSubscribeMessage($order['company_id'], [
+            'touser' => $user['open_id'],
+            'template_id' => $this->wechatSubTmpl['charge_complete_template'],
+            'page' => $this->urls[$orderType] . '?order_no=' . $order['order_no'],
+            'data' => [
+                // 订单编号
+                'character_string9' => $order['order_no'],
+                // 充电桩编号
+                'character_string12' => $order['serial_no'],
+                // 充电时长
+                'thing6' => $order['settle_charge_times'],
+                // 断电方式
+                'thing7' => $order['power_num'] <= $order['settle_power_num'] ? "充满自停" : "手动停止",
+                // 温馨提示
+                'amount4' => $order['settle_power_num'],
+            ],
+            'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
+        ]);
+    }
+
+    /**
+     * 电单车监控告警通知
+     * @param \think\Model $order
+     * @param \think\Model $user
+     * @param int $orderType
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function monitorAlarm($order, $user, $orderType = OrderTypeEnum::CHARGE)
+    {
+        // 1. 微信订阅消息消息
+        if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['monitor_alarm_template'])) {
+            return false;
+        }
+        // 发送订阅消息
+        $this->sendSubscribeMessage($order['company_id'], [
+            'touser' => $user['open_id'],
+            'template_id' => $this->wechatSubTmpl['monitor_alarm_template'],
+            'page' => $this->urls[$orderType] . '?order_no=' . $order['order_no'],
+            'data' => [
+                // 订单编号
+                'character_string9' => $order['order_no'],
+                // 充电桩编号
+                'character_string12' => $order['serial_no'],
+                // 充电时长
+                'thing6' => $order['settle_charge_times'],
+                // 断电方式
+                'thing7' => $order['power_num'] <= $order['settle_power_num'] ? "充满自停" : "手动停止",
+                // 温馨提示
+                'amount4' => $order['settle_power_num'],
             ],
             'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
         ]);
