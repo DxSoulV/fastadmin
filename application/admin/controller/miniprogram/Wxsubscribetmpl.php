@@ -49,24 +49,53 @@ class Wxsubscribetmpl extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id == 0) {
+                $list = $this->model
                     ->with(['company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
-
+            } else {
+                $list = $this->model
+                    ->with(['company'])
+                    ->where('company_id', 'eq', $this->company_id)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->paginate($limit);
+            }
             foreach ($list as $row) {
-                $row->visible(['id','charge_start_template','charge_exception_template','charge_complete_template','monitor_alarm_template','createtime','updatetime']);
-                $row->visible(['company']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();
     }
 
+    /**
+     * 添加
+     * @throws \think\exception\DbException
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $company_id = $this->company_id;
+            if(key_exists('company_id', $params)) {
+                $company_id = $params['company_id'];
+            }
+            $row = $this->model->get(['company_id' => $company_id]);
+            if($row) {
+                $this->error("微信订阅消息设置已存在");
+            }
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
 }
