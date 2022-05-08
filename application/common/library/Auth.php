@@ -51,6 +51,28 @@ class Auth
     }
 
     /**
+     * 获取当前登录用户id，未登录返回null
+     *
+     * @return null
+     */
+    public static function id()
+    {
+        $user = self::instance()->getUser();
+
+        return $user ? $user->id : null;
+    }
+
+    /**
+     * 获取当前登录用户模型
+     *
+     * @return User
+     */
+    public static function user()
+    {
+        return self::instance()->getUser();
+    }
+
+    /**
      * 获取User模型
      * @return User
      */
