@@ -385,7 +385,11 @@ class Auth
      */
     public function getUserinfo()
     {
-        $data = $this->_user->toArray();
+	    if (!empty($this->_user)) {
+		    $data = $this->_user->toArray();
+	    } else {
+		    return [];
+	    }
         $allowFields = $this->getAllowFields();
         $userinfo = array_intersect_key($data, array_flip($allowFields));
         $userinfo = array_merge($userinfo, Token::get($this->_token));
