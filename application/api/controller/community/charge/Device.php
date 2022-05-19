@@ -37,10 +37,11 @@ class Device extends Api
      * @param $serial_no
      * @return array
      * @throws \think\exception\DbException
+     * @throws \think\Exception
      */
     public function detail($serial_no)
     {
-        $detail = (new CommunityChargeDeviceModel)->getDetail(['serial_no'=>$serial_no]);
+        $detail = $this->model->getDetail(['serial_no'=>$serial_no]);
         if($detail === null) $this->error("获取设备详情失败");
         return $this->renderSuccess($detail);
     }
@@ -55,12 +56,11 @@ class Device extends Api
      */
     public function detailByQrcode($qrcode, $client_id)
     {
-        $communityChargeDeviceModel = new CommunityChargeDeviceModel;
-        $detail = $communityChargeDeviceModel->getDetail(['master_qrcode_str'=>$qrcode]);
+        $detail = $this->model->getDetail(['master_qrcode_str'=>$qrcode]);
         if($detail === null) {
-            $detail = $communityChargeDeviceModel->getDetail(['slave_qrcode_str'=>$qrcode]);
+            $detail = $this->model->getDetail(['slave_qrcode_str'=>$qrcode]);
         }
-        if($detail === null) $this->error($communityChargeDeviceModel->getError());
+        if($detail === null) $this->error($this->model->getError());
         return $this->renderSuccess($detail);
     }
 
