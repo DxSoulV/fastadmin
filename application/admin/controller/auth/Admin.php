@@ -27,6 +27,8 @@ class Admin extends Backend
     protected $searchFields = 'id,username,nickname';
     protected $childrenGroupIds = [];
     protected $childrenAdminIds = [];
+    //无需要权限判断的方法
+    protected $noNeedRight = ['searchList'];
 
     public function _initialize()
     {
