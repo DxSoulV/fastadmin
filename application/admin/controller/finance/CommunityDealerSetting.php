@@ -99,6 +99,9 @@ class CommunityDealerSetting extends Backend
             if(bccomp($totalPercent, 100, 2) == 1) {
                 $this->error("分润比例不能超过100%");
             }
+            if(!key_exists('company_id', $params)) {
+                $params['company_id'] = $this->company_id;
+            }
             $result = $this->model->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());
