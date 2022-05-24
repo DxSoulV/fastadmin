@@ -94,7 +94,7 @@ class CommunityChargeDevice extends Backend
                     if(!empty($authoritylist)) {
                         $communityidarr = [];
                         foreach ($authoritylist as $item) {
-                            $communityidarr[] = $item["netpoint_ids"];
+                            $communityidarr[] = $item["community_ids"];
                         }
                         $communityids = array_unique(explode(",", implode(",", $communityidarr)));
                     } else {
