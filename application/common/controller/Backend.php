@@ -93,6 +93,12 @@ class Backend extends Controller
     protected $multiFields = 'status';
 
     /**
+     * 列表默认显示字段
+     * @var array|string
+     */
+    protected $listDisplayFields = '*';
+
+    /**
      * Selectpage可显示的字段
      */
     protected $selectpageFields = '*';
