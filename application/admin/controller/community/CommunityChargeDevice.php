@@ -6,6 +6,7 @@ use app\common\controller\Backend;
 use app\common\service\charge\Device as DeviceService;
 use app\common\service\qrcode\ChargeDevice;
 use think\Exception;
+use think\Session;
 
 /**
  * 小区充电桩管理
@@ -28,6 +29,11 @@ class CommunityChargeDevice extends Backend
      * @var \app\admin\model\Community
      */
     protected $communityModel = null;
+
+    /**
+     * @var \app\admin\model\CommunityAuthority
+     */
+    protected $communityAuthorityModel = null;
 
     /**
      * @var \app\common\service\charge\Device
@@ -81,7 +87,21 @@ class CommunityChargeDevice extends Backend
                         ->order($sort, $order)
                         ->paginate($limit);
                 } else {
-
+                    $admin_id = Session::get("admin")['id'];
+                    $wherestr = sprintf("admin_ids = %d or admin_ids like '%s' or admin_ids like '%s' or admin_ids like '%s'", $admin_id, "%" . $admin_id . ",%", "%," . $admin_id . "%", "%," . $admin_id . ",%");
+                    $authoritylist = $this->communityAuthorityModel->where($wherestr)->select();
+                    $authoritylist = collection($authoritylist)->toArray();
+                    if(!empty($authoritylist)) {
+                        $communityidarr = [];
+                        foreach ($authoritylist as $item) {
+                            $communityidarr[] = $item["community_ids"];
+                        }
+                        $communityids = array_unique(explode(",", implode(",", $communityidarr)));
+                    } else {
+                        $communityids = [];
+                    }
+                    $wherestr = sprintf("community_id in (%s)", implode(",", $communityids));
+                    $list = $this->model->where($wherestr)->select();
                 }
             }
             foreach ($list as $row) {

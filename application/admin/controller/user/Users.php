@@ -19,6 +19,8 @@ class Users extends Backend
     protected $model = null;
 
     protected $selectpageFields = "id,nickName,phone";
+    //无需要权限判断的方法
+    protected $noNeedRight = ['searchList'];
 
     public function _initialize()
     {

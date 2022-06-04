@@ -12,12 +12,13 @@ use think\Cache;
  */
 class Community extends Backend
 {
-
     /**
      * Community模型对象
      * @var \app\admin\model\Community
      */
     protected $model = null;
+    //无需要权限判断的方法
+    protected $noNeedRight = ['searchList'];
 
     public function _initialize()
     {

@@ -27,6 +27,8 @@ class Admin extends Backend
     protected $searchFields = 'id,username,nickname';
     protected $childrenGroupIds = [];
     protected $childrenAdminIds = [];
+    //无需要权限判断的方法
+    protected $noNeedRight = ['searchList'];
 
     public function _initialize()
     {
@@ -131,6 +133,10 @@ class Admin extends Backend
                     $params['salt'] = Random::alnum();
                     $params['password'] = md5(md5($params['password']) . $params['salt']);
                     $params['avatar'] = '/assets/img/avatar.png'; //设置新管理员默认头像。
+                    // 设置company_id
+                    if(!key_exists('company_id', $params)) {
+                        $params['company_id'] = $this->company_id;
+                    }
                     $result = $this->model->validate('Admin.add')->save($params);
                     if ($result === false) {
                         exception($this->model->getError());
@@ -142,7 +148,6 @@ class Admin extends Backend
                     if (!$group) {
                         exception(__('The parent group exceeds permission limit'));
                     }
-
                     $dataset = [];
                     foreach ($group as $value) {
                         $dataset[] = ['uid' => $this->model->id, 'group_id' => $value];
