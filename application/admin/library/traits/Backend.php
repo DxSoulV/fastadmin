@@ -161,25 +161,12 @@ trait Backend
                         $hasCompanyIdColumn = false;
                     }
                     if($hasCompanyIdColumn && !key_exists('company_id', $params)) {
-                        if($this->company_id>0) {
+                        if($this->company_id > 0) {
                             $params['company_id'] = $this->company_id;
                         } else {
                             $this->error("系统管理员添加操作必须指定企业");
                         }
                     }
-//                    if(!key_exists('company_id', $params)) {
-//                        if($this->company_id>0) {
-//                            $hasCompanyIdColumn = true;
-//                            try {
-//                                $this->model->column('company_id');
-//                            } catch (Exception $e) {
-//                                $hasCompanyIdColumn = false;
-//                            }
-//                            if($hasCompanyIdColumn) $params['company_id'] = $this->company_id;
-//                        } else {
-//                            $this->error("系统管理员添加必须指定企业");
-//                        }
-//                    }
                     $result = $this->model->allowField(true)->save($params);
                     Db::commit();
                 } catch (ValidateException $e) {
