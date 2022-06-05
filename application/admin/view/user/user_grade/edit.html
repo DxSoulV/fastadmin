@@ -9,7 +9,7 @@
     <div class="form-group" style="margin-bottom: 0px;">
         <label class="control-label col-xs-12 col-sm-2">{:__('Pay_money')}:</label>
         <div class="col-xs-12 col-sm-8">
-            充值金额累计满<input id="c-pay_money" data-rule="required" class="form-control" name="row[pay_money]" type="number" value="{$row.pay_money|htmlentities}">元
+            <div style="color: grey; vertical-align: center;">充值金额累计满</div><input id="c-pay_money" data-rule="required" class="form-control" name="row[pay_money]" type="number" value="{$row.pay_money|htmlentities}"><div style="color: grey; vertical-align: center;">元</div>
         </div>
     </div>
     <div class="form-group">
@@ -19,7 +19,7 @@
     <div class="form-group" style="margin-bottom: 0px;">
         <label class="control-label col-xs-12 col-sm-2">{:__('Discount')}:</label>
         <div class="col-xs-12 col-sm-8">
-            折扣率<input id="c-discount" data-rule="required" class="form-control" name="row[discount]" type="number" value="{$row.discount|htmlentities}">
+            <div style="color: grey; vertical-align: center;">折扣率</div><input id="c-discount" data-rule="required" class="form-control" name="row[discount]" type="number" value="{$row.discount|htmlentities}">
         </div>
     </div>
     <div class="form-group">
