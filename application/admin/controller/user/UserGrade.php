@@ -3,6 +3,7 @@
 namespace app\admin\controller\user;
 
 use app\common\controller\Backend;
+use app\common\library\helper;
 
 /**
  * 会员等级管理
@@ -69,4 +70,58 @@ class UserGrade extends Backend
         return $this->view->fetch();
     }
 
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            if(helper::bccomp($params['discount'], 0) == -1 || helper::bccomp($params['discount'], 10) == 1) {
+                $this->error("折扣率不在范围范围0-10");
+            }
+            if($this->company_id > 0) {
+                $params['company_id'] = $this->company_id;
+            } else {
+                if(!key_exists('company_id', $params))
+                    $this->error("系统管理员添加操作必须指定企业");
+            }
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+
+
+    /**
+     * 编辑
+     */
+    public function edit($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            if(helper::bccomp($params['discount'], 0) == -1 || helper::bccomp($params['discount'], 10) == 1) {
+                $this->error("折扣率不在范围范围0-10");
+            }
+            $result = $row->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign("row", $row);
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
 }
