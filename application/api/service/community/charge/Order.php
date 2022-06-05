@@ -4,6 +4,7 @@ namespace app\api\service\community\charge;
 
 use app\api\model\CommunityChargeOrder as OrderModel;
 
+use app\api\model\UserGrade;
 use app\api\model\Users as UserModel;
 use app\api\service\Common;
 use app\api\service\Payment as PaymentService;
@@ -29,6 +30,9 @@ class Order
 
     /* @var UserModel $user 当前用户信息 */
     private $user;
+
+    /* @var UserGrade $grade 当前会员等级信息 */
+    private $grade = null;
 
     // 订单结算设备
     private $device = null;
@@ -100,6 +104,7 @@ class Order
     public function onCheckout($user, $device)
     {
         $this->user = $user;
+        if($user['user_grade_id']) $this->grade = UserGrade::get($user['user_grade_id']);
         $this->device = $device;
         // 订单确认-立即购买
         return $this->checkout();
@@ -212,6 +217,12 @@ class Order
         $this->orderData['community_charge_price_id'] = $this->device['price']['id'];
         $this->orderData['charge_time_unit'] = $this->device['price']['time_unit'] * $this->device['price']['time_num'];
         $this->orderData['charge_price_unit'] = helper::bcmul($this->device['price']['price_unit'], $this->device['price']['price_num']);
+        $this->orderData['charge_price_unit'] = helper::bcmul($this->device['price']['price_unit'], $this->device['price']['price_num']);
+        if($this->grade != null) {
+            $this->orderData['discount'] = $this->grade['discount'] / 10;
+        } else {
+            $this->orderData['discount'] = 1;
+        }
     }
 
     /**
@@ -220,9 +231,10 @@ class Order
     private function setOrderPayPrice()
     {
         // 订单电力
-        $this->orderData['power_num'] = Common::powerNumCalc($this->orderData['charge_times'], $this->orderData['charge_time_unit'], $this->orderData['charge_price_unit']);
+        $this->orderData['original_power_num'] = Common::powerNumCalc($this->orderData['charge_times'], $this->orderData['charge_time_unit'], $this->orderData['charge_price_unit']);
+        $this->orderData['power_num'] = round($this->orderData['original_power_num'] * $this->orderData['discount'], 2);
         // 用户需要购买电力，如果0，则无需购买
-        $this->orderData['buy_power_num'] = $this->orderData['power_num'] <= $this->user['powers'] ? 0 : $this->orderData['power_num'] - $this->user['powers'];
+        $this->orderData['buy_power_num'] = helper::bccomp($this->orderData['power_num'], $this->user['powers']) <= 0  ? 0 : helper::bcsub($this->orderData['power_num'], $this->user['powers']);
     }
 
     /**

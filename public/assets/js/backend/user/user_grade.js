@@ -22,18 +22,21 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 url: $.fn.bootstrapTable.defaults.extend.index_url,
                 pk: 'id',
                 sortName: 'id',
+                search: false,
+                fixedColumns: true,
+                fixedRightNumber: 1,
                 columns: [
                     [
-                        {checkbox: true},
-                        {field: 'id', title: __('Id')},
-                        {field: 'name', title: __('Name')},
-                        {field: 'pay_money', title: __('Pay_money'), operate:'BETWEEN'},
-                        {field: 'discount', title: __('Discount'), operate:'BETWEEN'},
-                        {field: 'status', title: __('Status')},
-                        {field: 'company_id', title: __('Company_id')},
-                        {field: 'createtime', title: __('Createtime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'updatetime', title: __('Updatetime'), operate:'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
-                        {field: 'company.shortname', title: __('Company.shortname')},
+                        // {checkbox: true},
+                        {field: 'id', title: __('Id'), operate: false},
+                        {field: 'name', title: __('Name'), operate: false},
+                        {field: 'pay_money', title: __('Pay_money'), operate: false},
+                        {field: 'discount', title: __('Discount'), operate: false},
+                        // {field: 'status', title: __('Status')},
+                        // {field: 'company_id', title: __('Company_id')},
+                        {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
+                        {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
+                        {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'operate', title: __('Operate'), table: table, events: Table.api.events.operate, formatter: Table.api.formatter.operate}
                     ]
                 ]

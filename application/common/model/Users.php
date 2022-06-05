@@ -4,6 +4,7 @@ namespace app\common\model;
 
 use app\common\model\user\PointsLog as PointsLogModel;
 use app\common\model\user\PowersLog as PowersLogModel;
+use app\common\model\user\GradeLog as GradeLogModel;
 
 /**
  * 用户模型类
@@ -110,9 +111,30 @@ class Users extends BaseModel
      * @return int|true
      * @throws \think\Exception
      */
-    public function setIncPayMoney($money)
+    public function setIncPayMoney($money, $describe)
     {
         return $this->setInc('pay_money', $money);
+    }
+
+    /**
+     * 用户等级升级
+     * @param $old_grade_id
+     * @param $new_grade_id
+     * @param $remark
+     * @return bool|int|true
+     * @throws \think\Exception
+     */
+    public function setGradeUpgrade($old_grade_id, $new_grade_id, $remark)
+    {
+        // 新增等级变动明细
+        GradeLogModel::add([
+            'users_id' => $this['user_id'],
+            'old_grade_id' => $old_grade_id,
+            'new_grade_id' => $new_grade_id,
+            'change_type' => 20,
+            'remark' => $remark,
+        ]);
+        return $this->save(['user_grade_id'=>$new_grade_id]);
     }
 
     /**
