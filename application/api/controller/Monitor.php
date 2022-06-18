@@ -25,7 +25,7 @@ class Monitor extends Api
     {
         $params = $this->request->param();
         log_write($params);
-        if(key_exists('terminal')) {
+        if(key_exists('terminal', $params)) {
             $this->heartBeatProcess($params);
         } else {
             $deviceId = $params['cameraId'];
