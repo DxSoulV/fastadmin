@@ -18,6 +18,9 @@ class OrderType extends EnumBasics
     // 充电
     const CHARGE = 80;
 
+    // 告警
+    const ALARM = 90;
+
     // 余额充值
     const RECHARGE = 100;
 

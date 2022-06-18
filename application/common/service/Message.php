@@ -31,6 +31,7 @@ class Message
         OrderTypeEnum::MASTER => 'pages/order/index',
         OrderTypeEnum::CHARGE => 'pages/order/index',
         OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
+        OrderTypeEnum::ALARM => 'pages/alarm/index',
     ];
 
     /**
@@ -170,28 +171,28 @@ class Message
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function monitorAlarm($order, $user, $orderType = OrderTypeEnum::CHARGE)
+    public function monitorAlarm($alarm, $user, $orderType = OrderTypeEnum::ALARM)
     {
         // 1. 微信订阅消息消息
         if ($this->wechatSubTmpl==null || empty($this->wechatSubTmpl['monitor_alarm_template'])) {
             return false;
         }
         // 发送订阅消息
-        $this->sendSubscribeMessage($order['company_id'], [
+        $this->sendSubscribeMessage($alarm['company_id'], [
             'touser' => $user['open_id'],
             'template_id' => $this->wechatSubTmpl['monitor_alarm_template'],
-            'page' => $this->urls[$orderType] . '?order_no=' . $order['order_no'],
+            'page' => $this->urls[$orderType] . '?id=' . $alarm['id'],
             'data' => [
-                // 订单编号
-                'character_string9' => $order['order_no'],
-                // 充电桩编号
-                'character_string12' => $order['serial_no'],
-                // 充电时长
-                'thing6' => $order['settle_charge_times'],
-                // 断电方式
-                'thing7' => $order['power_num'] <= $order['settle_power_num'] ? "充满自停" : "手动停止",
-                // 温馨提示
-                'amount4' => $order['settle_power_num'],
+                // 报警类型
+                'thing4' => $alarm['type'],
+                // 报警区域
+                'thing6' => $alarm['serial_no'],
+                // 报警内容
+                'thing3' => $alarm['settle_charge_times'],
+                // 终端名称
+                'thing2' => substr($alarm['cameraId']),
+                // 报警时间
+                'time1' => $alarm['snapTime'],
             ],
             'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
         ]);
