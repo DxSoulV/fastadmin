@@ -21,6 +21,7 @@ class Monitor extends Api
      */
     public function alarm()
     {
+        log_write($this->request->param());
         return $this->renderSuccess();
     }
 
