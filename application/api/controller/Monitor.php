@@ -38,7 +38,7 @@ class Monitor extends Api
             return $this->heartBeatProcess($params);
         } else {
             $file = $this->request->file('file');
-//            return $this->alarmMessageProcess($params, $file);
+            return $this->alarmMessageProcess($params, $file);
         }
     }
 
