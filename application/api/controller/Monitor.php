@@ -57,9 +57,11 @@ class Monitor extends Api
             $url = $upload->uploadWithoutAttachment($upload->getSavekey($saveKey));
             // 将数据保存至db
             $monitorAlarmData = $this->getMonitorAlarmData($params, $url);
+            log_write($monitorAlarmData);
             AlarmLog::add($monitorAlarmData);
             // 发送入梯监控通知
             $userIds = (new CommunityAuthorityModel)->getAuthUserList($this->monitorDevice['community_id']);
+            log_write($userIds);
             if(!empty($userIds)) {
                 $messageService = new MessageService($this->monitorDevice['company_id']);
                 $notice = $this->getSubscribeMessageData($monitorAlarmData);
