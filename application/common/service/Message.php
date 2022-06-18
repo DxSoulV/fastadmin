@@ -186,13 +186,13 @@ class Message
                 // 报警类型
                 'thing4' => $alarm['type'],
                 // 报警区域
-                'thing6' => $alarm['serial_no'],
+                'thing6' => $alarm['area'],
                 // 报警内容
-                'thing3' => $alarm['settle_charge_times'],
+                'thing3' => $alarm['content'],
                 // 终端名称
-                'thing2' => substr($alarm['cameraId']),
+                'thing2' => $alarm['label'],
                 // 报警时间
-                'time1' => $alarm['snapTime'],
+                'time1' => $alarm['snaptime'],
             ],
             'miniprogram_state' => $this->env == 'prod' ? 'formal' : ($this->env == 'stage' ? 'trial' : 'developer')
         ]);

@@ -2,11 +2,9 @@
 
 namespace app\common\model;
 
-use app\common\library\helper;
-
 /**
- * 优惠券模型
- * Class Coupon
+ * 小区模型
+ * Class Community
  * @package app\common\model
  */
 class Community extends BaseModel
