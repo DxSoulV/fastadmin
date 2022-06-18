@@ -139,6 +139,11 @@ class BaseModel extends Model
             if(empty($order))
                 throw new BaseException(['msg' => "订单 {$param['order_no']} 不存在"]);
             self::$company_id = $order['company_id'];
+        } else if(key_exists('cameraId', $param)) {
+            $monitorDevice = CommunityMonitorDevice::detail(['serial_no' => $param['cameraId']]);
+            if(empty($monitorDevice))
+                throw new BaseException(['msg' => "告警设备 {$param['cameraId']} 不存在"]);
+            self::$company_id = $monitorDevice['company_id'];
         }
         if(self::$company_id == 0)
             throw new BaseException(['msg' => 'Company初始化失败']);
