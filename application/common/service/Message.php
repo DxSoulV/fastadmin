@@ -31,7 +31,7 @@ class Message
         OrderTypeEnum::MASTER => 'pages/order/index',
         OrderTypeEnum::CHARGE => 'pages/order/index',
         OrderTypeEnum::SHARING => 'pages/sharing/order/detail/detail',
-        OrderTypeEnum::ALARM => 'pages/alarm/index',
+        OrderTypeEnum::ALARM => 'pages/monitor/index',
     ];
 
     /**
