@@ -187,7 +187,7 @@ class Withdraw extends WithdrawModel
         // 付款描述
         $desc = '分销商提现付款';
         // 微信支付api：企业付款到零钱
-        $wxappId = WxappModel::getMappingWxappId(['company_id'=>$this['company_d']]);
+        $wxappId = WxappModel::getMappingWxappId(['company_id'=>$this['company_id']]);
         $wxConfig = WxappModel::getWxappCache($wxappId);
         $WxPay = new WxPay($wxConfig);
         // 请求付款api

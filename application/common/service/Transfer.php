@@ -42,7 +42,7 @@ class Transfer
      */
     private function wxpay(&$withdraw, $user)
     {
-        $wxappId = WxappModel::getMappingWxappId(['company_id'=>$withdraw['company_d']]);
+        $wxappId = WxappModel::getMappingWxappId(['company_id'=>$withdraw['company_id']]);
         $wxConfig = WxappModel::getWxappCache($wxappId);
         $WxPay = new WxPay($wxConfig);
         return $WxPay->transfers($withdraw, $user['open_id'], "提现");
