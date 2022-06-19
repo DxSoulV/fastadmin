@@ -4,6 +4,11 @@ namespace app\api\controller\user;
 
 use app\api\model\user\Withdraw as WithdrawModel;
 use app\common\controller\Api;
+use app\common\exception\BaseException;
+use app\common\service\Order as OrderService;
+use think\Exception;
+use think\exception\DbException;
+use think\exception\PDOException;
 
 /**
  * 用户提现
@@ -36,11 +41,20 @@ class Withdraw extends Api
     public function submit($data)
     {
         $formData = json_decode(htmlspecialchars_decode($data), true);
+        $formData['order_no'] = OrderService::createOrderNo();
         $model = new WithdrawModel;
         if ($model->submit($this->user, $formData)) {
+            $withdraw = WithdrawModel::get(['order_no' => $formData['order_no']]);
+            try {
+                $withdraw->wechatPay();
+            } catch (Exception $e) {
+                $withdraw->save([
+                    'reject_reason' => "提现发生异常：" . $e->getMessage()
+                ]);
+            }
             return $this->renderSuccess(null, '申请提现成功');
         }
-        return $this->error($model->getError() ?: '提交失败');
+        return $this->error($model->getError() ?: '申请提现失败');
     }
 
     /**

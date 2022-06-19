@@ -3,8 +3,13 @@
 namespace app\api\model\user;
 
 use app\common\exception\BaseException;
+use app\common\library\wechat\WxPay;
 use app\common\model\user\Withdraw as WithdrawModel;
+use app\common\model\Users as UserModel;
+use app\common\model\Wxapp as WxappModel;
 use app\common\model\Users;
+use app\common\service\Message;
+use app\common\service\Order as OrderService;
 
 /**
  * 提现明细模型
@@ -111,6 +116,87 @@ class Withdraw extends WithdrawModel
                 throw new BaseException(['msg' => '请补全提现信息']);
             }
         }
+    }
+
+    /**
+     * 确认已打款
+     * @param $user
+     * @return bool
+     * @throws \think\exception\PDOException
+     */
+    public function money($user)
+    {
+        return $this->transaction(function () use ($user) {
+            // 更新申请状态
+            $status = $this->allowField(true)->save([
+                'apply_status' => 40,
+                'audit_time' => time(),
+            ]);
+            // 结算用户余额
+            $user->settleBalance($this['money']);
+            return $status;
+        });
+    }
+
+    /**
+     * 确认已打款
+     * @return bool
+     * @throws \think\exception\PDOException
+     */
+    public function money_old()
+    {
+        $this->startTrans();
+        try {
+            // 更新申请状态
+            $this->allowField(true)->save([
+                'apply_status' => 40,
+                'audit_time' => time(),
+            ]);
+            // 更新分销商累积提现佣金
+            User::totalMoney($this['user_id'], $this['money']);
+            // 记录分销商资金明细
+            Capital::add([
+                'user_id' => $this['user_id'],
+                'flow_type' => 20,
+                'money' => -$this['money'],
+                'describe' => '申请提现',
+            ]);
+            // 发送模板消息
+            (new Message)->withdraw($this);
+            // 事务提交
+            $this->commit();
+            return true;
+        } catch (\Exception $e) {
+            $this->error = $e->getMessage();
+            $this->rollback();
+            return false;
+        }
+    }
+
+    /**
+     * 分销商提现：微信支付企业付款
+     * @return bool
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     * @throws \think\exception\PDOException
+     */
+    public function wechatPay()
+    {
+        // 微信用户信息
+        $user = UserModel::get($this['users_id']);
+        // 付款描述
+        $desc = '分销商提现付款';
+        // 微信支付api：企业付款到零钱
+        $wxappId = WxappModel::getMappingWxappId(['company_id'=>$this['company_d']]);
+        $wxConfig = WxappModel::getWxappCache($wxappId);
+        $WxPay = new WxPay($wxConfig);
+        // 请求付款api
+        if ($WxPay->transfers($this, $user['open_id'], $desc)) {
+            // 确认已打款
+            $this->money($user);
+            return true;
+        }
+        return false;
     }
 
 }

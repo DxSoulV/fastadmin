@@ -115,7 +115,33 @@ class Users extends UserModel
     {
         return $this->save([
             'balance' => helper::bcsub($this['balance'], $money),
-            'freeze_balance' => $this['freeze_balance'] + $money,
+            'freeze_balance' => helper::bcadd($this['freeze_balance'], $money)
+        ]);
+    }
+
+    /**
+     * 提现成功累计
+     * @param $money
+     * @return false|int
+     */
+    public function settleBalance($money)
+    {
+        return $this->save([
+            'freeze_balance' => helper::bcsub($this['freeze_balance'], $money),
+            'total_balance' => helper::bcadd($this['total_balance'], $money)
+        ]);
+    }
+
+    /**
+     * 资金冻结
+     * @param $money
+     * @return false|int
+     */
+    public function rollbackBalance($money)
+    {
+        return $this->save([
+            'freeze_balance' => helper::bcsub($this['freeze_balance'], $money),
+            'balance' => helper::bcadd($this['balance'], $money)
         ]);
     }
 

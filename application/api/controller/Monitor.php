@@ -73,7 +73,7 @@ class Monitor extends Api
                         if(empty($monitorLabel['room_no'])) {
                             $notice['content'] = "标签" . $item . "未绑定住户";
                         } else {
-                            $notice['content'] = $monitorLabel['room_no'] . "住户" . $monitorLabel['resident_name'] . "被检测到";
+                            $notice['content'] = "住户：" . $monitorLabel['room_no'] . " " . $monitorLabel['resident_name'];
                         }
                         foreach ($userIds as $userId) {
                             if(!empty($userId)) $messageService->monitorAlarm($notice, UsersModel::get($userId));

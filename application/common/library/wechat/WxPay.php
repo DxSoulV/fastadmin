@@ -207,24 +207,23 @@ class WxPay extends WxBase
 
     /**
      * 企业付款到零钱API
-     * @param $order_no
+     * @param $withdraw
      * @param $openid
-     * @param $amount
      * @param $desc
      * @return bool
      * @throws BaseException
      */
-    public function transfers($order_no, $openid, $amount, $desc)
+    public function transfers(&$withdraw, $openid, $desc)
     {
         // API参数
         $params = [
             'mch_appid' => $this->appId,
             'mchid' => $this->config['mchid'],
             'nonce_str' => md5(uniqid()),
-            'partner_trade_no' => $order_no,
+            'partner_trade_no' => $withdraw['order_no'],
             'openid' => $openid,
             'check_name' => 'NO_CHECK',
-            'amount' => $amount * 100,
+            'amount' => $withdraw['money'] * 100,
             'desc' => $desc,
             'spbill_create_ip' => \request()->ip(),
         ];
@@ -235,7 +234,7 @@ class WxPay extends WxBase
         $result = $this->post($url, $this->toXml($params), true, $this->getCertPem());
         // 请求失败
         if (empty($result)) {
-            throw new BaseException(['msg' => '微信退款api请求失败']);
+            throw new BaseException(['msg' => '微信付款至个人零钱api请求失败']);
         }
         // 格式化返回结果
         $prepay = $this->fromXml($result);
@@ -246,6 +245,9 @@ class WxPay extends WxBase
         if ($prepay['result_code'] === 'FAIL') {
             throw new BaseException(['msg' => 'err_code_des: ' . $prepay['err_code_des']]);
         }
+        $withdraw['partner_trade_no'] = $prepay['partner_trade_no'];
+        $withdraw['payment_no'] = $prepay['payment_no'];
+        $withdraw['payment_time'] = $prepay['payment_time'];
         return true;
     }
 
@@ -260,10 +262,14 @@ class WxPay extends WxBase
             throw new BaseException(['msg' => '请先到后台小程序设置填写微信支付证书文件']);
         }
         // cert目录
-        $filePath = __DIR__ . '/cert/' . $this->config['wxapp_id'] . '/';
+//        $filePath = __DIR__ . '/cert/' . $this->config['wxapp_id'] . '/';
+//        return [
+//            'certPem' => $filePath . 'cert.pem',
+//            'keyPem' => $filePath . 'key.pem'
+//        ];
         return [
-            'certPem' => $filePath . 'cert.pem',
-            'keyPem' => $filePath . 'key.pem'
+            'certPem' => $this->config['cert_pem'],
+            'keyPem' => $this->config['key_pem']
         ];
     }
 
