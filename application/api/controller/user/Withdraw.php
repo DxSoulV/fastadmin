@@ -53,6 +53,7 @@ class Withdraw extends Api
                 $withdraw->save([
                     'reject_reason' => "提现发生异常：" . $e->getMessage()
                 ]);
+                return $this->error("提现发生异常：" . $e->getMessage());
             }
             return $this->error($withdraw->getError() ?: '提现失败');
         }
