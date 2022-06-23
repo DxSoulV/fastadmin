@@ -5,10 +5,7 @@ namespace app\api\model;
 use app\api\model\CommunityAuthority as CommunityAuthorityModel;
 use app\api\model\CommunityMonitorLabel as CommunityMonitorLabelModel;
 use app\api\model\CommunityMonitorPoint as CommunityMonitorPointModel;
-use app\api\model\monitor\AlarmLog;
 use app\api\model\Users as UsersModel;
-use app\common\exception\BaseException;
-use app\common\library\RedisKey;
 use app\common\library\Upload;
 use app\common\model\Monitor as MonitorModel;
 use app\common\service\Message as MessageService;
@@ -127,7 +124,7 @@ class Monitor extends MonitorModel
             }
             $monitorAlarmData = $this->getMonitorAlarmData($params, $url);
             log_write($monitorAlarmData);
-            AlarmLog::add($monitorAlarmData);
+            self::add($monitorAlarmData);
             // 发送通知
             if (!$eventId) $this->sendSubsribeMessageData($monitorAlarmData);
         } catch (Exception $e) {

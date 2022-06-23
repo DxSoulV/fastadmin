@@ -12,16 +12,22 @@ use app\common\library\RedisKey;
  */
 class Monitor extends BaseModel
 {
-    protected $name = 'recharge';
+    // 自动写入时间戳字段
+    protected $autoWriteTimestamp = 'int';
+    // 定义时间戳字段名
+    protected $createTime = 'createtime';
+    protected $updateTime = 'updatetime';
+    // 表
+    protected $name = 'monitor_device_alarm';
 
     /**
-     * 充值列表
-     * @return \app\api\model\CommunityChargePrice|null
-     * @throws \think\exception\DbException
+     * 新增记录
+     * @param $data
      */
-    public static function lists()
+    public static function add($data)
     {
-        return static::all();
+        $model = new static;
+        $model->save($data);
     }
 
     /**
