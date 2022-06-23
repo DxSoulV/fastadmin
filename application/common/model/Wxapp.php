@@ -54,6 +54,7 @@ class Wxapp extends BaseModel
         }
         return $array;
     }
+
     /**
      * 根据小程序表其他字段获取小程序表Id
      * @param array

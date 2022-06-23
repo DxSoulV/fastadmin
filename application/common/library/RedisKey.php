@@ -30,4 +30,5 @@ class RedisKey
 
     const AIRPLUS_HASH_USERS_INFO = self::PROJECT_NAME_PREFIX . "hash_users_info";
 
+    const AIRPLUS_MONITOR_ALARM_CACHE = self::PROJECT_NAME_PREFIX . "monitor_alarm_cache";
 }
