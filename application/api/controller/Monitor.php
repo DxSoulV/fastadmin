@@ -6,7 +6,7 @@ use app\api\model\Monitor as MonitorModel;
 use app\common\controller\Api;
 
 /**
- * 优惠券中心
+ * 监控中心
  * Class Monitor
  * @package app\api\controller
  */
@@ -44,8 +44,14 @@ class Monitor extends Api
         }
     }
 
-
-
-
-
+    /**
+     * get alarm detail
+     * @param $eventId
+     * @return void
+     */
+    public function detail($eventId)
+    {
+        $list = $this->model->getList($eventId);
+        return $this->renderSuccess(compact('list'));
+    }
 }

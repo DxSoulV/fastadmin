@@ -30,65 +30,20 @@ class Monitor extends MonitorModel
     ];
 
     /**
-     * 获取充值列表
-     * @return CommunityChargePrice|null
+     * 获取监控数据列表
+     * @param $eventId
+     * @return bool|\PDOStatement|string|\think\Collection
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
-    public function getList()
+    public function getList($eventId)
     {
-        return self::lists();
-    }
-
-    /**
-     * 个人中心菜单列表
-     * @return array
-     */
-    public function getMenus()
-    {
-        $menus = [
-            'coupon' => [
-                'name' => '会员中心',
-                'url' => 'pages/coupon/coupon',
-                'icon' => 'vip'
-            ],
-            'my_coupon' => [
-                'name' => '优惠券',
-                'url' => 'pages/user/coupon/coupon',
-                'icon' => 'coupon'
-            ],
-            'dealer' => [
-                'name' => '分销中心',
-                'url' => 'pages/dealer/index/index',
-                'icon' => 'branch-one'
-            ],
-            'address' => [
-                'name' => '收货地址',
-                'url' => 'pages/address/index',
-                'icon' => 'local'
-            ],
-//            'sharing_order' => [
-//                'name' => '拼团订单',
-//                'url' => 'pages/sharing/order/index',
-//                'icon' => 'pintuan'
-//            ],
-//            'my_bargain' => [
-//                'name' => '我的砍价',
-//                'url' => 'pages/bargain/index/index?tab=1',
-//                'icon' => 'kanjia'
-//            ],
-//            'help' => [
-//                'name' => '我的帮助',
-//                'url' => 'pages/user/help/index',
-//                'icon' => 'help'
-//            ],
-        ];
-        // 判断分销功能是否开启
-        if (DealerSettingModel::isOpen()) {
-            $menus['dealer']['name'] = DealerSettingModel::getDealerTitle();
-        } else {
-            unset($menus['dealer']);
-        }
-        return $menus;
+        // 获取监控列表数据
+        $data = $this->where('id', 'eq', $eventId)
+            ->order(['createtime' => 'asc'])
+            ->select();
+        return $data;
     }
 
     public function heartBeatProcess($params)
@@ -114,13 +69,14 @@ class Monitor extends MonitorModel
             $upload = new Upload($file);
             $url = $upload->uploadWithoutAttachment($upload->getSavekey($saveKey));
             // 将数据保存至db
+            list($usec, $sec) = explode(" ", microtime());
+            $params['id'] = md5(strval($sec) + strval($usec));
             $eventId = self::getMonitorAlarmCache($serial_no);
             if (!$eventId) {
-                list($usec, $sec) = explode(" ", microtime());
-                $params['id'] = md5(strval($sec) + strval($usec));
-                self::setMonitorAlarmCache($serial_no, $params['id']);
+                $params['event_id'] = $params['id'];
+                self::setMonitorAlarmCache($serial_no, $params['event_id']);
             } else {
-                $params['id'] = $eventId;
+                $params['event_id'] = $eventId;
             }
             $monitorAlarmData = $this->getMonitorAlarmData($params, $url);
             log_write($monitorAlarmData);
@@ -136,8 +92,10 @@ class Monitor extends MonitorModel
 
     private function getMonitorAlarmData($params, $url)
     {
+
         return [
             'id' => $params['id'],
+            'event_id' => $params['event_id'],
             'serial_no' => $params['cameraId'],
             'monitor_labels' => $params['RFIDArray'],
             'alarm_image' => $url,
