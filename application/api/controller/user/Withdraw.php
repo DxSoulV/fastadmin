@@ -46,7 +46,7 @@ class Withdraw extends Api
         if ($model->submit($this->user, $formData)) {
             $withdraw = WithdrawModel::get(['order_no' => $formData['order_no']]);
             try {
-                if($withdraw->wechatPay()) {
+                if($withdraw->wechatPay($this->user)) {
                     return $this->renderSuccess(null, '申请提现成功');
                 }
             } catch (Exception $e) {
