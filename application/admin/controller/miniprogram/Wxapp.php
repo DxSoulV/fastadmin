@@ -3,6 +3,7 @@
 namespace app\admin\controller\miniprogram;
 
 use app\common\controller\Backend;
+use app\common\model\Wxapp as WxappModel;
 
 /**
  * 微信小程序管理
@@ -95,6 +96,30 @@ class Wxapp extends Backend
             }
             $this->success();
         }
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+    /**
+     * 编辑
+     */
+    public function edit($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $result = $row->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            WxappModel::removeWxappCache($ids);
+            $this->success();
+        }
+        $this->view->assign("row", $row);
         $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }

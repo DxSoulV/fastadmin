@@ -55,6 +55,11 @@ class Wxapp extends BaseModel
         return $array;
     }
 
+    public static function removeWxappCache($id)
+    {
+        self::$redis->hDel(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $id);
+    }
+
     /**
      * 根据小程序表其他字段获取小程序表Id
      * @param array
