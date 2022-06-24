@@ -265,9 +265,10 @@ class WxPay extends WxBase
         }
         // cert目录
 //        $filePath = __PUBLIC__ . '/cert/' . $this->config['wxapp_id'] . '/';
+        $filePath = ROOT_PATH . 'public';
         $cert = [
-            'certPem' => __PUBLIC__ . $this->config['sslcert_file'],
-            'keyPem' => __PUBLIC__ . $this->config['sslkey_file']
+            'certPem' => $filePath . $this->config['sslcert_file'],
+            'keyPem' => $filePath . $this->config['sslkey_file']
         ];
 //        $cert = [
 //            'certPem' => $this->config['cert_pem'],
