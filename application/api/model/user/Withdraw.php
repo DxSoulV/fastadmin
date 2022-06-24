@@ -190,6 +190,7 @@ class Withdraw extends WithdrawModel
         $wxappId = WxappModel::getMappingWxappId(['company_id'=>$this['company_id']]);
         $wxConfig = WxappModel::getWxappCache($wxappId);
         $WxPay = new WxPay($wxConfig);
+        log_write("test comes here" . $desc);
         // 请求付款api
         if ($WxPay->transfers($this, $user['open_id'], $desc)) {
             // 确认已打款

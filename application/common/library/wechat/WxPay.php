@@ -229,6 +229,7 @@ class WxPay extends WxBase
         ];
         // 生成签名
         $params['sign'] = $this->makeSign($params);
+        log_write($params);
         // 请求API
         $url = 'https://api.mch.weixin.qq.com/mmpaymkttransfers/promotion/transfers';
         $result = $this->post($url, $this->toXml($params), true, $this->getCertPem());
