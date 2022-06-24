@@ -232,6 +232,7 @@ class WxPay extends WxBase
         // 请求API
         $url = 'https://api.mch.weixin.qq.com/mmpaymkttransfers/promotion/transfers';
         $result = $this->post($url, $this->toXml($params), true, $this->getCertPem());
+        log_write($result);
         // 请求失败
         if (empty($result)) {
             throw new BaseException(['msg' => '微信付款至个人零钱api请求失败']);
