@@ -40,7 +40,11 @@ class Monitor extends Api
             return $this->model->heartBeatProcess($params);
         } else {
             $file = $this->request->file('file');
-            return $this->model->alarmMessageProcess($params, $file);
+            if($this->model->alarmMessageProcess($params, $file)) {
+                $this->renderSuccess();
+            } else {
+                $this->error($this->model->getError());
+            }
         }
     }
 

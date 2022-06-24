@@ -64,7 +64,7 @@ class Monitor extends MonitorModel
                     'message' => "the monitor device is not exist",
                     'params' => $params,
                 ]);
-                $this->error("监控设备不存在");
+                $this->error = "监控设备不存在";
             }
             $upload = new Upload($file);
             $url = $upload->uploadWithoutAttachment($upload->getSavekey($saveKey));
@@ -85,9 +85,10 @@ class Monitor extends MonitorModel
             if (!$eventId) $this->sendSubsribeMessageData($monitorAlarmData);
         } catch (Exception $e) {
             log_write($e->getMessage());
-            return $this->error($e->getMessage());
+            $this->error = $e->getMessage();
+            return false;
         }
-        $this->success(__('Uploaded successful'));
+        return true;
     }
 
     private function getMonitorAlarmData($params, $url)
