@@ -3,7 +3,8 @@
 namespace app\admin\controller\miniprogram;
 
 use app\common\controller\Backend;
-use app\common\model\Wxapp as WxappModel;
+use app\common\library\RedisKey;
+use think\Cache;
 
 /**
  * 微信小程序管理
@@ -116,7 +117,8 @@ class Wxapp extends Backend
             if ($result === false) {
                 $this->error($this->model->getError());
             }
-            WxappModel::removeWxappCache($ids);
+            $redis = Cache::store('redis')->handler();
+            $redis->hDel(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $ids);
             $this->success();
         }
         $this->view->assign("row", $row);
