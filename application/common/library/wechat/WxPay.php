@@ -264,15 +264,16 @@ class WxPay extends WxBase
             throw new BaseException(['msg' => '请先到后台小程序设置填写微信支付证书文件']);
         }
         // cert目录
-//        $filePath = __DIR__ . '/cert/' . $this->config['wxapp_id'] . '/';
-//        return [
-//            'certPem' => $filePath . 'cert.pem',
-//            'keyPem' => $filePath . 'key.pem'
-//        ];
+//        $filePath = __PUBLIC__ . '/cert/' . $this->config['wxapp_id'] . '/';
         $cert = [
-            'certPem' => $this->config['cert_pem'],
-            'keyPem' => $this->config['key_pem']
+            'certPem' => __PUBLIC__ . $this->config['sslcert_file'],
+            'keyPem' => __PUBLIC__ . $this->config['sslkey_file']
         ];
+//        $cert = [
+//            'certPem' => $this->config['cert_pem'],
+//            'keyPem' => $this->config['key_pem']
+//        ];
+        log_write($cert);
         return $cert;
     }
 
