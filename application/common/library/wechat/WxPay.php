@@ -269,10 +269,12 @@ class WxPay extends WxBase
 //            'certPem' => $filePath . 'cert.pem',
 //            'keyPem' => $filePath . 'key.pem'
 //        ];
-        return [
+        $cert = [
             'certPem' => $this->config['cert_pem'],
             'keyPem' => $this->config['key_pem']
         ];
+        log_write($cert);
+        return $cert;
     }
 
     /**
