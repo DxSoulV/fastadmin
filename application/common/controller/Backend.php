@@ -124,6 +124,8 @@ class Backend extends Controller
      */
     protected $importHeadType = 'comment';
 
+    protected $redis;
+
     /**
      * 引入后台控制器的traits
      */
@@ -148,6 +150,9 @@ class Backend extends Controller
 
         // 检测IP是否允许
         check_ip_allowed();
+
+        $this->redis = new \Redis();
+        $this->redis -> pconnect("127.0.0.1");
 
         $this->auth = Auth::instance();
 

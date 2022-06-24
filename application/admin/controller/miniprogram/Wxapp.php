@@ -117,8 +117,7 @@ class Wxapp extends Backend
             if ($result === false) {
                 $this->error($this->model->getError());
             }
-            $redis = Cache::store('redis')->handler();
-            $redis->hDel(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $ids);
+            $this->redis->hDel(RedisKey::AIRPLUS_HASH_WXAPP_INFO, $ids);
             $this->success();
         }
         $this->view->assign("row", $row);

@@ -8,6 +8,7 @@ use think\Loader;
 
 class Common
 {
+    private $redis;
 
     public function appDispatch(&$dispatch)
     {
