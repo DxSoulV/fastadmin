@@ -71,8 +71,7 @@ class MonitorDeviceAlarm extends Backend
                     ->where('community.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
-                    ->limit($offset, $limit)
-                    ->select();
+                    ->p();
             }
             foreach ($list as $row) {
                 $row->getRelation('users')->visible(['phone','nickName']);

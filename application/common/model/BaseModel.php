@@ -158,7 +158,9 @@ class BaseModel extends Model
         if (self::$company_id>0 && $this->hasCompanyIdColumn($query)) {
             $query->where($query->getTable() . '.company_id', 'eq', self::$company_id);
         }
-        $query->where($query->getTable() . '.deletetime', 'exp', 'IS NULL');
+        if($this->hasDeletetimeColumn($query)) {
+            $query->where($query->getTable() . '.deletetime', 'exp', 'IS NULL');
+        }
     }
 
     /**
@@ -169,6 +171,20 @@ class BaseModel extends Model
     {
         try {
             $query->column('company_id');
+        } catch (PDOException $e) {
+            return false;
+        }
+        return true;
+    }
+
+    /**
+     * 判断表是否包含字段deletetime
+     * @param \think\db\Query $query
+     */
+    protected function hasDeletetimeColumn($query)
+    {
+        try {
+            $query->column('deletetime');
         } catch (PDOException $e) {
             return false;
         }
