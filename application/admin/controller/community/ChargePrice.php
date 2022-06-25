@@ -11,6 +11,7 @@ use app\common\controller\Backend;
  */
 class ChargePrice extends Backend
 {
+    protected $selectpageFields = 'id,name,time_unit,time_num,price_unit,price_num';
 
     /**
      * CommunityChargePrice模型对象
