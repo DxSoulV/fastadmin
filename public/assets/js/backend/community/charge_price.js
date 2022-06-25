@@ -29,7 +29,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     [
                         // {checkbox: true},
                         // {field: 'id', title: __('Id')},
-                        {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
+                        {field: 'Name', title: __('name'), operate: 'LIKE'},
                         {field: 'time_unit', title: __('Time_unit'), operate: false},
                         {field: 'time_num', title: __('Time_num'), operate: false},
                         {field: 'price_unit', title: __('Price_unit'), operate: false},

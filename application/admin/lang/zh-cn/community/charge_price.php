@@ -2,6 +2,7 @@
 
 return [
     'Id'                => '主键Id',
+    'Name'              => '价格名称',
     'Time_unit'         => '计时单位(分钟)',
     'Time_num'          => '计时数量',
     'Price_unit'        => '计价单位(元）',
