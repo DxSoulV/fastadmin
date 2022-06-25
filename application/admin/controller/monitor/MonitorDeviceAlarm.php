@@ -48,22 +48,32 @@ class MonitorDeviceAlarm extends Backend
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id == 0) {
-                $sql = $this->model
+                $total = $this->model
+                    ->group('event_id')
+                    ->where($where)
+                    ->count();
+                $list = $this->model
                     ->with(['users','label','point','community','company'])
                     ->group('event_id')
                     ->where($where)
                     ->order($sort, $order)
-                    ->buildSql();
+                    ->limit($offset, $limit)
+                    ->select();
             } else {
-                $sql = $this->model
+                $total = $this->model
+                    ->group('event_id')
+                    ->where('community.company_id', 'eq', $this->company_id)
+                    ->where($where)
+                    ->count();
+                $list = $this->model
                     ->with(['users','label','point','community','company'])
                     ->group('event_id')
                     ->where('community.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
-                    ->buildSql();
+                    ->limit($offset, $limit)
+                    ->select();
             }
-            $list = Db::table($sql)->alias('bs')->paginate($limit);
             foreach ($list as $row) {
                 $row->getRelation('users')->visible(['phone','nickName']);
 				$row->getRelation('label')->visible(['label_no','resident_name','room_no']);
@@ -71,7 +81,7 @@ class MonitorDeviceAlarm extends Backend
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-            $result = array("total" => $list->total(), "rows" => $list->items());
+            $result = array("total" => $total, "rows" => $list);
             return json($result);
         }
         return $this->view->fetch();
