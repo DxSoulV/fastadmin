@@ -3,7 +3,6 @@
 namespace app\admin\controller\community;
 
 use app\common\controller\Backend;
-use think\Cache;
 
 /**
  * 小区信息管理
@@ -26,8 +25,6 @@ class Community extends Backend
         $this->model = new \app\admin\model\Community;
 
     }
-
-
 
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
@@ -53,13 +50,13 @@ class Community extends Backend
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id==0) {
                 $list = $this->model
-                    ->with(['company'])
+                    ->with(['company', 'price'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
             } else {
                 $list = $this->model
-                    ->with(['company'])
+                    ->with(['company', 'price'])
                     ->where("company_id", "eq", $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
@@ -67,6 +64,7 @@ class Community extends Backend
             }
             foreach ($list as $row) {
                 $row->getRelation('company')->visible(['shortname']);
+                $row->getRelation('price')->visible(['time_unit', 'time_num', 'price_unit', 'price_unit']);
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);

@@ -31,6 +31,11 @@ class Community extends Model
         return $this->belongsTo('Company', 'company_id', 'id', [], 'LEFT')->setEagerlyType(0);
     }
 
+    public function price()
+    {
+        return $this->belongsTo('app\admin\model\community\charge\Price', 'community_charge_price_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
+
     public function getCompanyId($community_id)
     {
         $company_ids = $this->where('id', 'eq', $community_id)->column('company_id');
