@@ -10,8 +10,14 @@ return [
     'Admin_ids'         => '管理员组',
     'Users_ids'         => '维护组',
     'Company_id'        => '所属企业Id',
+    'Company_charge_price_id'        => '计费价格',
     'Is_delete'         => '是否删除',
     'Createtime'        => '创建时间',
     'Updatetime'        => '更新时间',
-    'Company.shortname' => '企业简称'
+    'Company.shortname' => '企业简称',
+    'Price.name' => '企业简称',
+    'Price.time_unit' => '企业简称',
+    'Price.time_num' => '企业简称',
+    'Price.price_unit' => '企业简称',
+    'Price.price_num' => '企业简称'
 ];
