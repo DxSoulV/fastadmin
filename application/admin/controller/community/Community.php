@@ -57,7 +57,7 @@ class Community extends Backend
             } else {
                 $list = $this->model
                     ->with(['company', 'price'])
-                    ->where("company_id", "eq", $this->company_id)
+                    ->where("community.company_id", "eq", $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
