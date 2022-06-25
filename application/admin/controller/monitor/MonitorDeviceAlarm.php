@@ -51,7 +51,7 @@ class MonitorDeviceAlarm extends Backend
                     ->with(['users','label','point','community','company'])
                     ->where($where)
                     ->order($sort, $order)
-                    ->group('event_id')
+//                    ->group('event_id')
                     ->paginate($limit);
             } else {
                 $list = $this->model
@@ -59,7 +59,7 @@ class MonitorDeviceAlarm extends Backend
                     ->where('community.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
-                    ->group('event_id')
+//                    ->group('event_id')
                     ->paginate($limit);
             }
             foreach ($list as $row) {
