@@ -3,6 +3,7 @@
 namespace app\admin\controller\monitor;
 
 use app\common\controller\Backend;
+use think\Db;
 
 /**
  * 入梯监控告警管理
@@ -47,21 +48,22 @@ class MonitorDeviceAlarm extends Backend
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id == 0) {
-                $list = $this->model
+                $sql = $this->model
                     ->with(['users','label','point','community','company'])
                     ->group('event_id')
                     ->where($where)
                     ->order($sort, $order)
-                    ->paginate($limit);
+                    ->buildSql();
             } else {
-                $list = $this->model
+                $sql = $this->model
                     ->with(['users','label','point','community','company'])
                     ->group('event_id')
                     ->where('community.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
-                    ->paginate($limit);
+                    ->buildSql();
             }
+            $list = Db::table($sql)->paginate($limit);
             foreach ($list as $row) {
                 $row->getRelation('users')->visible(['phone','nickName']);
 				$row->getRelation('label')->visible(['label_no','resident_name','room_no']);
