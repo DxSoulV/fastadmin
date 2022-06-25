@@ -49,17 +49,17 @@ class MonitorDeviceAlarm extends Backend
             if($this->company_id == 0) {
                 $list = $this->model
                     ->with(['users','label','point','community','company'])
+                    ->group('event_id')
                     ->where($where)
                     ->order($sort, $order)
-//                    ->group('event_id')
                     ->paginate($limit);
             } else {
                 $list = $this->model
                     ->with(['users','label','point','community','company'])
+                    ->group('event_id')
                     ->where('community.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
-//                    ->group('event_id')
                     ->paginate($limit);
             }
             foreach ($list as $row) {
