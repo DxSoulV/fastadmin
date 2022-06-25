@@ -63,7 +63,7 @@ class MonitorDeviceAlarm extends Backend
                     ->order($sort, $order)
                     ->buildSql();
             }
-            $list = Db::table($sql)->paginate($limit);
+            $list = Db::table($sql)->alias('bs')->paginate($limit);
             foreach ($list as $row) {
                 $row->getRelation('users')->visible(['phone','nickName']);
 				$row->getRelation('label')->visible(['label_no','resident_name','room_no']);
