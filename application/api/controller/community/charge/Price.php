@@ -13,14 +13,14 @@ use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
 class Price extends Api
 {
     /**
-     * 获取小区充电价格详情
-     * @param $community_id
+     * 获取充电价格详情
+     * @param $id
      * @return array
      * @throws \think\exception\DbException
      */
-    public function detail($community_id)
+    public function detail($id)
     {
-        $detail = (new CommunityChargePriceModel)->getDetail($community_id);
+        $detail = (new CommunityChargePriceModel)->getDetail($id);
         if(empty($detail)) $this->error("获取小区充电价格信息失败");
         return $this->renderSuccess($detail);
     }

@@ -42,7 +42,7 @@ class Device extends Api
     public function detail($serial_no)
     {
         $detail = $this->model->getDetail(['serial_no'=>$serial_no]);
-        if($detail === null) $this->error("获取设备详情失败");
+        if($detail === null) $this->error($this->model->getError());
         return $this->renderSuccess($detail);
     }
 

@@ -51,4 +51,9 @@ class Community extends CommunityModel
         return $data;
     }
 
+    public function getDetail($id)
+    {
+        return self::detail($id);
+    }
+
 }

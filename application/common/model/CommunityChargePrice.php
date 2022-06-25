@@ -18,16 +18,17 @@ class CommunityChargePrice extends BaseModel
     protected $name = 'community_charge_price';
 
     /**
-     * 小区充电价格详情
-     * @param $community_id
+     * 充电价格详情
+     * @param $id
      * @return \app\api\model\CommunityChargePrice|null
      * @throws \think\exception\DbException
      */
-    public static function detail($community_id)
+    public static function detail($id)
     {
-        return static::get(function ($query) use ($community_id) {
-            $query->where(compact('community_id'));
-        });
+//        return static::get(function ($query) use ($community_id) {
+//            $query->where(compact('community_id'));
+//        });
+        return self::get($id);
     }
 
 }

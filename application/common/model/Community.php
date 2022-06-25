@@ -26,13 +26,13 @@ class Community extends BaseModel
 
     /**
      * 小区详情
-     * @param $commuity_id
+     * @param $id
      * @return null|static
      * @throws \think\exception\DbException
      */
-    public static function detail($commuity_id)
+    public static function detail($id)
     {
-        return self::get($commuity_id);
+        return self::get($id);
     }
 
 }

@@ -5,6 +5,7 @@ namespace app\api\model;
 use app\api\model\task\TasksLog as TasksLogModel;
 use app\common\enum\TaskType;
 use app\common\model\CommunityChargeDevice as CommunityChargeDeviceModel;
+use app\api\model\Community as CommunityModel;
 use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
 use app\api\model\ChargeDeviceHeartbeat as ChargeDeviceHeartbeatModel;
 use think\Exception;
@@ -51,7 +52,8 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             $this->error = "设备不存在";
             return null;
         }
-        $detail['price'] = (new CommunityChargePriceModel)->getDetail($detail['community_id']);
+        $community = (new CommunityModel)->getDetail($detail['community_id']);
+        $detail['price'] = (new CommunityChargePriceModel)->getDetail($community['community_charge_price_id']);
         if(empty($detail['price'])) {
             $this->error = "设备价格未设置";
             return null;
