@@ -25,14 +25,11 @@ class MonitorDeviceAlarm extends Backend
 
     }
 
-
-
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
      * 因此在当前控制器中可不用编写增删改查的代码,除非需要自己控制这部分逻辑
      * 需要将application/admin/library/traits/Backend.php中对应的方法复制到当前控制器,然后进行修改
      */
-
 
     /**
      * 查看
@@ -49,24 +46,30 @@ class MonitorDeviceAlarm extends Backend
                 return $this->selectpage();
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
-
-            $list = $this->model
+            if($this->company_id == 0) {
+                $list = $this->model
                     ->with(['users','label','point','community','company'])
                     ->where($where)
                     ->order($sort, $order)
+                    ->group('event_id')
                     ->paginate($limit);
-
+            } else {
+                $list = $this->model
+                    ->with(['users','label','point','community','company'])
+                    ->where('community.company_id', 'eq', $this->company_id)
+                    ->where($where)
+                    ->order($sort, $order)
+                    ->group('event_id')
+                    ->paginate($limit);
+            }
             foreach ($list as $row) {
-                
                 $row->getRelation('users')->visible(['phone','nickName']);
 				$row->getRelation('label')->visible(['label_no','resident_name','room_no']);
 				$row->getRelation('point')->visible(['name']);
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);
             }
-
             $result = array("total" => $list->total(), "rows" => $list->items());
-
             return json($result);
         }
         return $this->view->fetch();
