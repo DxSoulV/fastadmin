@@ -55,11 +55,12 @@ class Monitor extends MonitorModel
         $data = $list[0];
         unset($data['alarm_image']);
         $data['community'] = (new Community())->getDetail($data['community_id']);
-        $data['resident'] = [];
         $labelArr = explode(",", $data['monitor_labels']);
+        $temp = [];
         foreach ($labelArr as $item) {
-            $data['resident'][$item] = (new CommunityMonitorLabel())->getDetail(['label_no'=>$item]);
+            $temp[$item] = (new CommunityMonitorLabel())->getDetail(['label_no'=>$item]);
         }
+        $data['resident'] = $temp;
         return $data;
     }
 
