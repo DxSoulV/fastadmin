@@ -36,7 +36,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         // {field: 'serial_no', title: __('Serial_no'), operate: 'LIKE'},
                         {field: 'monitor_labels', title: __('Monitor_labels'), operate: 'LIKE'},
                         // {field: 'community_monitor_label_ids', title: __('Community_monitor_label_ids')},
-                        {field: 'alarm_image', title: __('Alarm_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.image},
+                        // {field: 'alarm_image', title: __('Alarm_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.image},
+
+                        {field: 'all_images', title: __('Alarm_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.images},
                         {field: 'snaptime', title: __('Snaptime'), operate: 'RANGE', addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         // {field: 'users_id', title: __('Users_id')},
                         {field: 'users.phone', title: __('Users.phone'), operate: 'LIKE'},
