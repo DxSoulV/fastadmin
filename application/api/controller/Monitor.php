@@ -55,7 +55,7 @@ class Monitor extends Api
      */
     public function detail($eventId)
     {
-        $list = $this->model->getList($eventId);
-        return $this->renderSuccess(compact('list'));
+        $detail = $this->model->getList($eventId);
+        return $this->renderSuccess($detail);
     }
 }
