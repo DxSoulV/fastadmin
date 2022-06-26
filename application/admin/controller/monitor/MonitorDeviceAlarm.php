@@ -48,10 +48,11 @@ class MonitorDeviceAlarm extends Backend
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id == 0) {
-                $total = $this->model
-                    ->group('event_id')
-                    ->where($where)
-                    ->count();
+//                $total = $this->model
+//                    ->group('event_id')
+//                    ->where($where)
+//                    ->count();
+                $total = Db::name("monitor_device_alarm")->group('event_id')->where($where)->count();
                 $list = $this->model
                     ->with(['users','label','point','community','company'])
                     ->group('event_id')
@@ -60,18 +61,19 @@ class MonitorDeviceAlarm extends Backend
                     ->limit($offset, $limit)
                     ->select();
             } else {
-                $total = $this->model
-                    ->group('event_id')
-                    ->where('community.company_id', 'eq', $this->company_id)
-                    ->where($where)
-                    ->count();
+//                $total = $this->model
+//                    ->group('event_id')
+//                    ->where('community.company_id', 'eq', $this->company_id)
+//                    ->where($where)
+//                    ->count();
+                $total = Db::name("monitor_device_alarm")->group('event_id')->where($where)->where('community.company_id', 'eq', $this->company_id)->count();
                 $list = $this->model
                     ->with(['users','label','point','community','company'])
                     ->group('event_id')
                     ->where('community.company_id', 'eq', $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
-                    ->p();
+                    ->select();
             }
             foreach ($list as $row) {
                 $row->getRelation('users')->visible(['phone','nickName']);
