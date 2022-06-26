@@ -72,8 +72,8 @@ class MonitorDeviceAlarm extends Backend
 				$row->getRelation('point')->visible(['name']);
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);
-                $imagelist = $this->model->where("alarm_image")->select();
-                $list[$key]['all_images'] = implode(",", $imagelist);
+                $imagelist = $this->model->where('event_id', 'eq', $row['event_id'])->select();
+                $list[$key]['all_images'] = implode(",", array_column($imagelist, "alarm_image"));
             }
             $result = array("total" => $total, "rows" => $list);
             return json($result);
