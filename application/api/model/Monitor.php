@@ -40,10 +40,15 @@ class Monitor extends MonitorModel
     public function getList($eventId)
     {
         // 获取监控列表数据
-        $data = $this->where('id', 'eq', $eventId)
+        $list = $this->where('event_id', 'eq', $eventId)
             ->order(['createtime' => 'asc'])
             ->select();
-        return $data;
+        if(count($list) > 1) {
+            $list[0]['all_images'] = implode(",", array_column($list, 'alarm_image'));
+        } else {
+            $list[0]['all_images'] = $list[0]['alarm_image'];
+        }
+        return $list[0];
     }
 
     public function heartBeatProcess($params)
