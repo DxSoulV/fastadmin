@@ -37,7 +37,7 @@ class Monitor extends MonitorModel
      * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
      */
-    public function getList($eventId)
+    public function getDetail($eventId)
     {
         // 获取监控列表数据
         $list = $this->where('event_id', 'eq', $eventId)
