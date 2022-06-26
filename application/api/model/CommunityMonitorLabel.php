@@ -17,6 +17,8 @@ class CommunityMonitorLabel extends CommunityMonitorLabelModel
      * @var array
      */
     protected $hidden = [
+        'id',
+        'community_id',
         'company_id',
         'deletetime',
         'createtime',

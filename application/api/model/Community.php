@@ -20,6 +20,7 @@ class Community extends CommunityModel
         'admin_ids',
         'users_ids',
         'company_id',
+        'community_charge_price_id',
         'deletetime',
         'createtime',
         'updatetime',
