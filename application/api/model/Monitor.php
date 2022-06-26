@@ -44,10 +44,11 @@ class Monitor extends MonitorModel
             ->order(['createtime' => 'asc'])
             ->select();
         if(count($list) > 1) {
-            $list[0]['all_images'] = implode(",", array_column($list, 'alarm_image'));
+            $list[0]['alarm_images'] = implode(",", array_column($list, 'alarm_image'));
         } else {
-            $list[0]['all_images'] = $list[0]['alarm_image'];
+            $list[0]['alarm_images'] = $list[0]['alarm_image'];
         }
+        unset($list[0]['alarm_image']);
         return $list[0];
     }
 
