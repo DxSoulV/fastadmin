@@ -24,6 +24,10 @@ class Monitor extends MonitorModel
      */
     protected $hidden = [
         'company_id',
+        'serial_no',
+        'community_monitor_point_id',
+        'community_id',
+        'community_monitor_label_ids',
         'deletetime',
         'createtime',
         'updatetime'
@@ -48,8 +52,14 @@ class Monitor extends MonitorModel
         } else {
             $list[0]['alarm_images'] = $list[0]['alarm_image'];
         }
-        unset($list[0]['alarm_image']);
-        return $list[0];
+        $data = $list[0];
+        unset($data['alarm_image']);
+        $data['community'] = (new Community())->getDetail($data['community_id']);
+        $labelArr = explode(",", $data['monitor_labels']);
+        foreach ($labelArr as $item) {
+            $data['resident'][$item] = (new CommunityMonitorLabel())->getDetail(['label_no'=>$item]);
+        }
+        return $data;
     }
 
     public function heartBeatProcess($params)
