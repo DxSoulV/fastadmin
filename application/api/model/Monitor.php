@@ -33,6 +33,29 @@ class Monitor extends MonitorModel
         'updatetime'
     ];
 
+
+
+    /**
+     * 告警事件列表
+     * @param $page
+     * @param $limit
+     * @return array|bool|\PDOStatement|string|\think\Collection
+     * @throws \think\db\exception\DataNotFoundException
+     * @throws \think\db\exception\ModelNotFoundException
+     * @throws \think\exception\DbException
+     */
+    public function getList($page, $limit)
+    {
+        // 获取数量
+        $this->page($page);
+        $this->limit($limit);
+        // 获取门店列表数据
+        $data = $this->group('event_id')
+            ->order(['createtime' => 'desc'])
+            ->select();
+        return $data;
+    }
+
     /**
      * 获取监控数据列表
      * @param $eventId

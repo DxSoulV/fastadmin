@@ -2,6 +2,7 @@
 
 namespace app\api\controller;
 
+use app\api\model\Community as CommunityModel;
 use app\api\model\Monitor as MonitorModel;
 use app\common\controller\Api;
 
@@ -46,6 +47,19 @@ class Monitor extends Api
                 $this->error($this->model->getError());
             }
         }
+    }
+
+    /**
+     * get alarm list
+     * @param int $page
+     * @param int $limit
+     * @return array
+     * @throws \think\exception\DbException
+     */
+    public function lists($page = 1, $limit = 10)
+    {
+        $list = $this->model->getList($page, $limit);
+        return $this->renderSuccess(compact('list'));
     }
 
     /**
