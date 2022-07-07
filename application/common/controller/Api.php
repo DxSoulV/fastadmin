@@ -2,10 +2,10 @@
 
 namespace app\common\controller;
 
+use app\api\model\UserGrade;
 use app\api\model\Users as UserModel;
 use app\common\exception\BaseException;
 use app\common\library\Auth;
-use app\common\model\UserGrade;
 use think\Config;
 use think\exception\HttpResponseException;
 use think\exception\ValidateException;
@@ -353,7 +353,7 @@ class Api
             return false;
         }
         if($user['user_grade_id'] > 0) {
-            $user['grade'] = UserGrade::get($user['user_grade_id']);
+            $user['grade'] = (new UserGrade)->detail($user['user_grade_id']);
         }
         return $user;
     }

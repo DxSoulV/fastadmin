@@ -19,8 +19,16 @@ class UserGrade extends UserGradeModel
         'company_id',
         'deletetime',
         'createtime',
-        'updatetime'
+        'updatetime',
+        'pay_money',
+        'discount',
+        'status'
     ];
+
+    public function detail($id)
+    {
+        return self::get($id);
+    }
 
     /**
      * 获取列表
