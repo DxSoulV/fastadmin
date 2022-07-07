@@ -33,8 +33,6 @@ class Monitor extends MonitorModel
         'updatetime'
     ];
 
-
-
     /**
      * 告警事件列表
      * @param $page
@@ -43,6 +41,7 @@ class Monitor extends MonitorModel
      * @throws \think\db\exception\DataNotFoundException
      * @throws \think\db\exception\ModelNotFoundException
      * @throws \think\exception\DbException
+     * @throws Exception
      */
     public function getList($page, $limit)
     {
@@ -53,6 +52,19 @@ class Monitor extends MonitorModel
         $data = $this->group('event_id')
             ->order(['createtime' => 'desc'])
             ->select();
+        $community = new Community();
+        $label = new CommunityMonitorLabel();
+        foreach ($data as $key=>$item) {
+            // community
+            $data[$key]['community'] = $community->getDetail($item['community_id']);
+            // resident
+            $labelArr = explode(",", $item['monitor_labels']);
+            $temp = [];
+            foreach ($labelArr as $label_no) {
+                $temp[$label_no] = $label->getDetail(['label_no'=>$label_no]);
+            }
+            $data[$key]['resident'] = $temp;
+        }
         return $data;
     }
 
@@ -71,20 +83,25 @@ class Monitor extends MonitorModel
             ->order(['createtime' => 'asc'])
             ->select();
         if(count($list) > 1) {
-            $list[0]['alarm_images'] = implode(",", array_column($list, 'alarm_image'));
+            return implode(",", array_column($list, 'alarm_image'));
         } else {
-            $list[0]['alarm_images'] = $list[0]['alarm_image'];
+            return $list[0]['alarm_image'];
         }
-        $data = $list[0];
-        unset($data['alarm_image']);
-        $data['community'] = (new Community())->getDetail($data['community_id']);
-        $labelArr = explode(",", $data['monitor_labels']);
-        $temp = [];
-        foreach ($labelArr as $item) {
-            $temp[$item] = (new CommunityMonitorLabel())->getDetail(['label_no'=>$item]);
-        }
-        $data['resident'] = $temp;
-        return $data;
+//        if(count($list) > 1) {
+//            $list[0]['alarm_images'] = implode(",", array_column($list, 'alarm_image'));
+//        } else {
+//            $list[0]['alarm_images'] = $list[0]['alarm_image'];
+//        }
+//        $data = $list[0];
+//        unset($data['alarm_image']);
+//        $data['community'] = (new Community())->getDetail($data['community_id']);
+//        $labelArr = explode(",", $data['monitor_labels']);
+//        $temp = [];
+//        foreach ($labelArr as $item) {
+//            $temp[$item] = (new CommunityMonitorLabel())->getDetail(['label_no'=>$item]);
+//        }
+//        $data['resident'] = $temp;
+//        return $data;
     }
 
     public function heartBeatProcess($params)

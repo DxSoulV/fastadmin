@@ -27,8 +27,8 @@ class Common
         $chargeTimeNum = floor($chargeTime / $chargeTimeUnit);
         if($modNum > 0) $chargeTimeNum += 1;
         // 订单费用
-        $payPrice = helper::bcmul($chargeTimeNum, $chargePriceUnit);
-        // 订单电力
-        return ceil($payPrice / 0.1);
+//        $payPrice = helper::bcmul($chargeTimeNum, $chargePriceUnit);
+//        return ceil($payPrice / 0.1);
+        return helper::bcmul($chargeTimeNum, $chargePriceUnit);;
     }
 }

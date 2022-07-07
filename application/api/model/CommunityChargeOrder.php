@@ -177,6 +177,8 @@ class CommunityChargeOrder extends OrderModel
             $settlePowerNum = $this['power_num'];
             if($this['charge_times'] > $charge_time) {
                 $settlePowerNum = Common::powerNumCalc($charge_time, $this['charge_time_unit'], $this['charge_price_unit']);
+                $settlePowerNum = round($settlePowerNum * $this['discount'], 2);
+
             }
             // 更新订单状态
             $status = $this->save([
