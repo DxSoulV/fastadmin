@@ -151,8 +151,10 @@ class Order extends OrderModel
         $order['plan'] = $planInfo;
         $order['order']['recharge_plan_id'] = $planInfo['id'];
         $order['order']['recharge_amount'] = $planInfo['amount'];
-        $order['order']['recharge_powers'] = $planInfo['amount'] / 0.1;
-        $order['order']['donate_powers'] = $planInfo['donate_powers'];
+//        $order['order']['recharge_powers'] = $planInfo['amount'] / 0.1;
+//        $order['order']['donate_powers'] = $planInfo['donate_powers'];
+        $order['order']['recharge_powers'] = $planInfo['amount'];
+        $order['order']['donate_powers'] = 0;
         return true;
     }
 
