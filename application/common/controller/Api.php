@@ -5,6 +5,7 @@ namespace app\common\controller;
 use app\api\model\Users as UserModel;
 use app\common\exception\BaseException;
 use app\common\library\Auth;
+use app\common\model\UserGrade;
 use think\Config;
 use think\exception\HttpResponseException;
 use think\exception\ValidateException;
@@ -350,6 +351,9 @@ class Api
         if (!$user = UserModel::getUser($token)) {
             $is_force && $this->throwError('没有找到用户信息', -1);
             return false;
+        }
+        if($user['user_grade_id'] > 0) {
+            $user['grade'] = UserGrade::get($user['user_grade_id']);
         }
         return $user;
     }
