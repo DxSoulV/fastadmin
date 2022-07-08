@@ -64,6 +64,10 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                     title: __('结束订单'),
                                     classname: 'btn btn-xs btn-success btn-magic btn-ajax',
                                     icon: 'fa fa-stop-circle-o',
+                                    visible: function(row) {
+                                        if(row.step == 7900) return true;
+                                        return false;
+                                    },
                                     url: 'community/community_charge_order/complete',
                                     // confirm: '确认发送',
                                     success: function (data, ret) {
