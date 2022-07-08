@@ -92,8 +92,11 @@ class CommunityChargeOrder extends Backend
                 return $this->error("订单状态非充电中，无法结束订单，请刷新界面获取订单最新状态");
             }
             $charge_time = ceil((time() - $model['start_time']) / 60);
-            $result = $model->settle(Users::get($row['users_id']), $charge_time);
-            $this->success($result);
+            if($model->settle(Users::get($row['users_id']), $charge_time)) {
+                $this->success();
+            } else {
+                $this->error($model->getError());
+            }
         } catch (Exception $e) {
             $this->error($e->getMessage());
         }
