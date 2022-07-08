@@ -6,6 +6,7 @@ use app\api\controller\user\Order;
 use app\api\model\CommunityChargeOrder as OrderModel;
 use app\common\controller\Backend;
 use app\common\enum\community\charge\OrderStatus;
+use app\common\model\BaseModel;
 use app\common\model\Users;
 use app\common\service\qrcode\ChargeDevice;
 use think\Exception;
@@ -84,6 +85,7 @@ class CommunityChargeOrder extends Backend
             $this->error(__('No Results were found'));
         }
         try {
+            BaseModel::$company_id = $row['company_id'];
             $model = OrderModel::getUserOrderDetailByOrderNo($row['order_no'], $row['users_id']);
             // 检查订单状态
             if($model['step'] != OrderStatus::ORDER_CHARGING) {
