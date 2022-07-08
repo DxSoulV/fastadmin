@@ -2,7 +2,13 @@
 
 namespace app\admin\controller\community;
 
+use app\api\controller\user\Order;
+use app\api\model\CommunityChargeOrder as OrderModel;
 use app\common\controller\Backend;
+use app\common\enum\community\charge\OrderStatus;
+use app\common\model\Users;
+use app\common\service\qrcode\ChargeDevice;
+use think\Exception;
 
 /**
  * 小区充电订单管理
@@ -69,6 +75,26 @@ class CommunityChargeOrder extends Backend
             return json($result);
         }
         return $this->view->fetch();
+    }
+
+    public function complete($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        try {
+            $model = OrderModel::getUserOrderDetailByOrderNo($row['order_no'], $row['users_id']);
+            // 检查订单状态
+            if($model['step'] != OrderStatus::ORDER_CHARGING) {
+                return $this->error("订单状态非充电中，无法结束订单，请刷新界面获取订单最新状态");
+            }
+            $charge_time = ceil((time() - $model['start_time']) / 60);
+            $result = $model->settle(Users::get($row['users_id']), $charge_time);
+            $this->success($result);
+        } catch (Exception $e) {
+            $this->error($e->getMessage());
+        }
     }
 
 }
