@@ -71,9 +71,13 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                     url: 'community/community_charge_order/complete',
                                     // confirm: '确认发送',
                                     success: function (data, ret) {
+                                        console.log(data);
+                                        console.log(ret);
                                         Layer.alert(ret.msg + ",返回数据：" + JSON.stringify(data));
                                         //如果需要阻止成功提示，则必须使用return false;
                                         //return false;
+                                        // 成功则刷新列表
+                                        table.bootstrapTable('refresh', {});
                                     },
                                     error: function (data, ret) {
                                         console.log(data, ret);
