@@ -58,7 +58,7 @@
 <!--            <input id="c-car_service_price" data-rule="required;number" class="form-control" name="row[car_service_price]" type="number">-->
 <!--        </div>-->
 <!--    </div>-->
-    <dl class="fieldlist" data-name="car_price" data-template="carpricetmpl">
+    <dl class="fieldlist" data-name="row[car_price]" data-template="carpricetmpl">
         <dd>
             <ins>起始时间</ins>
             <ins>结束时间</ins>
@@ -74,8 +74,8 @@
     <script type="text/html" id="carpricetmpl">
         <dd class="form-inline">
             时间段
-            <input type="text" name="row[<%=name%>][<%=index%>][start]" class="form-control" value="<%=row['start']%>" size="5">
-            <input type="text" name="row[<%=name%>][<%=index%>][end]" class="form-control" value="<%=row['end']%>" size="5">
+            <input type="text" data-date-format="MM-DD" name="row[<%=name%>][<%=index%>][start]" class="form-control datetimepicker" value="<%=row['start']%>" size="5">
+            <input type="text" data-date-format="MM-DD" name="row[<%=name%>][<%=index%>][end]" class="form-control datetimepicker" value="<%=row['end']%>" size="5">
             <input type="text" name="row[<%=name%>][<%=index%>][power_price]" class="form-control" value="<%=row['power_price']%>" size="10">
             <input type="text" name="row[<%=name%>][<%=index%>][service_price]" class="form-control" value="<%=row['service_price']%>" size="10">
             <span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span>
