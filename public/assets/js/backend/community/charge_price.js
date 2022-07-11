@@ -109,11 +109,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         add: function () {
             Controller.api.bindevent();
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
-                console.log(".btn-append event handler");
+                console.log(".btn-append event handler start");
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
                 $("#add-form").find("#end").last().attr("disabled", "true");
                 $("#add-form").find("#end").last().val("23:59");
+                console.log(".btn-append event handler end");
             });
         },
         edit: function () {
