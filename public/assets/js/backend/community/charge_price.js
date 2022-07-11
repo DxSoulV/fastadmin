@@ -114,7 +114,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.events.datetimepicker($("form"));
                 $("#add-form").find(".form-inline").last().find("#end").attr("disabled", "true");
                 $("#add-form").find(".form-inline").last().find("#end").val("23:59");
-                console.log(".btn-append event handler end");
+                this.timeAdd();
             });
         },
         edit: function () {
@@ -132,27 +132,14 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 $("#add-form").find(".form-inline").each(function() {
                     var objInfo = $(this);
                     var value = objInfo.attr("data-value");
-                    if (value == null || value == "" || value == undefined) {
-                        timeChange(value, objInfo);
-                    } else {
-                        laydate.render({
-                            elem: this,
-                            type: 'time',
-                            format: 'HH:mm',
-                            value: value,
-                            done: function(value, date, endDate) {
-                                console.log(value); //得到日期生成的值，如：2017-08-18
-                                timeChange(value, objInfo);
-                            }
-                        });
-                    }
+                    this.timeChange(value, objInfo);
                 })
             },
             timeChange: function (value, obj) {
                 if (value != null && value != "" && value != undefined) {
                     var objTimeSlotStart = obj.parents(".form-inline").find('#start').val();
                     //比较当前时间是否大于开始时间
-                    var state = validate(objTimeSlotStart + ":00", value + ":00");
+                    var state = this.validate(objTimeSlotStart + ":00", value + ":00");
                     if (!state || value == "23:59") {
                         obj.val("");
                         obj.attr("data-value", "");
