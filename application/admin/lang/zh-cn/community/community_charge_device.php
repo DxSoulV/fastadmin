@@ -18,6 +18,7 @@ return [
     'ChargeHeartbeat.voltage'         => '电压',
     'ChargeHeartbeat.port_num'        => '端口数量',
     'ChargeHeartbeat.port_stat'       => '端口状态',
+    'Type.name'                 => '设备类型',
     'Community.name'            => '所在小区',
     'Point.name'                => '所在充电点',
     'Company.shortname'         => '所属企业',

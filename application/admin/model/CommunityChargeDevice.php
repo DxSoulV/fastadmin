@@ -52,6 +52,11 @@ class CommunityChargeDevice extends Model
         return $this->belongsTo('app\admin\model\device\ChargeHeartbeat', 'serial_no', 'serial_no', [], 'LEFT')->setEagerlyType(0);
     }
 
+    public function type()
+    {
+        return $this->belongsTo('app\admin\model\device\Type', 'charge_device_type_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
+
     public function community()
     {
         return $this->belongsTo('Community', 'community_id', 'id', [], 'LEFT')->setEagerlyType(0);

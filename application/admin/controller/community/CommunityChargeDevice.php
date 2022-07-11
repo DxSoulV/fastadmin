@@ -74,14 +74,14 @@ class CommunityChargeDevice extends Backend
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id==0) {
                 $list = $this->model
-                    ->with(['heartbeat','community','point','company'])
+                    ->with(['heartbeat','type','community','point','company'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
             } else {
                 if($this->is_admin) {
                     $list = $this->model
-                        ->with(['heartbeat','community','point','company'])
+                        ->with(['heartbeat','type','community','point','company'])
                         ->where('community_charge_device.company_id', 'eq', $this->company_id)
                         ->where($where)
                         ->order($sort, $order)
@@ -106,6 +106,7 @@ class CommunityChargeDevice extends Backend
             }
             foreach ($list as $row) {
                 $row->getRelation('heartbeat')->visible(['voltage','port_num','port_stat']);
+                $row->getRelation('type')->visible(['name']);
 				$row->getRelation('community')->visible(['name']);
 				$row->getRelation('point')->visible(['name']);
 				$row->getRelation('company')->visible(['shortname']);

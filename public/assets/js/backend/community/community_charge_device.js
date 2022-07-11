@@ -43,6 +43,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'heartbeat.voltage', title: __('ChargeHeartbeat.voltage'), operate: false},
                         {field: 'master_qrcode_image', title: __('Master_qrcode_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.image},
                         {field: 'slave_qrcode_image', title: __('Slave_qrcode_image'), operate: false, events: Table.api.events.image, formatter: Table.api.formatter.image},
+                        {field: 'type.name', title: __('Type.name'), operate: 'LIKE'},
                         {field: 'point.name', title: __('Point.name'), operate: 'LIKE'},
                         {field: 'community.name', title: __('Community.name'), operate: 'LIKE'},
                         // {field: 'community_id', title: __('Community_id')},
