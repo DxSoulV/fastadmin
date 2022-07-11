@@ -58,6 +58,28 @@
             <input id="c-car_service_price" data-rule="required;number" class="form-control" name="row[car_service_price]" type="number">
         </div>
     </div>
+    <dl class="fieldlist" data-name="row[test]" data-template="testtpl">
+        <dd>
+            <ins>姓名</ins>
+            <ins>性别</ins>
+            <ins>年龄</ins>
+            <ins>成绩</ins>
+        </dd>
+        <dd>
+            <a href="javascript:;" class="btn btn-sm btn-success btn-append"><i class="fa fa-plus"></i> 追加</a>
+        </dd>
+        <textarea name="row[test]" class="form-control hide" cols="30" rows="5">[{"name":"张三","gender":"男","age":"23","score":"80"},{"name":"李四","gender":"男","age":"26","score":"90"}]</textarea>
+    </dl>
+    <!--定义模板，模板语法使用Art-Template模板语法-->
+    <script type="text/html" id="testtpl">
+        <dd class="form-inline">
+            <input type="text" name="row[<%=name%>][<%=index%>][name]" class="form-control" value="<%=row['name']%>" size="10">
+            <input type="text" name="row[<%=name%>][<%=index%>][gender]" class="form-control" value="<%=row['gender']%>" size="30">
+            <input type="text" name="row[<%=name%>][<%=index%>][age]" class="form-control" value="<%=row['age']%>" size="30">
+            <input type="text" name="row[<%=name%>][<%=index%>][score]" class="form-control" value="<%=row['score']%>" size="30">
+            <span class="btn btn-sm btn-danger btn-remove"><i class="fa fa-times"></i></span> <span class="btn btn-sm btn-primary btn-dragsort"><i class="fa fa-arrows"></i></span>
+        </dd>
+    </script>
     <div class="form-group layer-footer">
         <label class="control-label col-xs-12 col-sm-2"></label>
         <div class="col-xs-12 col-sm-8">
