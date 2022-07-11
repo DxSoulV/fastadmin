@@ -20,8 +20,8 @@ class UserGrade extends UserGradeModel
         'deletetime',
         'createtime',
         'updatetime',
-        'pay_money',
-        'discount',
+//        'pay_money',
+//        'discount',
         'status'
     ];
 
