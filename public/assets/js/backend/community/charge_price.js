@@ -113,11 +113,11 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.events.datetimepicker($("form"));
             });
             console.log($(".add-form .fieldlist .form-inline"));
-            console.log($(".fieldlist .form-inline").last());
-            console.log($(".fieldlist .form-inline").last().find('input[id="end"]'));
-            console.log($(".fieldlist .form-inline").last().find('input[id="end"]').val());
-            $(".fieldlist .form-inline").last().find('input[id="end"]').attr("disabled", "true");
-            $(".fieldlist .form-inline").last().find('input[id="end"]').val("23:59");
+            console.log($(".add-form .fieldlist .form-inline").last());
+            console.log($(".add-form .fieldlist .form-inline").last().find('input[id="end"]'));
+            console.log($(".add-form .fieldlist .form-inline").last().find('input[id="end"]').val());
+            $(".add-form .fieldlist .form-inline").last().find('input[id="end"]').attr("disabled", "true");
+            $(".add-form .fieldlist .form-inline").last().find('input[id="end"]').val("23:59");
             console.log("comes here end");
         },
         edit: function () {
