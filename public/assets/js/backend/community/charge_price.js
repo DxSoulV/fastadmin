@@ -106,13 +106,14 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             // 为表格绑定事件
             Table.api.bindevent(table);
         },
-
         add: function () {
             Controller.api.bindevent();
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
             });
+            $(".fieldlist .form-inline").last().find('input[id="end"]').attr("disabled", "true");
+            $(".fieldlist .form-inline").last().find('input[id="end"]').val("23:59");
         },
         edit: function () {
             Controller.api.bindevent();
