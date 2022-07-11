@@ -64,7 +64,7 @@ class Community extends Backend
             }
             foreach ($list as $row) {
                 $row->getRelation('company')->visible(['shortname']);
-                $row->getRelation('price')->visible(['name', 'time_unit', 'time_num', 'price_unit', 'price_unit']);
+                $row->getRelation('price')->visible(['name', 'time_unit', 'time_num', 'price_unit', 'price_num']);
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);

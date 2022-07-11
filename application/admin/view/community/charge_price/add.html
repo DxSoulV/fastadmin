@@ -8,6 +8,10 @@
     </div>
     <div class="form-group">
         <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8" style="color:green;text-align:center">----------电单车桩计费设置----------</div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2"></label>
         <div class="col-xs-12 col-sm-8" style="color:red">系统基础计时单位为：10分钟。如果要设置半个小时收费价格，则设置【计时数量】为3，其他以此类推。</div>
     </div>
     <div class="form-group">
@@ -36,6 +40,22 @@
         <label class="control-label col-xs-12 col-sm-2">{:__('Price_num')}:</label>
         <div class="col-xs-12 col-sm-8">
             <input id="c-price_num" data-rule="required;integer" class="form-control" name="row[price_num]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2"></label>
+        <div class="col-xs-12 col-sm-8" style="color:green;text-align:center">----------汽车桩计费设置----------</div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Car_Power_Price')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-car_power_price" data-rule="required;number" class="form-control" name="row[car_power_price]" type="number">
+        </div>
+    </div>
+    <div class="form-group">
+        <label class="control-label col-xs-12 col-sm-2">{:__('Car_Service_Price')}:</label>
+        <div class="col-xs-12 col-sm-8">
+            <input id="c-car_service_price" data-rule="required;number" class="form-control" name="row[car_service_price]" type="number">
         </div>
     </div>
     <div class="form-group layer-footer">
