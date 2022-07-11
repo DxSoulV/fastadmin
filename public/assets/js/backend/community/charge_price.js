@@ -114,7 +114,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.events.datetimepicker($("form"));
                 $("#add-form").find(".form-inline").last().find("#end").attr("disabled", "true");
                 $("#add-form").find(".form-inline").last().find("#end").val("23:59");
-                this.api.timeAdd();
+                Controller.api.timeAdd();
             });
         },
         edit: function () {
