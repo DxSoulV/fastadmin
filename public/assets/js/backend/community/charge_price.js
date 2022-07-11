@@ -109,16 +109,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         add: function () {
             Controller.api.bindevent();
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
+                console.log(".btn-append event handler");
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
             });
-            console.log($(".layui-layer .form-inline").size());
-            console.log($(".layui-layer .form-inline").last());
-            console.log($(".add-form .fieldlist .form-inline").last().find('input[id="end"]'));
-            console.log($(".add-form .fieldlist .form-inline").last().find('input[id="end"]').val());
-            $(".add-form .fieldlist .form-inline").last().find('input[id="end"]').attr("disabled", "true");
-            $(".add-form .fieldlist .form-inline").last().find('input[id="end"]').val("23:59");
-            console.log("comes here end");
+            $("#add-form").find("#end").last().attr("disabled", "true");
+            $("#add-form").find("#end").last().val("23:59");
         },
         edit: function () {
             Controller.api.bindevent();
