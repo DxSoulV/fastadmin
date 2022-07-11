@@ -109,10 +109,17 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
 
         add: function () {
             Controller.api.bindevent();
-
+            $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
+                //通用的表单组件事件绑定和组件渲染
+                Form.events.datetimepicker($("form"));
+            });
         },
         edit: function () {
             Controller.api.bindevent();
+            $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
+                //通用的表单组件事件绑定和组件渲染
+                Form.events.datetimepicker($("form"));
+            });
         },
         api: {
             bindevent: function () {
