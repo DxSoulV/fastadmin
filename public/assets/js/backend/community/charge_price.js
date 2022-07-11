@@ -112,7 +112,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
             });
-            console.log($(".fieldlist .form-inline"));
+            console.log($(".add-form .fieldlist .form-inline"));
             console.log($(".fieldlist .form-inline").last());
             console.log($(".fieldlist .form-inline").last().find('input[id="end"]'));
             console.log($(".fieldlist .form-inline").last().find('input[id="end"]').val());
