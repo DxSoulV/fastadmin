@@ -127,6 +127,52 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         api: {
             bindevent: function () {
                 Form.api.bindevent($("form[role=form]"));
+            },
+            timeAdd: function () {
+                $("#add-form").find(".form-inline").each(function() {
+                    var objInfo = $(this);
+                    var value = objInfo.attr("data-value");
+                    if (value == null || value == "" || value == undefined) {
+                        timeChange(value, objInfo);
+                    } else {
+                        laydate.render({
+                            elem: this,
+                            type: 'time',
+                            format: 'HH:mm',
+                            value: value,
+                            done: function(value, date, endDate) {
+                                console.log(value); //得到日期生成的值，如：2017-08-18
+                                timeChange(value, objInfo);
+                            }
+                        });
+                    }
+                })
+            },
+            timeChange: function (value, obj) {
+                if (value != null && value != "" && value != undefined) {
+                    var objTimeSlotStart = obj.parents(".form-inline").find('#start').val();
+                    //比较当前时间是否大于开始时间
+                    var state = validate(objTimeSlotStart + ":00", value + ":00");
+                    if (!state || value == "23:59") {
+                        obj.val("");
+                        obj.attr("data-value", "");
+                        Layer.alert("结束时间要大于开始时间！");
+                    } else {
+                        obj.parents(".form-inline").next(".form-inline").find('#start').val(value);
+                        obj.parents(".form-inline").next(".form-inline").find('#start').attr("data-value", value);
+                    }
+                }
+            },
+            validate: function(dt1, dt2) {
+                var jdt1 = Date.parse('20 Aug 2000 ' + dt1);
+                var jdt2 = Date.parse('20 Aug 2000 ' + dt2);
+                if (jdt1 > jdt2) {
+                    return false;
+                } else if (jdt1 == jdt2) {
+                    return false;
+                } else {
+                    return true;
+                }
             }
         }
     };
