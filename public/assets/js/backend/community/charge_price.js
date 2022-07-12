@@ -129,7 +129,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.api.bindevent($("form[role=form]"));
             },
             timeAdd: function () {
-                $("#add-form").find(".form-inline").each(function() {
+                $("#add-form").find(".form-inline").each(function(i) {
+                    console.log(i);
                     var objInfo = $(this);
                     console.log(objInfo);
                     var value = objInfo.attr("data-value");
