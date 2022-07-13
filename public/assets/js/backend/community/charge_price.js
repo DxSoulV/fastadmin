@@ -124,8 +124,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.events.datetimepicker(obj);
                 // 时间设置
                 Controller.api.timeAdd();
-                $("#add-form").find(".form-inline").last().find("#end").val("23:59");
-                $("#add-form").find(".form-inline").last().find("#end").attr("readonly", "readonly");
             });
         },
         edit: function () {
@@ -174,6 +172,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         obj.parent().find('#start').val("");
                     }
                 }
+                $("#add-form").find(".form-inline").last().find("#end").val("23:59");
+                $("#add-form").find(".form-inline").last().find("#end").attr("readonly", "readonly");
             },
             validate: function(dt1, dt2) {
                 var jdt1 = Date.parse('20 Aug 2000 ' + dt1);
