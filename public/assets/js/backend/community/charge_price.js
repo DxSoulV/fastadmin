@@ -119,7 +119,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.events.datetimepicker(obj);
                 // 时间设置
                 Controller.api.timeAdd();
-                $("#add-form").find(".form-inline").last().find("#end").attr("disabled", "true");
+                $("#add-form").find(".form-inline").last().find("#end").attr("readonly", "readonly");
                 $("#add-form").find(".form-inline").last().find("#end").val("23:59");
             });
         },
@@ -139,11 +139,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     // console.log(i);
                     var objInfo = $(this);
                     var endElement = objInfo.find('#end');
-                    endElement.removeAttr("disabled");
-                    endElement.val("");
-                    endElement.on('blur', function() {
-                        console.log("endElement blur was trigger");
-                    });
+                    endElement.removeAttr("readonly");
                     var value = objInfo.attr("data-value");
                     console.log(value);
                     Controller.api.timeChange(value, objInfo);
