@@ -120,8 +120,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             });
             $(document).on("click", '.btn-remove', function() {
                 console.log(".btn-remove event handler start");
-                console.log($(this).next().find("#start").val());
-                console.log($(this).next().find("#end").val());
+                console.log($(this).parent().next().find("#start").val());
+                console.log($(this).parent().next().find("#end").val());
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
                 console.log(".btn-append event handler start");
