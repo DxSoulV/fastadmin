@@ -109,12 +109,11 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         add: function () {
             Controller.api.bindevent();
             //因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
-            $(document).on("dp.change", "#end .datetimepicker", function () {
-                console.log("#end .datetimepicker event handler start");
+            $(document).on("dp.change", "#add-form .datetimepicker", function () {
+                console.log("#add-form .datetimepicker event handler start");
                 // $(this).parent().prev().find("input").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
-                console.log($("#add-form .datetimepicker"));
                 console.log(".btn-append event handler start");
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker(obj);
