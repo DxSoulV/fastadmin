@@ -110,7 +110,11 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             Controller.api.bindevent();
             //因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
             $(document).on("dp.change", "#add-form .datetimepicker", function () {
-                console.log($(this).parent().find("#power_price").trigger("change"));
+                var obj = $(this);
+                obj.parent().find("#power_price").trigger("change");
+                var value = obj.val();
+                obj.attr("data-value", value);
+                obj.parent().next().find("#start").val(value);
                 // $(this).parent().prev().find("input").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
