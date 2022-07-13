@@ -146,8 +146,10 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             },
             timeAdd: function () {
                 $("#add-form").find(".form-inline").each(function(i) {
-                    console.log(i);
-                    // $(this).find("#rmv_btn").remove();
+                    // 删除第一行的remove button
+                    if(i == 0) {
+                        $(this).find("#rmv_btn").remove();
+                    }
                     Controller.api.timeProcess($(this).find("#end"));
                 })
             },
