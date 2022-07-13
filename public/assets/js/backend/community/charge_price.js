@@ -157,17 +157,20 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 console.log(obj);
                 if (value != null && value != "" && value != undefined) {
                     var objTimeSlotStart = obj.val();
-                    //比较当前时间是否大于开始时间
-                    var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
-                    if (!state || value == "23:59") {
-                        obj.val("");
-                        obj.attr("data-value", "");
-                        Layer.alert("结束时间要大于开始时间！");
+                    if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
+                        //比较当前时间是否大于开始时间
+                        var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
+                        if (!state || value == "23:59") {
+                            obj.val("");
+                            obj.attr("data-value", "");
+                            Layer.alert("结束时间要大于开始时间！");
+                        } else {
+                            obj.parent().find('#start').val(value);
+                            obj.parent().find('#start').attr("data-value", value);
+                        }
                     } else {
-                        obj.parent().find('#start').val(value);
-                        obj.parent().find('#start').attr("data-value", value);
-                        // obj.parents(".form-inline").next(".form-inline").find('#start').val(value);
-                        // obj.parents(".form-inline").next(".form-inline").find('#start').attr("data-value", value);
+                        obj.val(value);
+                        obj.attr("data-value", value);
                     }
                 } else {
                     // end time - it self
