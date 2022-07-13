@@ -171,15 +171,14 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         obj.attr("data-value", value);
                         obj.parent().next().find('#start').val(value);
                     }
-                    console.log()
                 } else {
                     // end time - it self
                     obj.removeAttr("readonly");
                     obj.val("");
                     // start time
-                    if(obj.parent().find('#start').val() != "00:00") {
-                        obj.parent().find('#start').val("");
-                    }
+                    // if(obj.parent().find('#start').val() != "00:00") {
+                    //     obj.parent().find('#start').val("");
+                    // }
                 }
                 $("#add-form .form-inline").last().find("#end").val("23:59");
                 $("#add-form .form-inline").last().find("#end").attr("readonly", "readonly");
