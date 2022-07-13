@@ -108,18 +108,19 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
         add: function () {
             Controller.api.bindevent();
+            //因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
+            $(document).on("dp.change", "#end .datetimepicker", function () {
+                console.log("#end .datetimepicker event handler start");
+                // $(this).parent().prev().find("input").trigger("change");
+            });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
                 console.log(".btn-append event handler start");
                 //通用的表单组件事件绑定和组件渲染
-                Form.events.datetimepicker($("form"));
-                Form.api.bindevent(obj);
+                Form.events.datetimepicker(obj);
                 // 时间设置
                 Controller.api.timeAdd();
                 $("#add-form").find(".form-inline").last().find("#end").attr("disabled", "true");
                 $("#add-form").find(".form-inline").last().find("#end").val("23:59");
-            });
-            $(document).on("fa.event.datetimepicker", '.datetimepicker', function() {
-                console.log(".datetimepicker event handler start");
             });
         },
         edit: function () {
