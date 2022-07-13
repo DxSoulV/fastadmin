@@ -145,7 +145,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             },
             timeChange: function (value, obj) {
                 if (value != null && value != "" && value != undefined) {
-                    var objTimeSlotStart = obj.parents(".form-inline").find('#start').val();
+                    var objTimeSlotStart = obj.find('#start').val();
                     //比较当前时间是否大于开始时间
                     var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
                     if (!state || value == "23:59") {
@@ -157,9 +157,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         obj.parents(".form-inline").next(".form-inline").find('#start').attr("data-value", value);
                     }
                 } else {
-                    var endElement = obj.find('#end');
-                    endElement.removeAttr("readonly");
-                    obj.val("");
+                    var objTimeSlotEnd = obj.find('#end');
+                    objTimeSlotEnd.removeAttr("readonly");
+                    objTimeSlotEnd.val("");
                 }
             },
             validate: function(dt1, dt2) {
