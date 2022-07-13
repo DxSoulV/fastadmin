@@ -108,19 +108,23 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
         add: function () {
             Controller.api.bindevent();
-            $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
+            $(document).on("fa.event.appendfieldlist", '.btn-append', function() {
                 console.log(".btn-append event handler start");
-                Controller.api.timeAdd();
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
+                // 时间设置
+                Controller.api.timeAdd();
                 $("#add-form").find(".form-inline").last().find("#end").attr("disabled", "true");
                 $("#add-form").find(".form-inline").last().find("#end").val("23:59");
+            });
+            $(document).on("fa.event.datetimepicker", '.datetimepicker', function() {
+                console.log(".datetimepicker event handler start");
             });
         },
         edit: function () {
             Controller.api.bindevent();
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
-                //通用的表单组件事件绑定和组件渲染
+                // 通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
             });
         },
