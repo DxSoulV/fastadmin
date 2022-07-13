@@ -137,7 +137,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     console.log(endElement.val());
                     var value = objInfo.attr("data-value");
                     console.log(value);
-                    endElement.removeAttribute("disabled");
+                    endElement.removeAttr("disabled");
                     Controller.api.timeChange(value, objInfo);
                 })
             },
