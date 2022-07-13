@@ -154,6 +154,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         obj.parents(".form-inline").next(".form-inline").find('#start').val(value);
                         obj.parents(".form-inline").next(".form-inline").find('#start').attr("data-value", value);
                     }
+                } else {
+                    obj.val("");
                 }
             },
             validate: function(dt1, dt2) {
