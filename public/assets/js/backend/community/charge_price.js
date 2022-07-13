@@ -145,9 +145,10 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Controller.api.timeChange(objInfo.attr("data-value"), objInfo);
             },
             timeChange: function (value, obj) {
+                console.log(value, obj)
                 if (value != null && value != "" && value != undefined) {
                     var objTimeSlotStart = obj.parent().find('#start').val();
-                    if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != "00:00" && objTimeSlotStart != undefined) {
+                    if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
                         //比较当前时间是否大于开始时间
                         var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
                         if (!state || value == "23:59") {
