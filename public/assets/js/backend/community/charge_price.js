@@ -112,8 +112,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             $(document).on("dp.change", "#add-form .datetimepicker", function () {
                 console.log(".datetimepicker event handler start");
                 var obj = $(this);
-                console.log(obj.find("#end").length());
-                if(obj.find("#end").length() > 0) {
+                console.log(obj.find("#end").length);
+                if(obj.find("#end").length > 0) {
                     Controller.api.timeChange(obj.val(), obj);
                 }
                 // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
