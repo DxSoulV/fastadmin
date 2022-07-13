@@ -114,7 +114,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 // $(this).parent().prev().find("input").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
-                console.log($("#add-form .form-inline"));
+                console.log($("#add-form .datetimepicker"));
                 console.log(".btn-append event handler start");
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker(obj);
