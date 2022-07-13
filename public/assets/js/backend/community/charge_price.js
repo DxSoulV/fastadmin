@@ -120,8 +120,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             });
             $(document).on("click", '.btn-remove', function() {
                 console.log(".btn-remove event handler start");
-                //通用的表单组件事件绑定和组件渲染
-                Form.events.datetimepicker(obj);
                 // 时间设置
                 Controller.api.timeAdd();
             });
