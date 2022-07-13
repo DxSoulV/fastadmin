@@ -7,7 +7,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 console.log($(this));
                 console.log($(this).parent());
                 console.log($(this).parent().prev());
-                console.log($(this).parent().prev().find("input"));
+                console.log($(this).parent().prev().find("input").val());
                 $(this).parent().prev().find("input").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", "#second-form .btn-append", function (e, obj) {
