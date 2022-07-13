@@ -110,11 +110,11 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             Controller.api.bindevent();
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
                 console.log(".btn-append event handler start");
+                Controller.api.timeAdd();
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker($("form"));
                 $("#add-form").find(".form-inline").last().find("#end").attr("disabled", "true");
                 $("#add-form").find(".form-inline").last().find("#end").val("23:59");
-                Controller.api.timeAdd();
             });
         },
         edit: function () {
@@ -136,6 +136,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     console.log(objInfo.find('#end').val());
                     var value = objInfo.attr("data-value");
                     console.log(value);
+                    objInfo.find('#end').attr("disabled", "false");
                     Controller.api.timeChange(value, objInfo);
                 })
             },
