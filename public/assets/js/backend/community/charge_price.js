@@ -108,16 +108,11 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
         add: function () {
             Controller.api.bindevent();
-            //因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
+            // 时间发生变化
             $(document).on("dp.change", "#add-form .datetimepicker", function () {
-                var obj = $(this);
-                var value = obj.val();
-                if(value != "23:59") {
-                    obj.attr("data-value", value);
-                }
-                obj.parent().next().find("#start").val(value);
+                Controller.api.timeChange($(this).value, $(this));
+                // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
                 obj.parent().find("#power_price").trigger("change");
-                // $(this).parent().prev().find("input").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
                 console.log(".btn-append event handler start");
@@ -156,7 +151,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 console.log(value);
                 console.log(obj);
                 if (value != null && value != "" && value != undefined) {
-                    var objTimeSlotStart = obj.val();
+                    var objTimeSlotStart = obj.parent().find('#start').val();
                     if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
                         //比较当前时间是否大于开始时间
                         var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
