@@ -160,16 +160,26 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 console.log(value, obj)
                 if (value != null && value != "" && value != "23:59" && value != undefined) {
                     var setTimeSlotEndInd = true;
+                    var msg = "";
+                    // 检查自己的end time是否大于start time
                     var objTimeSlotStart = obj.parent().find('#start').val();
                     if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
                         //比较当前时间是否大于开始时间
                         var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
                         if (!state || value == "23:59") {
                             setTimeSlotEndInd = false;
-                            obj.val("");
-                            obj.attr("data-value", "");
-                            obj.parent().next().find('#start').val("");
-                            Layer.alert("结束时间要大于开始时间！");
+                            msg = "结束时间要大于开始时间！";
+                        }
+                    }
+                    // 检查下一行的开始时间是否比结束时间小
+                    if(setTimeSlotEndInd) {
+                        var prevObjTimeSlotStart = obj.parent().next().find('#start').val();
+                        var prevObjTimeSlotEnd = obj.parent().next().find('#end').val();
+                        if (prevObjTimeSlotEnd != null && prevObjTimeSlotEnd != "" && prevObjTimeSlotEnd != undefined) {
+                            if(!Controller.api.validate(prevObjTimeSlotStart + ":00", prevObjTimeSlotEnd + ":00")) {
+                                setTimeSlotEndInd = false;
+                                msg = "下一行结束时间要大于开始时间！";
+                            }
                         }
                     }
                     console.log(setTimeSlotEndInd);
@@ -177,15 +187,15 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         obj.val(value);
                         obj.attr("data-value", value);
                         obj.parent().next().find('#start').val(value);
+                    } else {
+                        obj.val("");
+                        obj.attr("data-value", "");
+                        obj.parent().next().find('#start').val("");
+                        Layer.alert(msg);
                     }
                 } else {
-                    // end time - it self
                     obj.removeAttr("readonly");
                     obj.val("");
-                    // start time
-                    // if(obj.parent().find('#start').val() != "00:00") {
-                    //     obj.parent().find('#start').val("");
-                    // }
                 }
                 $("#add-form .form-inline").last().find("#end").val("23:59");
                 $("#add-form .form-inline").last().find("#end").attr("readonly", "readonly");
