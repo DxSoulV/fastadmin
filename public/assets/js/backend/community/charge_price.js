@@ -122,6 +122,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 console.log(".btn-remove event handler start");
                 // 时间设置
                 Controller.api.timeAdd();
+                // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
+                obj.parent().find("#power_price").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
                 console.log(".btn-append event handler start");
@@ -143,7 +145,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.api.bindevent($("form[role=form]"));
             },
             timeAdd: function () {
-                $("#add-form").find(".form-inline").each(function() {
+                $("#add-form").find(".form-inline").each(function(i) {
+                    log(i);
+                    // $(this).find("#rmv_btn").remove();
                     Controller.api.timeProcess($(this).find("#end"));
                 })
             },
