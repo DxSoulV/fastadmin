@@ -137,23 +137,17 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.api.bindevent($("form[role=form]"));
             },
             timeAdd: function () {
-                $("#add-form").find(".form-inline").each(function(i) {
-                    // console.log(i);
-                    var objInfo = $(this);
-                    // Controller.api.timeProcess(objInfo.find("#start"));
-                    Controller.api.timeProcess(objInfo.find("#end"));
+                $("#add-form").find(".form-inline").each(function() {
+                    Controller.api.timeProcess($(this).find("#end"));
                 })
             },
             timeProcess: function(objInfo) {
-                var value = objInfo.attr("data-value");
-                Controller.api.timeChange(value, objInfo);
+                Controller.api.timeChange(objInfo.attr("data-value"), objInfo);
             },
             timeChange: function (value, obj) {
-                console.log(value);
-                console.log(obj);
                 if (value != null && value != "" && value != undefined) {
                     var objTimeSlotStart = obj.parent().find('#start').val();
-                    if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
+                    if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != "00:00" && objTimeSlotStart != undefined) {
                         //比较当前时间是否大于开始时间
                         var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
                         if (!state || value == "23:59") {
