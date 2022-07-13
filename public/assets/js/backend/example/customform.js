@@ -4,6 +4,10 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         index: function () {
             //因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
             $(document).on("dp.change", "#second-form .datetimepicker", function () {
+                console.log($(this));
+                console.log($(this).parent());
+                console.log($(this).parent().prev());
+                console.log($(this).parent().prev().find("input"));
                 $(this).parent().prev().find("input").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", "#second-form .btn-append", function (e, obj) {
