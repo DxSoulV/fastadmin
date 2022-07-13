@@ -161,14 +161,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                             obj.val("");
                             obj.attr("data-value", "");
                             Layer.alert("结束时间要大于开始时间！");
-                        } else {
-                            obj.parent().next().find('#start').val(value);
+                            return;
                         }
-                    } else {
-                        obj.val(value);
-                        obj.attr("data-value", value);
-                        obj.parent().next().find('#start').val(value);
                     }
+                    obj.val(value);
+                    obj.attr("data-value", value);
+                    obj.parent().next().find('#start').val(value);
                 } else {
                     // end time - it self
                     obj.removeAttr("readonly");
