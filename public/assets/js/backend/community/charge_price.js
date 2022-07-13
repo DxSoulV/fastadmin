@@ -168,6 +168,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                             setTimeSlotEndInd = false;
                             obj.val("");
                             obj.attr("data-value", "");
+                            obj.parent().next().find('#start').val("");
                             Layer.alert("结束时间要大于开始时间！");
                         }
                     }
