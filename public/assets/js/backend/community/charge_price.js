@@ -147,7 +147,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             },
             timeChange: function (value, obj) {
                 console.log(value, obj)
-                if (value != null && value != "" && value != undefined) {
+                if (value != null && value != "" && value != "23:59" && value != undefined) {
                     var objTimeSlotStart = obj.parent().find('#start').val();
                     if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
                         //比较当前时间是否大于开始时间
