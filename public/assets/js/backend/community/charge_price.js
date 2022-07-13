@@ -123,7 +123,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 // 时间设置
                 Controller.api.timeAdd();
                 // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
-                $(this).parent().find("#power_price").trigger("change");
+                $("#add-form .form-inline").last().find("#power_price").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
                 console.log(".btn-append event handler start");
