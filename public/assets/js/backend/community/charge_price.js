@@ -113,7 +113,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 var obj = $(this);
                 obj.parent().find("#power_price").trigger("change");
                 var value = obj.val();
-                obj.attr("data-value", value);
+                if(value != "23:59") {
+                    obj.attr("data-value", value);
+                }
                 obj.parent().next().find("#start").val(value);
                 // $(this).parent().prev().find("input").trigger("change");
             });
