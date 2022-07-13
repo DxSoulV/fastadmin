@@ -153,21 +153,25 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             timeChange: function (value, obj) {
                 console.log(value, obj)
                 if (value != null && value != "" && value != "23:59" && value != undefined) {
+                    var setTimeSlotEndInd = true;
                     var objTimeSlotStart = obj.parent().find('#start').val();
                     if (objTimeSlotStart != null && objTimeSlotStart != "" && objTimeSlotStart != undefined) {
                         //比较当前时间是否大于开始时间
                         var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
                         if (!state || value == "23:59") {
-                            log.info("comes here");
+                            setTimeSlotEndInd = false;
                             obj.val("");
                             obj.attr("data-value", "");
                             Layer.alert("结束时间要大于开始时间！");
-                            return;
                         }
                     }
-                    obj.val(value);
-                    obj.attr("data-value", value);
-                    obj.parent().next().find('#start').val(value);
+                    console.log(setTimeSlotEndInd);
+                    if(setTimeSlotEndInd) {
+                        obj.val(value);
+                        obj.attr("data-value", value);
+                        obj.parent().next().find('#start').val(value);
+                    }
+                    console.log()
                 } else {
                     // end time - it self
                     obj.removeAttr("readonly");
