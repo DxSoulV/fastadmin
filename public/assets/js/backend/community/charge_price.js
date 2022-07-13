@@ -146,7 +146,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             },
             timeAdd: function () {
                 $("#add-form").find(".form-inline").each(function(i) {
-                    log(i);
+                    console.log(i);
                     // $(this).find("#rmv_btn").remove();
                     Controller.api.timeProcess($(this).find("#end"));
                 })
