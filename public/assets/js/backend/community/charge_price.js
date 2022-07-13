@@ -138,8 +138,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 $("#add-form").find(".form-inline").each(function(i) {
                     // console.log(i);
                     var objInfo = $(this);
-                    var endElement = objInfo.find('#end');
-                    endElement.removeAttr("readonly");
                     var value = objInfo.attr("data-value");
                     console.log(value);
                     Controller.api.timeChange(value, objInfo);
@@ -161,6 +159,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 } else {
                     obj.val("");
                 }
+                var endElement = objInfo.find('#end');
+                endElement.removeAttr("readonly");
             },
             validate: function(dt1, dt2) {
                 var jdt1 = Date.parse('20 Aug 2000 ' + dt1);
