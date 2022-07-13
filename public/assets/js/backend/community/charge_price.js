@@ -151,6 +151,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Controller.api.timeChange(value, objInfo);
             },
             timeChange: function (value, obj) {
+                console.log(value);
+                console.log(obj);
                 if (value != null && value != "" && value != undefined) {
                     var objTimeSlotStart = obj.val();
                     //比较当前时间是否大于开始时间
