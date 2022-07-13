@@ -162,6 +162,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     } else {
                         obj.val(value);
                         obj.attr("data-value", value);
+                        obj.parent().next().find('#start').val(value);
                     }
                 } else {
                     // end time - it self
@@ -172,8 +173,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         obj.parent().find('#start').val("");
                     }
                 }
-                $("#add-form").find(".form-inline").last().find("#end").val("23:59");
-                $("#add-form").find(".form-inline").last().find("#end").attr("readonly", "readonly");
+                $("#add-form .form-inline").last().find("#end").val("23:59");
+                $("#add-form .form-inline").last().find("#end").attr("readonly", "readonly");
             },
             validate: function(dt1, dt2) {
                 var jdt1 = Date.parse('20 Aug 2000 ' + dt1);
