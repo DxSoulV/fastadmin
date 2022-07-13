@@ -173,10 +173,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     }
                     // 检查下一行的开始时间是否比结束时间小
                     if(setTimeSlotEndInd) {
-                        var prevObjTimeSlotStart = obj.parent().next().find('#start').val();
                         var prevObjTimeSlotEnd = obj.parent().next().find('#end').val();
                         if (prevObjTimeSlotEnd != null && prevObjTimeSlotEnd != "" && prevObjTimeSlotEnd != undefined) {
-                            if(!Controller.api.validate(prevObjTimeSlotStart + ":00", prevObjTimeSlotEnd + ":00")) {
+                            if(!Controller.api.validate(value + ":00", prevObjTimeSlotEnd + ":00")) {
                                 setTimeSlotEndInd = false;
                                 msg = "下一行结束时间要大于开始时间！";
                             }
