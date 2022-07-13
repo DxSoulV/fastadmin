@@ -122,6 +122,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 console.log(".btn-remove event handler start");
                 console.log($(this));
                 console.log($(this).parent());
+                console.log($(this).parent().find("#start").val());
+                console.log($(this).parent().find("#end").val());
                 console.log($(this).parent().next().find("#start").val());
                 console.log($(this).parent().next().find("#end").val());
             });
