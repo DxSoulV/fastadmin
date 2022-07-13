@@ -112,7 +112,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             $(document).on("dp.change", "#add-form .datetimepicker", function () {
                 console.log(".datetimepicker event handler start");
                 var obj = $(this);
-                console.log(obj.find("#end").length);
+                console.log(obj);
                 if(obj.find("#end").length > 0) {
                     Controller.api.timeChange(obj.val(), obj);
                 }
