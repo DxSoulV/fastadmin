@@ -118,9 +118,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
                 obj.parent().find("#power_price").trigger("change");
             });
-            $(document).on("click", '.btn-remove', function(e, obj) {
-                console.log(".btn-removeremove event handler start");
-                console.log(obj);
+            $(document).on("click", '.btn-remove', function() {
+                console.log(".btn-remove event handler start");
+                console.log($(this));
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
                 console.log(".btn-append event handler start");
