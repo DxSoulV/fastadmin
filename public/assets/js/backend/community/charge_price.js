@@ -144,8 +144,13 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     var objInfo = $(this);
                     var value = objInfo.attr("data-value");
                     console.log(value);
-                    Controller.api.timeChange(value, objInfo);
+                    Controller.api.timeProcess(objInfo.find("#start"));
+                    Controller.api.timeProcess(objInfo.find("#end"));
                 })
+            },
+            timeProcess: function(objInfo) {
+                var value = objInfo.attr("data-value");
+                Controller.api.timeChange(value, objInfo);
             },
             timeChange: function (value, obj) {
                 if (value != null && value != "" && value != undefined) {
