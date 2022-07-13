@@ -158,6 +158,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         //比较当前时间是否大于开始时间
                         var state = Controller.api.validate(objTimeSlotStart + ":00", value + ":00");
                         if (!state || value == "23:59") {
+                            log.info("comes here");
                             obj.val("");
                             obj.attr("data-value", "");
                             Layer.alert("结束时间要大于开始时间！");
