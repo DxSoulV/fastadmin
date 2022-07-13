@@ -138,12 +138,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 $("#add-form").find(".form-inline").each(function(i) {
                     // console.log(i);
                     var objInfo = $(this);
-                    objInfo.on('blur', function() {
-                        console.log("blur was trigger");
-                    });
                     var endElement = objInfo.find('#end');
                     endElement.removeAttr("disabled");
                     endElement.val("");
+                    endElement.on('blur', function() {
+                        console.log("endElement blur was trigger");
+                    });
                     var value = objInfo.attr("data-value");
                     console.log(value);
                     Controller.api.timeChange(value, objInfo);
