@@ -132,11 +132,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 $("#add-form").find(".form-inline").each(function(i) {
                     console.log(i);
                     var objInfo = $(this);
+                    var endElement = objInfo.find('#end');
                     console.log(objInfo.find('#start').val());
-                    console.log(objInfo.find('#end').val());
+                    console.log(endElement.val());
                     var value = objInfo.attr("data-value");
                     console.log(value);
-                    objInfo.find('#end').attr("disabled", "false");
+                    endElement.remove("disabled");
                     Controller.api.timeChange(value, objInfo);
                 })
             },
