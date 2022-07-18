@@ -151,7 +151,9 @@ class Order
             // 充电端口
             'charge_port' => $this->param['charge_port'],
             // 充电时长
-            'charge_times' => $this->param['charge_times'],
+            'charge_times' => key_exists('charge_times', $this->param) ? $this->param['charge_times'] : 0,
+            // 充电电量
+            'charge_powers' => key_exists('charge_powers', $this->param) ? $this->param['charge_powers'] : 0,
             // 小区Id
             'community_charge_point_id' => $this->device['community_charge_point_id'],
             // 小区Id
@@ -168,13 +170,18 @@ class Order
     private function validateDeviceStatus()
     {
         // 判断设备是否可租
-        $portStat = substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2);
-        if ($portStat == "02") {
-//            $this->error = "很抱歉，设备 [{$this->orderData['serial_no']}] 不可租";
-            $this->error = "请先将车辆充电插头";
-            return false;
-        } else if ($portStat != "00") {
-            $this->error = "很抱歉，端口不可租，原因：" . PortStatus::data()[$portStat]['describe'];
+        if(helper::isBikeChargeDevice($this->device['deviceType'])) {
+            $portStat = substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2);
+            if ($portStat != "00") {
+                $this->error = "很抱歉，端口不可租，原因：" . PortStatus::data()[$portStat]['describe'];
+                return false;
+            }
+        } else if(helper::isCarChargeDevice($this->device['deviceType'])) {
+            $portStat = json_decode($this->device['ports']['port_stat'], true)[$this->orderData['charge_port'] - 1];
+            if ($portStat != 0) {
+                $this->error = "很抱歉，端口不可租，原因：" . CarPortStatus::data()[$portStat]['describe'];
+                return false;
+            }
         }
         // 设备是否和用户商户一致
         if ($this->user['company_id'] != $this->device['company_id']) {
@@ -214,10 +221,16 @@ class Order
     private function setOrderPriceInfo()
     {
         // 订单价格信息
-        $this->orderData['community_charge_price_id'] = $this->device['price']['id'];
-        $this->orderData['charge_time_unit'] = $this->device['price']['time_unit'] * $this->device['price']['time_num'];
-        $this->orderData['charge_price_unit'] = helper::bcmul($this->device['price']['price_unit'], $this->device['price']['price_num']);
-        $this->orderData['charge_price_unit'] = helper::bcmul($this->device['price']['price_unit'], $this->device['price']['price_num']);
+        if(helper::isBikeChargeDevice($this->device['deviceType'])) {
+            $this->orderData['community_charge_price_id'] = $this->device['price']['id'];
+            $this->orderData['charge_time_unit'] = $this->device['price']['time_unit'] * $this->device['price']['time_num'];
+            $this->orderData['charge_price_unit'] = helper::bcmul($this->device['price']['price_unit'], $this->device['price']['price_num']);
+        } else if(helper::isCarChargeDevice($this->device['deviceType'])) {
+            $this->orderData['community_car_charge_price_id'] = $this->device['price']['id'];
+            $this->orderData['charge_price_list'] = $this->device['price']['price_list'];
+        }
+        $this->orderData['charge_device_type'] = $this->device['deviceType'];
+        // 会员折扣信息
         if($this->grade != null) {
             $this->orderData['discount'] = $this->grade['discount'] / 10;
         } else {
@@ -231,7 +244,11 @@ class Order
     private function setOrderPayPrice()
     {
         // 订单电力
-        $this->orderData['original_power_num'] = Common::powerNumCalc($this->orderData['charge_times'], $this->orderData['charge_time_unit'], $this->orderData['charge_price_unit']);
+        if(helper::isBikeChargeDevice($this->orderData['charge_device_type'])) {
+            $this->orderData['original_power_num'] = Common::powerNumCalc($this->orderData['charge_times'], $this->orderData['charge_time_unit'], $this->orderData['charge_price_unit']);
+        } else {
+            $this->orderData['original_power_num'] = Common::carPowerNumCalc($this->orderData['charge_powers'], json_decode($this->orderData['charge_price_list'], true));
+        }
         $this->orderData['power_num'] = round($this->orderData['original_power_num'] * $this->orderData['discount'], 2);
         // 用户需要购买电力，如果0，则无需购买
         $this->orderData['buy_power_num'] = helper::bccomp($this->orderData['power_num'], $this->user['powers']) <= 0  ? 0 : helper::bcsub($this->orderData['power_num'], $this->user['powers']);

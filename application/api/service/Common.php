@@ -29,6 +29,19 @@ class Common
         // 订单费用
 //        $payPrice = helper::bcmul($chargeTimeNum, $chargePriceUnit);
 //        return ceil($payPrice / 0.1);
-        return helper::bcmul($chargeTimeNum, $chargePriceUnit);;
+        return helper::bcmul($chargeTimeNum, $chargePriceUnit);
+    }
+
+    /**
+     * car power number calculator
+     * @param $chargePower
+     * @param $chargePriceList
+     * @return false|float
+     */
+    public static function carPowerNumCalc($chargePower, $chargePriceList)
+    {
+        $price = max(array_column($chargePriceList, 'power_price')) + max(array_column($chargePriceList, 'service_price'));
+        // 订单费用
+        return helper::bcmul($chargePower, $price);
     }
 }

@@ -4,6 +4,7 @@ namespace app\api\model;
 
 use app\api\model\task\TasksLog as TasksLogModel;
 use app\common\enum\TaskType;
+use app\common\library\helper;
 use app\common\model\CommunityChargeDevice as CommunityChargeDeviceModel;
 use app\api\model\Community as CommunityModel;
 use app\api\model\ChargeDeviceType as ChargeDeviceTypeModel;
@@ -63,7 +64,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             return null;
         }
         $detail['deviceType'] = $deviceType['type'];
-        if(substr($deviceType['type'], 3) === "001") {
+        if(helper::isBikeChargeDevice($detail['deviceType'])) {
             $detail['price'] = (new CommunityChargePriceModel)->getDetail($community['community_charge_price_id']);
             if(empty($detail['price'])) {
                 $this->error = "小区电单车桩充电价格未设置";
@@ -76,7 +77,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             }
             $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
             $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
-        } else if(substr($deviceType['type'], 3) === "002") {
+        } else if(helper::isCarChargeDevice($detail['deviceType'])) {
             $detail['price'] = (new CommunityCarChargePriceModel)->getDetail($community['community_car_charge_price_id']);
             if(empty($detail['price'])) {
                 $this->error = "小区汽车桩充电价格未设置";

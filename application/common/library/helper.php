@@ -144,4 +144,24 @@ class helper
         return json_decode($json, true);
     }
 
+    public static function isCarChargeDevice($type)
+    {
+        if(substr($type, 3) == "002") return true;
+    }
+
+    public static function isBikeChargeDevice($type)
+    {
+        if(substr($type, 3) == "001") return true;
+    }
+
+    public static function isZHCChargeDevice($type)
+    {
+        if(substr($type, 0, 3) == "001") return true;
+    }
+
+    public static function isLccChargeDevice($type)
+    {
+        if(substr($type, 0, 3) == "002") return true;
+    }
+
 }
