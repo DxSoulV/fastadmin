@@ -45,6 +45,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'price.time_num', title: __('Price.time_num'), operate: false},
                         {field: 'price.price_unit', title: __('Price.price_unit'), operate: false},
                         {field: 'price.price_num', title: __('Price.price_num'), operate: false},
+                        {field: 'carprice.name', title: __('Carprice.name'), operate: 'LIKE'},
+                        {field: 'carprice.price_list', title: __('Carprice.price_list'), operate: false},
                         {field: 'company.shortname', title: __('Company.shortname'), operate: 'LIKE'},
                         {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},

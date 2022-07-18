@@ -16,9 +16,11 @@ return [
     'Createtime'        => '创建时间',
     'Updatetime'        => '更新时间',
     'Company.shortname' => '企业简称',
-    'Price.name'        => '计费名称',
+    'Price.name'        => '电单车计价名称',
     'Price.time_unit'   => '计时单位(分钟)',
     'Price.time_num'    => '计时数量',
     'Price.price_unit'  => '计价单位(元)',
-    'Price.price_num'   => '计价数量'
+    'Price.price_num'   => '计价数量',
+    'Carprice.name'     => '汽车计价名称',
+    'Carprice.price_list' => '汽车计价列表',
 ];
