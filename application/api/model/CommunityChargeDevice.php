@@ -75,8 +75,8 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
             $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
         } else if(substr($deviceType['type'], 3) === "002") {
-            $detail['carprice'] = (new CommunityCarChargePriceModel)->getDetail($community['community_car_charge_price_id']);
-            if(empty($detail['carprice'])) {
+            $detail['price'] = (new CommunityCarChargePriceModel)->getDetail($community['community_car_charge_price_id']);
+            if(empty($detail['price'])) {
                 $this->error = "充电价格未设置";
                 return null;
             }
