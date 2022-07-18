@@ -110,7 +110,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
             Controller.api.bindevent();
             // 时间发生变化
             $(document).on("dp.change", "#add-form .datetimepicker", function () {
-                console.log(".datetimepicker event handler start");
                 var obj = $(this);
                 if(obj.attr("id") == "end") {
                     Controller.api.timeChange(obj.val(), obj);
@@ -119,14 +118,12 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 obj.parent().find("#power_price").trigger("change");
             });
             $(document).on("click", '.btn-remove', function() {
-                console.log(".btn-remove event handler start");
                 // 时间设置
                 Controller.api.timeAdd();
                 // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
                 $("#add-form .form-inline").last().find("#power_price").trigger("change");
             });
             $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
-                console.log(".btn-append event handler start");
                 //通用的表单组件事件绑定和组件渲染
                 Form.events.datetimepicker(obj);
                 // 时间设置
@@ -135,9 +132,26 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
         edit: function () {
             Controller.api.bindevent();
-            $(document).on("fa.event.appendfieldlist", '.btn-append', function(){
-                // 通用的表单组件事件绑定和组件渲染
-                Form.events.datetimepicker($("form"));
+            // 时间发生变化
+            $(document).on("dp.change", "#edit-form .datetimepicker", function () {
+                var obj = $(this);
+                if(obj.attr("id") == "end") {
+                    Controller.api.timeChange(obj.val(), obj);
+                }
+                // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
+                obj.parent().find("#power_price").trigger("change");
+            });
+            $(document).on("click", '.btn-remove', function() {
+                // 时间设置
+                Controller.api.timeAdd();
+                // 因为日期选择框不会触发change事件，导致无法刷新textarea，所以加上判断
+                $("#edit-form .form-inline").last().find("#power_price").trigger("change");
+            });
+            $(document).on("fa.event.appendfieldlist", '.btn-append', function(e, obj) {
+                //通用的表单组件事件绑定和组件渲染
+                Form.events.datetimepicker(obj);
+                // 时间设置
+                Controller.api.timeAdd();
             });
         },
         api: {
@@ -145,19 +159,31 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 Form.api.bindevent($("form[role=form]"));
             },
             timeAdd: function () {
-                $("#add-form").find(".form-inline").each(function(i) {
-                    // 删除第一行的remove button
-                    if(i == 0) {
-                        $(this).find("#rmv_btn").remove();
-                    }
-                    Controller.api.timeProcess($(this).find("#end"));
-                })
+                // add page
+                if($("#add-form").length == 1) {
+                    $("#add-form").find(".form-inline").each(function(i) {
+                        // 删除第一行的remove button
+                        if(i == 0) {
+                            $(this).find("#rmv_btn").remove();
+                        }
+                        Controller.api.timeProcess($(this).find("#end"));
+                    })
+                }
+                // edit page
+                if($("#edit-form").length == 1) {
+                    $("#edit-form").find(".form-inline").each(function(i) {
+                        // 删除第一行的remove button
+                        if(i == 0) {
+                            $(this).find("#rmv_btn").remove();
+                        }
+                        Controller.api.timeProcess($(this).find("#end"));
+                    })
+                }
             },
             timeProcess: function(objInfo) {
                 Controller.api.timeChange(objInfo.attr("data-value"), objInfo);
             },
             timeChange: function (value, obj) {
-                console.log(value, obj)
                 if (value != null && value != "" && value != "23:59" && value != undefined) {
                     var setTimeSlotEndInd = true;
                     var msg = "";
@@ -181,7 +207,6 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                             }
                         }
                     }
-                    console.log(setTimeSlotEndInd);
                     if(setTimeSlotEndInd) {
                         obj.val(value);
                         obj.attr("data-value", value);
@@ -196,8 +221,16 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     obj.removeAttr("readonly");
                     obj.val("");
                 }
-                $("#add-form .form-inline").last().find("#end").val("23:59");
-                $("#add-form .form-inline").last().find("#end").attr("readonly", "readonly");
+                // add page
+                if($("#edit-form").length == 1) {
+                    $("#add-form .form-inline").last().find("#end").val("23:59");
+                    $("#add-form .form-inline").last().find("#end").attr("readonly", "readonly");
+                }
+                // edit page
+                if($("#edit-form").length == 1) {
+                    $("#edit-form .form-inline").last().find("#end").val("23:59");
+                    $("#edit-form .form-inline").last().find("#end").attr("readonly", "readonly");
+                }
             },
             validate: function(dt1, dt2) {
                 var jdt1 = Date.parse('20 Aug 2000 ' + dt1);
