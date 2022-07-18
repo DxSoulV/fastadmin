@@ -24,6 +24,8 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                 sortName: 'id',
                 search: false,
                 commonSearch: false,
+                fixedColumns: true,
+                fixedRightNumber: 1,
                 columns: [
                     [
                         // {checkbox: true},
