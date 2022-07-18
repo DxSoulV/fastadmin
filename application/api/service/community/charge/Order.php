@@ -359,6 +359,7 @@ class Order
             'users_id' => $this->user['id'],
             'order_no' => $this->model->orderNo(),
             'serial_no' => $order['serial_no'],
+            'charge_device_type' => $order['charge_device_type'],
             'charge_port' => $order['charge_port'],
             'original_power_num' => $order['original_power_num'],
             'discount' => $order['discount'],
