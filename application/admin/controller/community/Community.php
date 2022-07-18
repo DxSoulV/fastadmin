@@ -50,13 +50,13 @@ class Community extends Backend
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
             if($this->company_id==0) {
                 $list = $this->model
-                    ->with(['company', 'price'])
+                    ->with(['company', 'price', 'carprice'])
                     ->where($where)
                     ->order($sort, $order)
                     ->paginate($limit);
             } else {
                 $list = $this->model
-                    ->with(['company', 'price'])
+                    ->with(['company', 'price', 'carprice'])
                     ->where("community.company_id", "eq", $this->company_id)
                     ->where($where)
                     ->order($sort, $order)
@@ -65,6 +65,7 @@ class Community extends Backend
             foreach ($list as $row) {
                 $row->getRelation('company')->visible(['shortname']);
                 $row->getRelation('price')->visible(['name', 'time_unit', 'time_num', 'price_unit', 'price_num']);
+                $row->getRelation('carprice')->visible(['name', 'price_unit', 'price_list']);
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
             return json($result);
