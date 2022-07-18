@@ -354,7 +354,6 @@ class Order
     private function add($order)
     {
         // 订单数据
-
         $data = [
             'users_id' => $this->user['id'],
             'order_no' => $this->model->orderNo(),
