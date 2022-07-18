@@ -176,10 +176,18 @@ class Order
                 $this->error = "很抱歉，端口不可租，原因：" . PortStatus::data()[$portStat]['describe'];
                 return false;
             }
+            if($this->orderData['charge_times'] == 0) {
+                $this->error = "电单车充电桩下单选择的充电时长为0";
+                return false;
+            }
         } else if(helper::isCarChargeDevice($this->device['deviceType'])) {
             $portStat = json_decode($this->device['ports']['port_stat'], true)[$this->orderData['charge_port'] - 1];
             if ($portStat != 0) {
                 $this->error = "很抱歉，端口不可租，原因：" . CarPortStatus::data()[$portStat]['describe'];
+                return false;
+            }
+            if($this->orderData['charge_powers'] == 0) {
+                $this->error = "汽车充电桩下单选择的充电度数为0";
                 return false;
             }
         }

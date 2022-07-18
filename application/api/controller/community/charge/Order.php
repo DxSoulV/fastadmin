@@ -61,9 +61,6 @@ class Order extends Api
         if (!$this->validate->scene('communityCharge')->check($params)) {
             return $this->error($this->validate->getError());
         }
-        if ($params['charge_times']==0 && $params['charge_powers']==0) {
-            return $this->error("充电参数不正确");
-        }
         // 获取价格信息
         $deviceModel = new DeviceModel;
         $deviceDetail = $deviceModel->getDetail(['serial_no'=>$params['serial_no']]);
@@ -73,12 +70,12 @@ class Order extends Api
         }
         // 获取订单确认信息
         $orderInfo = $OrderService->onCheckout($this->user, $deviceDetail);
-        if ($this->request->isGet()) {
-            return $this->renderSuccess($orderInfo);
-        }
         // 订单结算提交
         if ($OrderService->hasError()) {
             return $this->error($OrderService->getError(), $orderInfo, $OrderService->getErrorCode());
+        }
+        if ($this->request->isGet()) {
+            return $this->renderSuccess($orderInfo);
         }
         // 创建订单
         if (!$OrderService->createOrder($orderInfo)) {
