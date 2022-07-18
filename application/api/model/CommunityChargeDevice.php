@@ -57,10 +57,11 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         }
         $community = (new CommunityModel)->getDetail($detail['community_id']);
         $deviceType = (new ChargeDeviceTypeModel())->getDetail($detail['charge_device_type_id']);
-        if(empty($detail['price'])) {
+        if(empty($deviceType)) {
             $this->error = "设备类型未设置";
             return null;
         }
+        $detail['deviceType'] = $deviceType['type'];
         if(substr($deviceType['type'], 3) === "001") {
             $detail['price'] = (new CommunityChargePriceModel)->getDetail($community['community_charge_price_id']);
             if(empty($detail['price'])) {
@@ -87,6 +88,9 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             }
 //            $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
 //            $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
+        } else {
+            $this->error = "设备类型不匹配";
+            return null;
         }
         return $detail;
     }
