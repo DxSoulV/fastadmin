@@ -87,6 +87,9 @@ class Community extends Backend
                 if(!key_exists('company_id', $params))
                     $this->error("系统管理员添加操作必须指定企业");
             }
+            if(empty($params['community_charge_price_id']) && empty($params['community_car_charge_price_id'])) {
+                $this->error("电单车桩和汽车桩充电价格至少设置一个");
+            }
             $result = $this->model->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());
@@ -110,6 +113,9 @@ class Community extends Backend
             $this->token();
             $params = $this->request->param("row/a");
             $params['geostr'] = geohash_encode($params['lat'], $params['lng'], 8);
+            if(empty($params['community_charge_price_id']) && empty($params['community_car_charge_price_id'])) {
+                $this->error("电单车桩和汽车桩充电价格至少设置一个");
+            }
             $result = $row->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());
