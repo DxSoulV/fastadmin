@@ -30,7 +30,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                         {field: 'id', title: __('Id'), operate: false},
                         {field: 'name', title: __('Name'), operate: false},
                         {field: 'price_unit', title: __('Price_unit'), operate: false},
-                        {field: 'price_lits', title: __('Price_list'), operate: false},
+                        {field: 'price_list', title: __('Price_list'), operate: false},
                         // {field: 'company_id', title: __('Company_id')},
                         {field: 'createtime', title: __('Createtime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
                         {field: 'updatetime', title: __('Updatetime'), operate: false, addclass:'datetimerange', autocomplete:false, formatter: Table.api.formatter.datetime},
