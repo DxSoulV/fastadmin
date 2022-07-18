@@ -70,7 +70,6 @@ class Order extends Api
         }
         // 获取订单确认信息
         $orderInfo = $OrderService->onCheckout($this->user, $deviceDetail);
-        // 订单结算提交
         if ($OrderService->hasError()) {
             return $this->error($OrderService->getError(), $orderInfo, $OrderService->getErrorCode());
         }

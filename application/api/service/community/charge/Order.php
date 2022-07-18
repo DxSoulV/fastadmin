@@ -354,14 +354,14 @@ class Order
     private function add($order)
     {
         // 订单数据
+
         $data = [
             'users_id' => $this->user['id'],
             'order_no' => $this->model->orderNo(),
             'serial_no' => $order['serial_no'],
             'charge_port' => $order['charge_port'],
-            'charge_time_unit' => $order['charge_time_unit'],
-            'charge_price_unit' => $order['charge_price_unit'],
-            'charge_times' => $order['charge_times'],
+            'original_power_num' => $order['original_power_num'],
+            'discount' => $order['discount'],
             'power_num' => $order['power_num'],
             'step' => OrderStatusEnum::ORDER_SUBMITTED,
             'community_charge_price_id' => $order['community_charge_price_id'],
@@ -369,6 +369,16 @@ class Order
             'community_id' => $order['community_id'],
             'company_id' => $order['company_id'],
         ];
+        if(key_exists('charge_times', $order) && $order['charge_times']>0) {
+            $data['charge_time_unit'] = $order['charge_time_unit'];
+            $data['charge_price_unit'] = $order['charge_price_unit'];
+            $data['charge_times'] = $order['charge_times'];
+            $data['community_charge_price_id'] = $order['community_charge_price_id'];
+        } else {
+            $data['charge_price_list'] = $order['charge_price_list'];
+            $data['charge_powers'] = $order['charge_powers'];
+            $data['community_car_charge_price_id'] = $order['community_car_charge_price_id'];
+        }
         // 保存订单记录
         return $this->model->save($data);
     }
