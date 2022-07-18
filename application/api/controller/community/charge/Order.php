@@ -55,10 +55,14 @@ class Order extends Api
             'serial_no' => '',
             'charge_port' => 0,
             'charge_times' => 0,
+            'charge_powers' => 0,
         ]));
         // 表单验证
         if (!$this->validate->scene('communityCharge')->check($params)) {
             return $this->error($this->validate->getError());
+        }
+        if ($params['charge_times']==0 && $params['charge_powers']==0) {
+            return $this->error("充电参数不正确");
         }
         // 获取价格信息
         $deviceModel = new DeviceModel;
