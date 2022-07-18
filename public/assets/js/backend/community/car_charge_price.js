@@ -217,7 +217,7 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                     obj.val("");
                 }
                 // add page
-                if($("#edit-form").length == 1) {
+                if($("#add-form").length == 1) {
                     $("#add-form .form-inline").last().find("#end").val("23:59");
                     $("#add-form .form-inline").last().find("#end").attr("readonly", "readonly");
                 }
