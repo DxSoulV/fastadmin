@@ -364,7 +364,6 @@ class Order
             'discount' => $order['discount'],
             'power_num' => $order['power_num'],
             'step' => OrderStatusEnum::ORDER_SUBMITTED,
-            'community_charge_price_id' => $order['community_charge_price_id'],
             'community_charge_point_id' => $order['community_charge_point_id'],
             'community_id' => $order['community_id'],
             'company_id' => $order['company_id'],
