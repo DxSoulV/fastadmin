@@ -6,8 +6,11 @@ use app\api\model\task\TasksLog as TasksLogModel;
 use app\common\enum\TaskType;
 use app\common\model\CommunityChargeDevice as CommunityChargeDeviceModel;
 use app\api\model\Community as CommunityModel;
+use app\api\model\ChargeDeviceType as ChargeDeviceTypeModel;
 use app\api\model\CommunityChargePrice as CommunityChargePriceModel;
+use app\api\model\CommunityCarChargePrice as CommunityCarChargePriceModel;
 use app\api\model\ChargeDeviceHeartbeat as ChargeDeviceHeartbeatModel;
+use app\api\model\CarChargeDeviceHeartbeat as CarChargeDeviceHeartbeatModel;
 use think\Exception;
 
 /**
@@ -53,18 +56,38 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
             return null;
         }
         $community = (new CommunityModel)->getDetail($detail['community_id']);
-        $detail['price'] = (new CommunityChargePriceModel)->getDetail($community['community_charge_price_id']);
+        $deviceType = (new ChargeDeviceTypeModel())->getDetail($detail['charge_device_type_id']);
         if(empty($detail['price'])) {
-            $this->error = "设备价格未设置";
+            $this->error = "设备类型未设置";
             return null;
         }
-        $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
-        if(empty($detail['ports'])) {
-            $this->error = "设备未上电激活";
-            return null;
+        if(substr($deviceType['type'], 3) === "001") {
+            $detail['price'] = (new CommunityChargePriceModel)->getDetail($community['community_charge_price_id']);
+            if(empty($detail['price'])) {
+                $this->error = "充电价格未设置";
+                return null;
+            }
+            $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
+            if(empty($detail['ports'])) {
+                $this->error = "设备未上电激活";
+                return null;
+            }
+            $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
+            $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
+        } else if(substr($deviceType['type'], 3) === "002") {
+            $detail['carprice'] = (new CommunityCarChargePriceModel)->getDetail($community['community_car_charge_price_id']);
+            if(empty($detail['carprice'])) {
+                $this->error = "充电价格未设置";
+                return null;
+            }
+            $detail['ports'] = (new CarChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
+            if(empty($detail['ports'])) {
+                $this->error = "设备未上电激活";
+                return null;
+            }
+//            $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
+//            $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
         }
-        $detail['ports']['port_stat'] = str_replace("02", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（用户未启动充电）
-        $detail['ports']['port_stat'] = str_replace("03", "00", $detail['ports']['port_stat']);   // 有充电器但未充电（已充满电）
         return $detail;
     }
 
