@@ -35,6 +35,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         'master_qrcode_image',
         'slave_qrcode_image',
         'community_charge_point_id',
+        'charge_device_type_id',
         'company_id',
         'deletetime',
         'createtime',
@@ -65,7 +66,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         if(substr($deviceType['type'], 3) === "001") {
             $detail['price'] = (new CommunityChargePriceModel)->getDetail($community['community_charge_price_id']);
             if(empty($detail['price'])) {
-                $this->error = "充电价格未设置";
+                $this->error = "小区电单车桩充电价格未设置";
                 return null;
             }
             $detail['ports'] = (new ChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
@@ -78,7 +79,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
         } else if(substr($deviceType['type'], 3) === "002") {
             $detail['price'] = (new CommunityCarChargePriceModel)->getDetail($community['community_car_charge_price_id']);
             if(empty($detail['price'])) {
-                $this->error = "充电价格未设置";
+                $this->error = "小区汽车桩充电价格未设置";
                 return null;
             }
             $detail['ports'] = (new CarChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
