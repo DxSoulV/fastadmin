@@ -25,8 +25,6 @@ class CarChargePrice extends Backend
 
     }
 
-
-
     /**
      * 默认生成的控制器所继承的父类中有index/add/edit/del/multi五个基础方法、destroy/restore/recyclebin三个回收站方法
      * 因此在当前控制器中可不用编写增删改查的代码,除非需要自己控制这部分逻辑
@@ -65,6 +63,45 @@ class CarChargePrice extends Backend
 
             return json($result);
         }
+        return $this->view->fetch();
+    }
+
+    /**
+     * 添加
+     */
+    public function add()
+    {
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            if($this->company_id > 0) {
+                $params['company_id'] = $this->company_id;
+            } else {
+                if(!key_exists('company_id', $params))
+                    $this->error("系统管理员添加操作必须指定企业");
+            }
+            $priceList = json_decode($params['price_list'], true);
+            foreach ($priceList as $item) {
+                if(empty($item['start'])) {
+                    $this->error("所有起始时间必须设置");
+                }
+                if(empty($item['end'])) {
+                    $this->error("所有结束时间必须设置");
+                }
+                if(empty($item['power_price'])) {
+                    $this->error("所有电费单价必须设置");
+                }
+                if(empty($item['service_price'])) {
+                    $this->error("所有服务费单价必须设置");
+                }
+            }
+            $result = $this->model->save($params);
+            if ($result === false) {
+                $this->error($this->model->getError());
+            }
+            $this->success();
+        }
+        $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }
 

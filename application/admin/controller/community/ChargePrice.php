@@ -78,23 +78,5 @@ class ChargePrice extends Backend
         }
         return $this->view->fetch();
     }
-    /**
-     * 添加
-     */
-    public function add()
-    {
-        if ($this->request->isPost()) {
-            $this->token();
-            $params = $this->request->param("row/a");
-            $params['company_id'] = $this->communityModel->getCompanyId($params['community_id']);
-            $result = $this->model->save($params);
-            if ($result === false) {
-                $this->error($this->model->getError());
-            }
-            $this->success();
-        }
-        $this->view->assign('company_id', $this->company_id);
-        return $this->view->fetch();
-    }
 
 }
