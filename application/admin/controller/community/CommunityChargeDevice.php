@@ -195,7 +195,7 @@ class CommunityChargeDevice extends Backend
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
                     $result = $this->carDeviceService->chargeSet([
-                        'serial_no' => $params['serial_no'],
+                        'serial_no' => $row['serial_no'],
                         'price' => [
                             'price_list' => $carPrice['price_list']
                         ]
