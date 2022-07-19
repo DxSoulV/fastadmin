@@ -5,7 +5,7 @@ namespace app\common\enum\charge;
 use app\common\enum\EnumBasics;
 
 /**
- * 充电桩端口状态枚举类
+ * 单车充电桩端口状态枚举类
  * Class ChargeStatus
  * @package app\common\enum\charge
  */

@@ -6,6 +6,7 @@ use app\api\model\CommunityChargePoint as CommunityChargePointModel;
 use app\api\model\CommunityTask as CommunityTaskModel;
 use app\common\controller\Api;
 use app\api\model\CommunityChargeDevice as CommunityChargeDeviceModel;
+use app\common\service\charge\CarDevice as CarDeviceService;
 
 /**
  * 小区-设备管理
@@ -95,6 +96,25 @@ class Device extends Api
             return $this->renderSuccess();
         }
         return $this->error($this->model->getError());
+    }
+
+    /**
+     * 设置设备费率
+     * @param $serial_no
+     * @return array
+     * @throws \think\exception\DbException
+     * @throws \think\Exception
+     */
+    public function chargeset($serial_no)
+    {
+        $detail = $this->model->getDetail(['serial_no'=>$serial_no]);
+        if($detail === null) $this->error($this->model->getError());
+        $deviceService = new CarDeviceService;
+        if($deviceService->chargeSet($detail)) {
+            return $this->renderSuccess();
+        } else {
+            return $this->error($deviceService->getMessage());
+        }
     }
 
 }
