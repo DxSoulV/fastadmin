@@ -188,6 +188,6 @@ class CarDevice
     private function deviceTimeTransfer($time)
     {
         $timeArray = explode(":", $time);
-        return (intval($timeArray[0]) + intval($timeArray[1]) / 60) * 10;
+        return (intval($timeArray[0]) + helper::bcdiv(intval($timeArray[1]), 60)) * 10;
     }
 }
