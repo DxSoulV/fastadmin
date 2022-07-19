@@ -147,8 +147,9 @@ class CommunityChargeDevice extends Backend
             $params = $this->request->param("row/a");
             $deviceType = $this->chargeDeviceTypeModel->getDetail($params['charge_device_type_id']);
             $community = $this->communityModel->getDetail($params['community_id']);
-            $params['charge_set_ind'] = 0;
+            $params['charge_set_ind'] = "00";
             if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+                $params['charge_set_ind'] = "10";
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
                     $return = $this->carDeviceService->chargeSet([
@@ -157,7 +158,7 @@ class CommunityChargeDevice extends Backend
                             'price_list' => $carPrice['price_list']
                         ]
                     ]);
-                    if($return) $params['charge_set_ind'] = 1;
+                    if($return) $params['charge_set_ind'] = "11";
                 }
             }
             if(empty($params['mac'])) {
@@ -191,7 +192,9 @@ class CommunityChargeDevice extends Backend
             $params = $this->request->param("row/a");
             $deviceType = $this->chargeDeviceTypeModel->getDetail($row['charge_device_type_id']);
             $community = $this->communityModel->getDetail($params['community_id']);
+            $params['charge_set_ind'] = "00";
             if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+                $params['charge_set_ind'] = "10";
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
                     $return = $this->carDeviceService->chargeSet([
@@ -200,13 +203,13 @@ class CommunityChargeDevice extends Backend
                             'price_list' => $carPrice['price_list']
                         ]
                     ]);
-                    if($return) $params['charge_set_ind'] = 1;
+                    if($return) $params['charge_set_ind'] = "11";
                 }
             }
             $result = $row->save($params);
             if ($result === false)
                 $this->error($this->model->getError());
-            $this->success($this->carDeviceService->getMessage());
+            $this->success();
         }
         $this->view->assign("row", $row);
         $this->view->assign('company_id', $this->company_id);
