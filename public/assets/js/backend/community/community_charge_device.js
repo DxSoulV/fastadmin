@@ -73,6 +73,28 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                     }
                                 },
                                 {
+                                    name: 'chargeset',
+                                    text: __('费率设置'),
+                                    title: __('费率设置'),
+                                    classname: 'btn btn-xs btn-success btn-magic btn-ajax',
+                                    icon: 'fa fa-magic',
+                                    url: 'community/community_charge_device/chargeset',
+                                    visible: function(row) {
+                                        if(row.charge_set_ind == "10") return true;
+                                        return false;
+                                    },
+                                    success: function (data, ret) {
+                                        Layer.alert(ret.msg + ",返回数据：" + JSON.stringify(data));
+                                        //如果需要阻止成功提示，则必须使用return false;
+                                        //return false;
+                                    },
+                                    error: function (data, ret) {
+                                        console.log(data, ret);
+                                        Layer.alert(ret.msg);
+                                        return false;
+                                    }
+                                },
+                                {
                                     name: 'setting',
                                     text: __('设备设置'),
                                     title: __('设备设置'),
@@ -158,6 +180,9 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
         },
         edit: function () {
             Controller.api.ccprelation();
+            Controller.api.bindevent();
+        },
+        chargeset: function () {
             Controller.api.bindevent();
         },
         setting: function () {
