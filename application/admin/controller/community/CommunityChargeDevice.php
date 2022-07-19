@@ -151,13 +151,13 @@ class CommunityChargeDevice extends Backend
             if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
-                    $result = $this->carDeviceService->chargeSet([
+                    $return = $this->carDeviceService->chargeSet([
                         'serial_no' => $params['serial_no'],
                         'price' => [
                             'price_list' => $carPrice['price_list']
                         ]
                     ]);
-                    if($result) $params['charge_set_ind'] = 1;
+                    if($return) $params['charge_set_ind'] = 1;
                 }
             }
             if(empty($params['mac'])) {
@@ -194,13 +194,13 @@ class CommunityChargeDevice extends Backend
             if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
-                    $result = $this->carDeviceService->chargeSet([
+                    $return = $this->carDeviceService->chargeSet([
                         'serial_no' => $row['serial_no'],
                         'price' => [
                             'price_list' => $carPrice['price_list']
                         ]
                     ]);
-                    if($result) $params['charge_set_ind'] = 1;
+                    if($return) $params['charge_set_ind'] = 1;
                 }
             }
             $result = $row->save($params);
