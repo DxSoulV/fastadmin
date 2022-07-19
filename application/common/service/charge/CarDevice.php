@@ -37,8 +37,8 @@ class CarDevice
         $params['devId'] = $array['serial_no'];
         $params['msgId'] = mt_rand(1, 65535);
         $params['eleLoss'] = 10;
-        $params['server'] = $array['service_price'] / 0.1;                // 服务费
-        $chargePriceList = json_decode($array['charge_price_list'], true);
+        $chargePriceList = json_decode($array['price']['price_list'], true);
+        $params['server'] = max(array_column($chargePriceList['service_price'])) / 0.1;                      // 服务费
         $rates = [];
         foreach($chargePriceList as $item) {
             $rates[] = [
