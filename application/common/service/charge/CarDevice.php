@@ -39,13 +39,13 @@ class CarDevice
         $params['msgId'] = mt_rand(1, 65535);
         $params['eleLoss'] = 10;
         $chargePriceList = json_decode($array['price']['price_list'], true);
-        $params['server'] = helper::bcmul(max(array_column($chargePriceList, 'service_price')),10);                      // 服务费
+        $params['server'] = helper::bcmul(max(array_column($chargePriceList, 'service_price')),100);                      // 服务费
         $rates = [];
         foreach($chargePriceList as $item) {
             $rates[] = [
                 'startTime' => $this->deviceTimeTransfer($item['start']),
                 'endTime' => $this->deviceTimeTransfer($item['end']),
-                'ele' => helper::bcmul($item['power_price'], 10)
+                'ele' => helper::bcmul($item['power_price'], 100)
             ];
         }
         $params['totalRate'] = count($chargePriceList);
