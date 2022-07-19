@@ -217,7 +217,7 @@ class CommunityChargeDevice extends Backend
     }
 
     /**
-     * 编辑
+     * 费率设置
      */
     public function chargeset($ids = null)
     {
