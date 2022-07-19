@@ -200,7 +200,7 @@ class CommunityChargeDevice extends Backend
                             'price_list' => $carPrice['price_list']
                         ]
                     ]);
-                    var_dump($return);
+                    var_dump($this->carDeviceService->getMessage());
                     if($return) $params['charge_set_ind'] = 1;
                 }
             }
