@@ -5,6 +5,7 @@ namespace app\api\behavior\community\charge\order;
 use app\common\enum\community\charge\OrderStatus;
 use app\common\service\Message as MessageService;
 use app\common\service\charge\Device as DeviceService;
+use app\common\service\charge\CarDevice as CarDeviceService;
 use app\common\enum\OrderType as OrderTypeEnum;
 use think\Model;
 
@@ -54,6 +55,8 @@ class PaySuccess
         // 充电订单业务
         if ($orderType == OrderTypeEnum::CHARGE) {
             $this->onChargeEvent();
+        } else if($orderType == OrderTypeEnum::CAR_CHARGE) {
+            $this->onCarChargeEvent();
         }
         return true;
     }
@@ -85,7 +88,7 @@ class PaySuccess
     }
 
     /**
-     * 充电订单业务
+     * 单车充电订单业务
      * @throws \app\common\exception\BaseException
      * @throws \think\exception\DbException
      * @throws \think\Exception
@@ -94,6 +97,29 @@ class PaySuccess
     {
         // 给设备发送充电指令
         $deviceService = new DeviceService;
+        $this->chargeProcess($deviceService);
+    }
+
+    /**
+     * 汽车充电订单业务
+     * @throws \app\common\exception\BaseException
+     * @throws \think\exception\DbException
+     * @throws \think\Exception
+     */
+    private function onCarChargeEvent()
+    {
+        // 给设备发送充电指令
+        $deviceService = new CarDeviceService;
+        $this->chargeProcess($deviceService);
+    }
+
+    /**
+     * @param $deviceService
+     * @return void
+     * @throws \think\exception\DbException
+     */
+    private function chargeProcess($deviceService)
+    {
         $messageService = new MessageService($this->order['company_id']);
         if($deviceService->charge($this->order)) {
             // 更新订单状态

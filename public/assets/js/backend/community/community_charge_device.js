@@ -84,15 +84,11 @@ define(['jquery', 'bootstrap', 'backend', 'table', 'form'], function ($, undefin
                                         return false;
                                     },
                                     success: function (data, ret) {
-                                        console.log(data);
-                                        console.log(ret);
-                                        Layer.alert(ret.msg + ",返回数据：" + JSON.stringify(data));
                                         table.bootstrapTable('refresh');
                                         //如果需要阻止成功提示，则必须使用return false;
                                         //return false;
                                     },
                                     error: function (data, ret) {
-                                        console.log(data, ret);
                                         Layer.alert(ret.msg);
                                         return false;
                                     }

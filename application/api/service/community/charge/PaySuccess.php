@@ -3,6 +3,7 @@
 namespace app\api\service\community\charge;
 
 use app\common\enum\community\charge\OrderStatus as OrderStatusEnum;
+use app\common\library\helper;
 use think\Hook;
 use app\api\service\Basics;
 use app\api\model\Users as UserModel;
@@ -66,7 +67,12 @@ class PaySuccess extends Basics
         $status = $this->updatePayStatus($payType, $payData);
         // 订单支付成功行为
         if ($status == true) {
-            Hook::listen('community_charge_order_pay_success', $this->model, $this->user, OrderTypeEnum::CHARGE);
+            if(helper::isZHCBikeChargeDevice($this->model['charge_device_type'])) {
+                Hook::listen('community_charge_order_pay_success', $this->model, $this->user, OrderTypeEnum::CHARGE);
+            } else if(helper::isZHCCarChargeDevice($this->model['charge_device_type'])) {
+                Hook::listen('community_charge_order_pay_success', $this->model, $this->user, OrderTypeEnum::CAR_CHARGE);
+            }
+
         }
         return $status;
     }

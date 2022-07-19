@@ -164,4 +164,24 @@ class helper
         if(substr($type, 0, 3) == "002") return true;
     }
 
+    public static function isZHCBikeChargeDevice($type)
+    {
+        if($type == "001001") return true;
+    }
+
+    public static function isZHCCarChargeDevice($type)
+    {
+        if($type == "001002") return true;
+    }
+
+    public static function isLccBikeChargeDevice($type)
+    {
+        if($type == "002001") return true;
+    }
+
+    public static function isLccCarChargeDevice($type)
+    {
+        if($type == "002002") return true;
+    }
+
 }

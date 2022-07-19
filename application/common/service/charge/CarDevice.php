@@ -80,26 +80,24 @@ class CarDevice
      * @throws \think\exception\DbException
      * @throws \Exception
      */
-    public function charge($order): bool
+    public function charge($array): bool
     {
-        $params['command'] = "charge.start";
-        $params['serial_no'] = $order['serial_no'];
-        $params['message_id'] = 96;
-        $params['order_no'] = $order['order_no'].$order['order_no'];
-        $params['port_num'] = $order['charge_port'];        // 设备端口是从1开始计算
-        $params['charge_times'] = $order['charge_times'];
+        $params['msgType'] = 82;
+        $params['devId'] = $array['serial_no'];
+        $params['msgId'] = mt_rand(1, 65535);
+        $params['port'] = $array['charge_port'];        // 设备端口是从1开始计算
+        $params['mode'] = 0;                            // 充电模式：0=充满自停；1=手动定时；2=手动定量；3=手动定钱
+        $params['voiceMode'] = 0;
+        $params['remain'] = 50;
+        $params['energy'] = $array['charge_powers'];
+        $params['time'] = 0;
+        $params['money'] = 0;
+        $params['resTime'] = 0;
+        $params['orders'] = $array['order_no'];
         try {
             $return = $this->socketClient->boxcall($params);
             if($return['code'] == 1) {
-                if(in_array($return['data']['result'], ["00", "02"])) {
-                    $this->message = "设备已开启充电";
-                } else if($return['data']['result'] == "01") {
-                    $this->message = "请将充电插头插入充电桩端口 [" . $order['charge_port'] . "] 后重新点击开始充电";
-                    return false;
-                } else {
-                    $this->message = "充电失败，错误原因：" . ChargeStatus::data()[$return['data']['result']]['describe'];
-                    return false;
-                }
+                $this->message = "设备已开启充电";
             } else {
                 $this->message = "充电异常，错误消息：" . $return['msg'];
                 return false;
