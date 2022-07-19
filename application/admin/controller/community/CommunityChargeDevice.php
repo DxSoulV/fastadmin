@@ -203,7 +203,7 @@ class CommunityChargeDevice extends Backend
                     if($result) $params['charge_set_ind'] = 1;
                 }
             }
-            $result = $this->model->save($params);
+            $result = $row->save($params);
             if ($result === false)
                 $this->error($this->model->getError());
             $this->success();
