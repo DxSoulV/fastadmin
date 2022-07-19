@@ -50,14 +50,18 @@ class CarDevice
         }
         $params['totalRate'] = count($chargePriceList);
         $params['rates'] = $rates;
-        if($sendOnly) $params['send_only'] = true;
         try {
-            $return = $this->socketClient->boxcall($params);
-            if($return['code'] == 1) {
-                $this->message = "设置费率成功";
+            if($sendOnly) {
+                $params['send_only'] = true;
+                $this->socketClient->boxcall($params);
             } else {
-                $this->message = "设置费率，错误消息：" . $return['msg'];
-                return false;
+                $return = $this->socketClient->boxcall($params);
+                if($return['code'] == 1) {
+                    $this->message = "设置费率成功";
+                } else {
+                    $this->message = "设置费率，错误消息：" . $return['msg'];
+                    return false;
+                }
             }
         } catch (Exception $e) {
             $this->message = "设置费率，异常信息：" . $e->getMessage();
