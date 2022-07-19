@@ -27,14 +27,12 @@ class ChargeDeviceType extends Model
     protected $append = [
 
     ];
-    
 
-    
-
-
-
-
-
-
+    public function getDetail($id)
+    {
+        $data = $this->where('id', 'eq', $id)->select();
+        if(empty($data)) return null;
+        return $data[0];
+    }
 
 }

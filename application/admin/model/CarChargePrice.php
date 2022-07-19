@@ -27,18 +27,16 @@ class CarChargePrice extends Model
     protected $append = [
 
     ];
-    
-
-    
-
-
-
-
-
-
 
     public function company()
     {
         return $this->belongsTo('Company', 'company_id', 'id', [], 'LEFT')->setEagerlyType(0);
+    }
+
+    public function getDetail($id)
+    {
+        $data = $this->where('id', 'eq', $id)->select();
+        if(empty($data)) return null;
+        return $data[0];
     }
 }

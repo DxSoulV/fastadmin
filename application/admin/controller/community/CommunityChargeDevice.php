@@ -2,8 +2,11 @@
 
 namespace app\admin\controller\community;
 
+use app\admin\model\ChargeDeviceType;
 use app\common\controller\Backend;
+use app\common\library\helper;
 use app\common\service\charge\Device as DeviceService;
+use app\common\service\charge\CarDevice as CarDeviceService;
 use app\common\service\qrcode\ChargeDevice;
 use think\Exception;
 use think\Session;
@@ -31,6 +34,16 @@ class CommunityChargeDevice extends Backend
     protected $communityModel = null;
 
     /**
+     * @var \app\admin\model\CarChargePrice
+     */
+    protected $carChargePriceModel = null;
+
+    /**
+     * @var \app\admin\model\ChargeDeviceType
+     */
+    protected $chargeDeviceTypeModel = null;
+
+    /**
      * @var \app\admin\model\CommunityAuthority
      */
     protected $communityAuthorityModel = null;
@@ -39,13 +52,20 @@ class CommunityChargeDevice extends Backend
      * @var \app\common\service\charge\Device
      */
     protected $deviceService = null;
+    /**
+     * @var \app\common\service\charge\CarDevice
+     */
+    protected $carDeviceService = null;
 
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CommunityChargeDevice;
         $this->communityModel = new \app\admin\model\Community;
+        $this->carChargePriceModel = new \app\admin\model\CarChargePrice;
+        $this->chargeDeviceTypeModel = new ChargeDeviceType;
         $this->deviceService = new DeviceService;
+        $this->carDeviceService = new CarDeviceService;
         $this->view->assign("deviceModeList", $this->model->getDeviceModeList());
         $this->view->assign("setTypeList", $this->model->getSetTypeList());
         $this->view->assign("envList", $this->model->getEnvList());
@@ -125,6 +145,21 @@ class CommunityChargeDevice extends Backend
         if ($this->request->isPost()) {
             $this->token();
             $params = $this->request->param("row/a");
+            $deviceType = $this->chargeDeviceTypeModel->getDetail($params['charge_device_type_id']);
+            $community = $this->communityModel->getDetail($params['community_id']);
+            $params['charge_set_ind'] = 0;
+            if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+                $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
+                if(!empty($carPrice)) {
+                    $result = $this->carDeviceService->chargeSet([
+                        'serial_no' => $params['serial_no'],
+                        'price' => [
+                            'price_list' => $carPrice['price_list']
+                        ]
+                    ]);
+                    if($result) $params['charge_set_ind'] = 1;
+                }
+            }
             if(empty($params['mac'])) {
                 $params['mac'] = $params['serial_no'];
             }
@@ -132,7 +167,7 @@ class CommunityChargeDevice extends Backend
             if($params['device_mode'] == 20) {
                 $params['slave_qrcode_str'] = $params['serial_no'];
             }
-            $params['company_id'] = $this->communityModel->getCompanyId($params['community_id']);
+            $params['company_id'] = $community['company_id'];
             $result = $this->model->save($params);
             if ($result === false)
                 $this->error($this->model->getError());
@@ -142,6 +177,45 @@ class CommunityChargeDevice extends Backend
         return $this->view->fetch();
     }
 
+    /**
+     * 编辑
+     */
+    public function edit($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $deviceType = $this->chargeDeviceTypeModel->getDetail($row['charge_device_type_id']);
+            $community = $this->communityModel->getDetail($params['community_id']);
+            if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+                $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
+                if(!empty($carPrice)) {
+                    $result = $this->carDeviceService->chargeSet([
+                        'serial_no' => $params['serial_no'],
+                        'price' => [
+                            'price_list' => $carPrice['price_list']
+                        ]
+                    ]);
+                    if($result) $params['charge_set_ind'] = 1;
+                }
+            }
+            $result = $this->model->save($params);
+            if ($result === false)
+                $this->error($this->model->getError());
+            $this->success();
+        }
+        $this->view->assign("row", $row);
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+    /**
+     * 生成二维码
+     */
     public function qrcode($ids = null)
     {
         $row = $this->model->get(['id' => $ids]);
