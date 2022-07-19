@@ -6,6 +6,7 @@ use app\api\model\CommunityChargePoint as CommunityChargePointModel;
 use app\api\model\CommunityTask as CommunityTaskModel;
 use app\common\controller\Api;
 use app\api\model\CommunityChargeDevice as CommunityChargeDeviceModel;
+use app\common\model\BaseModel;
 use app\common\service\charge\CarDevice as CarDeviceService;
 
 /**
@@ -29,6 +30,8 @@ class Device extends Api
     public function _initialize()
     {
         parent::_initialize();
+        // 设置company id, 避免BaseModel无法获取company id报错
+        BaseModel::$company_id = $wxConfig['company_id'];
         $this->model = new CommunityChargeDeviceModel;
         $this->user = $this->getUser();
     }
