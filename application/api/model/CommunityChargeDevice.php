@@ -50,7 +50,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
      * @throws \think\exception\DbException
      * @throws Exception
      */
-    public function getDetail($where)
+    public function getDetail($where, $withoutPort = false)
     {
         $detail = self::detail($where);
         if(empty($detail)) {
@@ -83,6 +83,7 @@ class CommunityChargeDevice extends CommunityChargeDeviceModel
                 $this->error = "小区汽车桩充电价格未设置";
                 return null;
             }
+            if($withoutPort) return $detail;        // 用于汽车桩设置费率，不判断port信息
             $detail['ports'] = (new CarChargeDeviceHeartbeatModel)->getDetail($detail['serial_no']);
             if(empty($detail['ports'])) {
                 $this->error = "设备未上电激活";
