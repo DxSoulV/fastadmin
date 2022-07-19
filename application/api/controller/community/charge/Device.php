@@ -30,8 +30,6 @@ class Device extends Api
     public function _initialize()
     {
         parent::_initialize();
-        // 设置company id, 避免BaseModel无法获取company id报错
-        BaseModel::$company_id = $wxConfig['company_id'];
         $this->model = new CommunityChargeDeviceModel;
         $this->user = $this->getUser();
     }
