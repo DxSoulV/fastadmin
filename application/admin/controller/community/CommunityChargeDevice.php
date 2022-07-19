@@ -217,6 +217,45 @@ class CommunityChargeDevice extends Backend
     }
 
     /**
+     * 编辑
+     */
+    public function chargeset($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        try {
+            $deviceType = $this->chargeDeviceTypeModel->getDetail($row['charge_device_type_id']);
+            $community = $this->communityModel->getDetail($row['community_id']);
+            $save['charge_set_ind'] = "00";
+            if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+                $save['charge_set_ind'] = "10";
+                $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
+                if(!empty($carPrice)) {
+                    $return = $this->carDeviceService->chargeSet([
+                        'serial_no' => $row['serial_no'],
+                        'price' => [
+                            'price_list' => $carPrice['price_list']
+                        ]
+                    ]);
+                    if($return) {
+                        $save['charge_set_ind'] = "11";
+                        $result = $row->save($save);
+                        if ($result === false)
+                            $this->error($this->model->getError());
+                    } else {
+                        $this->error($this->carDeviceService->getMessage());
+                    }
+                }
+            }
+            $this->success();
+        } catch (Exception $e) {
+            $this->error($e->getMessage());
+        }
+    }
+
+    /**
      * 生成二维码
      */
     public function qrcode($ids = null)
