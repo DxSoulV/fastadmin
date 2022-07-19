@@ -99,23 +99,4 @@ class Device extends Api
         return $this->error($this->model->getError());
     }
 
-    /**
-     * 设置设备费率
-     * @param $serial_no
-     * @return array
-     * @throws \think\exception\DbException
-     * @throws \think\Exception
-     */
-    public function chargeset($serial_no)
-    {
-        $detail = $this->model->getDetail(['serial_no'=>$serial_no]);
-        if($detail === null) $this->error($this->model->getError());
-        $deviceService = new CarDeviceService;
-        if($deviceService->chargeSet($detail)) {
-            return $this->renderSuccess();
-        } else {
-            return $this->error($deviceService->getMessage());
-        }
-    }
-
 }

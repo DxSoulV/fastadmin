@@ -42,7 +42,7 @@ class Car extends Api
         $detail = $this->model->getDetail(['serial_no'=>$serial_no], true);
         if($detail === null) $this->error($this->model->getError());
         $deviceService = new CarDeviceService;
-        if($deviceService->chargeSet($detail)) {
+        if($deviceService->chargeSet($detail, true)) {
             return $this->renderSuccess();
         } else {
             return $this->error($deviceService->getMessage());

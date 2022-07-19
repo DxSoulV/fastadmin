@@ -32,7 +32,7 @@ class CarDevice
         $this->socketClient->config($this->addressArray);
     }
 
-    public function chargeSet($array): bool
+    public function chargeSet($array, $sendOnly = false): bool
     {
         $params['msgType'] = 84;
         $params['devId'] = $array['serial_no'];
@@ -50,6 +50,7 @@ class CarDevice
         }
         $params['totalRate'] = count($chargePriceList);
         $params['rates'] = $rates;
+        if($sendOnly) $params['send_only'] = true;
         try {
             $return = $this->socketClient->boxcall($params);
             if($return['code'] == 1) {
