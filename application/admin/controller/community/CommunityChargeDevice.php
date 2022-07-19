@@ -200,14 +200,13 @@ class CommunityChargeDevice extends Backend
                             'price_list' => $carPrice['price_list']
                         ]
                     ]);
-                    var_dump($this->carDeviceService->getMessage());
                     if($return) $params['charge_set_ind'] = 1;
                 }
             }
             $result = $row->save($params);
             if ($result === false)
                 $this->error($this->model->getError());
-            $this->success();
+            $this->success($this->carDeviceService->getMessage());
         }
         $this->view->assign("row", $row);
         $this->view->assign('company_id', $this->company_id);
