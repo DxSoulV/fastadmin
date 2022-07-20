@@ -216,6 +216,11 @@ class CommunityChargeOrder extends OrderModel
                 $settlePowerNum = Common::carPowerNumCalc($charge_energy, $this['charge_price_list']);
                 $settlePowerNum = round($settlePowerNum * $this['discount'], 2);
             }
+            $deviceCost = bcadd($ele_cost, $service_cost, 2);
+            if(bccomp($settlePowerNum, $deviceCost, 2) == 1)
+            {
+                $settlePowerNum = $deviceCost;
+            }
             // 更新订单状态
             $status = $this->save([
                 'step' => OrderStatus::ORDER_SETTLED,
