@@ -127,7 +127,7 @@ class Community extends Backend
             $deviceTemp = true;
             if(!empty($params['community_car_charge_price_id']) && $params['community_car_charge_price_id']!=$row['community_car_charge_price_id']) {
                 $this->model->startTrans();
-                $deviceTemp = $this->deviceModel->join("fa_charge_device_type")->where("type", "eq", "001002")->save(['charge_set_ind'=>"10"]);
+                $deviceTemp = $this->deviceModel->with("type")->where("type", "eq", "001002")->save(['charge_set_ind'=>"10"]);
                 $transactionInd = true;
             }
             $result = $row->save($params);
