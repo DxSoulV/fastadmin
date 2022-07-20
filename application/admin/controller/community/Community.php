@@ -2,6 +2,7 @@
 
 namespace app\admin\controller\community;
 
+use app\admin\model\ChargeDeviceType;
 use app\common\controller\Backend;
 
 /**
@@ -22,6 +23,13 @@ class Community extends Backend
      * @var \app\admin\model\CommunityChargeDevice
      */
     protected $deviceModel = null;
+
+    /**
+     * Community模型对象
+     * @var ChargeDeviceType
+     */
+    protected $deviceType = null;
+
     //无需要权限判断的方法
     protected $noNeedRight = ['searchList'];
 
@@ -30,6 +38,7 @@ class Community extends Backend
         parent::_initialize();
         $this->model = new \app\admin\model\Community;
         $this->deviceModel = new \app\admin\model\CommunityChargeDevice;
+        $this->deviceType = new ChargeDeviceType;
     }
 
     /**
@@ -127,11 +136,15 @@ class Community extends Backend
             $deviceTemp = true;
             if(!empty($params['community_car_charge_price_id']) && $params['community_car_charge_price_id']!=$row['community_car_charge_price_id']) {
                 $this->model->startTrans();
-                $deviceTemp = $this->deviceModel->with("type")->where("type", "eq", "001002")->save(['charge_set_ind'=>"10"]);
+                $deviceType = $this->deviceType
+                    ->where("company_id", "eq", $row['company_id'])
+                    ->where("type", "eq", "001002")
+                    ->select();
+                $deviceTemp = $this->deviceModel->where("charge_device_type_id", "IN", array_column($deviceType, 'id'))->save(['charge_set_ind'=>"10"]);
                 $transactionInd = true;
             }
             $result = $row->save($params);
-            if ($result===false || $deviceTemp===false) {
+            if ($result===false || $deviceTemp===false) {;
                 if($transactionInd) $this->model->rollback();
                 $this->error($this->model->getError());
             }

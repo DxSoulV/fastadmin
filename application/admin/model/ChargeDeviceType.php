@@ -7,10 +7,7 @@ use traits\model\SoftDelete;
 
 class ChargeDeviceType extends Model
 {
-
     use SoftDelete;
-
-    
 
     // 表名
     protected $name = 'charge_device_type';
