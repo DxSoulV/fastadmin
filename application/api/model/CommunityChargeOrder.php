@@ -194,6 +194,43 @@ class CommunityChargeOrder extends OrderModel
     }
 
     /**
+     * @param Users $user
+     * @param $charge_energy
+     * @param $ele_cost
+     * @param $service_cost
+     * @return false|mixed
+     */
+    public function carsettle($user, $charge_energy, $ele_cost, $service_cost)
+    {
+        // 验证订单是否合法
+        // 条件1: 订单必须充电中
+        // 条件2: 订单必须未收货
+        if ($this['step'] != OrderStatus::ORDER_CHARGING) {
+            $this->error = '该订单不合法';
+            return false;
+        }
+        return $this->transaction(function () use ($user, $charge_energy, $ele_cost, $service_cost) {
+            // 计算结算信息
+            $settlePowerNum = $this['power_num'];
+            if($this['charge_powers'] > $charge_energy) {
+                $settlePowerNum = Common::carPowerNumCalc($charge_energy, $this['charge_price_list']);
+                $settlePowerNum = round($settlePowerNum * $this['discount'], 2);
+            }
+            // 更新订单状态
+            $status = $this->save([
+                'step' => OrderStatus::ORDER_SETTLED,
+                'settle_charge_powers' => $charge_energy,
+                'settle_power_num' => $settlePowerNum,
+                'settle_time' => time(),
+            ]);
+            // 执行订单完成后的操作 - 分润
+            $OrderCompleteService = new OrderCompleteService(OrderTypeEnum::CHARGE);
+            $OrderCompleteService->complete([$this], $user);
+            return $status;
+        });
+    }
+
+    /**
      * 取消订单
      * @param UserModel $user
      * @return bool|mixed

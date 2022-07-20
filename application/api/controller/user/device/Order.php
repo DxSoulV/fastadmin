@@ -41,4 +41,24 @@ class Order extends Api
         return $this->error($model->getError());
     }
 
+    /**
+     * @param $order_no
+     * @param $serial_no
+     * @param $charge_energy
+     * @param $ele_cost
+     * @param $service_cost
+     * @return array|void
+     * @throws \app\common\exception\BaseException
+     * @throws \think\Exception
+     * @throws \think\exception\DbException
+     */
+    public function carsettle($order_no, $serial_no, $charge_energy, $ele_cost, $service_cost)
+    {
+        $model = OrderModel::getOrderDetailByOrderNo($order_no, $serial_no);
+        if ($model->carsettle(Users::detail($model['users_id']), $charge_energy, $ele_cost, $service_cost)) {
+            return $this->renderSuccess();
+        }
+        return $this->error($model->getError());
+    }
+
 }
