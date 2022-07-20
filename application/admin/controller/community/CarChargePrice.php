@@ -95,6 +95,7 @@ class CarChargePrice extends Backend
                     $this->error("所有服务费单价必须设置");
                 }
             }
+            var_dump($params);
             $result = $this->model->save($params);
             if ($result === false) {
                 $this->error($this->model->getError());
