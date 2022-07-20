@@ -16,6 +16,12 @@ class Community extends Backend
      * @var \app\admin\model\Community
      */
     protected $model = null;
+
+    /**
+     * Community模型对象
+     * @var \app\admin\model\CommunityChargeDevice
+     */
+    protected $deviceModel = null;
     //无需要权限判断的方法
     protected $noNeedRight = ['searchList'];
 
@@ -23,7 +29,7 @@ class Community extends Backend
     {
         parent::_initialize();
         $this->model = new \app\admin\model\Community;
-
+        $this->deviceModel = new \app\admin\model\CommunityChargeDevice;
     }
 
     /**
@@ -117,10 +123,19 @@ class Community extends Backend
             if(empty($params['community_charge_price_id']) && empty($params['community_car_charge_price_id'])) {
                 $this->error("电单车桩和汽车桩充电价格至少设置一个");
             }
+            $transactionInd = false;
+            $deviceTemp = true;
+            if(!empty($params['community_car_charge_price_id']) && $params['community_car_charge_price_id']!=$row['community_car_charge_price_id']) {
+                $this->model->startTrans();
+                $deviceTemp = $this->deviceModel->join("fa_charge_device_type")->where("type", "eq", "001002")->save(['charge_set_ind'=>"10"]);
+                $transactionInd = true;
+            }
             $result = $row->save($params);
-            if ($result === false) {
+            if ($result===false || $deviceTemp===false) {
+                if($transactionInd) $this->model->rollback();
                 $this->error($this->model->getError());
             }
+            if($transactionInd) $this->model->commit();
             $this->success();
         }
         $this->view->assign("row", $row);
