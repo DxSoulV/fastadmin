@@ -139,7 +139,7 @@ class Community extends Backend
                 $deviceType = $this->deviceType
                     ->where("type", "eq", "001002")
                     ->select();
-                $deviceTemp = $this->deviceModel->where("charge_device_type_id", "IN", array_column($deviceType, 'id'))->save(['charge_set_ind'=>"10"]);
+                $deviceTemp = $this->deviceModel->save(['charge_set_ind'=>"10"], ["charge_device_type_id" => ["IN", array_column($deviceType, 'id')]]);
                 $transactionInd = true;
             }
             $result = $row->save($params);
