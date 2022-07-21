@@ -136,15 +136,17 @@ class Community extends Backend
             $deviceTemp = true;
             if(!empty($params['community_car_charge_price_id']) && $params['community_car_charge_price_id']!=$row['community_car_charge_price_id']) {
                 $this->model->startTrans();
-                $deviceType = $this->deviceType
+                $deviceTypeList = $this->deviceType
                     ->where("type", "eq", "001002")
                     ->select();
-                $where = [
-                    "company_id" => ["EQ", $row['company_id']],
-                    "charge_device_type_id" => ["IN", array_column($deviceType, 'id')]
-                ];
-                $deviceTemp = $this->deviceModel->save(['charge_set_ind'=>"10"], $where);
-                $transactionInd = true;
+                if(!empty($deviceTypeList)) {
+                    $where = [
+                        "company_id" => ["EQ", $row['company_id']],
+                        "charge_device_type_id" => ["IN", array_column($deviceTypeList, 'id')]
+                    ];
+                    $deviceTemp = $this->deviceModel->save(['charge_set_ind'=>"10"], $where);
+                    $transactionInd = true;
+                }
             }
             $result = $row->save($params);
             if ($result===false || $deviceTemp===false) {;

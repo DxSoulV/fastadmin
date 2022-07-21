@@ -3,6 +3,7 @@
 namespace app\admin\controller\community;
 
 use app\common\controller\Backend;
+use app\common\library\helper;
 
 /**
  * 汽车充电价格管理
@@ -13,16 +14,30 @@ class CarChargePrice extends Backend
 {
 
     /**
-     * CarChargePrice模型对象
+     * CarChargePrice 模型对象
      * @var \app\admin\model\CarChargePrice
      */
     protected $model = null;
+
+    /**
+     * Community 模型对象
+     * @var \app\admin\model\Community
+     */
+    protected $communityModel = null;
+
+    /**
+     * CommunityChargeDevice 模型对象
+     * @var \app\admin\model\CommunityChargeDevice
+     */
+    protected $deviceModel = null;
+
 
     public function _initialize()
     {
         parent::_initialize();
         $this->model = new \app\admin\model\CarChargePrice;
-
+        $this->communityModel = new \app\admin\model\Community;
+        $this->deviceModel = new \app\admin\model\CommunityChargeDevice;
     }
 
     /**
@@ -102,6 +117,45 @@ class CarChargePrice extends Backend
             }
             $this->success();
         }
+        $this->view->assign('company_id', $this->company_id);
+        return $this->view->fetch();
+    }
+
+    /**
+     * 编辑
+     */
+    public function edit($ids = null)
+    {
+        $row = $this->model->get(['id' => $ids]);
+        if (!$row) {
+            $this->error(__('No Results were found'));
+        }
+        if ($this->request->isPost()) {
+            $this->token();
+            $params = $this->request->param("row/a");
+            $transactionInd = false;
+            $deviceTemp = true;
+            if($params['price_list'] != $row['price_list']) {
+                $this->model->startTrans();
+                $communityList = $this->communityModel
+                    ->where("community_car_charge_price_id", "eq", $ids)
+                    ->select();
+                if(!empty($communityList)) {
+                    $where = [
+                        "community_id" => ["IN", array_column($communityList, 'id')]
+                    ];
+                    $deviceTemp = $this->deviceModel->save(['charge_set_ind'=>"10"], $where);
+                    $transactionInd = true;
+                }
+            }
+            $result = $row->save($params);
+            if ($result===false || $deviceTemp===false) {;
+                if($transactionInd) $this->model->rollback();
+                $this->error($this->model->getError());
+            }
+            if($transactionInd) $this->model->commit();
+        }
+        $this->view->assign("row", $row);
         $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
     }
