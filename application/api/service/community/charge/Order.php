@@ -170,7 +170,7 @@ class Order
     private function validateDeviceStatus()
     {
         // 判断设备是否可租
-        if(helper::isBikeChargeDevice($this->device['deviceType'])) {
+        if(helper::isZHCBikeChargeDevice($this->device['deviceType'])) {
             $portStat = substr($this->device['ports']['port_stat'], ($this->orderData['charge_port'] - 1) * 2, 2);
             if ($portStat != "00") {
                 $this->error = "很抱歉，端口不可租，原因：" . PortStatus::data()[$portStat]['describe'];
@@ -180,7 +180,7 @@ class Order
                 $this->error = "电单车充电桩下单选择的充电时长为0";
                 return false;
             }
-        } else if(helper::isCarChargeDevice($this->device['deviceType'])) {
+        } else if(helper::isZHCCarChargeDevice($this->device['deviceType'])) {
             $portStat = json_decode($this->device['ports']['port_stat'], true)[$this->orderData['charge_port'] - 1];
             if ($portStat != 0) {
                 $this->error = "很抱歉，端口不可租，原因：" . CarPortStatus::data()[$portStat]['describe'];

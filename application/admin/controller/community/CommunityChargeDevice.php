@@ -148,7 +148,7 @@ class CommunityChargeDevice extends Backend
             $deviceType = $this->chargeDeviceTypeModel->getDetail($params['charge_device_type_id']);
             $community = $this->communityModel->getDetail($params['community_id']);
             $params['charge_set_ind'] = "00";
-            if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+            if(helper::isZHCCarChargeDevice($deviceType['type'])) {
                 $params['charge_set_ind'] = "10";
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
@@ -193,7 +193,7 @@ class CommunityChargeDevice extends Backend
             $deviceType = $this->chargeDeviceTypeModel->getDetail($row['charge_device_type_id']);
             $community = $this->communityModel->getDetail($params['community_id']);
             $params['charge_set_ind'] = "00";
-            if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+            if(helper::isZHCCarChargeDevice($deviceType['type'])) {
                 $params['charge_set_ind'] = "10";
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
@@ -229,7 +229,7 @@ class CommunityChargeDevice extends Backend
             $deviceType = $this->chargeDeviceTypeModel->getDetail($row['charge_device_type_id']);
             $community = $this->communityModel->getDetail($row['community_id']);
             $save['charge_set_ind'] = "00";
-            if(helper::isCarChargeDevice($deviceType['type']) && helper::isZHCChargeDevice($deviceType['type'])) {
+            if(helper::isZHCCarChargeDevice($deviceType['type'])) {
                 $save['charge_set_ind'] = "10";
                 $carPrice = $this->carChargePriceModel->getDetail($community['community_car_charge_price_id']);
                 if(!empty($carPrice)) {
