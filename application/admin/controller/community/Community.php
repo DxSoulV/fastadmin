@@ -4,6 +4,8 @@ namespace app\admin\controller\community;
 
 use app\admin\model\ChargeDeviceType;
 use app\common\controller\Backend;
+use think\Db;
+use think\exception\PDOException;
 
 /**
  * 小区信息管理
@@ -159,6 +161,50 @@ class Community extends Backend
         $this->view->assign("row", $row);
         $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
+    }
+
+    /**
+     * 删除
+     */
+    public function del($ids = "")
+    {
+        if (!$this->request->isPost()) {
+            $this->error(__("Invalid parameters"));
+        }
+        $row = $this->model->get(['id' => $ids]);
+        if($this->deviceModel->where("community_id", "eq", $ids)->count() > 0) {
+            $this->error("该小区：【" . $row['name'] . "】存在绑定设备，不可删除该小区");
+        }
+        $ids = $ids ? $ids : $this->request->post("ids");
+        if ($ids) {
+            $pk = $this->model->getPk();
+            $adminIds = $this->getDataLimitAdminIds();
+            if (is_array($adminIds)) {
+                $this->model->where($this->dataLimitField, 'in', $adminIds);
+            }
+            $list = $this->model->where($pk, 'in', $ids)->select();
+
+            $count = 0;
+            Db::startTrans();
+            try {
+                foreach ($list as $k => $v) {
+                    $count += $v->delete();
+                }
+                Db::commit();
+            } catch (PDOException $e) {
+                Db::rollback();
+                $this->error($e->getMessage());
+            } catch (Exception $e) {
+                Db::rollback();
+                $this->error($e->getMessage());
+            }
+            if ($count) {
+                $this->success();
+            } else {
+                $this->error(__('No rows were deleted'));
+            }
+        }
+        $this->error(__('Parameter %s can not be empty', 'ids'));
     }
 
 }
