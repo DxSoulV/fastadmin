@@ -4,6 +4,8 @@ namespace app\admin\controller\community;
 
 use app\common\controller\Backend;
 use app\common\library\helper;
+use think\Db;
+use think\exception\PDOException;
 
 /**
  * 汽车充电价格管理
@@ -158,6 +160,50 @@ class CarChargePrice extends Backend
         $this->view->assign("row", $row);
         $this->view->assign('company_id', $this->company_id);
         return $this->view->fetch();
+    }
+
+    /**
+     * 删除
+     */
+    public function del($ids = "")
+    {
+        if (!$this->request->isPost()) {
+            $this->error(__("Invalid parameters"));
+        }
+        $row = $this->model->get(['id' => $ids]);
+        if($this->communityModel->where("community_car_charge_price_id", "eq", $ids)->count() > 0) {
+            $this->error("价格【" . $row['name'] . "】存在绑定的小区，不可删除该价格");
+        }
+        $ids = $ids ? $ids : $this->request->post("ids");
+        if ($ids) {
+            $pk = $this->model->getPk();
+            $adminIds = $this->getDataLimitAdminIds();
+            if (is_array($adminIds)) {
+                $this->model->where($this->dataLimitField, 'in', $adminIds);
+            }
+            $list = $this->model->where($pk, 'in', $ids)->select();
+
+            $count = 0;
+            Db::startTrans();
+            try {
+                foreach ($list as $k => $v) {
+                    $count += $v->delete();
+                }
+                Db::commit();
+            } catch (PDOException $e) {
+                Db::rollback();
+                $this->error($e->getMessage());
+            } catch (Exception $e) {
+                Db::rollback();
+                $this->error($e->getMessage());
+            }
+            if ($count) {
+                $this->success();
+            } else {
+                $this->error(__('No rows were deleted'));
+            }
+        }
+        $this->error(__('Parameter %s can not be empty', 'ids'));
     }
 
 }

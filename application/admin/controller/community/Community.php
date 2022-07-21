@@ -173,7 +173,7 @@ class Community extends Backend
         }
         $row = $this->model->get(['id' => $ids]);
         if($this->deviceModel->where("community_id", "eq", $ids)->count() > 0) {
-            $this->error("该小区：【" . $row['name'] . "】存在绑定设备，不可删除该小区");
+            $this->error("小区【" . $row['name'] . "】存在绑定设备，不可删除该小区");
         }
         $ids = $ids ? $ids : $this->request->post("ids");
         if ($ids) {
