@@ -6,11 +6,10 @@ use app\api\model\CommunityChargeOrder as OrderModel;
 use app\api\model\Setting as SettingModel;
 use app\common\controller\Api;
 use app\common\enum\community\charge\OrderStatus;
-use app\common\enum\OrderType as OrderTypeEnum;
-use app\common\enum\order\PayType as PayTypeEnum;
+use app\common\library\helper;
 use app\common\service\charge\Device as DeviceService;
+use app\common\service\charge\CarDevice as CarDeviceService;
 use app\common\service\Message as MessageService;
-use app\common\service\qrcode\Extract as ExtractQRcode;
 
 /**
  * 用户订单管理
@@ -101,7 +100,13 @@ class Order extends Api
             return $this->error("订单状态已变更", $model->toArray(), -9);
         }
         // 给设备发送充电指令
-        $deviceService = new DeviceService;
+        if(helper::isZHCCarChargeDevice($model['charge_device_type'])) {
+            $deviceService = new CarDeviceService;
+        } else if(helper::isZHCBikeChargeDevice($model['charge_device_type'])) {
+            $deviceService = new DeviceService;
+        } else {
+            return $this->error("设备类型不支持");
+        }
         if($deviceService->charge($model)) {
             // 更新订单状态
             $save['step'] = OrderStatus::ORDER_CHARGING;
@@ -134,7 +139,13 @@ class Order extends Api
             return $this->error("订单状态已变更", $model->toArray(), -9);
         }
         // 给设备发结束充电指令
-        $deviceService = new DeviceService;
+        if(helper::isZHCCarChargeDevice($model['charge_device_type'])) {
+            $deviceService = new CarDeviceService;
+        } else if(helper::isZHCBikeChargeDevice($model['charge_device_type'])) {
+            $deviceService = new DeviceService;
+        } else {
+            return $this->error("设备类型不支持");
+        }
         if($deviceService->stop($model)) {
             $charge_time = ceil((time() - $model['start_time']) / 60);
             if ($model->settle($this->user, $charge_time)) {
