@@ -61,6 +61,9 @@ class Device extends Api
         $detail = $this->model->getDetail(['master_qrcode_str'=>$qrcode]);
         if($detail === null) {
             $detail = $this->model->getDetail(['slave_qrcode_str'=>$qrcode]);
+            if($detail === null) {
+                $detail = $this->model->getDetail(['serial_no'=>$qrcode]);
+            }
         }
         if($detail === null) $this->error($this->model->getError());
         return $this->renderSuccess($detail);
