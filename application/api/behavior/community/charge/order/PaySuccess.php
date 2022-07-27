@@ -46,10 +46,10 @@ class PaySuccess
      * @throws \think\Exception
      * @throws \think\exception\DbException
      */
-    public function run($order, $user, $orderType = OrderTypeEnum::CHARGE)
+    public function run($order, $orderType = OrderTypeEnum::CHARGE)
     {
         // 设置当前类的属性
-        $this->setAttribute($order, $user, $orderType);
+        $this->setAttribute($order, $orderType);
         // 订单公共业务
         $this->onCommonEvent();
         // 充电订单业务
@@ -64,13 +64,12 @@ class PaySuccess
     /**
      * 设置当前类的属性
      * @param $order
-     * @param $user
      * @param int $orderType
      */
-    private function setAttribute($order, $user, $orderType = OrderTypeEnum::MASTER)
+    private function setAttribute($order, $orderType = OrderTypeEnum::MASTER)
     {
         $this->order = $order;
-        $this->user = $user;
+        $this->user = $order['users'];
         $this->companyId = $this->order['company_id'];
         $this->orderType = $orderType;
     }

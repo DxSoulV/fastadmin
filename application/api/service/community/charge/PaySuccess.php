@@ -67,10 +67,11 @@ class PaySuccess extends Basics
         $status = $this->updatePayStatus($payType, $payData);
         // 订单支付成功行为
         if ($status == true) {
+            $this->model['users'] = $this->user;
             if(helper::isZHCBikeChargeDevice($this->model['charge_device_type'])) {
-                Hook::listen('community_charge_order_pay_success', $this->model, $this->user, OrderTypeEnum::CHARGE);
+                Hook::listen('community_charge_order_pay_success', $this->model, OrderTypeEnum::CHARGE);
             } else if(helper::isZHCCarChargeDevice($this->model['charge_device_type'])) {
-                Hook::listen('community_charge_order_pay_success', $this->model, $this->user, OrderTypeEnum::CAR_CHARGE);
+                Hook::listen('community_charge_order_pay_success', $this->model, OrderTypeEnum::CAR_CHARGE);
             }
 
         }

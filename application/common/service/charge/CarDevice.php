@@ -96,6 +96,7 @@ class CarDevice
         $params['orders'] = $array['order_no'];
         try {
             $return = $this->socketClient->boxcall($params);
+            log_write($return);
             if($return['code'] == 1) {
                 $this->message = "设备已开启充电";
             } else {
