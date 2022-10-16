@@ -15,7 +15,6 @@ use think\Validate;
  */
 class Index extends Backend
 {
-    //退出登录取消登录验证
     protected $noNeedLogin = ['login', 'logout'];
     protected $noNeedRight = ['index', 'logout'];
     protected $layout = '';
