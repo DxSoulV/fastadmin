@@ -64,7 +64,7 @@ return [
     'Identify'                                                => '标识',
     'Homepage'                                                => '主页',
     'Intro'                                                   => '介绍',
-    'Version'                                                 => '版本',
+    'Version'                                                 => '当前版本',
     'New version'                                             => '新版本',
     'Createtime'                                              => '添加时间',
     'Releasetime'                                             => '更新时间',
