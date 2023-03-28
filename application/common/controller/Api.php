@@ -19,6 +19,11 @@ use think\Validate;
  */
 class Api
 {
+    /**
+     * 是否已初始化
+     * @var bool
+     */
+    protected static $has_init = false;
 
     /**
      * @var Request Request 实例
@@ -71,6 +76,12 @@ class Api
      */
     public function __construct(Request $request = null)
     {
+        if(self::$has_init) {
+            return true;
+        }
+
+        self::$has_init = true;
+
         $this->request = is_null($request) ? Request::instance() : $request;
 
         // 控制器初始化
