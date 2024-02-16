@@ -16,3 +16,4 @@ composer.lock
 .vscode
 node_modules
 .user.ini
+.phpunit.result.cache

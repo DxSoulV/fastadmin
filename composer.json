@@ -14,6 +14,11 @@
             "email": "karson@fastadmin.net"
         }
     ],
+    "autoload-dev": {
+        "psr-4": {
+            "tests\\": "tests/"
+        }
+    },
     "require": {
         "php": ">=7.2.0",
         "topthink/framework": "dev-master",
@@ -43,5 +48,9 @@
             "type": "git",
             "url": "https://gitee.com/fastadminnet/think-captcha.git"
         }
-    ]
+    ],
+    "require-dev": {
+        "symfony/dom-crawler": "^5.4",
+        "phpunit/phpunit": "^8.5"
+    }
 }
