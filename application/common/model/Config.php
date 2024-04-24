@@ -221,6 +221,11 @@ class Config extends Model
             CONF_PATH . 'extra' . DS . 'site.php',
             '<?php' . "\n\nreturn " . var_export($config, true) . ";\n"
         );
+
+        if(function_exists('opcache_reset')) {
+            opcache_reset();
+        }
+
         return true;
     }
 
