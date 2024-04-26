@@ -60,6 +60,7 @@ trait Backend
         $list = $this->model
             ->where($where)
             ->order($sort, $order)
+            ->field($this->listDisplayFields)
             ->paginate($limit);
         $result = ['total' => $list->total(), 'rows' => $list->items()];
         return json($result);
