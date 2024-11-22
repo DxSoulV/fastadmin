@@ -93,12 +93,15 @@ class User extends Backend
             $this->error(__("Invalid parameters"));
         }
         $ids = $ids ? $ids : $this->request->post("ids");
-        $row = $this->model->get($ids);
-        $this->modelValidate = true;
-        if (!$row) {
-            $this->error(__('No Results were found'));
+        $idArray = explode(',', $ids);
+        foreach ($idArray as $id) {
+            $row = $this->model->get($id);
+            $this->modelValidate = true;
+            if (!$row) {
+                $this->error(__('No Results were found'));
+            }
+            Auth::instance()->delete($row['id']);
         }
-        Auth::instance()->delete($row['id']);
         $this->success();
     }
 
