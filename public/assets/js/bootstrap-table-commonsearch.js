@@ -40,7 +40,7 @@
         // 重置搜索
         form.on("click", "button[type=reset]", function (event) {
             form[0].reset();
-
+            $('.selectpage', form[0]).selectPageClear();
             setTimeout(function () {
                 that.onCommonSearch();
             }, 1);
