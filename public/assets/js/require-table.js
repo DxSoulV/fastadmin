@@ -1,4 +1,4 @@
-define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table', 'bootstrap-table-lang', 'bootstrap-table-export', 'bootstrap-table-commonsearch', 'bootstrap-table-template', 'bootstrap-table-jumpto', 'bootstrap-table-fixed-columns'], function ($, undefined) {
+define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table', 'bootstrap-table-lang', 'bootstrap-table-export', 'bootstrap-table-commonsearch', 'bootstrap-table-template', 'bootstrap-table-jumpto', 'bootstrap-table-fixed-columns'], function ($, undefined, Moment) {
     var Table = {
         list: {},
         // Bootstrap-table 基础配置
@@ -34,9 +34,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
             singleSelect: false, //是否启用单选
             showRefresh: false,
             showJumpto: true,
-            locale: Config.language === 'en' ? 'en-US' : Config.language.replace(/\-(\w+)$/, function (value) {
-                return value.toUpperCase();
-            }),
+            locale: Config.language === 'zh-cn' ? 'zh-CN' : 'en-US',
             showToggle: true,
             showColumns: true,
             pk: 'id',
@@ -469,10 +467,8 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                 toolbar.on('click', Table.config.delbtn, function () {
                     var that = this;
                     var ids = Table.api.selectedids(table);
-                    var confirm = $(this).data("confirm");
-                    var message = typeof confirm === 'function' ? confirm.call(this, ids) : (typeof confirm !== 'undefined' ? __(confirm, ids.length) : '');
                     Layer.confirm(
-                        message || __('Are you sure you want to delete the %s selected item?', ids.length),
+                        __('Are you sure you want to delete the %s selected item?', ids.length),
                         {icon: 3, title: __('Warning'), offset: 0, shadeClose: true, btn: [__('OK'), __('Cancel')]},
                         function (index) {
                             Table.api.multi("del", ids, table, that);
@@ -694,7 +690,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                             top = left = undefined;
                         }
                         Layer.confirm(
-                            $(that).data("confirm") || __('Are you sure you want to delete this item?'),
+                            __('Are you sure you want to delete this item?'),
                             {icon: 3, title: __('Warning'), offset: [top, left], shadeClose: true, btn: [__('OK'), __('Cancel')]},
                             function (index) {
                                 var table = $(that).closest('table');
@@ -805,7 +801,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                         display = __(value.charAt(0).toUpperCase() + value.slice(1));
                     }
                     var html = '<span class="text-' + color + '">' + (icon ? '<i class="' + icon + '"></i> ' : '') + display + '</span>';
-                    if (typeof this.operate !== 'undefined' && this.operate != false) {
+                    if (this.operate != false) {
                         html = '<a href="javascript:;" class="searchit" data-toggle="tooltip" title="' + __('Click to search %s', display) + '" data-field="' + this.field + '" data-value="' + value + '">' + html + '</a>';
                     }
                     return html;
@@ -881,9 +877,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                     }
                     if (typeof that.searchList === 'object' && typeof that.custom === 'undefined') {
                         var i = 0;
-                        var searchValues = Object.keys(colorArr).map(function (e) {
-                            return colorArr[e];
-                        });
+                        var searchValues = Object.values(colorArr);
                         $.each(that.searchList, function (key, val) {
                             if (typeof colorArr[key] == 'undefined') {
                                 colorArr[key] = searchValues[i];
@@ -894,7 +888,7 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
 
                     //渲染Flag
                     var html = [];
-                    var arr = $.isArray(value) ? value : value !== '' ? value.split(',') : [];
+                    var arr = $.isArray(value) ? value : value != '' ? value.split(',') : [];
                     var color, display, label;
                     $.each(arr, function (i, value) {
                         value = value == null || value.length === 0 ? '' : value.toString();
@@ -926,28 +920,23 @@ define(['jquery', 'bootstrap', 'moment', 'moment/locale/zh-cn', 'bootstrap-table
                     var table = this.table;
                     // 操作配置
                     var options = table ? table.bootstrapTable('getOptions') : {};
-                    var buttons = [];
-                    var existBtn = [];
-                    var defaultBtn = ['dragsort', 'edit', 'del'];
-                    var tempButton = $.extend({}, Table.button, {});
-                    (this.buttons || []).forEach(function (item, index) {
-                        if (defaultBtn.indexOf(item.name) > -1) {
-                            $.extend(tempButton[item.name], item, Table.button[item.name], item.name === 'edit' ? {url: options.extend.edit_url} : {});
-                            if (item.keep) {
-                                if (options.extend[item.name + "_url"] !== '') {
-                                    buttons.push(tempButton[item.name]);
-                                }
-                                existBtn.push(item.name);
-                            }
-                        } else {
-                            buttons.push(item);
-                        }
+                    // 默认按钮组
+                    var buttons = $.extend([], this.buttons || []);
+                    // 所有按钮名称
+                    var names = [];
+                    buttons.forEach(function (item) {
+                        names.push(item.name);
                     });
-                    defaultBtn.forEach(function (value, index) {
-                        if (existBtn.indexOf(value) === -1) {
-                            buttons.push(tempButton[value]);
-                        }
-                    });
+                    if (options.extend.dragsort_url !== '' && names.indexOf('dragsort') === -1) {
+                        buttons.push(Table.button.dragsort);
+                    }
+                    if (options.extend.edit_url !== '' && names.indexOf('edit') === -1) {
+                        Table.button.edit.url = options.extend.edit_url;
+                        buttons.push(Table.button.edit);
+                    }
+                    if (options.extend.del_url !== '' && names.indexOf('del') === -1) {
+                        buttons.push(Table.button.del);
+                    }
                     return Table.api.buttonlink(this, buttons, value, row, index, 'operate');
                 }
                 ,

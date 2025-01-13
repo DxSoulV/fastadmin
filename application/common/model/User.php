@@ -7,6 +7,10 @@ use think\Model;
 
 /**
  * 会员模型
+ * @method static mixed getByUsername($str) 通过用户名查询用户
+ * @method static mixed getByNickname($str) 通过昵称查询用户
+ * @method static mixed getByMobile($str) 通过手机查询用户
+ * @method static mixed getByEmail($str) 通过邮箱查询用户
  */
 class User extends Model
 {
@@ -29,7 +33,7 @@ class User extends Model
      */
     public function getUrlAttr($value, $data)
     {
-        return str_replace("{uid}", $data['id'], config('fastadmin.user_home_url') ?: "/u/{uid}");
+        return "/u/" . $data['id'];
     }
 
     /**
@@ -41,9 +45,11 @@ class User extends Model
     public function getAvatarAttr($value, $data)
     {
         if (!$value) {
-            $value = config('fastadmin.user_letter_avatar') ? letter_avatar($data['nickname']) : '/assets/img/avatar.png';
+            //如果不需要启用首字母头像，请使用
+            //$value = '/assets/img/avatar.png';
+            $value = letter_avatar($data['nickname']);
         }
-        return cdnurl($value, true);
+        return $value;
     }
 
     /**
@@ -118,16 +124,9 @@ class User extends Model
             if ($user && $score != 0) {
                 $before = $user->score;
                 $after = $user->score + $score;
-                $data = ['score' => $after];
-                $levelrule = config('fastadmin.user_level_rule');
-                if (in_array($levelrule, ['auto', 'up'])) {
-                    $level = self::nextlevel($after);
-                    if ($levelrule == 'auto' || $level > $user['level']) {
-                        $data['level'] = $level;
-                    }
-                }
+                $level = self::nextlevel($after);
                 //更新会员信息
-                $user->save($data);
+                $user->save(['score' => $after, 'level' => $level]);
                 //写入日志
                 ScoreLog::create(['user_id' => $user_id, 'score' => $score, 'before' => $before, 'after' => $after, 'memo' => $memo]);
             }
@@ -144,8 +143,7 @@ class User extends Model
      */
     public static function nextlevel($score = 0)
     {
-        $lv = config('fastadmin.user_level_dict');
-        $lv = $lv ?: [];
+        $lv = array(1 => 0, 2 => 30, 3 => 100, 4 => 500, 5 => 1000, 6 => 2000, 7 => 3000, 8 => 5000, 9 => 8000, 10 => 10000);
         $level = 1;
         foreach ($lv as $key => $value) {
             if ($score >= $value) {
