@@ -22,6 +22,7 @@ define(['fast', 'template', 'moment'], function (Fast, Template, Moment) {
                 });
                 $.each(badgeList, function (k, v) {
                     var anchor = top.window.$("li a[addtabs][url='" + k + "']");
+					anchor=anchor??top.window.$("li a[addtabs][data-href='" + k + "']");
                     if (anchor) {
                         top.window.$(".pull-right-container", anchor).html(v);
                         top.window.$(".nav-addtabs li a[node-id='" + anchor.attr("addtabs") + "'] .pull-right-container").html(v);
