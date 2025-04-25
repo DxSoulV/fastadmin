@@ -14,7 +14,7 @@ module.exports = function (grunt) {
             compile: {
                 options: type === 'js' ? {
                     optimizeCss: "standard",
-                    optimize: "none",   //可使用uglify|closure|none
+                    optimize: "uglify",   //可使用uglify|closure|none
                     preserveLicenseComments: true,
                     removeCombined: false,
                     baseUrl: "./public/assets/js/",    //JS文件所在的基础目录
@@ -23,7 +23,7 @@ module.exports = function (grunt) {
                 } : {
                     optimizeCss: "default",
                     optimize: "uglify",   //可使用uglify|closure|none
-                    cssIn: "./public/assets/css/" + module + ".css",    //JS文件所在的基础目录
+                    cssIn: "./public/assets/css/" + module + ".css",    //CSS文件所在的基础目录
                     out: "./public/assets/css/" + module + ".min.css"  //目标文件
                 }
             }
@@ -110,11 +110,25 @@ module.exports = function (grunt) {
         let dists = mainPackage.dists || [];
         let files = [];
 
+        // 兼容旧版本bower使用的目录
+        let specialKey = {
+            'fastadmin-bootstraptable': 'bootstrap-table',
+            'sortablejs': 'Sortable',
+            'tableexport.jquery.plugin': 'tableExport.jquery.plugin',
+        };
         Object.keys(dists).forEach(key => {
             let src = ["**/*LICENSE*", "**/*license*"];
             src = src.concat(Array.isArray(dists[key]) ? dists[key] : [dists[key]]);
-            files.push({expand: true, cwd: nodeModulesDir + "/" + key, src: src, dest: 'public/assets/libs/' + key + "/"});
+            files.push({expand: true, cwd: nodeModulesDir + "/" + key, src: src, dest: 'public/assets/libs/' + (specialKey[key] || key) + "/"});
         });
+
+        // 兼容bower历史路径文件
+        files = [...files,
+            {src: nodeModulesDir + "/toastr/build/toastr.min.css", dest: "public/assets/libs/toastr/toastr.min.css"},
+            {src: nodeModulesDir + "/bootstrap-slider/dist/css/bootstrap-slider.css", dest: "public/assets/libs/bootstrap-slider/slider.css"},
+            {expand: true, cwd: nodeModulesDir + "/bootstrap-slider/dist", src: ["*.js"], dest: "public/assets/libs/bootstrap-slider/"}
+        ]
+
         grunt.config.set('copy.main.files', files);
         grunt.task.run("copy:main");
     });
