@@ -25,7 +25,7 @@ class Ems extends Api
      *
      * @ApiMethod (POST)
      * @param string $email 邮箱
-     * @param string $event 事件名称
+     * @param string $event 事件名称,register,changeemail,resetpwd
      */
     public function send()
     {
@@ -49,13 +49,13 @@ class Ems extends Api
             }
 
             if (!\think\Validate::is($captcha, 'captcha')) {
-                $this->error("验证码不正确");
+                $this->error(__('Verification code is incorrect'));
             }
         }
 
         $last = Emslib::get($email, $event);
         if ($last && time() - $last['createtime'] < 60) {
-            $this->error(__('发送频繁'));
+            $this->error(__('Send frequently'));
         }
 
         $ipSendTotal = \app\common\model\Ems::where(['ip' => $this->request->ip()])->whereTime('createtime', '-1 hours')->count();
@@ -67,20 +67,20 @@ class Ems extends Api
             $userinfo = User::getByEmail($email);
             if ($event == 'register' && $userinfo) {
                 //已被注册
-                $this->error(__('已被注册'));
+                $this->error(__('Already registered'));
             } elseif (in_array($event, ['changeemail']) && $userinfo) {
                 //被占用
-                $this->error(__('已被占用'));
+                $this->error(__('Already occupied'));
             } elseif (in_array($event, ['changepwd', 'resetpwd']) && !$userinfo) {
                 //未注册
-                $this->error(__('未注册'));
+                $this->error(__('Not registered'));
             }
         }
         $ret = Emslib::send($email, null, $event);
         if ($ret) {
-            $this->success(__('发送成功'));
+            $this->success(__('Send successful'));
         } else {
-            $this->error(__('发送失败'));
+            $this->error(__('Send failed'));
         }
     }
 
@@ -89,7 +89,7 @@ class Ems extends Api
      *
      * @ApiMethod (POST)
      * @param string $email   邮箱
-     * @param string $event   事件名称
+     * @param string $event   事件名称,register,changeemail,resetpwd
      * @param string $captcha 验证码
      */
     public function check()
@@ -114,20 +114,20 @@ class Ems extends Api
             $userinfo = User::getByEmail($email);
             if ($event == 'register' && $userinfo) {
                 //已被注册
-                $this->error(__('已被注册'));
+                $this->error(__('Already registered'));
             } elseif (in_array($event, ['changeemail']) && $userinfo) {
                 //被占用
-                $this->error(__('已被占用'));
+                $this->error(__('Already occupied'));
             } elseif (in_array($event, ['changepwd', 'resetpwd']) && !$userinfo) {
                 //未注册
-                $this->error(__('未注册'));
+                $this->error(__('Not registered'));
             }
         }
         $ret = Emslib::check($email, $captcha, $event);
         if ($ret) {
-            $this->success(__('成功'));
+            $this->success(__('Successful'));
         } else {
-            $this->error(__('验证码不正确'));
+            $this->error(__('Verification code is incorrect'));
         }
     }
 }

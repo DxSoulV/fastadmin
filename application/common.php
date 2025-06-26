@@ -86,6 +86,7 @@ if (!function_exists('cdnurl')) {
      */
     function cdnurl($url, $domain = false)
     {
+        if(!$url) return '';
         $regex = "/^((?:[a-z]+:)?\/\/|data:image\/)(.*)/i";
         $cdnurl = \think\Config::get('upload.cdnurl');
         if (is_bool($domain) || stripos($cdnurl, '/') === 0) {

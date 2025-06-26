@@ -20,7 +20,7 @@ class Sms extends Api
      *
      * @ApiMethod (POST)
      * @param string $mobile 手机号
-     * @param string $event 事件名称
+     * @param string $event 事件名称,register,mobilelogin,changemobile,resetpwd
      */
     public function send()
     {
@@ -32,31 +32,31 @@ class Sms extends Api
         //发送前验证码
         if (config('fastadmin.user_api_captcha')) {
             if (!\think\Validate::is($captcha, 'captcha')) {
-                $this->error("验证码不正确");
+                $this->error(__('Verification code is incorrect'));
             }
         }
         if (!$mobile || !\think\Validate::regex($mobile, "^1\d{10}$")) {
-            $this->error(__('手机号不正确'));
+            $this->error(__('Mobile is incorrect'));
         }
         $last = Smslib::get($mobile, $event);
         if ($last && time() - $last['createtime'] < 60) {
-            $this->error(__('发送频繁'));
+            $this->error(__('Send frequently'));
         }
         $ipSendTotal = \app\common\model\Sms::where(['ip' => $this->request->ip()])->whereTime('createtime', '-1 hours')->count();
         if ($ipSendTotal >= 5) {
-            $this->error(__('发送频繁'));
+            $this->error(__('Send frequently'));
         }
         if ($event) {
             $userinfo = User::getByMobile($mobile);
             if ($event == 'register' && $userinfo) {
                 //已被注册
-                $this->error(__('已被注册'));
+                $this->error(__('Already registered'));
             } elseif (in_array($event, ['changemobile']) && $userinfo) {
                 //被占用
-                $this->error(__('已被占用'));
+                $this->error(__('Already occupied'));
             } elseif (in_array($event, ['changepwd', 'resetpwd']) && !$userinfo) {
                 //未注册
-                $this->error(__('未注册'));
+                $this->error(__('Not registered'));
             }
         }
         if (!Hook::get('sms_send')) {
@@ -64,9 +64,9 @@ class Sms extends Api
         }
         $ret = Smslib::send($mobile, null, $event);
         if ($ret) {
-            $this->success(__('发送成功'));
+            $this->success(__('Send successful'));
         } else {
-            $this->error(__('发送失败，请检查短信配置是否正确'));
+            $this->error(__('Send failed, please check the SMS config is correct'));
         }
     }
 
@@ -75,7 +75,7 @@ class Sms extends Api
      *
      * @ApiMethod (POST)
      * @param string $mobile 手机号
-     * @param string $event 事件名称
+     * @param string $event 事件名称,register,mobilelogin,changemobile,resetpwd
      * @param string $captcha 验证码
      */
     public function check()
@@ -86,26 +86,26 @@ class Sms extends Api
         $captcha = $this->request->post("captcha");
 
         if (!$mobile || !\think\Validate::regex($mobile, "^1\d{10}$")) {
-            $this->error(__('手机号不正确'));
+            $this->error(__('Mobile is incorrect'));
         }
         if ($event) {
             $userinfo = User::getByMobile($mobile);
             if ($event == 'register' && $userinfo) {
                 //已被注册
-                $this->error(__('已被注册'));
+                $this->error(__('Already registered'));
             } elseif (in_array($event, ['changemobile']) && $userinfo) {
                 //被占用
-                $this->error(__('已被占用'));
+                $this->error(__('Already occupied'));
             } elseif (in_array($event, ['changepwd', 'resetpwd']) && !$userinfo) {
                 //未注册
-                $this->error(__('未注册'));
+                $this->error(__('Not registered'));
             }
         }
         $ret = Smslib::check($mobile, $captcha, $event);
         if ($ret) {
-            $this->success(__('成功'));
+            $this->success(__('Successful'));
         } else {
-            $this->error(__('验证码不正确'));
+            $this->error(__('Verification code is incorrect'));
         }
     }
 }

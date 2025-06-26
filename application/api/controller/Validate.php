@@ -32,7 +32,7 @@ class Validate extends Api
         $id = (int)$this->request->post('id');
         $count = User::where('email', '=', $email)->where('id', '<>', $id)->count();
         if ($count > 0) {
-            $this->error(__('邮箱已经被占用'));
+            $this->error(__('Email already occupied'));
         }
         $this->success();
     }
@@ -50,7 +50,7 @@ class Validate extends Api
         $id = (int)$this->request->post('id');
         $count = User::where('username', '=', $username)->where('id', '<>', $id)->count();
         if ($count > 0) {
-            $this->error(__('用户名已经被占用'));
+            $this->error(__('Username already occupied'));
         }
         $this->success();
     }
@@ -68,7 +68,7 @@ class Validate extends Api
         $id = (int)$this->request->post('id');
         $count = User::where('nickname', '=', $nickname)->where('id', '<>', $id)->count();
         if ($count > 0) {
-            $this->error(__('昵称已经被占用'));
+            $this->error(__('Nickname already occupied'));
         }
         $this->success();
     }
@@ -86,7 +86,7 @@ class Validate extends Api
         $id = (int)$this->request->post('id');
         $count = User::where('mobile', '=', $mobile)->where('id', '<>', $id)->count();
         if ($count > 0) {
-            $this->error(__('该手机号已经占用'));
+            $this->error(__('Mobile already occupied'));
         }
         $this->success();
     }
@@ -102,7 +102,7 @@ class Validate extends Api
         $mobile = $this->request->post('mobile');
         $count = User::where('mobile', '=', $mobile)->count();
         if (!$count) {
-            $this->error(__('手机号不存在'));
+            $this->error(__('Mobile not exists'));
         }
         $this->success();
     }
@@ -118,7 +118,7 @@ class Validate extends Api
         $email = $this->request->post('email');
         $count = User::where('email', '=', $email)->count();
         if (!$count) {
-            $this->error(__('邮箱不存在'));
+            $this->error(__('Email not exists'));
         }
         $this->success();
     }
@@ -137,7 +137,7 @@ class Validate extends Api
         $captcha = $this->request->post('captcha');
         $event = $this->request->post('event');
         if (!\app\common\library\Sms::check($mobile, $captcha, $event)) {
-            $this->error(__('验证码不正确'));
+            $this->error(__('Verification code is incorrect'));
         }
         $this->success();
     }
@@ -156,7 +156,7 @@ class Validate extends Api
         $captcha = $this->request->post('captcha');
         $event = $this->request->post('event');
         if (!\app\common\library\Ems::check($email, $captcha, $event)) {
-            $this->error(__('验证码不正确'));
+            $this->error(__('Verification code is incorrect'));
         }
         $this->success();
     }
