@@ -44,6 +44,16 @@ class Group extends Backend
             $groupList = Tree::instance()->getTreeList(Tree::instance()->getTreeArray(0));
         } else {
             $groups = $this->auth->getGroups();
+            $count = count($groups);
+            for ($k = 1; $k < $count; $k++) {
+                for ($i = 0; $i < $count - $k; $i++) {
+                    if ($groups[$i]['pid'] > $groups[$i + 1]['pid']) {
+                        $tem = $groups[$i];
+                        $groups[$i] = $groups[$i + 1];
+                        $groups[$i + 1] = $tem;
+                    }
+                }
+            }
             $groupIds = [];
             foreach ($groups as $m => $n) {
                 if (in_array($n['id'], $groupIds) || in_array($n['pid'], $groupIds)) {
