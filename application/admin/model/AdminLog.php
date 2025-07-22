@@ -20,7 +20,7 @@ class AdminLog extends Model
     protected static $content = '';
     //忽略的链接正则列表
     protected static $ignoreRegex = [
-        '/^(.*)\/(selectpage|index|get_table_list|get_fields_list)$/i',
+        '/^(.*)\/(selectpage|index|get_[a-z]+_list)$/i',
         '/^auth\/group\/roletree$/i',
     ];
 
