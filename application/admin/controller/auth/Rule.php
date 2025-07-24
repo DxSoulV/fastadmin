@@ -6,8 +6,6 @@ use app\admin\model\AuthRule;
 use app\common\controller\Backend;
 use fast\Tree;
 use think\Cache;
-use think\db\Query;
-use think\exception\HttpResponseException;
 
 /**
  * 规则管理
@@ -19,7 +17,7 @@ class Rule extends Backend
 {
 
     /**
-     * @var \app\admin\model\AuthRule
+     * @var AuthRule
      */
     protected $model = null;
     protected $rulelist = [];
@@ -34,14 +32,14 @@ class Rule extends Backend
         $this->model = model('AuthRule');
         // 必须将结果集转换为数组
         $ruleList = \think\Db::name("auth_rule")->field('type,condition,remark,menutype,extend,pinyin,py,createtime,updatetime', true)->order('weigh DESC,id ASC')->select();
-        foreach ($ruleList as $k => &$v) {
+        foreach ($ruleList as &$v) {
             $v['title'] = __($v['title']);
         }
         unset($v);
         Tree::instance()->init($ruleList)->icon = ['&nbsp;&nbsp;&nbsp;&nbsp;', '&nbsp;&nbsp;&nbsp;&nbsp;', '&nbsp;&nbsp;&nbsp;&nbsp;'];
         $this->rulelist = Tree::instance()->getTreeList(Tree::instance()->getTreeArray(0), 'title');
         $ruledata = [0 => __('None')];
-        foreach ($this->rulelist as $k => &$v) {
+        foreach ($this->rulelist as &$v) {
             if (!$v['ismenu']) {
                 continue;
             }
@@ -141,10 +139,10 @@ class Rule extends Backend
         if (!$this->request->isPost()) {
             $this->error(__("Invalid parameters"));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post("ids");
         if ($ids) {
             $delIds = [];
-            foreach (explode(',', $ids) as $k => $v) {
+            foreach (explode(',', $ids) as $v) {
                 $delIds = array_merge($delIds, Tree::instance()->getChildrenIds($v, true));
             }
             $delIds = array_unique($delIds);

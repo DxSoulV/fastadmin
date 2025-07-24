@@ -3,7 +3,6 @@
 namespace app\admin\controller\auth;
 
 use app\admin\model\AuthGroup;
-use app\admin\model\AuthGroupAccess;
 use app\common\controller\Backend;
 use fast\Tree;
 use think\Db;
@@ -19,7 +18,7 @@ class Group extends Backend
 {
 
     /**
-     * @var \app\admin\model\AuthGroup
+     * @var AuthGroup
      */
     protected $model = null;
     //当前登录管理员所有子组别
@@ -59,7 +58,7 @@ class Group extends Backend
             $groupList = $tree->getTreeList($tree->getTreeArray(0));
         }
         $groupName = [];
-        foreach ($groupList as $k => $v) {
+        foreach ($groupList as $v) {
             $groupName[$v['id']] = $v['name'];
         }
 
@@ -191,7 +190,7 @@ class Group extends Backend
         if (!$this->request->isPost()) {
             $this->error(__("Invalid parameters"));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post("ids");
         if ($ids) {
             $ids = explode(',', $ids);
             $grouplist = $this->auth->getGroups();
@@ -215,7 +214,6 @@ class Group extends Backend
                 $groupone = $this->model->get(['pid' => $v['id']]);
                 if ($groupone) {
                     $ids = array_diff($ids, [$v['id']]);
-                    continue;
                 }
             }
             if (!$ids) {
@@ -257,7 +255,7 @@ class Group extends Backend
             $currentGroupModel = $model->get($id);
         }
         if (($pid || $parentGroupModel) && (!$id || $currentGroupModel)) {
-            $id = $id ? $id : null;
+            $id = $id ?: null;
             $ruleList = collection(model('AuthRule')->order('weigh', 'desc')->order('id', 'asc')->select())->toArray();
             //读取父类角色所有节点列表
             $parentRuleList = [];
@@ -265,7 +263,7 @@ class Group extends Backend
                 $parentRuleList = $ruleList;
             } else {
                 $parentRuleIds = explode(',', $parentGroupModel->rules);
-                foreach ($ruleList as $k => $v) {
+                foreach ($ruleList as $v) {
                     if (in_array($v['id'], $parentRuleIds)) {
                         $parentRuleList[] = $v;
                     }
@@ -289,7 +287,7 @@ class Group extends Backend
             if (!$id || !in_array($pid, $this->childrenGroupIds) || !in_array($pid, $groupTree->getChildrenIds($id, true))) {
                 $parentRuleList = $ruleTree->getTreeList($ruleTree->getTreeArray(0), 'name');
                 $hasChildrens = [];
-                foreach ($parentRuleList as $k => $v) {
+                foreach ($parentRuleList as $v) {
                     if ($v['haschild']) {
                         $hasChildrens[] = $v['id'];
                     }
@@ -306,7 +304,7 @@ class Group extends Backend
                         continue;
                     }
                     $state = array('selected' => in_array($v['id'], $currentRuleIds) && !in_array($v['id'], $hasChildrens));
-                    $nodeList[] = array('id' => $v['id'], 'parent' => $v['pid'] ? $v['pid'] : '#', 'text' => __($v['title']), 'type' => 'menu', 'state' => $state);
+                    $nodeList[] = array('id' => $v['id'], 'parent' => $v['pid'] ?: '#', 'text' => __($v['title']), 'type' => 'menu', 'state' => $state);
                 }
                 $this->success('', null, $nodeList);
             } else {

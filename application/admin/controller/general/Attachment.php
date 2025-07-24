@@ -66,7 +66,7 @@ class Attachment extends Backend
                 ->paginate($limit);
 
             $cdnurl = preg_replace("/\/(\w+)\.php$/i", '', $this->request->root(true));
-            foreach ($list as $k => &$v) {
+            foreach ($list as &$v) {
                 $v['fullurl'] = ($v['storage'] == 'local' ? $cdnurl : $this->view->config['upload']['cdnurl']) . $v['url'];
             }
             unset($v);
@@ -111,7 +111,7 @@ class Attachment extends Backend
         if (!$this->request->isPost()) {
             $this->error(__("Invalid parameters"));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post("ids");
         if ($ids) {
             \think\Hook::add('upload_delete', function ($params) {
                 if ($params['storage'] == 'local') {

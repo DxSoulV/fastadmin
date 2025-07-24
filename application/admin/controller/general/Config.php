@@ -5,7 +5,6 @@ namespace app\admin\controller\general;
 use app\common\controller\Backend;
 use app\common\library\Email;
 use app\common\model\Config as ConfigModel;
-use think\Cache;
 use think\Db;
 use think\Exception;
 use think\Validate;
@@ -20,7 +19,7 @@ class Config extends Backend
 {
 
     /**
-     * @var \app\common\model\Config
+     * @var ConfigModel
      */
     protected $model = null;
     protected $noNeedRight = ['check', 'rulelist', 'selectpage', 'get_fields_list'];
@@ -62,7 +61,7 @@ class Config extends Backend
             $value['content'] = json_decode($value['content'], true);
             if (in_array($value['name'], ['categorytype', 'configgroup', 'attachmentcategory'])) {
                 $dictValue = (array)json_decode($value['value'], true);
-                foreach ($dictValue as $index => &$item) {
+                foreach ($dictValue as &$item) {
                     $item = __($item);
                 }
                 unset($item);
@@ -76,8 +75,8 @@ class Config extends Backend
             $siteList[$v['group']]['list'][] = $value;
         }
         $index = 0;
-        foreach ($siteList as $k => &$v) {
-            $v['active'] = !$index ? true : false;
+        foreach ($siteList as &$v) {
+            $v['active'] = !$index;
             $index++;
         }
         $this->view->assign('siteList', $siteList);
@@ -222,7 +221,7 @@ class Config extends Backend
         $keyValue = $this->request->request("keyValue", "");
 
         $keyValueArr = array_filter(explode(',', $keyValue));
-        $regexList = \app\common\model\Config::getRegexList();
+        $regexList = ConfigModel::getRegexList();
         $list = [];
         foreach ($regexList as $k => $v) {
             if ($keyValueArr) {
@@ -268,7 +267,7 @@ class Config extends Backend
     public function selectpage()
     {
         $id = $this->request->get("id/d");
-        $config = \app\common\model\Config::get($id);
+        $config = ConfigModel::get($id);
         if (!$config) {
             $this->error(__('Invalid parameters'));
         }

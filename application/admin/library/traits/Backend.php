@@ -521,7 +521,7 @@ trait Backend
         $database = \think\Config::get('database.database');
         $fieldArr = [];
         $list = db()->query("SELECT COLUMN_NAME,COLUMN_COMMENT FROM INFORMATION_SCHEMA.COLUMNS WHERE TABLE_NAME = ? AND TABLE_SCHEMA = ?", [$table, $database]);
-        foreach ($list as $k => $v) {
+        foreach ($list as $v) {
             if ($importHeadType == 'comment') {
                 $v['COLUMN_COMMENT'] = explode(':', $v['COLUMN_COMMENT'])[0]; //字段备注有:时截取
                 $fieldArr[$v['COLUMN_COMMENT']] = $v['COLUMN_NAME'];
@@ -575,7 +575,7 @@ trait Backend
         try {
             //是否包含admin_id字段
             $has_admin_id = false;
-            foreach ($fieldArr as $name => $key) {
+            foreach ($fieldArr as $key) {
                 if ($key == 'admin_id') {
                     $has_admin_id = true;
                     break;

@@ -16,7 +16,7 @@ class Category extends Backend
 {
 
     /**
-     * @var \app\common\model\Category
+     * @var CategoryModel
      */
     protected $model = null;
     protected $categorylist = [];
@@ -31,7 +31,7 @@ class Category extends Backend
         $tree->init(collection($this->model->order('weigh desc,id desc')->select())->toArray(), 'pid');
         $this->categorylist = $tree->getTreeList($tree->getTreeArray(0), 'name');
         $categorydata = [0 => ['type' => 'all', 'name' => __('None')]];
-        foreach ($this->categorylist as $k => $v) {
+        foreach ($this->categorylist as $v) {
             $categorydata[$v['id']] = $v;
         }
         $typeList = CategoryModel::getTypeList();
@@ -55,7 +55,7 @@ class Category extends Backend
             //构造父类select列表选项数据
             $list = [];
 
-            foreach ($this->categorylist as $k => $v) {
+            foreach ($this->categorylist as $v) {
                 if ($search) {
                     if ($v['type'] == $type && stripos($v['name'], $search) !== false || stripos($v['nickname'], $search) !== false) {
                         if ($type == "all" || $type == null) {
@@ -114,7 +114,7 @@ class Category extends Backend
                 $params = $this->preExcludeFields($params);
 
                 if ($params['pid'] != $row['pid']) {
-                    $childrenIds = Tree::instance()->init(collection(\app\common\model\Category::select())->toArray())->getChildrenIds($row['id'], true);
+                    $childrenIds = Tree::instance()->init(collection(CategoryModel::select())->toArray())->getChildrenIds($row['id'], true);
                     if (in_array($params['pid'], $childrenIds)) {
                         $this->error(__('Can not change the parent to child or itself'));
                     }

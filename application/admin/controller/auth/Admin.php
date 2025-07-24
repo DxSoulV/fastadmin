@@ -42,16 +42,16 @@ class Admin extends Backend
         $groupdata = [];
         if ($this->auth->isSuperAdmin()) {
             $result = Tree::instance()->getTreeList(Tree::instance()->getTreeArray(0));
-            foreach ($result as $k => $v) {
+            foreach ($result as $v) {
                 $groupdata[$v['id']] = $v['name'];
             }
         } else {
             $result = [];
             $groups = $this->auth->getGroups();
-            foreach ($groups as $m => $n) {
+            foreach ($groups as $n) {
                 $childlist = Tree::instance()->getTreeList(Tree::instance()->getTreeArray($n['id']));
                 $temp = [];
-                foreach ($childlist as $k => $v) {
+                foreach ($childlist as $v) {
                     $temp[$v['id']] = $v['name'];
                 }
                 $result[__($n['name'])] = $temp;
@@ -83,13 +83,13 @@ class Admin extends Backend
                 ->select();
 
             $adminGroupName = [];
-            foreach ($authGroupList as $k => $v) {
+            foreach ($authGroupList as $v) {
                 if (isset($groupName[$v['group_id']])) {
                     $adminGroupName[$v['uid']][$v['group_id']] = $groupName[$v['group_id']];
                 }
             }
             $groups = $this->auth->getGroups();
-            foreach ($groups as $m => $n) {
+            foreach ($groups as $n) {
                 $adminGroupName[$this->auth->id][$n['id']] = $n['name'];
             }
             list($where, $sort, $order, $offset, $limit) = $this->buildparams();
@@ -101,8 +101,8 @@ class Admin extends Backend
                 ->order($sort, $order)
                 ->paginate($limit);
 
-            foreach ($list as $k => &$v) {
-                $groups = isset($adminGroupName[$v['id']]) ? $adminGroupName[$v['id']] : [];
+            foreach ($list as &$v) {
+                $groups = $adminGroupName[$v['id']] ?? [];
                 $v['groups'] = implode(',', array_keys($groups));
                 $v['groups_text'] = implode(',', array_values($groups));
             }
@@ -227,7 +227,7 @@ class Admin extends Backend
         }
         $grouplist = $this->auth->getGroups($row['id']);
         $groupids = [];
-        foreach ($grouplist as $k => $v) {
+        foreach ($grouplist as $v) {
             $groupids[] = $v['id'];
         }
         $this->view->assign("row", $row);
@@ -243,7 +243,7 @@ class Admin extends Backend
         if (!$this->request->isPost()) {
             $this->error(__("Invalid parameters"));
         }
-        $ids = $ids ? $ids : $this->request->post("ids");
+        $ids = $ids ?: $this->request->post("ids");
         if ($ids) {
             $ids = array_intersect($this->childrenAdminIds, array_filter(explode(',', $ids)));
             // 避免越权删除管理员
@@ -253,7 +253,7 @@ class Admin extends Backend
             })->select();
             if ($adminList) {
                 $deleteIds = [];
-                foreach ($adminList as $k => $v) {
+                foreach ($adminList as $v) {
                     $deleteIds[] = $v->id;
                 }
                 $deleteIds = array_values(array_diff($deleteIds, [$this->auth->id]));

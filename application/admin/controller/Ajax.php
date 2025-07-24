@@ -6,7 +6,6 @@ use app\admin\model\AdminLog;
 use app\common\controller\Backend;
 use app\common\exception\UploadException;
 use app\common\library\Upload;
-use fast\Random;
 use think\addons\Service;
 use think\Cache;
 use think\Config;
@@ -14,7 +13,6 @@ use think\Db;
 use think\Lang;
 use think\Loader;
 use think\Response;
-use think\Validate;
 
 /**
  * Ajax异步请求接口
@@ -231,7 +229,6 @@ class Ajax extends Backend
         $type = $this->request->get('type', '');
         $pid = $this->request->get('pid', '');
         $where = ['status' => 'normal'];
-        $categorylist = null;
         if ($pid || $pid === '0') {
             $where['pid'] = $pid;
         }
@@ -258,7 +255,6 @@ class Ajax extends Backend
             $city = $this->request->get('city');
         }
         $where = ['pid' => 0, 'level' => 1];
-        $provincelist = null;
         if ($province !== null) {
             $where['pid'] = $province;
             $where['level'] = 2;
@@ -277,7 +273,7 @@ class Ajax extends Backend
     public function icon()
     {
         $suffix = $this->request->request("suffix");
-        $suffix = $suffix ? $suffix : "FILE";
+        $suffix = $suffix ?: "FILE";
         $data = build_suffix_image($suffix);
         $header = ['Content-Type' => 'image/svg+xml'];
         $offset = 30 * 60 * 60 * 24; // 缓存一个月
