@@ -78,6 +78,5 @@ class Profile extends Backend
             }
             $this->error();
         }
-        return;
     }
 }

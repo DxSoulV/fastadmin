@@ -40,7 +40,7 @@ class Dashboard extends Backend
             $time += 86400;
         }
         $userlist = array_fill_keys($column, 0);
-        foreach ($joinlist as $k => $v) {
+        foreach ($joinlist as $v) {
             $userlist[$v['join_date']] = $v['nums'];
         }
 
@@ -48,7 +48,7 @@ class Dashboard extends Backend
         $addonList = get_addon_list();
         $totalworkingaddon = 0;
         $totaladdon = count($addonList);
-        foreach ($addonList as $index => $item) {
+        foreach ($addonList as $item) {
             if ($item['state']) {
                 $totalworkingaddon += 1;
             }

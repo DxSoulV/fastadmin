@@ -3,7 +3,6 @@
 namespace app\admin\controller;
 
 use app\common\controller\Backend;
-use fast\Http;
 use think\addons\AddonException;
 use think\addons\Service;
 use think\Cache;
@@ -36,7 +35,7 @@ class Addon extends Backend
     public function index()
     {
         $addons = get_addon_list();
-        foreach ($addons as $k => &$v) {
+        foreach ($addons as &$v) {
             $config = get_addon_config($v['name']);
             $v['config'] = $config ? 1 : 0;
             $v['url'] = str_replace($this->request->server('SCRIPT_NAME'), '', $v['url']);
@@ -50,7 +49,7 @@ class Addon extends Backend
      */
     public function config($name = null)
     {
-        $name = $name ? $name : $this->request->get("name");
+        $name = $name ?: $this->request->get("name");
         if (!$name) {
             $this->error(__('Parameter %s can not be empty', 'name'));
         }
@@ -65,7 +64,7 @@ class Addon extends Backend
         if ($this->request->isPost()) {
             $params = $this->request->post("row/a", [], 'trim');
             if ($params) {
-                foreach ($config as $k => &$v) {
+                foreach ($config as &$v) {
                     if (isset($params[$v['name']])) {
                         if ($v['type'] == 'array') {
                             $params[$v['name']] = is_array($params[$v['name']]) ? $params[$v['name']] : (array)json_decode($params[$v['name']], true);
@@ -179,7 +178,7 @@ class Addon extends Backend
             if ($tables) {
                 $prefix = Config::get('database.prefix');
                 //删除插件关联表
-                foreach ($tables as $index => $table) {
+                foreach ($tables as $table) {
                     //忽略非插件标识的表名
                     if (!preg_match("/^{$prefix}{$name}/", $table)) {
                         continue;
@@ -331,7 +330,7 @@ class Addon extends Backend
         $filter = (array)json_decode($filter, true);
         $addons = get_addon_list();
         $list = [];
-        foreach ($addons as $k => $v) {
+        foreach ($addons as $v) {
             if ($search && stripos($v['name'], $search) === false && stripos($v['title'], $search) === false && stripos($v['intro'], $search) === false) {
                 continue;
             }
@@ -448,7 +447,7 @@ class Addon extends Backend
 
             }
             $rows = $json['rows'] ?? [];
-            foreach ($rows as $index => $row) {
+            foreach ($rows as $row) {
                 if (!isset($row['name'])) {
                     continue;
                 }
