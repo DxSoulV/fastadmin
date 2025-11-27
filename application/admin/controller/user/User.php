@@ -103,7 +103,7 @@ class User extends Backend
             }
         } else {
             $ids = explode(',', $ids);
-            if (!is_array($ids) || count($ids) == 0) {
+            if (!is_array($ids) || !$ids) {
                 $this->error(__('Invalid parameters'));
             }
             Db::startTrans();
