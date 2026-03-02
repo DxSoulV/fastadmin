@@ -32,8 +32,7 @@ class Rule extends Backend
             $v['remark'] = __($v['remark']);
         }
         unset($v);
-        Tree::instance()->init($ruleList)->icon = ['&nbsp;&nbsp;&nbsp;&nbsp;', '&nbsp;&nbsp;&nbsp;&nbsp;', '&nbsp;&nbsp;&nbsp;&nbsp;'];
-        $this->rulelist = Tree::instance()->getTreeList(Tree::instance()->getTreeArray(0), 'title');
+        $this->rulelist = Tree::instance()->init($ruleList)->getTreeArrayList(0);
         $ruledata = [0 => __('None')];
         foreach ($this->rulelist as $k => &$v) {
             if (!$v['ismenu']) {
