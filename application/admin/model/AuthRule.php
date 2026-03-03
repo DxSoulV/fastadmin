@@ -16,7 +16,11 @@ class AuthRule extends Model
     // 数据自动完成字段
     protected $insert = ['py', 'pinyin'];
     protected $update = ['py', 'pinyin'];
-    // 拼音对象
+
+    /**
+     * 拼音对象
+     * @var \Overtrue\Pinyin\Pinyin|null
+     */
     protected static $pinyin = null;
 
     protected static function init()
