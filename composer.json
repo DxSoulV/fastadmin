@@ -23,7 +23,7 @@
         "topthink/think-helper": "^1.0.7",
         "fastadminnet/fastadmin-addons": "~1.4.3",
         "fastadminnet/fastadmin-mailer": "^2.1.1",
-        "overtrue/pinyin": "^3.0",
+        "overtrue/pinyin": "^6.0",
         "phpoffice/phpspreadsheet": "^1.29.11",
         "overtrue/wechat": "^5.36.3",
         "ext-json": "*",
