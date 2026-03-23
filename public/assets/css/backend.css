@@ -1359,7 +1359,7 @@ table.table-nowrap thead > tr > th {
   .fixed-table-toolbar .toolbar a.btn-recyclebin,
   .fixed-table-toolbar .toolbar .btn-mini-xs,
   .fixed-table-toolbar .toolbar .btn-multi {
-    font-size: 0;
+    /*font-size: 0;*/
   }
   .fixed-table-toolbar .toolbar a.btn-refresh .fa,
   .fixed-table-toolbar .toolbar a.btn-del .fa,
