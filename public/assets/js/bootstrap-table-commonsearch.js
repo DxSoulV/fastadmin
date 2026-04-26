@@ -325,7 +325,7 @@
             $.each(list, function (key, val) {
                 if (typeof val !== 'undefined' && val.constructor === Object) {
                     key = val.id;
-                    val = val.name;
+                    val = val[vObjCol.nameKey || 'name'];
                 } else {
                     key = isArray ? val : key;
                 }
