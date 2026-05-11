@@ -14,6 +14,7 @@ return [
     // 应用初始化
     'app_init'     => [
         'app\\common\\behavior\\Common',
+        'app\\common\\behavior\\RedisSiteConfig',
     ],
     // 应用开始
     'app_begin'    => [],

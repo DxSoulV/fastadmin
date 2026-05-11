@@ -206,6 +206,13 @@ class Config extends Model
         if (!\app\admin\library\Auth::instance()->check('general/config/edit')) {
             return false;
         }
+
+        if (\app\common\behavior\RedisSiteConfig::isEnableRedis()) {
+            // 刷新 Redis 缓存
+            \app\common\behavior\RedisSiteConfig::refresh();
+            return true;
+        }
+
         $config = [];
         $configList = self::all();
         foreach ($configList as $k => $v) {
