@@ -221,7 +221,7 @@ class SelectPage
     protected function validateField(string $field)
     {
         $field = strtolower($field);
-        if (!in_array($field, $this->allowedFields, true)) {
+        if (!in_array($field, $this->allowedFields, true) && !in_array($field, $this->resolveSelectpageFields(), true)) {
             throw new Exception('Invalid parameters');
         }
     }
