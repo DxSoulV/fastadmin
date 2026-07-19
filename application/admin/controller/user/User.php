@@ -48,6 +48,9 @@ class User extends Backend
             foreach ($list as $k => $v) {
                 $v->avatar = $v->avatar ? cdnurl($v->avatar, true) : letter_avatar($v->nickname);
                 $v->hidden(['password', 'salt']);
+                // VIP 状态/设备绑定字段（spec2.md §6.1）已通过 admin/model/User 的 $append 暴露：
+                // is_vip / vip_expiretime / device_id / device_bindtime / device_model
+                // 此处无需额外处理，序列化时会自动输出
             }
             $result = array("total" => $list->total(), "rows" => $list->items());
 

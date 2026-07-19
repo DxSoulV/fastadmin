@@ -17,10 +17,17 @@ class User extends Model
     protected $createTime = 'createtime';
     protected $updateTime = 'updatetime';
     // 追加属性
+    // 注：is_vip/vip_expiretime/device_id/device_bindtime/device_model 为 fa_user 表扩展字段
+    // （spec2.md §3.1），通过 $append 暴露给后台列表序列化输出
     protected $append = [
         'prevtime_text',
         'logintime_text',
-        'jointime_text'
+        'jointime_text',
+        'is_vip',
+        'vip_expiretime',
+        'device_id',
+        'device_bindtime',
+        'device_model',
     ];
 
     public function getOriginData()

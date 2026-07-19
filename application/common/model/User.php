@@ -23,6 +23,11 @@ class User extends Model
     // 追加属性
     protected $append = [
         'url',
+        'is_vip',
+        'vip_expiretime',
+        'device_id',
+        'device_bindtime',
+        'device_model',
     ];
 
     /**
@@ -82,6 +87,48 @@ class User extends Model
     {
         $value = is_object($value) || is_array($value) ? json_encode($value) : $value;
         return $value;
+    }
+
+    /**
+     * 获取 VIP 标识
+     * @param mixed $value
+     * @return int
+     */
+    public function getIsVipAttr($value)
+    {
+        return (int)$value;
+    }
+
+    /**
+     * 获取 VIP 到期时间戳（秒级，0=永久/未开通）
+     * @param mixed $value
+     * @return int
+     */
+    public function getVipExpiretimeAttr($value)
+    {
+        return (int)$value;
+    }
+
+    /**
+     * 获取绑定设备 ID（去除前后空白）
+     * @param mixed $value
+     * @return string
+     */
+    public function getDeviceIdAttr($value)
+    {
+        return trim($value);
+    }
+
+    /**
+     * 判断当前用户是否为 VIP
+     * 规则：is_vip == 1 且 (vip_expiretime == 0 表示永久 || vip_expiretime > time() 未过期)
+     * @return bool
+     */
+    public function isVip(): bool
+    {
+        $isVip = (int)$this->getData('is_vip');
+        $expiretime = (int)$this->getData('vip_expiretime');
+        return $isVip === 1 && ($expiretime === 0 || $expiretime > time());
     }
 
     /**

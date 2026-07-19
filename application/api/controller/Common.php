@@ -4,6 +4,7 @@ namespace app\api\controller;
 
 use app\common\controller\Api;
 use app\common\exception\UploadException;
+use app\common\library\ApiResponse;
 use app\common\library\Upload;
 use app\common\model\Area;
 use app\common\model\Version;
@@ -17,7 +18,7 @@ use think\Hook;
  */
 class Common extends Api
 {
-    protected $noNeedLogin = ['init', 'captcha'];
+    protected $noNeedLogin = ['init', 'captcha', 'publicKey'];
     protected $noNeedRight = '*';
 
     public function _initialize()
@@ -145,5 +146,26 @@ class Common extends Api
         ]);
         $captcha = new Captcha((array)Config::get('captcha'));
         return $captcha->entry($id);
+    }
+
+    /**
+     * 获取 RSA 公钥（加密前置接口，不加密）
+     * @ApiMethod (GET)
+     */
+    public function publicKey()
+    {
+        $publicKey = Config::get('encryption.public_key', '');
+        $keyId = Config::get('encryption.key_id', 'key_default');
+        $expireTime = Config::get('encryption.expire_time', time() + 86400 * 90);
+
+        if (empty($publicKey)) {
+            return ApiResponse::error(1099, 'RSA 公钥未配置');
+        }
+
+        return ApiResponse::success([
+            'public_key' => $publicKey,
+            'key_id' => $keyId,
+            'expire_time' => $expireTime,
+        ]);
     }
 }
